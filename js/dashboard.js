@@ -38,6 +38,7 @@ const HUB_SECTIONS = [
     {
         title: '🧰 Ressources',
         cards: [
+            { tab: 'plancompta', d: 'Bilan et compte de résultat du plan PME : chaque compte, son sens débit/crédit, ses écritures types et son nom anglais.' },
             { tab: 'references', d: 'Mémos, seuils, cas chiffrés, arbres de décision, restructurations.' },
             { tab: 'compare', d: 'CO vs Swiss GAAP RPC vs IFRS, thème par thème.' },
             { tab: 'fs', d: 'Explorateur des états financiers et de leurs postes.' },

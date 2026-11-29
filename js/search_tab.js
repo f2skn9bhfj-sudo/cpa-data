@@ -24,6 +24,7 @@ const ST_TYPES = {
     comparaison:{ ic: '⚖️', label: 'Comparaisons', color: '#eab308' },
     oral:      { ic: '🎤', label: 'Oral',          color: '#ec4899' },
     reference: { ic: '📚', label: 'Références',    color: '#64748b' },
+    compte:    { ic: '📒', label: 'Plan comptable', color: '#dc2626' },
 };
 
 /* ── Normalisation longueur-préservée (accents/casse) pour chercher ET surligner ── */
@@ -203,6 +204,15 @@ async function stBuildIndex(onProgress) {
                 }
             }
         }
+    }
+
+    // 10) Plan comptable suisse (comptes PME, noms anglais, écritures types)
+    prog('Plan comptable…');
+    const pcd = await stFetchJson('plan_comptable.json');
+    for (const a of ((pcd && pcd.accounts) || [])) {
+        const ops = (a.ops || []).map(o => o.t).join(' · ');
+        push('compte', a.num + ' ' + a.fr, 'Plan comptable · ' + a.en, (a.note || '') + ' ' + ops + ' ' + (a.tip || ''), { k: 'pc', num: a.num },
+            '🇬🇧 ' + a.en + '\n\n' + (a.note || '') + (ops ? '\n\nOpérations types : ' + ops : ''));
     }
 
     prog('Finalisation…');
@@ -471,6 +481,7 @@ function stOpenDoc(d) {
         return;
     }
     if (a.k === 'tab') { navigate(a.tab); return; }
+    if (a.k === 'pc' && typeof plancomptaOpen === 'function') { plancomptaOpen(a.num); return; }
 }
 function stOpen(i) { stOpenDoc(_stResults[i]); }
 function stOpenAiHit(i) { stOpenDoc((window._stAiHits || [])[i]); }

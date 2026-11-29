@@ -1,0 +1,5394 @@
+{
+  "title": "Plan comptable suisse PME",
+  "subtitle": "Plan comptable général PME, présenté selon le Code des obligations (art. 957 ss, 959a et 959b CO)",
+  "intro": "Le plan comptable de référence en Suisse pour les PME (« Kontenrahmen KMU »). 9 classes, des comptes à 4 chiffres organisés du plus liquide au moins liquide. C'est le squelette de toute comptabilité d'entreprise suisse.",
+  "classes": [
+    {
+      "num": 1,
+      "title": "Actif (Aktiven)",
+      "intro": "La classe 1 regroupe tout ce que l'entreprise possède : ses biens et ses créances. Les comptes y sont rangés par liquidité décroissante — d'abord les actifs circulants (caisse, banque, débiteurs, stocks) censés se transformer en argent dans l'année, puis les actifs immobilisés (machines, immeubles, participations, brevets) destinés à servir durablement l'exploitation. C'est la moitié gauche du bilan, qui montre l'emploi des fonds de l'entreprise.",
+      "groups": [
+        {
+          "code": "100",
+          "title": "Liquidités"
+        },
+        {
+          "code": "106",
+          "title": "Avoirs à court terme cotés en bourse"
+        },
+        {
+          "code": "110",
+          "title": "Créances résultant de livraisons et prestations"
+        },
+        {
+          "code": "114",
+          "title": "Autres créances à court terme"
+        },
+        {
+          "code": "120",
+          "title": "Stocks et prestations non facturées"
+        },
+        {
+          "code": "130",
+          "title": "Compte de régularisation de l'actif (actifs transitoires)"
+        },
+        {
+          "code": "140",
+          "title": "Immobilisations financières"
+        },
+        {
+          "code": "148",
+          "title": "Participations"
+        },
+        {
+          "code": "150",
+          "title": "Immobilisations corporelles meubles"
+        },
+        {
+          "code": "160",
+          "title": "Immobilisations corporelles immeubles"
+        },
+        {
+          "code": "170",
+          "title": "Immobilisations incorporelles"
+        },
+        {
+          "code": "180",
+          "title": "Capital non versé : capital social, capital de fondation"
+        }
+      ]
+    },
+    {
+      "num": 2,
+      "title": "Passif — capitaux étrangers (dettes) et capitaux propres",
+      "intro": "La classe 2 regroupe l'ensemble du passif du bilan, c'est-à-dire l'origine des fonds qui financent les actifs de la classe 1. Elle se lit du haut vers le bas par exigibilité décroissante : d'abord les capitaux étrangers (dettes envers des tiers) à court terme (groupes 20 à 23), puis à long terme (groupes 24 à 26), et enfin les capitaux propres (groupe 28, qui contient le capital social en 280 et les réserves/résultats en 290). Au bilan, total du passif = total de l'actif, ce qui matérialise l'équation comptable fondamentale.",
+      "groups": [
+        {
+          "code": "20",
+          "title": "Dettes à court terme résultant d'achats et de prestations de services"
+        },
+        {
+          "code": "21",
+          "title": "Dettes à court terme rémunérées"
+        },
+        {
+          "code": "22",
+          "title": "Autres dettes à court terme"
+        },
+        {
+          "code": "23",
+          "title": "Passifs de régularisation et provisions à court terme"
+        },
+        {
+          "code": "24",
+          "title": "Dettes à long terme rémunérées"
+        },
+        {
+          "code": "25",
+          "title": "Autres dettes à long terme"
+        },
+        {
+          "code": "26",
+          "title": "Provisions à long terme et provisions légales"
+        },
+        {
+          "code": "28",
+          "title": "Fonds propres — capital social (sous-groupe 280)"
+        },
+        {
+          "code": "28b",
+          "title": "Fonds propres — réserves, bénéfices et pertes (sous-groupe 290)"
+        }
+      ]
+    },
+    {
+      "num": 3,
+      "title": "Produits nets des ventes de biens et de prestations de services",
+      "intro": "La classe 3 enregistre le chiffre d'affaires « net » tiré de l'activité d'exploitation : ventes de produits fabriqués, de marchandises et de prestations de services. C'est le sommet du compte de résultat (art. 959b CO), d'où l'on déduit ensuite les charges des classes 4 à 6 pour obtenir le résultat. Le mot « nets » est essentiel : les déductions sur ventes (escomptes, rabais, pertes sur clients) du groupe 38 viennent en diminution du produit brut. La classe 3 intègre aussi les prestations propres portées à l'actif (groupe 37) et les variations de stocks de produits finis/semi-finis et de prestations non facturées (groupe 39), afin de rattacher le revenu à la période où il est effectivement gagné.",
+      "groups": [
+        {
+          "code": "30",
+          "title": "Chiffre d'affaires de la production vendue"
+        },
+        {
+          "code": "32",
+          "title": "Ventes de marchandises"
+        },
+        {
+          "code": "34",
+          "title": "Ventes de prestations"
+        },
+        {
+          "code": "36",
+          "title": "Produits annexes résultant de la vente"
+        },
+        {
+          "code": "37",
+          "title": "Propres prestations et propres consommations"
+        },
+        {
+          "code": "38",
+          "title": "Déductions sur ventes"
+        },
+        {
+          "code": "39",
+          "title": "Variation des stocks de produits semi-finis, de produits finis et des prestations non facturées"
+        }
+      ]
+    },
+    {
+      "num": 4,
+      "title": "Charges de matériel, de marchandises, de prestations de tiers et d'énergie",
+      "intro": "La classe 4 enregistre le coût direct de ce que l'entreprise consomme pour produire ou revendre : matières premières, marchandises destinées à la revente, prestations sous-traitées et énergie de production. Soustraite du chiffre d'affaires (classe 3), elle détermine la marge brute (« Bruttoergebnis »), premier indicateur de rentabilité avant les charges de personnel (classe 5) et les autres charges d'exploitation (classe 6). Dans la version officielle de référence du Plan comptable suisse PME (Sterchi / Verlag SKV, version publiée sur kmu.admin.ch), cette classe se limite à cinq comptes principaux à 4 chiffres, que l'entreprise peut ensuite subdiviser selon sa branche (le plan détaillé ajoute par exemple les frais d'acquisition, les variations de stocks ou les escomptes obtenus).",
+      "groups": [
+        {
+          "code": "40",
+          "title": "Charges de matériel et de marchandises"
+        },
+        {
+          "code": "44",
+          "title": "Charges de prestations de tiers"
+        },
+        {
+          "code": "45",
+          "title": "Charges d'énergie pour l'exploitation"
+        },
+        {
+          "code": "49",
+          "title": "Diminutions de charges"
+        }
+      ]
+    },
+    {
+      "num": 5,
+      "title": "Charges de personnel",
+      "intro": "La classe 5 regroupe toutes les charges liées au personnel salarié : salaires bruts, charges sociales légales et facultatives, et frais accessoires de personnel. Dans le compte de résultat, elle se soustrait au résultat brut (classe 3 moins classe 4) pour mesurer le poids de la main-d'œuvre, souvent le premier poste de coûts d'une PME de services. Le Plan comptable suisse PME (Sterchi/veb.ch) la structure en quatre groupes : charges salariales (50), charges sociales (57), autres charges de personnel (58) et prestations de tiers / personnel temporaire (59).",
+      "groups": [
+        {
+          "code": "50",
+          "title": "Charges salariales (salaires)"
+        },
+        {
+          "code": "57",
+          "title": "Charges sociales"
+        },
+        {
+          "code": "58",
+          "title": "Autres charges de personnel"
+        },
+        {
+          "code": "59",
+          "title": "Prestations de tiers / personnel temporaire"
+        }
+      ]
+    },
+    {
+      "num": 6,
+      "title": "Autres charges d'exploitation, amortissements et corrections de valeur, résultat financier",
+      "intro": "La classe 6 regroupe les « autres charges d'exploitation » — le cœur des frais généraux d'une PME : loyers, entretien et réparations, véhicules, assurances-choses, énergie, administration, informatique et publicité. Elle contient aussi deux postes d'une nature particulière : les amortissements et corrections de valeur (groupe 68), qui traduisent la perte de valeur des immobilisations sans sortie de trésorerie, et le résultat financier (groupe 69), qui réunit les charges et produits liés à l'argent (intérêts, frais bancaires, change). Avec les classes 4 et 5, elle complète le compte de résultat et permet de calculer le résultat d'exploitation (EBIT), puis le résultat avant impôts (EBT).",
+      "groups": [
+        {
+          "code": "60",
+          "title": "Charges de locaux"
+        },
+        {
+          "code": "61",
+          "title": "Entretien, réparations et remplacement (ERR) des installations ; leasing d'immobilisations corporelles meubles"
+        },
+        {
+          "code": "62",
+          "title": "Charges de véhicules et de transport"
+        },
+        {
+          "code": "63",
+          "title": "Assurances-choses, droits, taxes, autorisations"
+        },
+        {
+          "code": "64",
+          "title": "Charges d'énergie et évacuation des déchets"
+        },
+        {
+          "code": "65",
+          "title": "Charges d'administration et d'informatique"
+        },
+        {
+          "code": "66",
+          "title": "Publicité"
+        },
+        {
+          "code": "67",
+          "title": "Autres charges d'exploitation"
+        },
+        {
+          "code": "68",
+          "title": "Amortissements et corrections de valeur des immobilisations"
+        },
+        {
+          "code": "69",
+          "title": "Charges et produits financiers (résultat financier)"
+        }
+      ]
+    },
+    {
+      "num": 7,
+      "title": "Résultat des activités annexes d'exploitation",
+      "intro": "La classe 7 regroupe le résultat (produits et charges) des activités secondaires de l'entreprise : des opérations annexes, certes liées à l'exploitation, mais qui ne relèvent pas du cœur de métier (par exemple une menuiserie qui possède et loue un immeuble, ou exploite une petite cafétéria interne). On l'isole du chiffre d'affaires principal (classe 3) pour que le compte de résultat montre clairement ce qui provient de l'activité courante et ce qui provient d'à-côtés réguliers. Le plan standard ne prévoit ici que deux groupes : le résultat des exploitations annexes (70) et le résultat des immeubles d'exploitation (75). Attention à ne pas confondre cette classe avec la classe 8, réservée aux éléments hors exploitation, extraordinaires ou exceptionnels.",
+      "groups": [
+        {
+          "code": "70",
+          "title": "Résultat des exploitations annexes"
+        },
+        {
+          "code": "75",
+          "title": "Résultat des immeubles d'exploitation"
+        }
+      ]
+    },
+    {
+      "num": 8,
+      "title": "Résultats extraordinaires et hors exploitation",
+      "intro": "La classe 8 isole tout ce qui ne relève PAS de l'activité d'exploitation ordinaire : les charges et produits hors exploitation (liés à des actifs qui ne servent pas au métier de l'entreprise), les éléments extraordinaires, uniques ou hors période (rares et non récurrents), et enfin les impôts directs. Le but pédagogique est la comparabilité : en sortant ces postes du résultat d'exploitation (EBIT), on peut comparer la performance réelle de deux entreprises sans être trompé par un gain exceptionnel ou une charge fiscale. Dans le compte de résultat, ces postes interviennent APRÈS l'EBIT pour aboutir au résultat net. Attention : le bénéfice ou la perte de l'exercice (compte 9200) ne fait PAS partie de la classe 8 mais de la classe 9 « Clôture ».",
+      "groups": [
+        {
+          "code": "80",
+          "title": "Charges et produits hors exploitation"
+        },
+        {
+          "code": "85",
+          "title": "Résultat extraordinaire, exceptionnel ou hors période"
+        },
+        {
+          "code": "89",
+          "title": "Impôts directs"
+        }
+      ]
+    },
+    {
+      "num": 9,
+      "title": "Clôture (comptes techniques de bouclement)",
+      "intro": "La classe 9 « Clôture » regroupe les comptes purement techniques de bouclement, utilisés en interne pour boucler puis rouvrir l'exercice ; ils n'apparaissent pas dans les états financiers publiés (CO art. 957 ss). Point essentiel à retenir pour qui découvre le plan : dans la version officielle de référence alignée sur le nouveau droit comptable (Sterchi / veb.ch, reprise par kmu.admin.ch), la classe 9 ne comporte plus qu'UN SEUL compte imposé, le 9200 « Bénéfice / perte de l'exercice ». Les anciens comptes 9000 « Compte de résultat » et 9100 « Bilan » figurent encore dans le plan complet (banana.ch) mais ne sont plus tenus en pratique, car les logiciels comptables produisent automatiquement le bilan et le compte de résultat ; on les conserve ici à titre historique. Contrairement aux classes 1 à 8, la classe 9 n'a PAS de sous-groupes à 2 chiffres dans le plan de référence : on passe directement de « 9 » aux comptes à 4 chiffres. La notice des auteurs autorise à supprimer ou ajouter des comptes individuels, à condition de maintenir la structure d'ensemble.",
+      "groups": [
+        {
+          "code": "90",
+          "title": "Clôture"
+        }
+      ]
+    }
+  ],
+  "kinds": {
+    "actif": {
+      "short": "Actif",
+      "fr": "Actif",
+      "en": "Asset",
+      "solde": "D",
+      "plus": "D"
+    },
+    "actif_corr": {
+      "short": "Correctif",
+      "fr": "Correctif d'actif (poste négatif)",
+      "en": "Contra-asset",
+      "solde": "C",
+      "plus": "C"
+    },
+    "passif": {
+      "short": "Dette",
+      "fr": "Dette (capitaux étrangers)",
+      "en": "Liability",
+      "solde": "C",
+      "plus": "C"
+    },
+    "cp": {
+      "short": "Fonds propres",
+      "fr": "Capitaux propres",
+      "en": "Equity",
+      "solde": "C",
+      "plus": "C"
+    },
+    "cp_neg": {
+      "short": "Négatif (FP)",
+      "fr": "Poste négatif des capitaux propres",
+      "en": "Contra-equity",
+      "solde": "D",
+      "plus": "D"
+    },
+    "prive": {
+      "short": "Privé",
+      "fr": "Compte privé (capitaux propres)",
+      "en": "Equity — owner drawings",
+      "solde": "DC",
+      "plus": "C"
+    },
+    "produit": {
+      "short": "Produit",
+      "fr": "Produit",
+      "en": "Revenue / income",
+      "solde": "C",
+      "plus": "C"
+    },
+    "produit_neg": {
+      "short": "− Produit",
+      "fr": "Diminution de produit",
+      "en": "Revenue deduction",
+      "solde": "D",
+      "plus": "D"
+    },
+    "charge": {
+      "short": "Charge",
+      "fr": "Charge",
+      "en": "Expense",
+      "solde": "D",
+      "plus": "D"
+    },
+    "charge_neg": {
+      "short": "− Charge",
+      "fr": "Diminution de charge",
+      "en": "Expense reduction",
+      "solde": "C",
+      "plus": "C"
+    },
+    "variation": {
+      "short": "Variation",
+      "fr": "Variation de stock",
+      "en": "Change in inventory",
+      "solde": "DC",
+      "plus": "C"
+    },
+    "cloture": {
+      "short": "Clôture",
+      "fr": "Compte de clôture",
+      "en": "Closing account",
+      "solde": "DC",
+      "plus": "-"
+    }
+  },
+  "lines": {
+    "bilan_actif": [
+      {
+        "id": "AC",
+        "label": "Actif circulant",
+        "en": "Current assets",
+        "lvl": 1,
+        "art": "art. 959a al. 1 ch. 1 CO"
+      },
+      {
+        "id": "liq",
+        "label": "Trésorerie et actifs cotés détenus à court terme",
+        "en": "Cash and cash equivalents, marketable securities",
+        "lvl": 2,
+        "art": "let. a"
+      },
+      {
+        "id": "deb",
+        "label": "Créances résultant de ventes et prestations",
+        "en": "Trade receivables",
+        "lvl": 2,
+        "art": "let. b"
+      },
+      {
+        "id": "acr",
+        "label": "Autres créances à court terme",
+        "en": "Other short-term receivables",
+        "lvl": 2,
+        "art": "let. c"
+      },
+      {
+        "id": "stk",
+        "label": "Stocks et prestations non facturées",
+        "en": "Inventories and unbilled services",
+        "lvl": 2,
+        "art": "let. d"
+      },
+      {
+        "id": "rga",
+        "label": "Actifs de régularisation",
+        "en": "Prepaid expenses and accrued income",
+        "lvl": 2,
+        "art": "let. e"
+      },
+      {
+        "id": "AI",
+        "label": "Actif immobilisé",
+        "en": "Non-current assets",
+        "lvl": 1,
+        "art": "art. 959a al. 1 ch. 2 CO"
+      },
+      {
+        "id": "ifi",
+        "label": "Immobilisations financières",
+        "en": "Financial assets",
+        "lvl": 2,
+        "art": "let. a"
+      },
+      {
+        "id": "par",
+        "label": "Participations",
+        "en": "Investments in subsidiaries and associates",
+        "lvl": 2,
+        "art": "let. b"
+      },
+      {
+        "id": "ico",
+        "label": "Immobilisations corporelles",
+        "en": "Property, plant and equipment",
+        "lvl": 2,
+        "art": "let. c"
+      },
+      {
+        "id": "iin",
+        "label": "Immobilisations incorporelles",
+        "en": "Intangible assets",
+        "lvl": 2,
+        "art": "let. d"
+      },
+      {
+        "id": "cnl",
+        "label": "Capital non libéré",
+        "en": "Unpaid share capital",
+        "lvl": 2,
+        "art": "let. e"
+      }
+    ],
+    "bilan_passif": [
+      {
+        "id": "FCT",
+        "label": "Capitaux étrangers à court terme",
+        "en": "Current liabilities",
+        "lvl": 1,
+        "art": "art. 959a al. 2 ch. 1 CO"
+      },
+      {
+        "id": "fou",
+        "label": "Dettes résultant d'achats et de prestations",
+        "en": "Trade payables",
+        "lvl": 2,
+        "art": "let. a"
+      },
+      {
+        "id": "dfc",
+        "label": "Dettes à court terme portant intérêt",
+        "en": "Short-term interest-bearing liabilities",
+        "lvl": 2,
+        "art": "let. b"
+      },
+      {
+        "id": "adc",
+        "label": "Autres dettes à court terme",
+        "en": "Other short-term liabilities",
+        "lvl": 2,
+        "art": "let. c"
+      },
+      {
+        "id": "rgp",
+        "label": "Passifs de régularisation et provisions à court terme",
+        "en": "Accrued expenses, deferred income and short-term provisions",
+        "lvl": 2,
+        "art": "let. d"
+      },
+      {
+        "id": "FLT",
+        "label": "Capitaux étrangers à long terme",
+        "en": "Non-current liabilities",
+        "lvl": 1,
+        "art": "art. 959a al. 2 ch. 2 CO"
+      },
+      {
+        "id": "dfl",
+        "label": "Dettes à long terme portant intérêt",
+        "en": "Long-term interest-bearing liabilities",
+        "lvl": 2,
+        "art": "let. a"
+      },
+      {
+        "id": "adl",
+        "label": "Autres dettes à long terme",
+        "en": "Other long-term liabilities",
+        "lvl": 2,
+        "art": "let. b"
+      },
+      {
+        "id": "pro",
+        "label": "Provisions et postes analogues prévus par la loi",
+        "en": "Long-term provisions",
+        "lvl": 2,
+        "art": "let. c"
+      },
+      {
+        "id": "CP",
+        "label": "Capitaux propres",
+        "en": "Equity",
+        "lvl": 1,
+        "art": "art. 959a al. 2 ch. 3 CO"
+      },
+      {
+        "id": "cap",
+        "label": "Capital social (et compte privé)",
+        "en": "Share capital",
+        "lvl": 2,
+        "art": "let. a"
+      },
+      {
+        "id": "rlc",
+        "label": "Réserve légale issue du capital",
+        "en": "Statutory capital reserve",
+        "lvl": 2,
+        "art": "let. b"
+      },
+      {
+        "id": "rlb",
+        "label": "Réserve légale issue du bénéfice",
+        "en": "Statutory retained earnings",
+        "lvl": 2,
+        "art": "let. c"
+      },
+      {
+        "id": "rfa",
+        "label": "Réserves facultatives issues du bénéfice",
+        "en": "Voluntary retained earnings",
+        "lvl": 2,
+        "art": "let. d"
+      },
+      {
+        "id": "bre",
+        "label": "Bénéfice ou perte reporté",
+        "en": "Retained earnings brought forward",
+        "lvl": 2,
+        "art": "let. f"
+      },
+      {
+        "id": "bex",
+        "label": "Bénéfice ou perte de l'exercice",
+        "en": "Profit or loss for the year",
+        "lvl": 2,
+        "art": "let. g"
+      },
+      {
+        "id": "ppa",
+        "label": "Propres parts du capital (en diminution)",
+        "en": "Treasury shares",
+        "lvl": 2,
+        "art": "let. e"
+      }
+    ],
+    "resultat": [
+      {
+        "id": "ca",
+        "label": "Produits nets des ventes de biens et de prestations",
+        "en": "Net revenue from sales of goods and services",
+        "art": "ch. 1",
+        "sign": 1
+      },
+      {
+        "id": "vst",
+        "label": "Variation des stocks de produits finis et semi-finis et des prestations non facturées",
+        "en": "Change in inventories of finished and semi-finished goods and unbilled services",
+        "art": "ch. 2",
+        "sign": 1
+      },
+      {
+        "id": "T_pe",
+        "total": true,
+        "label": "Produits d'exploitation",
+        "en": "Total operating revenue"
+      },
+      {
+        "id": "mat",
+        "label": "Charges de matériel, de marchandises et de prestations de tiers",
+        "en": "Cost of materials, goods and third-party services",
+        "art": "ch. 3",
+        "sign": -1
+      },
+      {
+        "id": "T_mb",
+        "total": true,
+        "label": "Marge brute",
+        "en": "Gross profit",
+        "hint": "Ce qui reste des ventes après le coût de ce qui a été vendu."
+      },
+      {
+        "id": "per",
+        "label": "Charges de personnel",
+        "en": "Personnel expenses",
+        "art": "ch. 4",
+        "sign": -1
+      },
+      {
+        "id": "T_bp",
+        "total": true,
+        "label": "Résultat brut après charges de personnel",
+        "en": "Gross profit after personnel expenses"
+      },
+      {
+        "id": "ace",
+        "label": "Autres charges d'exploitation",
+        "en": "Other operating expenses",
+        "art": "ch. 5",
+        "sign": -1
+      },
+      {
+        "id": "T_ebitda",
+        "total": true,
+        "label": "EBITDA — résultat avant intérêts, impôts et amortissements",
+        "en": "EBITDA",
+        "hint": "Mesure la rentabilité de l'activité, avant les choix de financement et d'investissement."
+      },
+      {
+        "id": "amo",
+        "label": "Amortissements et corrections de valeur sur l'actif immobilisé",
+        "en": "Depreciation, amortisation and impairment",
+        "art": "ch. 6",
+        "sign": -1
+      },
+      {
+        "id": "T_ebit",
+        "total": true,
+        "label": "EBIT — résultat d'exploitation avant intérêts et impôts",
+        "en": "EBIT (operating result)"
+      },
+      {
+        "id": "fin",
+        "label": "Charges et produits financiers",
+        "en": "Financial expenses and income",
+        "art": "ch. 7",
+        "sign": -1
+      },
+      {
+        "id": "T_rex",
+        "total": true,
+        "label": "Résultat d'exploitation après résultat financier",
+        "en": "Operating result after financial result"
+      },
+      {
+        "id": "ann",
+        "label": "Résultat des activités annexes et des immeubles d'exploitation",
+        "en": "Result from ancillary activities and operating real estate",
+        "art": "plan PME (classe 7)",
+        "sign": 1
+      },
+      {
+        "id": "T_rop",
+        "total": true,
+        "label": "Résultat opérationnel",
+        "en": "Operating result"
+      },
+      {
+        "id": "hex",
+        "label": "Charges et produits hors exploitation",
+        "en": "Non-operating expenses and income",
+        "art": "ch. 8",
+        "sign": 1
+      },
+      {
+        "id": "exc",
+        "label": "Charges et produits exceptionnels, uniques ou hors période",
+        "en": "Extraordinary, non-recurring or prior-period items",
+        "art": "ch. 9",
+        "sign": 1
+      },
+      {
+        "id": "T_ebt",
+        "total": true,
+        "label": "Bénéfice avant impôts (EBT)",
+        "en": "Profit before tax (EBT)"
+      },
+      {
+        "id": "imp",
+        "label": "Impôts directs",
+        "en": "Direct taxes",
+        "art": "ch. 10",
+        "sign": -1
+      },
+      {
+        "id": "T_net",
+        "total": true,
+        "label": "Bénéfice ou perte de l'exercice",
+        "en": "Profit or loss for the year",
+        "art": "ch. 11",
+        "hint": "Viré au bilan au compte 2979."
+      }
+    ]
+  },
+  "demo": {
+    "name": "Alpina Négoce SA",
+    "desc": "Société fictive de commerce (négoce) — exercice 2027, montants en CHF, pour voir le bilan et le compte de résultat « vivre ».",
+    "year": 2027
+  },
+  "accounts": [
+    {
+      "num": "1000",
+      "fr": "Caisse",
+      "en": "Cash on hand",
+      "cls": 1,
+      "grp": "100",
+      "kind": "actif",
+      "note": "Argent liquide en espèces détenu par l'entreprise — l'actif le plus liquide, en tête du bilan.",
+      "ops": [
+        {
+          "t": "Retrait d'espèces au bancomat pour la caisse",
+          "d": [
+            "1000"
+          ],
+          "c": [
+            "1020"
+          ]
+        },
+        {
+          "t": "Vente au comptant encaissée en espèces (TVA comprise)",
+          "d": [
+            "1000"
+          ],
+          "c": [
+            "3200",
+            "2200"
+          ]
+        },
+        {
+          "t": "Paiement d'une petite dépense en espèces (fournitures de bureau)",
+          "d": [
+            "6500"
+          ],
+          "c": [
+            "1000"
+          ]
+        }
+      ],
+      "line": "liq",
+      "demo": 8000
+    },
+    {
+      "num": "1020",
+      "fr": "Banque (avoir)",
+      "en": "Bank (current account)",
+      "cls": 1,
+      "grp": "100",
+      "kind": "actif",
+      "note": "Soldes positifs sur les comptes bancaires et postaux ; ils représentent une créance de l'entreprise envers la banque.",
+      "ops": [
+        {
+          "t": "Encaissement d'une facture client",
+          "d": [
+            "1020"
+          ],
+          "c": [
+            "1100"
+          ]
+        },
+        {
+          "t": "Paiement d'une facture fournisseur",
+          "d": [
+            "2000"
+          ],
+          "c": [
+            "1020"
+          ]
+        },
+        {
+          "t": "Crédit d'intérêts par la banque (net d'impôt anticipé)",
+          "d": [
+            "1020",
+            "1176"
+          ],
+          "c": [
+            "6950"
+          ]
+        }
+      ],
+      "line": "liq",
+      "demo": 93550
+    },
+    {
+      "num": "1060",
+      "fr": "Titres",
+      "en": "Marketable securities",
+      "cls": 1,
+      "grp": "106",
+      "kind": "actif",
+      "note": "Placements à court terme cotés en bourse (actions, obligations) facilement vendables.",
+      "ops": [
+        {
+          "t": "Achat de titres cotés (placement à court terme)",
+          "d": [
+            "1060"
+          ],
+          "c": [
+            "1020"
+          ]
+        },
+        {
+          "t": "Vente de titres avec bénéfice",
+          "d": [
+            "1020"
+          ],
+          "c": [
+            "1060",
+            "6950"
+          ]
+        },
+        {
+          "t": "Dividende encaissé (65 % net, 35 % d'impôt anticipé à récupérer)",
+          "d": [
+            "1020",
+            "1176"
+          ],
+          "c": [
+            "6950"
+          ]
+        }
+      ],
+      "line": "liq",
+      "demo": 40000
+    },
+    {
+      "num": "1069",
+      "fr": "Ajustement de la valeur des titres",
+      "en": "Valuation allowance on securities",
+      "cls": 1,
+      "grp": "106",
+      "kind": "actif_corr",
+      "note": "Compte correctif (négatif) ramenant les titres à leur valeur de marché si elle est plus basse.",
+      "ops": [
+        {
+          "t": "Constitution ou augmentation de la correction de valeur (clôture)",
+          "d": [
+            "6900"
+          ],
+          "c": [
+            "1069"
+          ]
+        },
+        {
+          "t": "Diminution de la correction de valeur devenue trop élevée",
+          "d": [
+            "1069"
+          ],
+          "c": [
+            "6900"
+          ]
+        }
+      ],
+      "line": "liq",
+      "demo": 4000
+    },
+    {
+      "num": "1100",
+      "fr": "Créances provenant de livraisons et de prestations (Débiteurs)",
+      "en": "Trade receivables (accounts receivable)",
+      "cls": 1,
+      "grp": "110",
+      "kind": "actif",
+      "note": "Ce que les clients nous doivent encore pour des ventes facturées — les « débiteurs ». Compte central de tout suivi clients.",
+      "ops": [
+        {
+          "t": "Facture de vente à crédit (TVA 8,1 %)",
+          "d": [
+            "1100"
+          ],
+          "c": [
+            "3200",
+            "2200"
+          ]
+        },
+        {
+          "t": "Encaissement du client",
+          "d": [
+            "1020"
+          ],
+          "c": [
+            "1100"
+          ]
+        },
+        {
+          "t": "Paiement avec escompte (y c. correction de la TVA due)",
+          "d": [
+            "1020",
+            "3800",
+            "2200"
+          ],
+          "c": [
+            "1100"
+          ]
+        },
+        {
+          "t": "Perte définitive sur un client",
+          "d": [
+            "3805",
+            "2200"
+          ],
+          "c": [
+            "1100"
+          ]
+        }
+      ],
+      "tip": "Ne confonds pas 1100 (créances clients, ventes) et 1140 (prêts et avances) : les clients viennent toujours d'une **vente**.",
+      "line": "deb",
+      "demo": 310000
+    },
+    {
+      "num": "1109",
+      "fr": "Ducroire",
+      "en": "Allowance for doubtful accounts (del credere)",
+      "cls": 1,
+      "grp": "110",
+      "kind": "actif_corr",
+      "note": "Correctif (négatif) estimant le risque de non-paiement des clients ; il réduit prudemment la valeur des débiteurs.",
+      "ops": [
+        {
+          "t": "Constitution ou augmentation de la correction de valeur (clôture)",
+          "d": [
+            "3805"
+          ],
+          "c": [
+            "1109"
+          ]
+        },
+        {
+          "t": "Diminution du ducroire (moins de risque sur les clients)",
+          "d": [
+            "1109"
+          ],
+          "c": [
+            "3805"
+          ]
+        }
+      ],
+      "tip": "Le ducroire est **indirect** : on ne touche pas aux créances (1100) tant que la perte n'est pas définitive.",
+      "line": "deb",
+      "demo": 15500
+    },
+    {
+      "num": "1110",
+      "fr": "Créances résultant de livr. et prest. envers les sociétés du groupe",
+      "en": "Trade receivables from group companies",
+      "cls": 1,
+      "grp": "110",
+      "kind": "actif",
+      "note": "Créances clients spécifiquement envers des sociétés liées (même groupe), isolées pour les besoins de consolidation.",
+      "ops": [
+        {
+          "t": "Facture à une société du groupe",
+          "d": [
+            "1110"
+          ],
+          "c": [
+            "3400",
+            "2200"
+          ]
+        },
+        {
+          "t": "Encaissement de la société du groupe",
+          "d": [
+            "1020"
+          ],
+          "c": [
+            "1110"
+          ]
+        }
+      ],
+      "line": "deb"
+    },
+    {
+      "num": "1140",
+      "fr": "Avances et prêts",
+      "en": "Advances and loans (short-term)",
+      "cls": 1,
+      "grp": "114",
+      "kind": "actif",
+      "note": "Sommes avancées ou prêtées à court terme (p. ex. acomptes au personnel, prêts à des tiers).",
+      "ops": [
+        {
+          "t": "Avance ou prêt à court terme accordé",
+          "d": [
+            "1140"
+          ],
+          "c": [
+            "1020"
+          ]
+        },
+        {
+          "t": "Remboursement de l'avance",
+          "d": [
+            "1020"
+          ],
+          "c": [
+            "1140"
+          ]
+        }
+      ],
+      "line": "acr",
+      "demo": 5000
+    },
+    {
+      "num": "1149",
+      "fr": "Ajustement de la valeur des avances et des prêts",
+      "en": "Valuation allowance on advances and loans",
+      "cls": 1,
+      "grp": "114",
+      "kind": "actif_corr",
+      "note": "Correctif (négatif) en cas de risque sur le remboursement de ces avances/prêts.",
+      "ops": [
+        {
+          "t": "Constitution ou augmentation de la correction de valeur (clôture)",
+          "d": [
+            "6900"
+          ],
+          "c": [
+            "1149"
+          ]
+        },
+        {
+          "t": "Diminution de la correction de valeur devenue trop élevée",
+          "d": [
+            "1149"
+          ],
+          "c": [
+            "6900"
+          ]
+        }
+      ],
+      "line": "acr"
+    },
+    {
+      "num": "1170",
+      "fr": "Impôt préalable: TVA s/matériel, marchandises, prestations et énergie",
+      "en": "Input VAT on materials, goods, services and energy",
+      "cls": 1,
+      "grp": "114",
+      "kind": "actif",
+      "note": "TVA payée aux fournisseurs sur les achats — récupérable auprès de l'AFC, donc une créance envers l'État.",
+      "ops": [
+        {
+          "t": "Achat de marchandises à crédit : TVA récupérable",
+          "d": [
+            "4200",
+            "1170"
+          ],
+          "c": [
+            "2000"
+          ]
+        },
+        {
+          "t": "Décompte TVA trimestriel : compensation avec la TVA due",
+          "d": [
+            "2200"
+          ],
+          "c": [
+            "1170"
+          ]
+        }
+      ],
+      "tip": "**Actif** : la TVA que l'entreprise a payée et récupère. À ne pas confondre avec **2200** (TVA due, au passif).",
+      "line": "acr",
+      "demo": 18000
+    },
+    {
+      "num": "1171",
+      "fr": "Impôt préalable: TVA s/investissements et autres charges d'exploitation",
+      "en": "Input VAT on investments and other operating expenses",
+      "cls": 1,
+      "grp": "114",
+      "kind": "actif",
+      "note": "Même logique que 1170 mais pour la TVA sur les investissements et frais généraux.",
+      "ops": [
+        {
+          "t": "Achat d'une machine : TVA sur investissement récupérable",
+          "d": [
+            "1500",
+            "1171"
+          ],
+          "c": [
+            "2000"
+          ]
+        },
+        {
+          "t": "Décompte TVA : compensation avec la TVA due",
+          "d": [
+            "2200"
+          ],
+          "c": [
+            "1171"
+          ]
+        }
+      ],
+      "line": "acr",
+      "demo": 4000
+    },
+    {
+      "num": "1176",
+      "fr": "Impôt anticipé",
+      "en": "Withholding tax receivable",
+      "cls": 1,
+      "grp": "114",
+      "kind": "actif",
+      "note": "Impôt de 35 % retenu à la source sur les intérêts/dividendes, récupérable : c'est donc une créance fiscale.",
+      "ops": [
+        {
+          "t": "Dividende reçu : 35 % retenus à la source, à récupérer",
+          "d": [
+            "1020",
+            "1176"
+          ],
+          "c": [
+            "6950"
+          ]
+        },
+        {
+          "t": "Remboursement de l'impôt anticipé par l'AFC",
+          "d": [
+            "1020"
+          ],
+          "c": [
+            "1176"
+          ]
+        }
+      ],
+      "tip": "L'impôt anticipé (35 %) se **récupère** : c'est une créance, pas une charge.",
+      "line": "acr",
+      "demo": 1750
+    },
+    {
+      "num": "1180",
+      "fr": "Créances envers les assurances sociales et institutions de prévoyance",
+      "en": "Receivables from social insurance and pension funds",
+      "cls": 1,
+      "grp": "114",
+      "kind": "actif",
+      "note": "Montants à récupérer auprès des caisses (AVS, LPP, assureurs) lorsqu'on a payé trop ou avancé des prestations.",
+      "ops": [
+        {
+          "t": "Indemnité journalière de l'assurance accident à recevoir",
+          "d": [
+            "1180"
+          ],
+          "c": [
+            "5005"
+          ]
+        },
+        {
+          "t": "Versement de l'assurance",
+          "d": [
+            "1020"
+          ],
+          "c": [
+            "1180"
+          ]
+        }
+      ],
+      "line": "acr"
+    },
+    {
+      "num": "1189",
+      "fr": "Impôt à la source",
+      "en": "Source tax receivable",
+      "cls": 1,
+      "grp": "114",
+      "kind": "actif_corr",
+      "note": "Créance liée à l'impôt à la source lorsqu'un solde est à récupérer.",
+      "ops": [
+        {
+          "t": "Reclassement d'un trop-versé d'impôt à la source (solde débiteur du 2279)",
+          "d": [
+            "1189"
+          ],
+          "c": [
+            "2279"
+          ]
+        },
+        {
+          "t": "Remboursement par l'administration fiscale",
+          "d": [
+            "1020"
+          ],
+          "c": [
+            "1189"
+          ]
+        }
+      ],
+      "line": "acr"
+    },
+    {
+      "num": "1190",
+      "fr": "Autres créances à court terme",
+      "en": "Other short-term receivables",
+      "cls": 1,
+      "grp": "114",
+      "kind": "actif",
+      "note": "Compte fourre-tout pour les créances qui n'entrent dans aucune catégorie précédente.",
+      "ops": [
+        {
+          "t": "Vente à crédit d'une ancienne machine (à sa valeur comptable)",
+          "d": [
+            "1190"
+          ],
+          "c": [
+            "1500"
+          ]
+        },
+        {
+          "t": "Encaissement de l'acheteur",
+          "d": [
+            "1020"
+          ],
+          "c": [
+            "1190"
+          ]
+        }
+      ],
+      "line": "acr",
+      "demo": 3000
+    },
+    {
+      "num": "1199",
+      "fr": "Ajustement de la valeur des créances à court terme",
+      "en": "Valuation allowance on short-term receivables",
+      "cls": 1,
+      "grp": "114",
+      "kind": "actif_corr",
+      "note": "Correctif (négatif) couvrant le risque sur ces autres créances.",
+      "ops": [
+        {
+          "t": "Constitution ou augmentation de la correction de valeur (clôture)",
+          "d": [
+            "6700"
+          ],
+          "c": [
+            "1199"
+          ]
+        },
+        {
+          "t": "Diminution de la correction de valeur devenue trop élevée",
+          "d": [
+            "1199"
+          ],
+          "c": [
+            "6700"
+          ]
+        }
+      ],
+      "line": "acr"
+    },
+    {
+      "num": "1200",
+      "fr": "Marchandises commerciales",
+      "en": "Merchandise (trade goods)",
+      "cls": 1,
+      "grp": "120",
+      "kind": "actif",
+      "note": "Biens achetés pour être revendus en l'état (entreprise commerciale).",
+      "ops": [
+        {
+          "t": "Bouclement : augmentation du stock de marchandises (inventaire)",
+          "d": [
+            "1200"
+          ],
+          "c": [
+            "4200"
+          ]
+        },
+        {
+          "t": "Bouclement : diminution du stock de marchandises",
+          "d": [
+            "4200"
+          ],
+          "c": [
+            "1200"
+          ]
+        }
+      ],
+      "line": "stk",
+      "demo": 260000
+    },
+    {
+      "num": "1210",
+      "fr": "Matières premières",
+      "en": "Raw materials",
+      "cls": 1,
+      "grp": "120",
+      "kind": "actif",
+      "note": "Matières destinées à être transformées dans la production.",
+      "ops": [
+        {
+          "t": "Bouclement : augmentation du stock de matières premières",
+          "d": [
+            "1210"
+          ],
+          "c": [
+            "4000"
+          ]
+        },
+        {
+          "t": "Bouclement : diminution du stock de matières premières",
+          "d": [
+            "4000"
+          ],
+          "c": [
+            "1210"
+          ]
+        }
+      ],
+      "line": "stk"
+    },
+    {
+      "num": "1220",
+      "fr": "Matières auxiliaires",
+      "en": "Auxiliary materials",
+      "cls": 1,
+      "grp": "120",
+      "kind": "actif",
+      "note": "Matières qui entrent dans le produit mais en quantité secondaire (colle, vis, etc.).",
+      "ops": [
+        {
+          "t": "Variation de stock des matières auxiliaires (hausse)",
+          "d": [
+            "1220"
+          ],
+          "c": [
+            "4000"
+          ]
+        },
+        {
+          "t": "Variation de stock des matières auxiliaires (baisse)",
+          "d": [
+            "4000"
+          ],
+          "c": [
+            "1220"
+          ]
+        }
+      ],
+      "line": "stk"
+    },
+    {
+      "num": "1230",
+      "fr": "Matières consommables",
+      "en": "Consumables",
+      "cls": 1,
+      "grp": "120",
+      "kind": "actif",
+      "note": "Fournitures consommées par l'exploitation sans entrer dans le produit fini (lubrifiants, emballages).",
+      "ops": [
+        {
+          "t": "Variation de stock des matières consommables (hausse)",
+          "d": [
+            "1230"
+          ],
+          "c": [
+            "4000"
+          ]
+        },
+        {
+          "t": "Variation de stock des matières consommables (baisse)",
+          "d": [
+            "4000"
+          ],
+          "c": [
+            "1230"
+          ]
+        }
+      ],
+      "line": "stk"
+    },
+    {
+      "num": "1250",
+      "fr": "Marchandises en consignation",
+      "en": "Goods on consignment",
+      "cls": 1,
+      "grp": "120",
+      "kind": "actif",
+      "note": "Marchandises détenues mais pas encore notre propriété, ou déposées chez un tiers.",
+      "ops": [
+        {
+          "t": "Marchandises remises en consignation chez un revendeur",
+          "d": [
+            "1250"
+          ],
+          "c": [
+            "1200"
+          ]
+        },
+        {
+          "t": "Vente réalisée par le consignataire : sortie du stock",
+          "d": [
+            "4200"
+          ],
+          "c": [
+            "1250"
+          ]
+        }
+      ],
+      "line": "stk"
+    },
+    {
+      "num": "1260",
+      "fr": "Stocks de produits finis",
+      "en": "Finished goods",
+      "cls": 1,
+      "grp": "120",
+      "kind": "actif",
+      "note": "Produits fabriqués par l'entreprise, prêts à la vente et encore en stock.",
+      "ops": [
+        {
+          "t": "Augmentation du stock de produits finis (inventaire)",
+          "d": [
+            "1260"
+          ],
+          "c": [
+            "3901"
+          ]
+        },
+        {
+          "t": "Diminution du stock de produits finis",
+          "d": [
+            "3901"
+          ],
+          "c": [
+            "1260"
+          ]
+        }
+      ],
+      "line": "stk"
+    },
+    {
+      "num": "1270",
+      "fr": "Stocks de produits semi-finis",
+      "en": "Semi-finished goods",
+      "cls": 1,
+      "grp": "120",
+      "kind": "actif",
+      "note": "Produits dont la fabrication est commencée mais pas terminée à la clôture ; leur variation passe par le 3900.",
+      "ops": [
+        {
+          "t": "Bouclement : augmentation du stock de produits semi-finis",
+          "d": [
+            "1270"
+          ],
+          "c": [
+            "3900"
+          ]
+        },
+        {
+          "t": "Bouclement : diminution du stock de produits semi-finis",
+          "d": [
+            "3900"
+          ],
+          "c": [
+            "1270"
+          ]
+        }
+      ],
+      "line": "stk"
+    },
+    {
+      "num": "1280",
+      "fr": "Travaux en cours",
+      "en": "Work in progress",
+      "cls": 1,
+      "grp": "120",
+      "kind": "actif",
+      "note": "Prestations/produits commencés mais pas encore terminés ni facturés à la clôture.",
+      "ops": [
+        {
+          "t": "Augmentation des travaux en cours à la clôture",
+          "d": [
+            "1280"
+          ],
+          "c": [
+            "3940"
+          ]
+        },
+        {
+          "t": "Diminution des travaux en cours",
+          "d": [
+            "3940"
+          ],
+          "c": [
+            "1280"
+          ]
+        }
+      ],
+      "line": "stk"
+    },
+    {
+      "num": "1300",
+      "fr": "Charges payées d'avance",
+      "en": "Prepaid expenses",
+      "cls": 1,
+      "grp": "130",
+      "kind": "actif",
+      "note": "Dépenses déjà payées qui concernent l'exercice suivant (p. ex. loyer ou assurance payés d'avance) — on les « reporte » au bon exercice.",
+      "ops": [
+        {
+          "t": "Bouclement : loyer de janvier N+1 payé en décembre",
+          "d": [
+            "1300"
+          ],
+          "c": [
+            "6000"
+          ]
+        },
+        {
+          "t": "Réouverture : dissolution au début de l'exercice suivant",
+          "d": [
+            "6000"
+          ],
+          "c": [
+            "1300"
+          ]
+        }
+      ],
+      "tip": "Moyen mnémotechnique : actif de régularisation = l'entreprise **a payé d'avance** ou **va recevoir**.",
+      "line": "rga",
+      "demo": 6000
+    },
+    {
+      "num": "1301",
+      "fr": "Produits à recevoir",
+      "en": "Accrued income",
+      "cls": 1,
+      "grp": "130",
+      "kind": "actif",
+      "note": "Revenus acquis sur l'exercice mais pas encore encaissés ni facturés (intérêts courus, p. ex.).",
+      "ops": [
+        {
+          "t": "Bouclement : intérêts courus non encore reçus",
+          "d": [
+            "1301"
+          ],
+          "c": [
+            "6950"
+          ]
+        },
+        {
+          "t": "Réouverture : contre-passation au début de l'exercice suivant",
+          "d": [
+            "6950"
+          ],
+          "c": [
+            "1301"
+          ]
+        }
+      ],
+      "tip": "Produit de l'exercice pas encore encaissé ni facturé → actif de régularisation.",
+      "line": "rga",
+      "demo": 1200
+    },
+    {
+      "num": "1400",
+      "fr": "Titres à long terme",
+      "en": "Long-term securities",
+      "cls": 1,
+      "grp": "140",
+      "kind": "actif",
+      "note": "Placements financiers destinés à être conservés durablement (non spéculatifs).",
+      "ops": [
+        {
+          "t": "Achat de titres détenus à long terme",
+          "d": [
+            "1400"
+          ],
+          "c": [
+            "1020"
+          ]
+        },
+        {
+          "t": "Vente des titres",
+          "d": [
+            "1020"
+          ],
+          "c": [
+            "1400"
+          ]
+        }
+      ],
+      "line": "ifi"
+    },
+    {
+      "num": "1409",
+      "fr": "Ajustement de la valeur des titres",
+      "en": "Valuation allowance on long-term securities",
+      "cls": 1,
+      "grp": "140",
+      "kind": "actif_corr",
+      "note": "Correctif (négatif) en cas de perte de valeur durable de ces titres à long terme.",
+      "ops": [
+        {
+          "t": "Constitution ou augmentation de la correction de valeur (clôture)",
+          "d": [
+            "6800"
+          ],
+          "c": [
+            "1409"
+          ]
+        },
+        {
+          "t": "Diminution de la correction de valeur devenue trop élevée",
+          "d": [
+            "1409"
+          ],
+          "c": [
+            "6800"
+          ]
+        }
+      ],
+      "line": "ifi"
+    },
+    {
+      "num": "1440",
+      "fr": "Prêts",
+      "en": "Long-term loans granted",
+      "cls": 1,
+      "grp": "140",
+      "kind": "actif",
+      "note": "Prêts accordés à long terme à des tiers.",
+      "ops": [
+        {
+          "t": "Prêt à long terme accordé",
+          "d": [
+            "1440"
+          ],
+          "c": [
+            "1020"
+          ]
+        },
+        {
+          "t": "Remboursement partiel du prêt",
+          "d": [
+            "1020"
+          ],
+          "c": [
+            "1440"
+          ]
+        }
+      ],
+      "line": "ifi",
+      "demo": 30000
+    },
+    {
+      "num": "1441",
+      "fr": "Hypothèques",
+      "en": "Mortgage loans granted",
+      "cls": 1,
+      "grp": "140",
+      "kind": "actif",
+      "note": "Créances hypothécaires détenues par l'entreprise (elle est ici le prêteur garanti par un immeuble).",
+      "ops": [
+        {
+          "t": "Prêt hypothécaire accordé",
+          "d": [
+            "1441"
+          ],
+          "c": [
+            "1020"
+          ]
+        },
+        {
+          "t": "Remboursement",
+          "d": [
+            "1020"
+          ],
+          "c": [
+            "1441"
+          ]
+        }
+      ],
+      "line": "ifi"
+    },
+    {
+      "num": "1449",
+      "fr": "Ajustement de la valeur des créances à long terme",
+      "en": "Valuation allowance on long-term receivables",
+      "cls": 1,
+      "grp": "140",
+      "kind": "actif_corr",
+      "note": "Correctif (négatif) pour le risque sur ces prêts/créances à long terme.",
+      "ops": [
+        {
+          "t": "Constitution ou augmentation de la correction de valeur (clôture)",
+          "d": [
+            "6800"
+          ],
+          "c": [
+            "1449"
+          ]
+        },
+        {
+          "t": "Diminution de la correction de valeur devenue trop élevée",
+          "d": [
+            "1449"
+          ],
+          "c": [
+            "6800"
+          ]
+        }
+      ],
+      "line": "ifi"
+    },
+    {
+      "num": "1480",
+      "fr": "Participations",
+      "en": "Investments in subsidiaries and associates",
+      "cls": 1,
+      "grp": "148",
+      "kind": "actif",
+      "note": "Parts détenues durablement dans d'autres sociétés pour les influencer/contrôler — base de la consolidation.",
+      "ops": [
+        {
+          "t": "Acquisition d'une participation (≥ 20 % des voix)",
+          "d": [
+            "1480"
+          ],
+          "c": [
+            "1020"
+          ]
+        },
+        {
+          "t": "Vente de la participation avec plus-value",
+          "d": [
+            "1020"
+          ],
+          "c": [
+            "1480",
+            "6950"
+          ]
+        }
+      ],
+      "tip": "Participation (art. 960d al. 3 CO) : parts détenues à long terme qui donnent une influence notable, **présumée dès 20 % des droits de vote**.",
+      "line": "par",
+      "demo": 120000
+    },
+    {
+      "num": "1489",
+      "fr": "Ajustement de la valeur des participations",
+      "en": "Valuation allowance on investments",
+      "cls": 1,
+      "grp": "148",
+      "kind": "actif_corr",
+      "note": "Correctif (négatif) en cas de dépréciation d'une participation.",
+      "ops": [
+        {
+          "t": "Constitution ou augmentation de la correction de valeur (clôture)",
+          "d": [
+            "6800"
+          ],
+          "c": [
+            "1489"
+          ]
+        },
+        {
+          "t": "Diminution de la correction de valeur devenue trop élevée",
+          "d": [
+            "1489"
+          ],
+          "c": [
+            "6800"
+          ]
+        }
+      ],
+      "line": "par"
+    },
+    {
+      "num": "1500",
+      "fr": "Machines et appareils",
+      "en": "Machinery and equipment",
+      "cls": 1,
+      "grp": "150",
+      "kind": "actif",
+      "note": "Équipements de production : on les amortit sur leur durée d'utilisation.",
+      "ops": [
+        {
+          "t": "Achat d'une machine à crédit (TVA récupérable)",
+          "d": [
+            "1500",
+            "1171"
+          ],
+          "c": [
+            "2000"
+          ]
+        },
+        {
+          "t": "Amortissement direct de l'exercice",
+          "d": [
+            "6800"
+          ],
+          "c": [
+            "1500"
+          ]
+        }
+      ],
+      "line": "ico"
+    },
+    {
+      "num": "1509",
+      "fr": "Ajustement de la valeur des machines et appareils",
+      "en": "Accumulated depreciation — machinery and equipment",
+      "cls": 1,
+      "grp": "150",
+      "kind": "actif_corr",
+      "note": "Correctif (négatif) cumulant les amortissements/dépréciations sur les machines.",
+      "ops": [
+        {
+          "t": "Constitution ou augmentation de la correction de valeur (clôture)",
+          "d": [
+            "6800"
+          ],
+          "c": [
+            "1509"
+          ]
+        },
+        {
+          "t": "Diminution de la correction de valeur devenue trop élevée",
+          "d": [
+            "1509"
+          ],
+          "c": [
+            "6800"
+          ]
+        },
+        {
+          "t": "Vente ou mise au rebut : sortie des amortissements cumulés",
+          "d": [
+            "1509"
+          ],
+          "c": [
+            "1500"
+          ]
+        }
+      ],
+      "tip": "Amortissement **indirect** : l'actif reste au coût d'acquisition, les amortissements cumulés s'accumulent ici (solde créditeur).",
+      "line": "ico"
+    },
+    {
+      "num": "1510",
+      "fr": "Mobilier et installations",
+      "en": "Furniture and fixtures",
+      "cls": 1,
+      "grp": "150",
+      "kind": "actif",
+      "note": "Mobilier, agencements et installations de l'entreprise.",
+      "ops": [
+        {
+          "t": "Achat de mobilier",
+          "d": [
+            "1510",
+            "1171"
+          ],
+          "c": [
+            "2000"
+          ]
+        },
+        {
+          "t": "Amortissement direct",
+          "d": [
+            "6800"
+          ],
+          "c": [
+            "1510"
+          ]
+        }
+      ],
+      "line": "ico",
+      "demo": 85000
+    },
+    {
+      "num": "1519",
+      "fr": "Ajustement de la valeur du mobilier et des installations",
+      "en": "Accumulated depreciation — furniture and fixtures",
+      "cls": 1,
+      "grp": "150",
+      "kind": "actif_corr",
+      "note": "Amortissements cumulés (poste négatif) sur le mobilier et installations.",
+      "ops": [
+        {
+          "t": "Constitution ou augmentation de la correction de valeur (clôture)",
+          "d": [
+            "6800"
+          ],
+          "c": [
+            "1519"
+          ]
+        },
+        {
+          "t": "Diminution de la correction de valeur devenue trop élevée",
+          "d": [
+            "1519"
+          ],
+          "c": [
+            "6800"
+          ]
+        },
+        {
+          "t": "Vente ou mise au rebut : sortie des amortissements cumulés",
+          "d": [
+            "1519"
+          ],
+          "c": [
+            "1510"
+          ]
+        }
+      ],
+      "line": "ico",
+      "demo": 35000
+    },
+    {
+      "num": "1520",
+      "fr": "Machines de bureau, informatique, systèmes de communication",
+      "en": "Office equipment, IT and communication systems",
+      "cls": 1,
+      "grp": "150",
+      "kind": "actif",
+      "note": "Ordinateurs, serveurs et matériel de bureau ; amortissement souvent rapide vu l'obsolescence.",
+      "ops": [
+        {
+          "t": "Achat d'ordinateurs et de téléphones",
+          "d": [
+            "1520",
+            "1171"
+          ],
+          "c": [
+            "2000"
+          ]
+        },
+        {
+          "t": "Amortissement direct",
+          "d": [
+            "6800"
+          ],
+          "c": [
+            "1520"
+          ]
+        }
+      ],
+      "line": "ico",
+      "demo": 48000
+    },
+    {
+      "num": "1529",
+      "fr": "Ajustement de la valeur des machines de bureau, inf. et syst. comm.",
+      "en": "Accumulated depreciation — office equipment and IT",
+      "cls": 1,
+      "grp": "150",
+      "kind": "actif_corr",
+      "note": "Amortissements cumulés (poste négatif) sur le matériel informatique et de bureau.",
+      "ops": [
+        {
+          "t": "Constitution ou augmentation de la correction de valeur (clôture)",
+          "d": [
+            "6800"
+          ],
+          "c": [
+            "1529"
+          ]
+        },
+        {
+          "t": "Diminution de la correction de valeur devenue trop élevée",
+          "d": [
+            "1529"
+          ],
+          "c": [
+            "6800"
+          ]
+        },
+        {
+          "t": "Vente ou mise au rebut : sortie des amortissements cumulés",
+          "d": [
+            "1529"
+          ],
+          "c": [
+            "1520"
+          ]
+        }
+      ],
+      "line": "ico",
+      "demo": 22000
+    },
+    {
+      "num": "1530",
+      "fr": "Véhicules",
+      "en": "Vehicles",
+      "cls": 1,
+      "grp": "150",
+      "kind": "actif",
+      "note": "Voitures, camions et autres véhicules de l'entreprise.",
+      "ops": [
+        {
+          "t": "Achat d'un véhicule de livraison",
+          "d": [
+            "1530",
+            "1171"
+          ],
+          "c": [
+            "2000"
+          ]
+        },
+        {
+          "t": "Vente du véhicule au prix de sa valeur comptable",
+          "d": [
+            "1020"
+          ],
+          "c": [
+            "1530"
+          ]
+        }
+      ],
+      "line": "ico",
+      "demo": 90000
+    },
+    {
+      "num": "1539",
+      "fr": "Ajustement de la valeur des véhicules",
+      "en": "Accumulated depreciation — vehicles",
+      "cls": 1,
+      "grp": "150",
+      "kind": "actif_corr",
+      "note": "Amortissements cumulés (poste négatif) sur les véhicules.",
+      "ops": [
+        {
+          "t": "Constitution ou augmentation de la correction de valeur (clôture)",
+          "d": [
+            "6800"
+          ],
+          "c": [
+            "1539"
+          ]
+        },
+        {
+          "t": "Diminution de la correction de valeur devenue trop élevée",
+          "d": [
+            "1539"
+          ],
+          "c": [
+            "6800"
+          ]
+        },
+        {
+          "t": "Vente ou mise au rebut : sortie des amortissements cumulés",
+          "d": [
+            "1539"
+          ],
+          "c": [
+            "1530"
+          ]
+        }
+      ],
+      "line": "ico",
+      "demo": 40000
+    },
+    {
+      "num": "1540",
+      "fr": "Outillages et appareils",
+      "en": "Tools and devices",
+      "cls": 1,
+      "grp": "150",
+      "kind": "actif",
+      "note": "Outils et petit équipement durables de l'exploitation.",
+      "ops": [
+        {
+          "t": "Achat d'outillage",
+          "d": [
+            "1540",
+            "1171"
+          ],
+          "c": [
+            "2000"
+          ]
+        },
+        {
+          "t": "Amortissement direct",
+          "d": [
+            "6800"
+          ],
+          "c": [
+            "1540"
+          ]
+        }
+      ],
+      "line": "ico"
+    },
+    {
+      "num": "1549",
+      "fr": "Ajustement de la valeur des outillages et appareils",
+      "en": "Accumulated depreciation — tools and devices",
+      "cls": 1,
+      "grp": "150",
+      "kind": "actif_corr",
+      "note": "Amortissements cumulés (poste négatif) sur l'outillage.",
+      "ops": [
+        {
+          "t": "Constitution ou augmentation de la correction de valeur (clôture)",
+          "d": [
+            "6800"
+          ],
+          "c": [
+            "1549"
+          ]
+        },
+        {
+          "t": "Diminution de la correction de valeur devenue trop élevée",
+          "d": [
+            "1549"
+          ],
+          "c": [
+            "6800"
+          ]
+        },
+        {
+          "t": "Vente ou mise au rebut : sortie des amortissements cumulés",
+          "d": [
+            "1549"
+          ],
+          "c": [
+            "1540"
+          ]
+        }
+      ],
+      "line": "ico"
+    },
+    {
+      "num": "1600",
+      "fr": "Immeubles d'exploitation",
+      "en": "Operating real estate (business premises)",
+      "cls": 1,
+      "grp": "160",
+      "kind": "actif",
+      "note": "Bâtiments et terrains utilisés pour l'activité ; le terrain ne s'amortit pas, le bâtiment oui.",
+      "ops": [
+        {
+          "t": "Achat d'un immeuble d'exploitation (via hypothèque)",
+          "d": [
+            "1600"
+          ],
+          "c": [
+            "2451",
+            "1020"
+          ]
+        },
+        {
+          "t": "Rénovation à plus-value activée",
+          "d": [
+            "1600"
+          ],
+          "c": [
+            "2000"
+          ]
+        }
+      ],
+      "tip": "Le **terrain** ne s'amortit pas : seule la part bâtiment est amortie (au 1609 ou directement).",
+      "line": "ico",
+      "demo": 950000
+    },
+    {
+      "num": "1609",
+      "fr": "Ajustement de la valeur des immeubles d'exploitation",
+      "en": "Accumulated depreciation — operating real estate",
+      "cls": 1,
+      "grp": "160",
+      "kind": "actif_corr",
+      "note": "Amortissements cumulés (poste négatif) sur la partie bâtiment des immeubles.",
+      "ops": [
+        {
+          "t": "Constitution ou augmentation de la correction de valeur (clôture)",
+          "d": [
+            "6800"
+          ],
+          "c": [
+            "1609"
+          ]
+        },
+        {
+          "t": "Diminution de la correction de valeur devenue trop élevée",
+          "d": [
+            "1609"
+          ],
+          "c": [
+            "6800"
+          ]
+        },
+        {
+          "t": "Vente ou mise au rebut : sortie des amortissements cumulés",
+          "d": [
+            "1609"
+          ],
+          "c": [
+            "1600"
+          ]
+        }
+      ],
+      "line": "ico",
+      "demo": 180000
+    },
+    {
+      "num": "1700",
+      "fr": "Brevets, know-how, licences, droits, développement",
+      "en": "Patents, know-how, licences, rights, development",
+      "cls": 1,
+      "grp": "170",
+      "kind": "actif",
+      "note": "Actifs immatériels (propriété intellectuelle, frais de développement activés) qui apportent un avantage durable.",
+      "ops": [
+        {
+          "t": "Achat d'un brevet ou d'une licence",
+          "d": [
+            "1700"
+          ],
+          "c": [
+            "1020"
+          ]
+        },
+        {
+          "t": "Activation de frais de développement (prestations propres)",
+          "d": [
+            "1700"
+          ],
+          "c": [
+            "3700"
+          ]
+        }
+      ],
+      "line": "iin"
+    },
+    {
+      "num": "1709",
+      "fr": "Ajustement de la valeur des brevets, know-how, licences, droits, dév.",
+      "en": "Accumulated amortisation — patents, licences, development",
+      "cls": 1,
+      "grp": "170",
+      "kind": "actif_corr",
+      "note": "Amortissements/dépréciations cumulés (poste négatif) sur ces incorporels.",
+      "ops": [
+        {
+          "t": "Constitution ou augmentation de la correction de valeur (clôture)",
+          "d": [
+            "6840"
+          ],
+          "c": [
+            "1709"
+          ]
+        },
+        {
+          "t": "Diminution de la correction de valeur devenue trop élevée",
+          "d": [
+            "1709"
+          ],
+          "c": [
+            "6840"
+          ]
+        },
+        {
+          "t": "Vente ou mise au rebut : sortie des amortissements cumulés",
+          "d": [
+            "1709"
+          ],
+          "c": [
+            "1700"
+          ]
+        }
+      ],
+      "line": "iin"
+    },
+    {
+      "num": "1770",
+      "fr": "Goodwill",
+      "en": "Goodwill",
+      "cls": 1,
+      "grp": "170",
+      "kind": "actif",
+      "note": "Survaleur payée lors d'un rachat, au-delà de la valeur des actifs nets identifiables ; s'amortit en Suisse (CO).",
+      "ops": [
+        {
+          "t": "Reprise d'une entreprise : goodwill payé (prix − actifs nets)",
+          "d": [
+            "1770"
+          ],
+          "c": [
+            "1020"
+          ]
+        },
+        {
+          "t": "Amortissement du goodwill",
+          "d": [
+            "6840"
+          ],
+          "c": [
+            "1770"
+          ]
+        }
+      ],
+      "tip": "Goodwill = prix payé − actifs nets repris. CO : amorti selon les règles commerciales (souvent sur 5 ans) ; Swiss GAAP RPC 30 : en principe 5 ans, 20 ans au maximum.",
+      "line": "iin",
+      "demo": 30000
+    },
+    {
+      "num": "1779",
+      "fr": "Ajustement de la valeur des goodwill",
+      "en": "Accumulated amortisation — goodwill",
+      "cls": 1,
+      "grp": "170",
+      "kind": "actif_corr",
+      "note": "Amortissements/dépréciations cumulés (poste négatif) sur le goodwill.",
+      "ops": [
+        {
+          "t": "Constitution ou augmentation de la correction de valeur (clôture)",
+          "d": [
+            "6840"
+          ],
+          "c": [
+            "1779"
+          ]
+        },
+        {
+          "t": "Diminution de la correction de valeur devenue trop élevée",
+          "d": [
+            "1779"
+          ],
+          "c": [
+            "6840"
+          ]
+        },
+        {
+          "t": "Vente ou mise au rebut : sortie des amortissements cumulés",
+          "d": [
+            "1779"
+          ],
+          "c": [
+            "1770"
+          ]
+        }
+      ],
+      "line": "iin",
+      "demo": 12000
+    },
+    {
+      "num": "1850",
+      "fr": "Capital actions, capital social, droits de participations ou capital de fondation non versés",
+      "en": "Unpaid share capital",
+      "cls": 1,
+      "grp": "180",
+      "kind": "actif",
+      "note": "Partie du capital souscrit par les associés mais pas encore libérée : c'est une créance de la société envers eux, donc un actif.",
+      "ops": [
+        {
+          "t": "Constitution : capital souscrit mais pas encore libéré",
+          "d": [
+            "1850"
+          ],
+          "c": [
+            "2800"
+          ]
+        },
+        {
+          "t": "Libération ultérieure du capital",
+          "d": [
+            "1020"
+          ],
+          "c": [
+            "1850"
+          ]
+        }
+      ],
+      "line": "cnl"
+    },
+    {
+      "num": "2000",
+      "fr": "Dettes résultant d'achats et de prestation de services (créanciers)",
+      "en": "Trade payables (accounts payable)",
+      "cls": 2,
+      "grp": "20",
+      "kind": "passif",
+      "note": "Compte des dettes fournisseurs : ce qu'on doit aux fournisseurs pour les biens et services achetés et non encore payés.",
+      "ops": [
+        {
+          "t": "Facture fournisseur de marchandises (TVA récupérable)",
+          "d": [
+            "4200",
+            "1170"
+          ],
+          "c": [
+            "2000"
+          ]
+        },
+        {
+          "t": "Paiement du fournisseur",
+          "d": [
+            "2000"
+          ],
+          "c": [
+            "1020"
+          ]
+        },
+        {
+          "t": "Escompte obtenu lors du paiement",
+          "d": [
+            "2000"
+          ],
+          "c": [
+            "1020",
+            "4900"
+          ]
+        }
+      ],
+      "tip": "« Créanciers » = fournisseurs à qui l'entreprise doit de l'argent. Le compte **augmente au crédit**.",
+      "line": "fou",
+      "demo": 185000
+    },
+    {
+      "num": "2030",
+      "fr": "Acomptes de clients",
+      "en": "Advance payments from customers",
+      "cls": 2,
+      "grp": "20",
+      "kind": "passif",
+      "note": "Avances reçues de clients avant livraison : c'est une dette (on doit la prestation), pas un produit.",
+      "ops": [
+        {
+          "t": "Acompte reçu d'un client avant la livraison",
+          "d": [
+            "1020"
+          ],
+          "c": [
+            "2030"
+          ]
+        },
+        {
+          "t": "Facture finale : imputation de l'acompte",
+          "d": [
+            "2030",
+            "1100"
+          ],
+          "c": [
+            "3200",
+            "2200"
+          ]
+        }
+      ],
+      "tip": "Acompte **reçu** d'un client = dette (on doit encore livrer). Un acompte **versé** à un fournisseur est à l'actif.",
+      "line": "fou",
+      "demo": 12000
+    },
+    {
+      "num": "2050",
+      "fr": "Dettes résultant d'achats et de prestations de services envers des sociétés du groupe",
+      "en": "Trade payables to group companies",
+      "cls": 2,
+      "grp": "20",
+      "kind": "passif",
+      "note": "Mêmes dettes fournisseurs, mais isolées quand le créancier appartient au même groupe (utile pour la consolidation).",
+      "ops": [
+        {
+          "t": "Facture d'une société du groupe",
+          "d": [
+            "4400",
+            "1170"
+          ],
+          "c": [
+            "2050"
+          ]
+        },
+        {
+          "t": "Paiement à la société du groupe",
+          "d": [
+            "2050"
+          ],
+          "c": [
+            "1020"
+          ]
+        }
+      ],
+      "line": "fou"
+    },
+    {
+      "num": "2100",
+      "fr": "Dettes bancaires",
+      "en": "Short-term bank liabilities",
+      "cls": 2,
+      "grp": "21",
+      "kind": "passif",
+      "note": "Crédits bancaires à court terme et découverts : dettes portant intérêts, d'où le « rémunérées ». Le 2100 est l'inverse du 1020 (banque avoir).",
+      "ops": [
+        {
+          "t": "Utilisation de la limite de crédit en compte courant",
+          "d": [
+            "1020"
+          ],
+          "c": [
+            "2100"
+          ]
+        },
+        {
+          "t": "Remboursement du découvert",
+          "d": [
+            "2100"
+          ],
+          "c": [
+            "1020"
+          ]
+        }
+      ],
+      "tip": "Banque à découvert : le compte 1020 devient créditeur → à reclasser au passif (2100) au bilan.",
+      "line": "dfc",
+      "demo": 40000
+    },
+    {
+      "num": "2120",
+      "fr": "Engagements de financement par leasing",
+      "en": "Short-term lease liabilities",
+      "cls": 2,
+      "grp": "21",
+      "kind": "passif",
+      "note": "Part à court terme des dettes de leasing financier inscrites au bilan (le bien figure à l'actif, la dette ici).",
+      "ops": [
+        {
+          "t": "Part de la dette de leasing exigible dans les 12 mois (reclassement)",
+          "d": [
+            "2420"
+          ],
+          "c": [
+            "2120"
+          ]
+        },
+        {
+          "t": "Paiement de la mensualité (part capital)",
+          "d": [
+            "2120"
+          ],
+          "c": [
+            "1020"
+          ]
+        }
+      ],
+      "line": "dfc"
+    },
+    {
+      "num": "2140",
+      "fr": "Autres dettes à court terme rémunérées",
+      "en": "Other interest-bearing short-term liabilities",
+      "cls": 2,
+      "grp": "21",
+      "kind": "passif",
+      "note": "Emprunts portant intérêts autres que bancaires ou de leasing (p. ex. prêts d'actionnaires à court terme).",
+      "ops": [
+        {
+          "t": "Prêt à court terme reçu d'un actionnaire",
+          "d": [
+            "1020"
+          ],
+          "c": [
+            "2140"
+          ]
+        },
+        {
+          "t": "Remboursement",
+          "d": [
+            "2140"
+          ],
+          "c": [
+            "1020"
+          ]
+        }
+      ],
+      "line": "dfc"
+    },
+    {
+      "num": "2200",
+      "fr": "TVA due",
+      "en": "VAT payable (output VAT)",
+      "cls": 2,
+      "grp": "22",
+      "kind": "passif",
+      "note": "TVA collectée sur les ventes et due à l'AFC ; se solde contre l'impôt préalable (comptes 1170/1171) lors du décompte.",
+      "ops": [
+        {
+          "t": "Vente à crédit : TVA facturée au client",
+          "d": [
+            "1100"
+          ],
+          "c": [
+            "3200",
+            "2200"
+          ]
+        },
+        {
+          "t": "Décompte TVA : compensation de l'impôt préalable",
+          "d": [
+            "2200"
+          ],
+          "c": [
+            "1170",
+            "1171"
+          ]
+        },
+        {
+          "t": "Paiement du solde à l'AFC",
+          "d": [
+            "2200"
+          ],
+          "c": [
+            "1020"
+          ]
+        }
+      ],
+      "tip": "**Passif** : la TVA encaissée pour le compte de l'AFC. Elle n'est **jamais** un produit.",
+      "line": "adc",
+      "demo": 46000
+    },
+    {
+      "num": "2201",
+      "fr": "Décompte TVA",
+      "en": "VAT settlement account",
+      "cls": 2,
+      "grp": "22",
+      "kind": "passif",
+      "note": "Compte de liaison qui regroupe le décompte TVA à verser (ou à récupérer) auprès de l'Administration fédérale des contributions.",
+      "ops": [
+        {
+          "t": "Décompte TVA : TVA due transférée au compte de décompte",
+          "d": [
+            "2200"
+          ],
+          "c": [
+            "2201"
+          ]
+        },
+        {
+          "t": "Paiement du décompte à l'AFC",
+          "d": [
+            "2201"
+          ],
+          "c": [
+            "1020"
+          ]
+        }
+      ],
+      "tip": "Avec la méthode du décompte, 2200 et 1170/1171 sont soldés chaque trimestre par le 2201.",
+      "line": "adc"
+    },
+    {
+      "num": "2206",
+      "fr": "Impôt anticipé dû",
+      "en": "Withholding tax payable",
+      "cls": 2,
+      "grp": "22",
+      "kind": "passif",
+      "note": "Impôt anticipé (35 %) retenu sur les dividendes versés et à reverser à la Confédération (miroir du 1176 à l'actif).",
+      "ops": [
+        {
+          "t": "Dividende décidé : 35 % d'impôt anticipé à verser à l'AFC",
+          "d": [
+            "2261"
+          ],
+          "c": [
+            "2206",
+            "1020"
+          ]
+        },
+        {
+          "t": "Paiement de l'impôt anticipé à l'AFC (30 jours)",
+          "d": [
+            "2206"
+          ],
+          "c": [
+            "1020"
+          ]
+        }
+      ],
+      "tip": "Le dividende est versé à 65 % ; les 35 % d'impôt anticipé vont à l'AFC dans les **30 jours**.",
+      "line": "adc"
+    },
+    {
+      "num": "2208",
+      "fr": "Impôts directs",
+      "en": "Direct taxes payable",
+      "cls": 2,
+      "grp": "22",
+      "kind": "passif",
+      "note": "Impôts directs sur le bénéfice et le capital provisionnés et restant dus à l'État.",
+      "ops": [
+        {
+          "t": "Bouclement : impôts sur le bénéfice et le capital de l'exercice",
+          "d": [
+            "8900"
+          ],
+          "c": [
+            "2208"
+          ]
+        },
+        {
+          "t": "Paiement de la taxation",
+          "d": [
+            "2208"
+          ],
+          "c": [
+            "1020"
+          ]
+        }
+      ],
+      "line": "adc",
+      "demo": 26000
+    },
+    {
+      "num": "2210",
+      "fr": "Autres dettes à court terme",
+      "en": "Other short-term liabilities",
+      "cls": 2,
+      "grp": "22",
+      "kind": "passif",
+      "note": "Dettes diverses non rémunérées envers des tiers ne relevant d'aucune autre rubrique.",
+      "ops": [
+        {
+          "t": "Dette diverse (ex. frais d'un collaborateur à rembourser)",
+          "d": [
+            "6640"
+          ],
+          "c": [
+            "2210"
+          ]
+        },
+        {
+          "t": "Paiement",
+          "d": [
+            "2210"
+          ],
+          "c": [
+            "1020"
+          ]
+        }
+      ],
+      "line": "adc",
+      "demo": 4000
+    },
+    {
+      "num": "2261",
+      "fr": "Dividendes",
+      "en": "Dividends payable",
+      "cls": 2,
+      "grp": "22",
+      "kind": "passif",
+      "note": "Dividendes décidés par l'assemblée générale mais pas encore payés aux actionnaires : c'est une dette.",
+      "ops": [
+        {
+          "t": "AG : répartition du bénéfice — dividende décidé",
+          "d": [
+            "2970"
+          ],
+          "c": [
+            "2261"
+          ]
+        },
+        {
+          "t": "Versement : 65 % aux actionnaires, 35 % d'impôt anticipé",
+          "d": [
+            "2261"
+          ],
+          "c": [
+            "1020",
+            "2206"
+          ]
+        }
+      ],
+      "line": "adc"
+    },
+    {
+      "num": "2270",
+      "fr": "Assurances sociales et institutions de prévoyance",
+      "en": "Social insurance and pension liabilities",
+      "cls": 2,
+      "grp": "22",
+      "kind": "passif",
+      "note": "Cotisations AVS/AI/APG/AC et LPP retenues et patronales restant dues aux caisses (forte sensibilité sociale et pénale).",
+      "ops": [
+        {
+          "t": "Salaires : cotisations sociales retenues aux employés",
+          "d": [
+            "5000"
+          ],
+          "c": [
+            "1020",
+            "2270"
+          ]
+        },
+        {
+          "t": "Part de l'employeur aux cotisations",
+          "d": [
+            "5700",
+            "5720"
+          ],
+          "c": [
+            "2270"
+          ]
+        },
+        {
+          "t": "Paiement à la caisse de compensation",
+          "d": [
+            "2270"
+          ],
+          "c": [
+            "1020"
+          ]
+        }
+      ],
+      "line": "adc",
+      "demo": 22000
+    },
+    {
+      "num": "2279",
+      "fr": "Impôt à la source",
+      "en": "Source tax payable",
+      "cls": 2,
+      "grp": "22",
+      "kind": "passif",
+      "note": "Impôt à la source prélevé sur les salaires de certains employés et à reverser à l'administration fiscale.",
+      "ops": [
+        {
+          "t": "Salaire d'un employé imposé à la source : retenue",
+          "d": [
+            "5000"
+          ],
+          "c": [
+            "1020",
+            "2279"
+          ]
+        },
+        {
+          "t": "Versement à l'administration fiscale",
+          "d": [
+            "2279"
+          ],
+          "c": [
+            "1020"
+          ]
+        }
+      ],
+      "line": "adc"
+    },
+    {
+      "num": "2300",
+      "fr": "Charges à payer",
+      "en": "Accrued expenses",
+      "cls": 2,
+      "grp": "23",
+      "kind": "passif",
+      "note": "Charges de l'exercice non encore facturées/payées au bouclement (passif transitoire) — applique le principe de délimitation périodique.",
+      "ops": [
+        {
+          "t": "Bouclement : facture d'électricité de décembre pas encore reçue",
+          "d": [
+            "6400"
+          ],
+          "c": [
+            "2300"
+          ]
+        },
+        {
+          "t": "Réouverture : dissolution en N+1",
+          "d": [
+            "2300"
+          ],
+          "c": [
+            "6400"
+          ]
+        }
+      ],
+      "tip": "Passif de régularisation = l'entreprise **doit encore** une charge de l'exercice ou **a reçu d'avance** un produit.",
+      "line": "rgp",
+      "demo": 18000
+    },
+    {
+      "num": "2301",
+      "fr": "Produits encaissés d'avance",
+      "en": "Deferred income",
+      "cls": 2,
+      "grp": "23",
+      "kind": "passif",
+      "note": "Produits déjà reçus mais qui concernent l'exercice suivant : on les sort du résultat actuel via cette dette transitoire.",
+      "ops": [
+        {
+          "t": "Bouclement : loyer de janvier N+1 déjà encaissé",
+          "d": [
+            "7500"
+          ],
+          "c": [
+            "2301"
+          ]
+        },
+        {
+          "t": "Réouverture : dissolution en N+1",
+          "d": [
+            "2301"
+          ],
+          "c": [
+            "7500"
+          ]
+        }
+      ],
+      "tip": "Produit encaissé d'avance : il appartient à l'exercice suivant → passif de régularisation.",
+      "line": "rgp",
+      "demo": 2000
+    },
+    {
+      "num": "2330",
+      "fr": "Provisions à court terme",
+      "en": "Short-term provisions",
+      "cls": 2,
+      "grp": "23",
+      "kind": "passif",
+      "note": "Engagements probables dont le montant ou l'échéance (< 1 an) est incertain (garanties, litiges) ; distinct des charges à payer qui sont quasi certaines.",
+      "ops": [
+        {
+          "t": "Provision pour un litige probable à régler dans l'année",
+          "d": [
+            "6700"
+          ],
+          "c": [
+            "2330"
+          ]
+        },
+        {
+          "t": "Paiement du litige : utilisation de la provision",
+          "d": [
+            "2330"
+          ],
+          "c": [
+            "1020"
+          ]
+        }
+      ],
+      "line": "rgp",
+      "demo": 10000
+    },
+    {
+      "num": "2400",
+      "fr": "Dettes bancaires",
+      "en": "Long-term bank loans",
+      "cls": 2,
+      "grp": "24",
+      "kind": "passif",
+      "note": "Crédits bancaires à plus d'un an portant intérêts.",
+      "ops": [
+        {
+          "t": "Prêt bancaire à long terme reçu",
+          "d": [
+            "1020"
+          ],
+          "c": [
+            "2400"
+          ]
+        },
+        {
+          "t": "Remboursement d'un amortissement contractuel",
+          "d": [
+            "2400"
+          ],
+          "c": [
+            "1020"
+          ]
+        }
+      ],
+      "tip": "La part d'une dette à long terme remboursable dans les 12 mois se présente au court terme (2100).",
+      "line": "dfl",
+      "demo": 150000
+    },
+    {
+      "num": "2420",
+      "fr": "Engagements de financement par leasing",
+      "en": "Long-term lease liabilities",
+      "cls": 2,
+      "grp": "24",
+      "kind": "passif",
+      "note": "Part à long terme (> 1 an) des dettes de leasing financier.",
+      "ops": [
+        {
+          "t": "Leasing financier : dette initiale (si le bien est porté à l'actif)",
+          "d": [
+            "1530"
+          ],
+          "c": [
+            "2420"
+          ]
+        },
+        {
+          "t": "Reclassement de la part à moins d'un an",
+          "d": [
+            "2420"
+          ],
+          "c": [
+            "2120"
+          ]
+        }
+      ],
+      "line": "dfl"
+    },
+    {
+      "num": "2430",
+      "fr": "Emprunts obligataires",
+      "en": "Bonds issued",
+      "cls": 2,
+      "grp": "24",
+      "kind": "passif",
+      "note": "Dette levée auprès du public par émission d'obligations (typiquement les grandes entreprises).",
+      "ops": [
+        {
+          "t": "Émission d'un emprunt obligataire",
+          "d": [
+            "1020"
+          ],
+          "c": [
+            "2430"
+          ]
+        },
+        {
+          "t": "Remboursement à l'échéance",
+          "d": [
+            "2430"
+          ],
+          "c": [
+            "1020"
+          ]
+        }
+      ],
+      "line": "dfl"
+    },
+    {
+      "num": "2450",
+      "fr": "Emprunts",
+      "en": "Long-term loans received",
+      "cls": 2,
+      "grp": "24",
+      "kind": "passif",
+      "note": "Emprunts à long terme autres que bancaires ou obligataires (p. ex. prêt d'un actionnaire à long terme).",
+      "ops": [
+        {
+          "t": "Prêt reçu d'un tiers (ou d'un actionnaire) à long terme",
+          "d": [
+            "1020"
+          ],
+          "c": [
+            "2450"
+          ]
+        },
+        {
+          "t": "Intérêts annuels payés",
+          "d": [
+            "6900"
+          ],
+          "c": [
+            "1020"
+          ]
+        }
+      ],
+      "line": "dfl",
+      "demo": 80000
+    },
+    {
+      "num": "2451",
+      "fr": "Hypothèques",
+      "en": "Mortgages",
+      "cls": 2,
+      "grp": "24",
+      "kind": "passif",
+      "note": "Dettes hypothécaires garanties par un immeuble (lié à l'actif 1600 immeubles d'exploitation).",
+      "ops": [
+        {
+          "t": "Hypothèque contractée pour l'immeuble",
+          "d": [
+            "1600"
+          ],
+          "c": [
+            "2451"
+          ]
+        },
+        {
+          "t": "Amortissement de l'hypothèque",
+          "d": [
+            "2451"
+          ],
+          "c": [
+            "1020"
+          ]
+        }
+      ],
+      "line": "dfl",
+      "demo": 520000
+    },
+    {
+      "num": "2500",
+      "fr": "Autres dettes à long terme",
+      "en": "Other long-term liabilities",
+      "cls": 2,
+      "grp": "25",
+      "kind": "passif",
+      "note": "Dettes à plus d'un an non rémunérées et ne relevant d'aucune autre rubrique.",
+      "ops": [
+        {
+          "t": "Dette à long terme non rémunérée (ex. prêt sans intérêt)",
+          "d": [
+            "1020"
+          ],
+          "c": [
+            "2500"
+          ]
+        },
+        {
+          "t": "Remboursement",
+          "d": [
+            "2500"
+          ],
+          "c": [
+            "1020"
+          ]
+        }
+      ],
+      "line": "adl"
+    },
+    {
+      "num": "2600",
+      "fr": "Provisions",
+      "en": "Long-term provisions",
+      "cls": 2,
+      "grp": "26",
+      "kind": "passif",
+      "note": "Provisions à long terme (> 1 an) pour engagements futurs probables : grosses réparations, garanties pluriannuelles, etc.",
+      "ops": [
+        {
+          "t": "Provision pour garanties ou procès à long terme",
+          "d": [
+            "6700"
+          ],
+          "c": [
+            "2600"
+          ]
+        },
+        {
+          "t": "Dissolution d'une provision devenue inutile",
+          "d": [
+            "2600"
+          ],
+          "c": [
+            "8510"
+          ]
+        }
+      ],
+      "tip": "Provision = dette probable, montant ou échéance incertains (art. 960e CO). Pas de provision « pour se protéger » sans obligation.",
+      "line": "pro",
+      "demo": 25000
+    },
+    {
+      "num": "2800",
+      "fr": "Capital-actions, capital social, capital de fondation",
+      "en": "Share capital",
+      "cls": 2,
+      "grp": "28",
+      "kind": "cp",
+      "note": "Capital nominal apporté par les propriétaires (SA : capital-actions ; Sàrl : capital social ; fondation : capital de fondation). Variantes officielles du groupe 28 : pour une raison individuelle, le 2800 = « Capital propre en début d'exercice » ; pour une société de personnes, le 2800 = « Capital, associé A en début d'exercice ».",
+      "ops": [
+        {
+          "t": "Fondation de la SA : libération du capital",
+          "d": [
+            "1020"
+          ],
+          "c": [
+            "2800"
+          ]
+        },
+        {
+          "t": "Augmentation de capital avec agio",
+          "d": [
+            "1020"
+          ],
+          "c": [
+            "2800",
+            "2900"
+          ]
+        }
+      ],
+      "line": "cap",
+      "demo": 300000
+    },
+    {
+      "num": "2850",
+      "fr": "Compte privé",
+      "en": "Private account (owner's drawings)",
+      "cls": 2,
+      "grp": "28",
+      "kind": "prive",
+      "note": "Raisons individuelles et sociétés de personnes : prélèvements (espèces, nature, primes privées) et apports privés de l'exploitant pendant l'année ; soldé au bouclement contre le capital propre (2800).",
+      "ops": [
+        {
+          "t": "Raison individuelle : prélèvement privé en espèces par l'exploitant",
+          "d": [
+            "2850"
+          ],
+          "c": [
+            "1000"
+          ]
+        },
+        {
+          "t": "Primes d'assurance privées payées par l'entreprise",
+          "d": [
+            "2850"
+          ],
+          "c": [
+            "1020"
+          ]
+        },
+        {
+          "t": "Bouclement : solde débiteur viré au capital propre",
+          "d": [
+            "2800"
+          ],
+          "c": [
+            "2850"
+          ]
+        }
+      ],
+      "tip": "Uniquement pour les **raisons individuelles** et sociétés de personnes : le salaire de l'exploitant n'est pas une charge, c'est un prélèvement privé.",
+      "line": "cap"
+    },
+    {
+      "num": "2900",
+      "fr": "Réserves légales issues du capital",
+      "en": "Statutory capital reserve",
+      "cls": 2,
+      "grp": "28b",
+      "kind": "cp",
+      "note": "Réserves imposées par la loi alimentées par des apports (p. ex. agio à l'émission d'actions) ; faiblement distribuables (CO art. 671).",
+      "ops": [
+        {
+          "t": "Agio lors d'une augmentation de capital",
+          "d": [
+            "1020"
+          ],
+          "c": [
+            "2800",
+            "2900"
+          ]
+        },
+        {
+          "t": "Apport à fonds perdu d'un actionnaire",
+          "d": [
+            "1020"
+          ],
+          "c": [
+            "2900"
+          ]
+        }
+      ],
+      "line": "rlc",
+      "demo": 50000
+    },
+    {
+      "num": "2930",
+      "fr": "Réserves sur participations propres au capital",
+      "en": "Reserve for own shares (former law)",
+      "cls": 2,
+      "grp": "28b",
+      "kind": "cp",
+      "note": "Réserve obligatoire constituée à hauteur des propres actions détenues (contrepartie du poste négatif 2980).",
+      "ops": [
+        {
+          "t": "(Ancien droit) Réserve constituée pour des propres actions détenues",
+          "d": [
+            "2960"
+          ],
+          "c": [
+            "2930"
+          ]
+        }
+      ],
+      "line": "rlc"
+    },
+    {
+      "num": "2940",
+      "fr": "Réserves d'évaluation",
+      "en": "Revaluation reserve",
+      "cls": 2,
+      "grp": "28b",
+      "kind": "cp",
+      "note": "Réserves résultant de réévaluations admises par la loi (réévaluation d'immeubles ou participations pour assainir un bilan, CO art. 670).",
+      "ops": [
+        {
+          "t": "Réévaluation d'un immeuble en cas de perte de capital (art. 725c CO)",
+          "d": [
+            "1600"
+          ],
+          "c": [
+            "2940"
+          ]
+        }
+      ],
+      "line": "rlb"
+    },
+    {
+      "num": "2950",
+      "fr": "Réserves légales issues du bénéfice",
+      "en": "Statutory retained earnings",
+      "cls": 2,
+      "grp": "28b",
+      "kind": "cp",
+      "note": "Part du bénéfice que la loi oblige à mettre en réserve avant toute distribution (renforce la protection des créanciers, CO art. 672).",
+      "ops": [
+        {
+          "t": "AG : attribution de 5 % du bénéfice à la réserve légale",
+          "d": [
+            "2970"
+          ],
+          "c": [
+            "2950"
+          ]
+        },
+        {
+          "t": "Compensation d'une perte avec la réserve légale",
+          "d": [
+            "2950"
+          ],
+          "c": [
+            "2970"
+          ]
+        }
+      ],
+      "tip": "SA : 5 % du bénéfice annuel vont à la réserve légale issue du bénéfice, jusqu'à ce que les réserves légales (capital + bénéfice) atteignent 50 % du capital-actions (art. 672 CO).",
+      "line": "rlb",
+      "demo": 60000
+    },
+    {
+      "num": "2960",
+      "fr": "Réserves libres",
+      "en": "Voluntary retained earnings (free reserves)",
+      "cls": 2,
+      "grp": "28b",
+      "kind": "cp",
+      "note": "Réserves volontaires constituées par l'assemblée générale au-delà du minimum légal ; librement distribuables.",
+      "ops": [
+        {
+          "t": "AG : attribution aux réserves facultatives",
+          "d": [
+            "2970"
+          ],
+          "c": [
+            "2960"
+          ]
+        },
+        {
+          "t": "Dissolution pour verser un dividende",
+          "d": [
+            "2960"
+          ],
+          "c": [
+            "2970"
+          ]
+        }
+      ],
+      "line": "rfa",
+      "demo": 90000
+    },
+    {
+      "num": "2970",
+      "fr": "Bénéfice / perte reporté",
+      "en": "Retained earnings / loss carried forward",
+      "cls": 2,
+      "grp": "28b",
+      "kind": "cp",
+      "note": "Résultat cumulé des exercices antérieurs non distribué et reporté à nouveau.",
+      "ops": [
+        {
+          "t": "Report du bénéfice de l'exercice (après bouclement)",
+          "d": [
+            "2979"
+          ],
+          "c": [
+            "2970"
+          ]
+        },
+        {
+          "t": "AG : dividende décidé",
+          "d": [
+            "2970"
+          ],
+          "c": [
+            "2261"
+          ]
+        }
+      ],
+      "line": "bre",
+      "demo": 38000
+    },
+    {
+      "num": "2979",
+      "fr": "Bénéfice / perte de l'exercice",
+      "en": "Profit / loss for the year",
+      "cls": 2,
+      "grp": "28b",
+      "kind": "cp",
+      "note": "Résultat net de l'exercice courant ; il provient de la clôture du compte de résultat (compte 9200) et boucle le bilan.",
+      "ops": [
+        {
+          "t": "Bouclement : bénéfice de l'exercice",
+          "d": [
+            "9200"
+          ],
+          "c": [
+            "2979"
+          ]
+        },
+        {
+          "t": "Début de l'exercice suivant : report au bénéfice reporté",
+          "d": [
+            "2979"
+          ],
+          "c": [
+            "2970"
+          ]
+        }
+      ],
+      "tip": "Au bilan, le bénéfice de l'exercice est au **2979** ; en clôture, le compte technique est le **9200**.",
+      "line": "bex",
+      "demo": 132000
+    },
+    {
+      "num": "2980",
+      "fr": "Propres actions, parts sociales, droits de participations (poste négatif)",
+      "en": "Treasury shares (negative item)",
+      "cls": 2,
+      "grp": "28b",
+      "kind": "cp_neg",
+      "note": "Actions de la société rachetées par elle-même : portées en déduction des fonds propres (montant négatif), non plus à l'actif.",
+      "ops": [
+        {
+          "t": "Achat de propres actions",
+          "d": [
+            "2980"
+          ],
+          "c": [
+            "1020"
+          ]
+        },
+        {
+          "t": "Revente des propres actions",
+          "d": [
+            "1020"
+          ],
+          "c": [
+            "2980"
+          ]
+        }
+      ],
+      "tip": "Poste **négatif** des capitaux propres : il se soustrait (solde débiteur).",
+      "line": "ppa",
+      "demo": 15000
+    },
+    {
+      "num": "3000",
+      "fr": "Ventes de produits fabriqués",
+      "en": "Sales of manufactured products",
+      "cls": 3,
+      "grp": "30",
+      "kind": "produit",
+      "note": "Produit des biens que l'entreprise a elle-même fabriqués (industrie, production) : c'est le chiffre d'affaires cœur d'un fabricant.",
+      "ops": [
+        {
+          "t": "Facture de vente de produits fabriqués (TVA 8,1 %)",
+          "d": [
+            "1100"
+          ],
+          "c": [
+            "3000",
+            "2200"
+          ]
+        }
+      ],
+      "line": "ca"
+    },
+    {
+      "num": "3200",
+      "fr": "Ventes de marchandises",
+      "en": "Sales of merchandise",
+      "cls": 3,
+      "grp": "32",
+      "kind": "produit",
+      "note": "Produit de la revente de marchandises achetées telles quelles (négoce, commerce), sans transformation.",
+      "ops": [
+        {
+          "t": "Vente de marchandises à crédit (TVA 8,1 %)",
+          "d": [
+            "1100"
+          ],
+          "c": [
+            "3200",
+            "2200"
+          ]
+        },
+        {
+          "t": "Vente au comptant",
+          "d": [
+            "1000"
+          ],
+          "c": [
+            "3200",
+            "2200"
+          ]
+        },
+        {
+          "t": "Retour de marchandises par un client",
+          "d": [
+            "3200",
+            "2200"
+          ],
+          "c": [
+            "1100"
+          ]
+        }
+      ],
+      "line": "ca",
+      "demo": 2400000
+    },
+    {
+      "num": "3208",
+      "fr": "Variation des créances/débiteurs",
+      "en": "Change in trade receivables (cash-basis sales)",
+      "cls": 3,
+      "grp": "32",
+      "kind": "produit",
+      "note": "Enregistre la variation des créances clients rattachées à ces ventes (méthode de la créance) ; à ne pas confondre avec le poste d'actif 1100 Débiteurs.",
+      "ops": [
+        {
+          "t": "Comptabilité des encaissements : variation des débiteurs à la clôture",
+          "d": [
+            "1100"
+          ],
+          "c": [
+            "3208"
+          ]
+        }
+      ],
+      "line": "ca"
+    },
+    {
+      "num": "3400",
+      "fr": "Ventes brutes de prestations",
+      "en": "Revenue from services (gross)",
+      "cls": 3,
+      "grp": "34",
+      "kind": "produit",
+      "note": "Honoraires et produits de services rendus (conseil, réparation, mandats) : le chiffre d'affaires typique d'une entreprise de services ou d'une fiduciaire.",
+      "ops": [
+        {
+          "t": "Facture d'honoraires ou de prestations (TVA 8,1 %)",
+          "d": [
+            "1100"
+          ],
+          "c": [
+            "3400",
+            "2200"
+          ]
+        }
+      ],
+      "tip": "Les prestations de services (honoraires, mandats) ne passent pas par un stock : variation des travaux non facturés au 3940.",
+      "line": "ca",
+      "demo": 180000
+    },
+    {
+      "num": "3408",
+      "fr": "Variation des créances/débiteurs",
+      "en": "Change in trade receivables (cash-basis services)",
+      "cls": 3,
+      "grp": "34",
+      "kind": "produit",
+      "note": "Variation des créances clients rattachées aux prestations facturées (méthode de la créance).",
+      "ops": [
+        {
+          "t": "Comptabilité des encaissements : variation des débiteurs à la clôture",
+          "d": [
+            "1100"
+          ],
+          "c": [
+            "3408"
+          ]
+        }
+      ],
+      "line": "ca"
+    },
+    {
+      "num": "3600",
+      "fr": "Produits annexes résultant de livraisons et de prestations de services",
+      "en": "Ancillary revenue from deliveries and services",
+      "cls": 3,
+      "grp": "36",
+      "kind": "produit",
+      "note": "Produits accessoires liés à l'activité principale (p. ex. frais de port refacturés, petits services annexes), distincts du chiffre d'affaires central.",
+      "ops": [
+        {
+          "t": "Refacturation de frais de port ou d'emballages",
+          "d": [
+            "1100"
+          ],
+          "c": [
+            "3600",
+            "2200"
+          ]
+        }
+      ],
+      "line": "ca",
+      "demo": 12000
+    },
+    {
+      "num": "3680",
+      "fr": "Autres produits",
+      "en": "Other operating revenue",
+      "cls": 3,
+      "grp": "36",
+      "kind": "produit",
+      "note": "Autres produits annexes d'exploitation ne relevant pas du chiffre d'affaires principal.",
+      "ops": [
+        {
+          "t": "Autre produit d'exploitation (ex. ventes de déchets)",
+          "d": [
+            "1020"
+          ],
+          "c": [
+            "3680"
+          ]
+        }
+      ],
+      "line": "ca"
+    },
+    {
+      "num": "3700",
+      "fr": "Prestations propres (travaux propres portés à l'actif)",
+      "en": "Own work capitalised",
+      "cls": 3,
+      "grp": "37",
+      "kind": "produit",
+      "note": "Travaux que l'entreprise réalise pour elle-même et porte à l'actif (immobilisation produite en interne) : on neutralise les charges en les transformant en produit.",
+      "ops": [
+        {
+          "t": "Machine construite par l'entreprise pour son propre usage",
+          "d": [
+            "1500"
+          ],
+          "c": [
+            "3700"
+          ]
+        },
+        {
+          "t": "Frais de développement activés",
+          "d": [
+            "1700"
+          ],
+          "c": [
+            "3700"
+          ]
+        }
+      ],
+      "tip": "Les travaux propres activés **neutralisent** les charges engagées pour produire l'immobilisation (salaires, matériel).",
+      "line": "ca"
+    },
+    {
+      "num": "3710",
+      "fr": "Consommations propres",
+      "en": "Own consumption",
+      "cls": 3,
+      "grp": "37",
+      "kind": "produit",
+      "note": "Prélèvements de produits/marchandises par le propriétaire ou pour usage interne : on « se vend » à soi-même, ce qui corrige le chiffre d'affaires et a un impact TVA.",
+      "ops": [
+        {
+          "t": "Consommation propre de prestations ou de produits de l'entreprise",
+          "d": [
+            "6700"
+          ],
+          "c": [
+            "3710"
+          ]
+        }
+      ],
+      "line": "ca"
+    },
+    {
+      "num": "3720",
+      "fr": "Propres consommations de marchandises",
+      "en": "Own consumption of merchandise",
+      "cls": 3,
+      "grp": "37",
+      "kind": "produit",
+      "note": "Marchandises prélevées pour un usage privé ou interne, valorisées et sorties du chiffre d'affaires marchandises.",
+      "ops": [
+        {
+          "t": "Marchandises prélevées pour l'usage de l'entreprise",
+          "d": [
+            "6600"
+          ],
+          "c": [
+            "3720"
+          ]
+        }
+      ],
+      "line": "ca"
+    },
+    {
+      "num": "3740",
+      "fr": "Propres consommations de services",
+      "en": "Own consumption of services",
+      "cls": 3,
+      "grp": "37",
+      "kind": "produit",
+      "note": "Prestations de services consommées en interne ou à titre privé.",
+      "ops": [
+        {
+          "t": "Prestations internes facturées à soi-même (ex. travaux d'entretien)",
+          "d": [
+            "6100"
+          ],
+          "c": [
+            "3740"
+          ]
+        }
+      ],
+      "line": "ca"
+    },
+    {
+      "num": "3790",
+      "fr": "Prélèvements en nature",
+      "en": "Private withdrawals in kind",
+      "cls": 3,
+      "grp": "37",
+      "kind": "produit",
+      "note": "Valeur des biens prélevés en nature (p. ex. par l'exploitant d'une raison individuelle), évalués au prix de marché.",
+      "ops": [
+        {
+          "t": "Raison individuelle : marchandises prélevées par le propriétaire (compte privé)",
+          "d": [
+            "2850"
+          ],
+          "c": [
+            "3790",
+            "2200"
+          ]
+        }
+      ],
+      "tip": "Prélèvement en nature = vente à soi-même : la TVA est due comme sur une vente à un tiers.",
+      "line": "ca"
+    },
+    {
+      "num": "3800",
+      "fr": "Escomptes",
+      "en": "Cash discounts granted",
+      "cls": 3,
+      "grp": "38",
+      "kind": "produit_neg",
+      "note": "Réduction accordée au client qui paie rapidement (paiement comptant) ; vient en diminution du chiffre d'affaires brut.",
+      "ops": [
+        {
+          "t": "Escompte accordé à un client qui paie dans les 10 jours (y c. correction de la TVA due)",
+          "d": [
+            "1020",
+            "3800",
+            "2200"
+          ],
+          "c": [
+            "1100"
+          ]
+        }
+      ],
+      "tip": "Compte de **diminution de produits** : il fonctionne à l'envers d'un compte de produit (solde débiteur).",
+      "line": "ca",
+      "demo": 18000
+    },
+    {
+      "num": "3801",
+      "fr": "Rabais et réductions de prix",
+      "en": "Rebates and price reductions granted",
+      "cls": 3,
+      "grp": "38",
+      "kind": "produit_neg",
+      "note": "Réductions commerciales accordées (défaut de qualité, geste commercial) ; diminuent le produit net.",
+      "ops": [
+        {
+          "t": "Rabais accordé après coup pour un défaut (y c. correction de la TVA due)",
+          "d": [
+            "3801",
+            "2200"
+          ],
+          "c": [
+            "1100"
+          ]
+        }
+      ],
+      "line": "ca",
+      "demo": 9000
+    },
+    {
+      "num": "3802",
+      "fr": "Ristournes",
+      "en": "Customer bonuses granted",
+      "cls": 3,
+      "grp": "38",
+      "kind": "produit_neg",
+      "note": "Remise calculée a posteriori sur le volume d'achats du client sur une période (remise de fidélité/quantité).",
+      "ops": [
+        {
+          "t": "Ristourne de fin d'année accordée à un bon client (y c. correction de la TVA)",
+          "d": [
+            "3802",
+            "2200"
+          ],
+          "c": [
+            "1100"
+          ]
+        }
+      ],
+      "line": "ca"
+    },
+    {
+      "num": "3803",
+      "fr": "Commissions de tiers",
+      "en": "Third-party commissions",
+      "cls": 3,
+      "grp": "38",
+      "kind": "produit_neg",
+      "note": "Commissions versées à des intermédiaires/apporteurs d'affaires, déduites du chiffre d'affaires.",
+      "ops": [
+        {
+          "t": "Commission facturée par un intermédiaire sur une vente",
+          "d": [
+            "3803",
+            "1170"
+          ],
+          "c": [
+            "2000"
+          ]
+        }
+      ],
+      "line": "ca"
+    },
+    {
+      "num": "3804",
+      "fr": "Frais d'encaissement",
+      "en": "Collection costs",
+      "cls": 3,
+      "grp": "38",
+      "kind": "produit_neg",
+      "note": "Frais liés au recouvrement des créances (frais bancaires d'encaissement, rappels) venant en déduction du produit.",
+      "ops": [
+        {
+          "t": "Frais d'encaissement facturés par la banque",
+          "d": [
+            "3804"
+          ],
+          "c": [
+            "1020"
+          ]
+        }
+      ],
+      "line": "ca"
+    },
+    {
+      "num": "3805",
+      "fr": "Pertes sur clients, variation du ducroire",
+      "en": "Bad debt losses, change in allowance",
+      "cls": 3,
+      "grp": "38",
+      "kind": "produit_neg",
+      "note": "Créances clients devenues irrécouvrables et ajustement du ducroire (provision pour risque de non-paiement) ; corrige le produit réellement encaissable.",
+      "ops": [
+        {
+          "t": "Perte définitive sur un client en faillite (TVA récupérée)",
+          "d": [
+            "3805",
+            "2200"
+          ],
+          "c": [
+            "1100"
+          ]
+        },
+        {
+          "t": "Augmentation du ducroire à la clôture",
+          "d": [
+            "3805"
+          ],
+          "c": [
+            "1109"
+          ]
+        },
+        {
+          "t": "Diminution du ducroire",
+          "d": [
+            "1109"
+          ],
+          "c": [
+            "3805"
+          ]
+        }
+      ],
+      "tip": "Pertes sur clients et variation du ducroire : réduisent le chiffre d'affaires dans le plan PME.",
+      "line": "ca",
+      "demo": 6000
+    },
+    {
+      "num": "3806",
+      "fr": "Différences de change",
+      "en": "Exchange differences on sales",
+      "cls": 3,
+      "grp": "38",
+      "kind": "produit_neg",
+      "note": "Écarts de conversion sur les créances clients en monnaie étrangère, rattachés au chiffre d'affaires.",
+      "ops": [
+        {
+          "t": "Perte de change sur l'encaissement d'une facture en EUR",
+          "d": [
+            "1020",
+            "3806"
+          ],
+          "c": [
+            "1100"
+          ]
+        }
+      ],
+      "line": "ca"
+    },
+    {
+      "num": "3900",
+      "fr": "Variation des stocks de produits semi-finis",
+      "en": "Change in inventory of semi-finished goods",
+      "cls": 3,
+      "grp": "39",
+      "kind": "variation",
+      "note": "Hausse (produit) ou baisse (charge) du stock de produits en cours de fabrication ; rattache la production à la période où elle est réalisée.",
+      "ops": [
+        {
+          "t": "Augmentation du stock de produits semi-finis",
+          "d": [
+            "1270"
+          ],
+          "c": [
+            "3900"
+          ]
+        },
+        {
+          "t": "Diminution du stock de produits semi-finis",
+          "d": [
+            "3900"
+          ],
+          "c": [
+            "1270"
+          ]
+        }
+      ],
+      "line": "vst"
+    },
+    {
+      "num": "3901",
+      "fr": "Variation des stocks de produits finis",
+      "en": "Change in inventory of finished goods",
+      "cls": 3,
+      "grp": "39",
+      "kind": "variation",
+      "note": "Variation du stock de produits achevés non encore vendus : neutralise le décalage entre production et vente.",
+      "ops": [
+        {
+          "t": "Augmentation du stock de produits finis",
+          "d": [
+            "1260"
+          ],
+          "c": [
+            "3901"
+          ]
+        },
+        {
+          "t": "Diminution du stock de produits finis",
+          "d": [
+            "3901"
+          ],
+          "c": [
+            "1260"
+          ]
+        }
+      ],
+      "line": "vst"
+    },
+    {
+      "num": "3940",
+      "fr": "Variation de la valeur des prestations non facturées",
+      "en": "Change in unbilled services",
+      "cls": 3,
+      "grp": "39",
+      "kind": "variation",
+      "note": "Travaux en cours / prestations exécutées mais pas encore facturées (mandats, chantiers) ; permet de comptabiliser le revenu au fur et à mesure de l'avancement.",
+      "ops": [
+        {
+          "t": "Augmentation des prestations non facturées (travaux en cours)",
+          "d": [
+            "1280"
+          ],
+          "c": [
+            "3940"
+          ]
+        }
+      ],
+      "line": "vst"
+    },
+    {
+      "num": "4000",
+      "fr": "Charges de matériel",
+      "en": "Cost of materials",
+      "cls": 4,
+      "grp": "40",
+      "kind": "charge",
+      "note": "Achat des matières premières, matières auxiliaires et produits semi-finis consommés dans la production (DE : Materialaufwand Produktion) ; dans le plan détaillé, on y rattache les frais directs d'achat (compte 4070 : frets, douane) et la variation des stocks de matières (compte 4080).",
+      "ops": [
+        {
+          "t": "Achat de matières premières à crédit",
+          "d": [
+            "4000",
+            "1170"
+          ],
+          "c": [
+            "2000"
+          ]
+        },
+        {
+          "t": "Bouclement : diminution du stock de matières",
+          "d": [
+            "4000"
+          ],
+          "c": [
+            "1210"
+          ]
+        }
+      ],
+      "line": "mat"
+    },
+    {
+      "num": "4200",
+      "fr": "Charges de marchandises",
+      "en": "Cost of merchandise (goods purchased for resale)",
+      "cls": 4,
+      "grp": "40",
+      "kind": "charge",
+      "note": "Coût d'achat des marchandises revendues telles quelles, sans transformation (activité de négoce, DE : Handelswarenaufwand) ; à corriger en fin d'exercice par la variation du stock de marchandises (compte 1200) afin de ne garder que le coût des marchandises effectivement vendues.",
+      "ops": [
+        {
+          "t": "Achat de marchandises à crédit (TVA récupérable)",
+          "d": [
+            "4200",
+            "1170"
+          ],
+          "c": [
+            "2000"
+          ]
+        },
+        {
+          "t": "Frais de transport sur achats",
+          "d": [
+            "4200",
+            "1170"
+          ],
+          "c": [
+            "2000"
+          ]
+        },
+        {
+          "t": "Bouclement : diminution du stock de marchandises",
+          "d": [
+            "4200"
+          ],
+          "c": [
+            "1200"
+          ]
+        }
+      ],
+      "tip": "Charge de marchandises = achats ± variation de stock. Le stock (1200) n'est ajusté qu'au bouclement (méthode de l'inventaire).",
+      "line": "mat",
+      "demo": 1440000
+    },
+    {
+      "num": "4400",
+      "fr": "Charges de prestations de tiers",
+      "en": "Third-party services (subcontracting)",
+      "cls": 4,
+      "grp": "44",
+      "kind": "charge",
+      "note": "Travaux confiés à des sous-traitants et directement liés à la prestation vendue (DE : Aufwand für bezogene Dienstleistungen) ; si la sous-traitance est surtout de la main-d'oeuvre louée, elle relève plutôt des charges de personnel (classe 5).",
+      "ops": [
+        {
+          "t": "Facture d'un sous-traitant",
+          "d": [
+            "4400",
+            "1170"
+          ],
+          "c": [
+            "2000"
+          ]
+        }
+      ],
+      "line": "mat",
+      "demo": 40000
+    },
+    {
+      "num": "4500",
+      "fr": "Charges d'énergie pour la fourniture de prestations",
+      "en": "Energy for production",
+      "cls": 4,
+      "grp": "45",
+      "kind": "charge",
+      "note": "Énergie directement consommée par le processus de production (électricité, gaz, combustible, eau ; DE : Energieaufwand zur Leistungserstellung) ; à distinguer de l'énergie des locaux et de l'administration, qui va au compte 6400 (classe 6).",
+      "ops": [
+        {
+          "t": "Électricité consommée par les machines de production",
+          "d": [
+            "4500",
+            "1170"
+          ],
+          "c": [
+            "2000"
+          ]
+        }
+      ],
+      "line": "mat"
+    },
+    {
+      "num": "4900",
+      "fr": "Diminutions de charges",
+      "en": "Purchase discounts and rebates received",
+      "cls": 4,
+      "grp": "49",
+      "kind": "charge_neg",
+      "note": "Réductions obtenues des fournisseurs (escomptes, rabais, ristournes ; DE : Aufwandminderungen) ; compte de charges à solde négatif qui vient diminuer le coût d'achat des matières et marchandises.",
+      "ops": [
+        {
+          "t": "Escompte obtenu d'un fournisseur",
+          "d": [
+            "2000"
+          ],
+          "c": [
+            "1020",
+            "4900"
+          ]
+        },
+        {
+          "t": "Rabais obtenu sur un achat (y c. correction de l'impôt préalable)",
+          "d": [
+            "2000"
+          ],
+          "c": [
+            "4900",
+            "1170"
+          ]
+        }
+      ],
+      "tip": "Diminution de charges : solde **créditeur**, comme un produit.",
+      "line": "mat",
+      "demo": 22000
+    },
+    {
+      "num": "5000",
+      "fr": "Salaires",
+      "en": "Wages and salaries",
+      "cls": 5,
+      "grp": "50",
+      "kind": "charge",
+      "note": "Total des salaires bruts versés au personnel (heures supplémentaires, indemnités de vacances, salaires des remplaçants et commissions soumises aux charges sociales compris) ; c'est le point de départ de toute la classe 5.",
+      "ops": [
+        {
+          "t": "Versement des salaires nets (cotisations retenues)",
+          "d": [
+            "5000"
+          ],
+          "c": [
+            "1020",
+            "2270"
+          ]
+        },
+        {
+          "t": "13e salaire provisionné à la clôture",
+          "d": [
+            "5000"
+          ],
+          "c": [
+            "2300"
+          ]
+        }
+      ],
+      "tip": "Les salaires sont comptabilisés **bruts** en charge ; les retenues de l'employé vont en dettes (2270, 2279).",
+      "line": "per",
+      "demo": 520000
+    },
+    {
+      "num": "5005",
+      "fr": "Prestations des assurances sociales",
+      "en": "Benefits from social insurance",
+      "cls": 5,
+      "grp": "50",
+      "kind": "charge_neg",
+      "note": "Indemnités reçues des assurances sociales (allocations APG, indemnités journalières maladie/accident) qui viennent en déduction de la charge salariale brute.",
+      "ops": [
+        {
+          "t": "Indemnité journalière de l'assurance perte de gain (remboursement de salaire)",
+          "d": [
+            "1180"
+          ],
+          "c": [
+            "5005"
+          ]
+        }
+      ],
+      "line": "per"
+    },
+    {
+      "num": "5700",
+      "fr": "AVS, AI, APG, AC",
+      "en": "Social security contributions (AHV/IV/EO/ALV)",
+      "cls": 5,
+      "grp": "57",
+      "kind": "charge",
+      "note": "Cotisations patronales du 1er pilier (AVS/AI/APG) et de l'assurance-chômage (AC) ; la part salariée retenue sur le brut figure au crédit.",
+      "ops": [
+        {
+          "t": "Part patronale AVS/AI/APG/AC",
+          "d": [
+            "5700"
+          ],
+          "c": [
+            "2270"
+          ]
+        }
+      ],
+      "line": "per",
+      "demo": 33000
+    },
+    {
+      "num": "5710",
+      "fr": "Caisse d'allocations familiales (CAF)",
+      "en": "Family allowance fund contributions (FAK)",
+      "cls": 5,
+      "grp": "57",
+      "kind": "charge",
+      "note": "Cotisations à la caisse d'allocations familiales, à charge de l'employeur (sauf VS) et souvent gérées avec la caisse AVS.",
+      "ops": [
+        {
+          "t": "Cotisation à la caisse d'allocations familiales",
+          "d": [
+            "5710"
+          ],
+          "c": [
+            "2270"
+          ]
+        }
+      ],
+      "line": "per",
+      "demo": 9000
+    },
+    {
+      "num": "5720",
+      "fr": "Prévoyance professionnelle",
+      "en": "Occupational pension contributions (BVG)",
+      "cls": 5,
+      "grp": "57",
+      "kind": "charge",
+      "note": "Cotisations patronales au 2e pilier (LPP / caisse de pension) ; charge sociale obligatoire dès un certain seuil de salaire annuel.",
+      "ops": [
+        {
+          "t": "Part patronale LPP (prévoyance professionnelle)",
+          "d": [
+            "5720"
+          ],
+          "c": [
+            "2270"
+          ]
+        }
+      ],
+      "line": "per",
+      "demo": 31000
+    },
+    {
+      "num": "5730",
+      "fr": "Assurance-accidents",
+      "en": "Accident insurance (UVG)",
+      "cls": 5,
+      "grp": "57",
+      "kind": "charge",
+      "note": "Primes LAA : accidents professionnels (à charge de l'employeur) et assurance complémentaire ; assureur typique : la SUVA.",
+      "ops": [
+        {
+          "t": "Prime d'assurance-accidents (part de l'employeur)",
+          "d": [
+            "5730"
+          ],
+          "c": [
+            "2270"
+          ]
+        }
+      ],
+      "line": "per",
+      "demo": 6000
+    },
+    {
+      "num": "5740",
+      "fr": "Assurance maladie (indemnité journalière maladie)",
+      "en": "Daily sickness allowance insurance",
+      "cls": 5,
+      "grp": "57",
+      "kind": "charge",
+      "note": "Primes de l'assurance d'indemnités journalières en cas de maladie (APGM), qui couvre le maintien du salaire en cas d'arrêt maladie.",
+      "ops": [
+        {
+          "t": "Prime d'assurance indemnité journalière maladie",
+          "d": [
+            "5740"
+          ],
+          "c": [
+            "2270"
+          ]
+        }
+      ],
+      "line": "per",
+      "demo": 5000
+    },
+    {
+      "num": "5790",
+      "fr": "Impôts à la source",
+      "en": "Source taxes",
+      "cls": 5,
+      "grp": "57",
+      "kind": "charge",
+      "note": "Charge liée à l'impôt à la source prélevé sur les salaires des collaborateurs étrangers sans permis d'établissement.",
+      "ops": [
+        {
+          "t": "Impôt à la source pris en charge par l'employeur",
+          "d": [
+            "5790"
+          ],
+          "c": [
+            "2279"
+          ]
+        }
+      ],
+      "line": "per"
+    },
+    {
+      "num": "5800",
+      "fr": "Recherche de personnel",
+      "en": "Recruitment costs",
+      "cls": 5,
+      "grp": "58",
+      "kind": "charge",
+      "note": "Coûts de recrutement : annonces d'emploi, bureaux de placement, chasseurs de têtes, frais d'assessment.",
+      "ops": [
+        {
+          "t": "Annonce d'emploi et frais de recrutement",
+          "d": [
+            "5800",
+            "1170"
+          ],
+          "c": [
+            "2000"
+          ]
+        }
+      ],
+      "line": "per"
+    },
+    {
+      "num": "5810",
+      "fr": "Formation et formation continue",
+      "en": "Training and education",
+      "cls": 5,
+      "grp": "58",
+      "kind": "charge",
+      "note": "Charges externes de formation et de perfectionnement des collaborateurs (cours, séminaires).",
+      "ops": [
+        {
+          "t": "Cours de formation payé pour un collaborateur",
+          "d": [
+            "5810"
+          ],
+          "c": [
+            "1020"
+          ]
+        }
+      ],
+      "line": "per",
+      "demo": 6000
+    },
+    {
+      "num": "5820",
+      "fr": "Indemnités effectives",
+      "en": "Expense allowances (actual)",
+      "cls": 5,
+      "grp": "58",
+      "kind": "charge",
+      "note": "Remboursement des frais réellement engagés (voyage, repas, hébergement) sur justificatifs.",
+      "ops": [
+        {
+          "t": "Remboursement de frais effectifs (notes de frais)",
+          "d": [
+            "5820"
+          ],
+          "c": [
+            "1020"
+          ]
+        }
+      ],
+      "line": "per",
+      "demo": 8000
+    },
+    {
+      "num": "5830",
+      "fr": "Indemnités forfaitaires",
+      "en": "Expense allowances (lump sum)",
+      "cls": 5,
+      "grp": "58",
+      "kind": "charge",
+      "note": "Frais remboursés au forfait (sans justificatif détaillé), souvent encadrés par un règlement de frais validé par le fisc.",
+      "ops": [
+        {
+          "t": "Indemnité forfaitaire de frais versée chaque mois",
+          "d": [
+            "5830"
+          ],
+          "c": [
+            "1020"
+          ]
+        }
+      ],
+      "line": "per"
+    },
+    {
+      "num": "5880",
+      "fr": "Autres charges de personnel",
+      "en": "Other personnel expenses",
+      "cls": 5,
+      "grp": "58",
+      "kind": "charge",
+      "note": "Dépenses diverses pour le personnel : cadeaux, sorties d'entreprise, boissons/café, habits de travail.",
+      "ops": [
+        {
+          "t": "Sortie du personnel, cadeaux, divers",
+          "d": [
+            "5880"
+          ],
+          "c": [
+            "1020"
+          ]
+        }
+      ],
+      "line": "per",
+      "demo": 4000
+    },
+    {
+      "num": "5900",
+      "fr": "Prestations de tiers",
+      "en": "Third-party personnel services",
+      "cls": 5,
+      "grp": "59",
+      "kind": "charge",
+      "note": "Prestations réalisables par son propre personnel mais confiées à l'extérieur en cas de surcroît de travail (volet « main-d'œuvre »).",
+      "ops": [
+        {
+          "t": "Facture d'une agence pour du personnel mis à disposition",
+          "d": [
+            "5900",
+            "1170"
+          ],
+          "c": [
+            "2000"
+          ]
+        }
+      ],
+      "line": "per"
+    },
+    {
+      "num": "5901",
+      "fr": "Employés temporaires",
+      "en": "Temporary staff",
+      "cls": 5,
+      "grp": "59",
+      "kind": "charge",
+      "note": "Personnel intérimaire loué auprès d'une entreprise externe ; il figure sur les listes de salaires du tiers, pas de l'entreprise.",
+      "ops": [
+        {
+          "t": "Employés temporaires facturés par une agence",
+          "d": [
+            "5901",
+            "1170"
+          ],
+          "c": [
+            "2000"
+          ]
+        }
+      ],
+      "line": "per"
+    },
+    {
+      "num": "6000",
+      "fr": "Charges de locaux",
+      "en": "Rent and premises expenses",
+      "cls": 6,
+      "grp": "60",
+      "kind": "charge",
+      "note": "Loyer des bureaux, ateliers ou dépôts pris en location ; c'est le poste « immobilier » des frais généraux quand l'entreprise n'est pas propriétaire.",
+      "ops": [
+        {
+          "t": "Paiement du loyer mensuel des locaux",
+          "d": [
+            "6000"
+          ],
+          "c": [
+            "1020"
+          ]
+        },
+        {
+          "t": "Bouclement : loyer payé d'avance pour N+1",
+          "d": [
+            "1300"
+          ],
+          "c": [
+            "6000"
+          ]
+        }
+      ],
+      "line": "ace",
+      "demo": 96000
+    },
+    {
+      "num": "6030",
+      "fr": "Charges de chauffage et charges accessoires",
+      "en": "Heating and ancillary costs",
+      "cls": 6,
+      "grp": "60",
+      "kind": "charge",
+      "note": "Frais liés à l'occupation des locaux loués : chauffage, eau chaude et autres charges accessoires refacturées par le bailleur.",
+      "ops": [
+        {
+          "t": "Décompte de chauffage et de frais accessoires",
+          "d": [
+            "6030"
+          ],
+          "c": [
+            "1020"
+          ]
+        }
+      ],
+      "line": "ace",
+      "demo": 12000
+    },
+    {
+      "num": "6040",
+      "fr": "Charges de nettoyage des locaux",
+      "en": "Cleaning of premises",
+      "cls": 6,
+      "grp": "60",
+      "kind": "charge",
+      "note": "Coût de l'entretien-propreté des surfaces louées, généralement confié à une entreprise de nettoyage.",
+      "ops": [
+        {
+          "t": "Facture de l'entreprise de nettoyage",
+          "d": [
+            "6040",
+            "1171"
+          ],
+          "c": [
+            "2000"
+          ]
+        }
+      ],
+      "line": "ace"
+    },
+    {
+      "num": "6100",
+      "fr": "Entretien, réparations et remplacement des installations servant à l'exploitation",
+      "en": "Maintenance, repairs and replacement",
+      "cls": 6,
+      "grp": "61",
+      "kind": "charge",
+      "note": "Maintenance et petites réparations des machines, outillage et installations — à distinguer d'un investissement qui, lui, est activé au bilan.",
+      "ops": [
+        {
+          "t": "Réparation d'une machine (non activée)",
+          "d": [
+            "6100",
+            "1171"
+          ],
+          "c": [
+            "2000"
+          ]
+        }
+      ],
+      "tip": "Entretien = charge. Une dépense qui **augmente** la valeur ou la durée d'utilisation s'active (compte 15xx).",
+      "line": "ace",
+      "demo": 14000
+    },
+    {
+      "num": "6105",
+      "fr": "Leasing immobilisations corporelles meubles",
+      "en": "Leasing of movable fixed assets",
+      "cls": 6,
+      "grp": "61",
+      "kind": "charge",
+      "note": "Loyers de leasing opérationnel de machines/équipements mobiles ; le bien n'est pas inscrit à l'actif puisqu'il reste celui du bailleur.",
+      "ops": [
+        {
+          "t": "Mensualité de leasing d'une machine (leasing opérationnel)",
+          "d": [
+            "6105",
+            "1171"
+          ],
+          "c": [
+            "1020"
+          ]
+        }
+      ],
+      "line": "ace"
+    },
+    {
+      "num": "6200",
+      "fr": "Charges de véhicules et de transport",
+      "en": "Vehicle and transport expenses",
+      "cls": 6,
+      "grp": "62",
+      "kind": "charge",
+      "note": "Tous les frais des véhicules de l'entreprise : carburant, entretien, réparations, assurances et taxes auto.",
+      "ops": [
+        {
+          "t": "Carburant, entretien et taxes des véhicules",
+          "d": [
+            "6200",
+            "1171"
+          ],
+          "c": [
+            "1020"
+          ]
+        }
+      ],
+      "line": "ace",
+      "demo": 18000
+    },
+    {
+      "num": "6260",
+      "fr": "Leasing et location de véhicules",
+      "en": "Vehicle leasing and rental",
+      "cls": 6,
+      "grp": "62",
+      "kind": "charge",
+      "note": "Mensualités de leasing ou de location à long terme des véhicules d'exploitation.",
+      "ops": [
+        {
+          "t": "Mensualité de leasing d'un véhicule",
+          "d": [
+            "6260",
+            "1171"
+          ],
+          "c": [
+            "1020"
+          ]
+        }
+      ],
+      "line": "ace"
+    },
+    {
+      "num": "6300",
+      "fr": "Assurances-choses, droits, taxes, autorisations",
+      "en": "Property insurance, fees, duties and permits",
+      "cls": 6,
+      "grp": "63",
+      "kind": "charge",
+      "note": "Assurances sur les biens (RC entreprise, incendie, vol, dégâts naturels…), droits et taxes administratives ; à ne pas confondre avec les assurances sociales du personnel (classe 5).",
+      "ops": [
+        {
+          "t": "Prime d'assurance incendie ou responsabilité civile",
+          "d": [
+            "6300"
+          ],
+          "c": [
+            "1020"
+          ]
+        },
+        {
+          "t": "Émoluments et autorisations",
+          "d": [
+            "6300"
+          ],
+          "c": [
+            "1020"
+          ]
+        }
+      ],
+      "line": "ace",
+      "demo": 9000
+    },
+    {
+      "num": "6400",
+      "fr": "Charges d'énergie et évacuation des déchets",
+      "en": "Energy and waste disposal",
+      "cls": 6,
+      "grp": "64",
+      "kind": "charge",
+      "note": "Électricité, gaz, eau, mazout/force motrice et frais d'élimination des déchets liés à l'exploitation.",
+      "ops": [
+        {
+          "t": "Facture d'électricité des bureaux",
+          "d": [
+            "6400",
+            "1171"
+          ],
+          "c": [
+            "2000"
+          ]
+        }
+      ],
+      "line": "ace",
+      "demo": 11000
+    },
+    {
+      "num": "6460",
+      "fr": "Évacuation des déchets",
+      "en": "Waste disposal",
+      "cls": 6,
+      "grp": "64",
+      "kind": "charge",
+      "note": "Sous-poste possible pour isoler le coût d'enlèvement et de traitement des déchets (entreprises).",
+      "ops": [
+        {
+          "t": "Taxe et frais d'évacuation des déchets",
+          "d": [
+            "6460"
+          ],
+          "c": [
+            "1020"
+          ]
+        }
+      ],
+      "line": "ace"
+    },
+    {
+      "num": "6500",
+      "fr": "Charges d'administration",
+      "en": "Administrative expenses",
+      "cls": 6,
+      "grp": "65",
+      "kind": "charge",
+      "note": "Frais de bureau au sens large : fournitures, imprimés, documentation, petites charges administratives.",
+      "ops": [
+        {
+          "t": "Fournitures de bureau",
+          "d": [
+            "6500",
+            "1171"
+          ],
+          "c": [
+            "1020"
+          ]
+        }
+      ],
+      "line": "ace",
+      "demo": 10000
+    },
+    {
+      "num": "6510",
+      "fr": "Téléphone, téléfaxe, frais de port",
+      "en": "Telephone, fax and postage",
+      "cls": 6,
+      "grp": "65",
+      "kind": "charge",
+      "note": "Frais de télécommunications et d'affranchissement de l'entreprise.",
+      "ops": [
+        {
+          "t": "Facture de téléphone et internet",
+          "d": [
+            "6510",
+            "1171"
+          ],
+          "c": [
+            "2000"
+          ]
+        }
+      ],
+      "line": "ace",
+      "demo": 6000
+    },
+    {
+      "num": "6513",
+      "fr": "Frais de port",
+      "en": "Postage",
+      "cls": 6,
+      "grp": "65",
+      "kind": "charge",
+      "note": "Sous-compte possible pour isoler les affranchissements et envois postaux.",
+      "ops": [
+        {
+          "t": "Frais de port et d'envoi",
+          "d": [
+            "6513"
+          ],
+          "c": [
+            "1000"
+          ]
+        }
+      ],
+      "line": "ace"
+    },
+    {
+      "num": "6520",
+      "fr": "Cotisations, dons",
+      "en": "Membership fees and donations",
+      "cls": 6,
+      "grp": "65",
+      "kind": "charge",
+      "note": "Cotisations à des associations professionnelles et dons (attention aux limites de déductibilité).",
+      "ops": [
+        {
+          "t": "Cotisation à une association professionnelle ou don",
+          "d": [
+            "6520"
+          ],
+          "c": [
+            "1020"
+          ]
+        }
+      ],
+      "line": "ace"
+    },
+    {
+      "num": "6530",
+      "fr": "Honoraires pour fiduciaire",
+      "en": "Accounting and fiduciary fees",
+      "cls": 6,
+      "grp": "65",
+      "kind": "charge",
+      "note": "Honoraires de la fiduciaire/expert-comptable pour la tenue de la comptabilité — un poste fréquent chez les PME qui externalisent ; le conseil juridique relève de 6531.",
+      "ops": [
+        {
+          "t": "Honoraires de la fiduciaire pour le bouclement",
+          "d": [
+            "6530",
+            "1171"
+          ],
+          "c": [
+            "2000"
+          ]
+        }
+      ],
+      "line": "ace",
+      "demo": 15000
+    },
+    {
+      "num": "6570",
+      "fr": "Charges et leasing d'informatique",
+      "en": "IT expenses and leasing",
+      "cls": 6,
+      "grp": "65",
+      "kind": "charge",
+      "note": "Logiciels, abonnements SaaS, licences, maintenance IT et leasing de matériel informatique.",
+      "ops": [
+        {
+          "t": "Licences de logiciels et maintenance informatique",
+          "d": [
+            "6570",
+            "1171"
+          ],
+          "c": [
+            "2000"
+          ]
+        }
+      ],
+      "line": "ace",
+      "demo": 16000
+    },
+    {
+      "num": "6600",
+      "fr": "Publicité",
+      "en": "Advertising",
+      "cls": 6,
+      "grp": "66",
+      "kind": "charge",
+      "note": "Annonces, supports publicitaires, foires et salons, frais de prospection commerciale.",
+      "ops": [
+        {
+          "t": "Annonce publicitaire et site internet",
+          "d": [
+            "6600",
+            "1171"
+          ],
+          "c": [
+            "2000"
+          ]
+        }
+      ],
+      "line": "ace",
+      "demo": 28000
+    },
+    {
+      "num": "6640",
+      "fr": "Frais de voyage et de représentation",
+      "en": "Travel and entertainment expenses",
+      "cls": 6,
+      "grp": "66",
+      "kind": "charge",
+      "note": "Déplacements commerciaux, repas d'affaires et frais de représentation à la clientèle.",
+      "ops": [
+        {
+          "t": "Frais de voyage et repas d'affaires",
+          "d": [
+            "6640",
+            "1171"
+          ],
+          "c": [
+            "1020"
+          ]
+        }
+      ],
+      "line": "ace",
+      "demo": 9000
+    },
+    {
+      "num": "6700",
+      "fr": "Autres charges d'exploitation",
+      "en": "Other operating expenses",
+      "cls": 6,
+      "grp": "67",
+      "kind": "charge",
+      "note": "Charges d'exploitation diverses non classées ailleurs (renseignements économiques, poursuites, sécurité/surveillance).",
+      "ops": [
+        {
+          "t": "Autres charges d'exploitation (ex. dotation à une provision d'exploitation)",
+          "d": [
+            "6700"
+          ],
+          "c": [
+            "2330"
+          ]
+        }
+      ],
+      "line": "ace",
+      "demo": 7000
+    },
+    {
+      "num": "6800",
+      "fr": "Amortissements et corrections de valeur des immobilisations",
+      "en": "Depreciation and impairment of fixed assets",
+      "cls": 6,
+      "grp": "68",
+      "kind": "charge",
+      "note": "Constatation comptable de la perte de valeur de toutes les immobilisations (corporelles, incorporelles et financières) répartie sur leur durée d'utilisation ; charge sans sortie de trésorerie.",
+      "ops": [
+        {
+          "t": "Amortissement direct d'une machine",
+          "d": [
+            "6800"
+          ],
+          "c": [
+            "1500"
+          ]
+        },
+        {
+          "t": "Amortissement indirect d'un véhicule",
+          "d": [
+            "6800"
+          ],
+          "c": [
+            "1539"
+          ]
+        }
+      ],
+      "tip": "Amortissement **direct** : crédit de l'actif (ex. 1500). **Indirect** : crédit du correctif (ex. 1509).",
+      "line": "amo",
+      "demo": 62000
+    },
+    {
+      "num": "6840",
+      "fr": "Amortissements et corrections de valeur sur immobilisations incorporelles",
+      "en": "Amortisation and impairment of intangible assets",
+      "cls": 6,
+      "grp": "68",
+      "kind": "charge",
+      "note": "Sous-compte de détail pour isoler l'amortissement des actifs immatériels activés (brevets, licences, goodwill, logiciels).",
+      "ops": [
+        {
+          "t": "Amortissement d'un brevet ou du goodwill",
+          "d": [
+            "6840"
+          ],
+          "c": [
+            "1779"
+          ]
+        }
+      ],
+      "line": "amo",
+      "demo": 6000
+    },
+    {
+      "num": "6900",
+      "fr": "Charges financières",
+      "en": "Financial expenses (interest expense)",
+      "cls": 6,
+      "grp": "69",
+      "kind": "charge",
+      "note": "Intérêts payés sur crédits, emprunts et hypothèques, ainsi que pertes de change — le « coût de l'argent » emprunté.",
+      "ops": [
+        {
+          "t": "Intérêts payés sur un prêt bancaire",
+          "d": [
+            "6900"
+          ],
+          "c": [
+            "1020"
+          ]
+        },
+        {
+          "t": "Bouclement : intérêts courus à payer",
+          "d": [
+            "6900"
+          ],
+          "c": [
+            "2300"
+          ]
+        }
+      ],
+      "tip": "Les intérêts d'une hypothèque sur l'immeuble d'exploitation peuvent aller au 7510 si l'immeuble est suivi séparément.",
+      "line": "fin",
+      "demo": 18000
+    },
+    {
+      "num": "6940",
+      "fr": "Frais de banque et de chèques postaux",
+      "en": "Bank and postal charges",
+      "cls": 6,
+      "grp": "69",
+      "kind": "charge",
+      "note": "Sous-compte possible pour isoler les commissions et frais de tenue de compte bancaire/postal des intérêts proprement dits.",
+      "ops": [
+        {
+          "t": "Frais de tenue de compte bancaire",
+          "d": [
+            "6940"
+          ],
+          "c": [
+            "1020"
+          ]
+        }
+      ],
+      "line": "fin",
+      "demo": 2000
+    },
+    {
+      "num": "6950",
+      "fr": "Produits financiers",
+      "en": "Financial income",
+      "cls": 6,
+      "grp": "69",
+      "kind": "produit",
+      "note": "Revenus financiers : intérêts perçus, gains de change et rendements de titres — la contrepartie « produit » du résultat financier.",
+      "ops": [
+        {
+          "t": "Intérêts créditeurs (65 % net, 35 % d'impôt anticipé)",
+          "d": [
+            "1020",
+            "1176"
+          ],
+          "c": [
+            "6950"
+          ]
+        },
+        {
+          "t": "Dividende reçu d'une participation",
+          "d": [
+            "1020",
+            "1176"
+          ],
+          "c": [
+            "6950"
+          ]
+        }
+      ],
+      "tip": "Les produits financiers sont souvent nets d'impôt anticipé : le brut va en produit, les 35 % en 1176.",
+      "line": "fin",
+      "demo": 5000
+    },
+    {
+      "num": "7000",
+      "fr": "Produits accessoires",
+      "en": "Ancillary income",
+      "cls": 7,
+      "grp": "70",
+      "kind": "produit",
+      "note": "Recettes régulières mais marginales par rapport au métier principal, issues d'une petite exploitation secondaire (cafétéria, atelier d'à-côté, commissions encaissées).",
+      "ops": [
+        {
+          "t": "Produit d'une activité annexe (ex. cafétéria ouverte au public)",
+          "d": [
+            "1020"
+          ],
+          "c": [
+            "7000",
+            "2200"
+          ]
+        }
+      ],
+      "line": "ann"
+    },
+    {
+      "num": "7010",
+      "fr": "Charges accessoires",
+      "en": "Ancillary expenses",
+      "cls": 7,
+      "grp": "70",
+      "kind": "charge",
+      "note": "Charges directement liées à ces produits accessoires ; on les regroupe ici pour faire ressortir le résultat net de l'exploitation annexe.",
+      "ops": [
+        {
+          "t": "Charges de l'activité annexe",
+          "d": [
+            "7010",
+            "1170"
+          ],
+          "c": [
+            "2000"
+          ]
+        }
+      ],
+      "line": "ann"
+    },
+    {
+      "num": "7500",
+      "fr": "Produits des immeubles d'exploitation",
+      "en": "Income from operating real estate",
+      "cls": 7,
+      "grp": "75",
+      "kind": "produit",
+      "note": "Revenus tirés des immeubles servant à l'exploitation (loyers de surfaces excédentaires, sous-location), distincts du produit des ventes de la classe 3.",
+      "ops": [
+        {
+          "t": "Loyer encaissé pour un local loué à un tiers dans l'immeuble",
+          "d": [
+            "1020"
+          ],
+          "c": [
+            "7500"
+          ]
+        }
+      ],
+      "tip": "Le résultat immobilier (7500 − 7510) isole la rentabilité de l'immeuble d'exploitation.",
+      "line": "ann",
+      "demo": 24000
+    },
+    {
+      "num": "7510",
+      "fr": "Charges des immeubles d'exploitation",
+      "en": "Expenses for operating real estate",
+      "cls": 7,
+      "grp": "75",
+      "kind": "charge",
+      "note": "Frais de ces immeubles (entretien, charges, intérêts hypothécaires) ; la différence avec le 7500 donne le rendement net de l'immeuble d'exploitation.",
+      "ops": [
+        {
+          "t": "Entretien et charges de l'immeuble d'exploitation",
+          "d": [
+            "7510"
+          ],
+          "c": [
+            "2000"
+          ]
+        },
+        {
+          "t": "Valeur locative pour la surface utilisée par l'entreprise (imputation interne)",
+          "d": [
+            "6000"
+          ],
+          "c": [
+            "7500"
+          ]
+        }
+      ],
+      "line": "ann",
+      "demo": 15000
+    },
+    {
+      "num": "8000",
+      "fr": "Charges hors exploitation",
+      "en": "Non-operating expenses",
+      "cls": 8,
+      "grp": "80",
+      "kind": "charge",
+      "note": "Charges liées à des actifs ou activités qui ne servent PAS au métier de l'entreprise (ex. : un immeuble locatif détenu par une société de services, une participation purement financière). On les sort de l'exploitation pour ne pas fausser l'EBIT.",
+      "ops": [
+        {
+          "t": "Charges d'un immeuble de placement sans lien avec l'exploitation",
+          "d": [
+            "8000"
+          ],
+          "c": [
+            "1020"
+          ]
+        }
+      ],
+      "line": "hex"
+    },
+    {
+      "num": "8100",
+      "fr": "Produits hors exploitation",
+      "en": "Non-operating income",
+      "cls": 8,
+      "grp": "80",
+      "kind": "produit",
+      "note": "Symétrique de 8000 : revenus tirés d'éléments étrangers à l'exploitation (loyers d'un immeuble non d'exploitation, dividendes d'une participation passive).",
+      "ops": [
+        {
+          "t": "Gain sur la vente d'un immeuble hors exploitation",
+          "d": [
+            "1020"
+          ],
+          "c": [
+            "8100"
+          ]
+        }
+      ],
+      "line": "hex"
+    },
+    {
+      "num": "8500",
+      "fr": "Charges extraordinaires, exceptionnelles ou hors période",
+      "en": "Extraordinary, non-recurring or prior-period expenses",
+      "cls": 8,
+      "grp": "85",
+      "kind": "charge",
+      "note": "Charges RARES et non récurrentes, ou se rattachant à un exercice antérieur : perte sur vente d'une machine, dégât de vol/sinistre non couvert, redressement fiscal d'années passées. Trois adjectifs = trois cas distincts (extraordinaire, exceptionnel/unique, hors période).",
+      "ops": [
+        {
+          "t": "Charge exceptionnelle (ex. dommage non assuré, correction d'un exercice antérieur)",
+          "d": [
+            "8500"
+          ],
+          "c": [
+            "1020"
+          ]
+        }
+      ],
+      "tip": "Exceptionnel = **rare** et sans lien avec l'activité ordinaire, ou relatif à un exercice antérieur (hors période).",
+      "line": "exc",
+      "demo": 3000
+    },
+    {
+      "num": "8510",
+      "fr": "Produits extraordinaires, exceptionnels ou hors période",
+      "en": "Extraordinary, non-recurring or prior-period income",
+      "cls": 8,
+      "grp": "85",
+      "kind": "produit",
+      "note": "Pendant de 8500 : bénéfice sur cession d'un actif, dissolution d'une provision devenue inutile, produit se rapportant à un exercice antérieur. À ne pas confondre avec les produits accessoires récurrents (classe 7).",
+      "ops": [
+        {
+          "t": "Gain sur la vente d'une machine au-dessus de sa valeur comptable",
+          "d": [
+            "1020"
+          ],
+          "c": [
+            "1500",
+            "8510"
+          ]
+        },
+        {
+          "t": "Dissolution d'une provision devenue inutile",
+          "d": [
+            "2600"
+          ],
+          "c": [
+            "8510"
+          ]
+        }
+      ],
+      "line": "exc",
+      "demo": 7000
+    },
+    {
+      "num": "8900",
+      "fr": "Impôts directs",
+      "en": "Direct taxes (income and capital taxes)",
+      "cls": 8,
+      "grp": "89",
+      "kind": "charge",
+      "note": "Impôts sur le bénéfice et sur le capital de la personne morale (Confédération, canton, commune). C'est le DERNIER poste de charges avant la clôture : on le déduit du résultat avant impôts pour obtenir le bénéfice de l'exercice, comptabilisé en classe 9 (compte 9200).",
+      "ops": [
+        {
+          "t": "Bouclement : impôts sur le bénéfice et le capital estimés",
+          "d": [
+            "8900"
+          ],
+          "c": [
+            "2208"
+          ]
+        }
+      ],
+      "tip": "Seuls les impôts **directs** (bénéfice, capital) vont ici ; la TVA n'est jamais une charge pour un assujetti.",
+      "line": "imp",
+      "demo": 26000
+    },
+    {
+      "num": "9000",
+      "fr": "Compte de résultat",
+      "en": "Income statement (closing account)",
+      "cls": 9,
+      "grp": "90",
+      "kind": "cloture",
+      "note": "Compte technique historique (banana.ch : « Erfolgsrechnung ») où l'on virait les soldes de toutes les charges et de tous les produits pour dégager le résultat ; abandonné dans la version « nouveau droit comptable » car le logiciel établit désormais le compte de résultat automatiquement.",
+      "ops": [
+        {
+          "t": "Bouclement : report des charges au compte de résultat",
+          "d": [
+            "9000"
+          ],
+          "c": [
+            "4200",
+            "5000",
+            "6000"
+          ]
+        },
+        {
+          "t": "Bouclement : report des produits",
+          "d": [
+            "3200",
+            "3400"
+          ],
+          "c": [
+            "9000"
+          ]
+        }
+      ]
+    },
+    {
+      "num": "9100",
+      "fr": "Bilan",
+      "en": "Balance sheet (closing account)",
+      "cls": 9,
+      "grp": "90",
+      "kind": "cloture",
+      "note": "Compte technique historique (banana.ch : « Bilanz ») servant à solder les actifs/passifs en fin d'exercice et à les rouvrir au début du suivant ; lui aussi abandonné dans la version actuelle, le bilan étant généré automatiquement.",
+      "ops": [
+        {
+          "t": "Bouclement : solde des comptes du bilan (bilan de clôture)",
+          "d": [
+            "9100"
+          ],
+          "c": [
+            "1020",
+            "1100"
+          ]
+        }
+      ]
+    },
+    {
+      "num": "9200",
+      "fr": "Bénéfice / perte de l'exercice",
+      "en": "Profit / loss for the year (closing)",
+      "cls": 9,
+      "grp": "90",
+      "kind": "cloture",
+      "note": "Seul compte imposé par la version officielle de référence (kmu.admin.ch) : il enregistre le résultat net de l'exercice, qui est ensuite affecté aux fonds propres (réserves, report à nouveau).",
+      "ops": [
+        {
+          "t": "Bouclement : bénéfice viré au bilan",
+          "d": [
+            "9200"
+          ],
+          "c": [
+            "2979"
+          ]
+        }
+      ],
+      "tip": "Compte technique de clôture : son solde est viré au 2979 (bénéfice de l'exercice)."
+    }
+  ]
+}

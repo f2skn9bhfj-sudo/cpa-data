@@ -100,6 +100,7 @@ const TAB_META = {
     oral:       { ic: '🎤', label: 'Examen oral' },
     progress:   { ic: '📈', label: 'Progression' },
     references: { ic: '📖', label: 'Mémos & références' },
+    plancompta: { ic: '📒', label: 'Plan comptable suisse' },
     compare:    { ic: '⚖️', label: 'Comparaisons' },
     fs:         { ic: '📑', label: 'États financiers' },
     recherche:  { ic: '🔎', label: 'Recherche' },
@@ -110,7 +111,7 @@ const NAV_GROUPS = [
     { id: 'accueil',      ic: '🏠', label: 'Accueil',      tabs: ['dashboard'] },
     { id: 'cours',        ic: '📚', label: 'Cours',        tabs: ['modules', 'audit', 'conso', 'fusion', 'social', 'hec', 'english', 'podcasts'] },
     { id: 'entrainement', ic: '🎯', label: "S'entraîner",  tabs: ['trainer', 'qcm', 'carnet', 'fcdb', 'oral', 'progress'] },
-    { id: 'ressources',   ic: '🧰', label: 'Ressources',   tabs: ['references', 'compare', 'fs', 'recherche'] },
+    { id: 'ressources',   ic: '🧰', label: 'Ressources',   tabs: ['plancompta', 'references', 'compare', 'fs', 'recherche'] },
 ];
 // Pages sans entrée propre dans la sous-barre → entrée qu'on y surligne.
 const TAB_ALIAS = { flashcards: 'fcdb' };
@@ -240,6 +241,7 @@ function navigate(tab, subTab) {
         case 'fcdb': renderFcdb(main); break;
         case 'flashcards': renderFlashcards(main); break; // legacy
         case 'references': renderReferences(main, subTab); break;
+        case 'plancompta': renderPlanCompta(main); break;
         case 'progress': renderProgress(main); break;
         case 'qcm': renderQcm(main); break;
         case 'carnet': renderErrbook(main); break;

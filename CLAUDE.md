@@ -59,7 +59,7 @@ d'écran sur téléphone (≤ 768 px).
 | 🏠 Accueil | dashboard |
 | 📚 Cours | modules, audit, conso, fusion, social, hec, english, podcasts |
 | 🎯 S'entraîner | trainer (« Révision active »), qcm, carnet, fcdb, oral, progress |
-| 🧰 Ressources | references, compare, fs, recherche |
+| 🧰 Ressources | plancompta, references, compare, fs, recherche |
 
 Ajouter une page : un `case` dans `navigate()`, une entrée `TAB_META`, sa place
 dans `NAV_GROUPS` (et une carte `HUB_SECTIONS` si elle doit être à l'accueil).
@@ -71,12 +71,13 @@ depuis la Révision active) est un alias de `fcdb` pour la navigation
 | Page | Rendu | Type | Données |
 |---|---|---|---|
 | dashboard | dashboard.js `renderDashboard` : « Plan du jour » (`renderDashPlan`) + question du jour + tuiles `HUB_SECTIONS` | natif | flashcards, suivi QCM, journal quotidien |
-| recherche | search_tab.js `renderRechercheTab` (reprend `_stQuery`) | natif | index plein-texte de 9 fichiers data/ + IA Mistral optionnelle (clé saisie par l'utilisateur, localStorage) |
+| recherche | search_tab.js `renderRechercheTab` (reprend `_stQuery`) | natif | index plein-texte de 10 fichiers data/ (dont les comptes du plan comptable → `plancomptaOpen(num)`) + IA Mistral optionnelle (clé saisie par l'utilisateur, localStorage) |
 | modules | modules.js `renderModules` (~3000 l.) | natif | unified_modules, trainer_courses, norms_ifrs_rpc, notion_lessons, flashcards ; `navigateToNormByCode(code)` ouvre une norme ; l'accueil du **M4** est une page IFRS (`_modIfrsHomeHtml` : 4 boutons d'action, progression, `IFRS_PRIORITY` « incontournables », 6 thèmes `IFRS_THEMES` dont « Groupes » = fiches du M11, cartes avec QCM vus/réussis remplies par `_modIfrsFillProgress`) |
 | trainer | trainer.js `renderTrainer` | natif | sprints SM-2 (flashcards) + cours (trainer_courses) ; `launchSprintFromIds` (sélection venue de Flashcards ou du Plan du jour, via sessionStorage `fcdbReviewIds`) |
 | qcm | qcm.js `renderQcm` | natif | `get_qcm_catalog` → **data/qcm_catalog.json** (pré-calculé à partir de trainer_courses + unified_modules + audit.json annuaire_cours) → **4070 QCM** (dédoublonnés par texte ; M1–M16 tous couverts, examen blanc pondéré par domaine : reporting 35 % avec M4/M11 ×1,6, audit 25, fiscal 20, droit 20) ; « 🌍 Focus IFRS » = `_qcmStartFocus` (20 Q : à revoir → ratées → nouvelles, 3 par norme max) ; `qcmFocusStart({codes|lessonId|∅, n})` ouvre l'onglet sur une série (fiches de normes, page IFRS, « Lancer cette série » des leçons via sessionStorage `qcmLessonFilter`) |
 | carnet | errbook.js `renderErrbook` : « 📕 Carnet d'erreurs » — questions ratées (onglet QCM, examen blanc, questions flash des cours via `modQuizAnswer`) avec ta réponse / la bonne / « Pourquoi ? », filtres par module, « ▶ Réviser » (20, les plus ratées d'abord) → `qcmFocusStart({ids, snaps})` ; sortie après **2 bonnes réponses d'affilée** (n'importe où) → « Maîtrisées » ; toasts `errbookNotify` | natif | localStorage `swisscpa_static_error_book` = {id:{added,wrong,streak,last_wrong,user,source,snap,mastered}} (api `error_book_record`, `get_error_book` — 1er appel : reprend les questions dont la dernière réponse était fausse —, `error_book_remove`, `error_book_clear_mastered`) |
 | fcdb | fcdb.js `renderFcdb` | natif | flashcards.json (**1613** cartes) ; « Réviser la sélection » → sprint |
+| plancompta | plancompta.js `renderPlanCompta` : « 📒 Plan comptable suisse » — vues Bilan (art. 959a CO, actif/passif par poste), Compte de résultat (par nature, paliers marge brute → EBITDA → EBIT → EBT → bénéfice), Tous les comptes (recherche n°/FR/EN/opération, filtre par classe), Teste-toi (10 questions générées : nom, numéro, anglais, débit/crédit, nature, poste, écriture) ; fiche du compte en panneau (compte en T, ce qu'on y trouve, poste CO, piège, écritures types cliquables, « 🎯 Mode défi » qui floute les écritures, 🔊 nom anglais) ; « 💰 Exemple chiffré » (Alpina Négoce SA, bilan équilibré + ratios) ; préférences `swisscpa_pc_prefs`, meilleur score `swisscpa_pc_quiz` | natif | data/plan_comptable.json |
 | compare | comparisons.js `renderComparisons` | natif | comparisons.json (25 thèmes) ; boutons « Normes liées » → `compGoNorm` |
 | progress | progress.js `renderProgress` | natif | `get_module_stats` (liste par module : flashcards, leçons de la Révision active, QCM réussis) + sauvegarde/restauration |
 | fs, references, audit, english, oral, conso, hec, social, fusion | js/<app>.js → iframe `<app>/index.html` | sous-app | embarquées (voir plus bas) |
@@ -99,6 +100,7 @@ sont dans aucune rubrique ni dans `HUB_SECTIONS`, et figurent dans
 | flashcards.json (1 Mo) | trainer, fcdb, dashboard, recherche | **liste** de `{id:int,cat,sub,d,q,a}` — ids uniques (max 2301) ; cat ∈ **Fiscalité, Swiss GAAP RPC, IFRS / IAS, Audit / ISA, Expert suisse** (M1) ; d ∈ facile, moyen, difficile, piège |
 | notion_lessons.json | modules, recherche | liste de 661 `{concept,year,module,notes,priority,section,status,type}` |
 | qcm_catalog.json (3,4 Mo) | qcm, progression, plan du jour | **GÉNÉRÉ** par `sync_subapps.py` (tools/build_qcm_catalog.js exécute `_build_qcm_catalog` d'api-client-static.js) : ne pas éditer, relancer `sync_subapps.py --write qcm` après toute modification d'un QCM |
+| plan_comptable.json | plancompta, recherche | **162 comptes** du plan PME : `{classes[9], kinds{actif,actif_corr,passif,cp,cp_neg,prive,produit,produit_neg,charge,charge_neg,variation,cloture → fr,en,short,solde,plus}, lines{bilan_actif,bilan_passif,resultat}, demo, accounts[{num,fr,en,cls,grp,kind,note,ops[{t,d[],c[]}],tip?,line,demo?}]}` ; `line` = poste des états (id de `lines`) ; `demo` = solde de l'exemple chiffré (positif = solde normal, banque 1020 = solde d'équilibre). Repris de `__PLAN_COMPTABLE__` (audit) + 1270 et 2850 ; chaque compte cité dans `ops` doit exister |
 | comparisons.json | compare, recherche | `{themes:[25 {…, norms:{ifrs,rpc,co}}]}` |
 | audit.json (3,9 Mo) | sous-app audit, qcm, recherche | sections `nas, cadre_legal, cycles, outils, quiz, comparatifs, lexique, annuaire{series[7]→standards[47]}, cas_pratiques, arbres, procedures_assertions, independance, modeles, examens_blancs, timeline, fraude, goingconcern, actualites, annuaire_cours{"200":{…,mcq[]}}` (47 ISA, 566 QCM) ; chaque section a `_label/_icon/_description` (affichés sur l'accueil Audit) |
 | audit_seuils.json | sous-app audit, recherche | `{categories:[8]}` |
@@ -247,7 +249,7 @@ Icônes : `vendor/lucide-react.js` ne contient que les icônes importées (en-t�
 
 ## Vérifications
 
-- `node tools/smoke_test.js` : serveur local + Chromium, parcourt les 19 pages
+- `node tools/smoke_test.js` : serveur local + Chromium, parcourt les 20 pages
   des rubriques (attend le rendu des iframes), vérifie que la navigation suit
   la page, signale erreurs JS, fichiers locaux
   manquants et sous-apps vides. Tout est vérifiable hors ligne (vendor/).

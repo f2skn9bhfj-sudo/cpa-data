@@ -6,7 +6,8 @@ https://f2skn9bhfj-sudo.github.io/cpa-data/
 
 Contenu : 16 modules (M1–M16), ~4 000 QCM (examen blanc noté sur 6), ~1 610 flashcards, 80 normes
 (CO, Swiss GAAP RPC, IFRS/IAS, ISA…), 47 normes ISA en cours complets, le
-Manuel suisse d'audit (54 fiches), Conso, Fusion, Social, Oral, Anglais, HEC
+Manuel suisse d'audit (54 fiches), le plan comptable suisse PME (162 comptes, FR/EN,
+écritures types), Conso, Fusion, Social, Oral, Anglais, HEC
 et 39 podcasts.
 
 Ce dépôt est la source : on le modifie directement (il n'y a plus de build
@@ -31,7 +32,7 @@ est dans `CLAUDE.md`.
 
 ```bash
 python3 tools/sync_subapps.py      # sous-apps et banque de QCM « à jour »
-node tools/smoke_test.js           # les 19 pages s'ouvrent sans erreur
+node tools/smoke_test.js           # les 20 pages s'ouvrent sans erreur
 ```
 
 Après une modification de JS, CSS ou d'une sous-app, changer le numéro
