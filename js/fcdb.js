@@ -7,7 +7,22 @@ let _fcdbFilters = { cat: '', sub: '', module: '', diff: '', search: '', mastery
 let _fcdbPage = 0;
 const FCDB_PAGE_SIZE = 50;
 
+function _fcdbStyles() {
+    if (document.getElementById('fcdbStyles')) return;
+    const st = document.createElement('style');
+    st.id = 'fcdbStyles';
+    st.textContent = `
+        .fcdb-input { background:#0f172a; border:1px solid #334155; color:#e2e8f0; }
+        body.light-mode .fcdb-input { background:#ffffff; border-color:#cbd5e1; color:#0f172a; }
+        .fcdb-input:focus { outline:none; border-color:#6366f1; box-shadow:0 0 0 3px rgba(99,102,241,.18); }
+        .fcdb-diff { background:color-mix(in srgb, var(--dc) 20%, transparent); color:color-mix(in srgb, var(--dc) 72%, #fff); }
+        body.light-mode .fcdb-diff { background:color-mix(in srgb, var(--dc) 14%, #fff); color:color-mix(in srgb, var(--dc) 60%, #000); }
+    `;
+    document.head.appendChild(st);
+}
+
 async function renderFcdb(main) {
+    _fcdbStyles();
     main.innerHTML = `
     <div class="page-header">
         <h1 class="page-title">🃏 Base de données — Flashcards</h1>
@@ -18,7 +33,7 @@ async function renderFcdb(main) {
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px">
             <div>
                 <label style="font-size:11px;color:#94a3b8;display:block;margin-bottom:4px">Recherche texte</label>
-                <input id="fcdbSearch" type="text" placeholder="Question ou réponse..." style="width:100%;padding:8px 10px;background:#0f172a;border:1px solid #334155;border-radius:6px;color:#e2e8f0">
+                <input id="fcdbSearch" type="text" placeholder="Question ou réponse..." class="fcdb-input" style="width:100%;padding:8px 10px;border-radius:6px">
             </div>
             <div>
                 <label style="font-size:11px;color:#94a3b8;display:block;margin-bottom:4px">Catégorie</label>
@@ -132,7 +147,7 @@ function _fcdbRenderStats() {
     const html = `<div class="card" style="padding:14px;flex:0 0 auto">
         <div style="font-size:11px;color:#94a3b8">TOTAL</div>
         <div style="font-size:24px;font-weight:700;color:#3b82f6">${total}</div>
-        <div style="font-size:11px;color:#64748b">cartes</div>
+        <div style="font-size:11px;color:#94a3b8">cartes</div>
     </div>` +
     Object.entries(byCat).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([k,v]) =>
         `<div class="card" style="padding:12px 14px;flex:0 0 auto">
@@ -197,7 +212,7 @@ function _fcdbRenderList() {
 
     if (page.length === 0) {
         document.getElementById('fcdbList').innerHTML =
-            '<div style="text-align:center;padding:40px;color:#64748b">Aucune carte ne correspond aux filtres.</div>';
+            '<div style="text-align:center;padding:40px;color:#94a3b8">Aucune carte ne correspond aux filtres.</div>';
         document.getElementById('fcdbPagination').innerHTML = '';
         return;
     }
@@ -213,8 +228,8 @@ function _fcdbRenderList() {
         <div style="border:1px solid #334155;border-radius:8px;padding:14px;margin-bottom:8px;background:#1e293b">
             <div style="display:flex;gap:10px;align-items:center;cursor:pointer" onclick="document.getElementById('${detailId}').style.display=document.getElementById('${detailId}').style.display==='none'?'block':'none'">
                 <span style="background:${masteryDot};width:8px;height:8px;border-radius:50%;flex:0 0 auto"></span>
-                <span style="font-size:11px;color:#64748b;min-width:50px">#${c.id}</span>
-                <span style="background:${diffColor}22;color:${diffColor};padding:2px 8px;border-radius:10px;font-size:10px;font-weight:600;text-transform:uppercase">${escapeHtml(c.difficulty || '?')}</span>
+                <span style="font-size:11px;color:#94a3b8;min-width:50px">#${c.id}</span>
+                <span class="fcdb-diff" style="--dc:${diffColor};padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;text-transform:uppercase">${escapeHtml(c.difficulty || '?')}</span>
                 <span style="font-size:11px;color:#94a3b8">${escapeHtml(c.module_code || '')} · ${escapeHtml(c.category || '')}</span>
                 <span style="flex:1;font-size:13px;color:#e2e8f0">${escapeHtml((c.question || '').slice(0,140))}</span>
             </div>
@@ -222,7 +237,7 @@ function _fcdbRenderList() {
                 <div style="font-size:12px;color:#94a3b8;margin-bottom:4px">${escapeHtml(c.subcategory || '')}</div>
                 <div style="font-weight:600;font-size:14px;color:#e2e8f0;margin-bottom:8px">${formatInline(c.question || '')}</div>
                 <div style="font-size:13px;color:#cbd5e1;line-height:1.6;white-space:pre-wrap">${formatAnswer(c.answer || '')}</div>
-                <div style="margin-top:10px;font-size:11px;color:#64748b">Répétitions : ${reps} · Facilité : ${(c.ease_factor || 2.5).toFixed(2)} · Intervalle : ${c.interval_days || 0}j</div>
+                <div style="margin-top:10px;font-size:11px;color:#94a3b8">Répétitions : ${reps} · Facilité : ${(c.ease_factor || 2.5).toFixed(2)} · Intervalle : ${c.interval_days || 0}j</div>
             </div>
         </div>`;
     });

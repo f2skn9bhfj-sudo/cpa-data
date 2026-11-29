@@ -58,7 +58,7 @@ d'écran sur téléphone (≤ 768 px).
 |---|---|
 | 🏠 Accueil | dashboard |
 | 📚 Cours | modules, audit, conso, fusion, social, hec, english, podcasts |
-| 🎯 S'entraîner | trainer (« Révision active »), qcm, carnet, fcdb, oral, progress |
+| 🎯 S'entraîner | practice (« Séance sur mesure »), trainer (« Révision active »), qcm, carnet, fcdb, oral, progress |
 | 🧰 Ressources | plancompta, references, compare, fs, recherche |
 
 Ajouter une page : un `case` dans `navigate()`, une entrée `TAB_META`, sa place
@@ -73,6 +73,7 @@ depuis la Révision active) est un alias de `fcdb` pour la navigation
 | dashboard | dashboard.js `renderDashboard` : « Plan du jour » (`renderDashPlan`) + question du jour + tuiles `HUB_SECTIONS` | natif | flashcards, suivi QCM, journal quotidien |
 | recherche | search_tab.js `renderRechercheTab` (reprend `_stQuery`) | natif | index plein-texte de 10 fichiers data/ (dont les comptes du plan comptable → `plancomptaOpen(num)`) + IA Mistral optionnelle (clé saisie par l'utilisateur, localStorage) |
 | modules | modules.js `renderModules` (~3000 l.) | natif | unified_modules, trainer_courses, norms_ifrs_rpc, notion_lessons, flashcards ; `navigateToNormByCode(code)` ouvre une norme ; l'accueil du **M4** est une page IFRS (`_modIfrsHomeHtml` : 4 boutons d'action, progression, `IFRS_PRIORITY` « incontournables », 6 thèmes `IFRS_THEMES` dont « Groupes » = fiches du M11, cartes avec QCM vus/réussis remplies par `_modIfrsFillProgress`) |
+| practice | practice.js `renderPractice` : « 🧭 Séance sur mesure » — 1. Sur quoi ? (`PRACTICE_DOMAINS` → modules → thèmes = `norm_code` du catalogue QCM, recherche de thème), 2. Comment ? (`PRACTICE_FORMATS` : QCM, examen chronométré 90 s/question, format EXPERTsuisse, vrai/faux, flashcards, cas pratiques), 3. Réglages (nombre, jamais vues / ratées / à revoir / points faibles, difficulté) ; raccourcis `PRACTICE_PRESETS` (TVA, droit, fiscalité, compta générale, IFRS, cas…) et « Rejouer ma dernière séance ». Lancement : `qcmFocusStart({ids, mode, timerSeconds, special:'practice'})`, sprint de cartes via sessionStorage `fcdbReviewIds`, lecteur de cas intégré (sections 🧩/🧮 et marqueur `MOD_SOL` de unified_modules, `_modTextWithSolution`). Flashcard → thème : `_prCardTopic` (« M8L4 », « IAS 36 – … », « … – L9 » du M7). localStorage `swisscpa_practice`, `swisscpa_practice_last`, `swisscpa_practice_cases` | natif | qcm_catalog, flashcards, unified_modules (cas) |
 | trainer | trainer.js `renderTrainer` | natif | sprints SM-2 (flashcards) + cours (trainer_courses) ; `launchSprintFromIds` (sélection venue de Flashcards ou du Plan du jour, via sessionStorage `fcdbReviewIds`) |
 | qcm | qcm.js `renderQcm` | natif | `get_qcm_catalog` → **data/qcm_catalog.json** (pré-calculé à partir de trainer_courses + unified_modules + audit.json annuaire_cours) → **4098 QCM** (dédoublonnés par texte ; M1–M16 tous couverts, examen blanc pondéré par domaine : reporting 35 % avec M4/M11 ×1,6, audit 25, fiscal 20, droit 20) ; « 🌍 Focus IFRS » = `_qcmStartFocus` (20 Q : à revoir → ratées → nouvelles, 3 par norme max) ; `qcmFocusStart({codes|lessonId|∅, n})` ouvre l'onglet sur une série (fiches de normes, page IFRS, « Lancer cette série » des leçons via sessionStorage `qcmLessonFilter`) |
 | carnet | errbook.js `renderErrbook` : « 📕 Carnet d'erreurs » — questions ratées (onglet QCM, examen blanc, questions flash des cours via `modQuizAnswer`) avec ta réponse / la bonne / « Pourquoi ? », filtres par module, « ▶ Réviser » (20, les plus ratées d'abord) → `qcmFocusStart({ids, snaps})` ; sortie après **2 bonnes réponses d'affilée** (n'importe où) → « Maîtrisées » ; toasts `errbookNotify` | natif | localStorage `swisscpa_static_error_book` = {id:{added,wrong,streak,last_wrong,user,source,snap,mastered}} (api `error_book_record`, `get_error_book` — 1er appel : reprend les questions dont la dernière réponse était fausse —, `error_book_remove`, `error_book_clear_mastered`) |
@@ -249,7 +250,7 @@ Icônes : `vendor/lucide-react.js` ne contient que les icônes importées (en-t�
 
 ## Vérifications
 
-- `node tools/smoke_test.js` : serveur local + Chromium, parcourt les 20 pages
+- `node tools/smoke_test.js` : serveur local + Chromium, parcourt les 21 pages
   des rubriques (attend le rendu des iframes), vérifie que la navigation suit
   la page, signale erreurs JS, fichiers locaux
   manquants et sous-apps vides. Tout est vérifiable hors ligne (vendor/).
@@ -276,3 +277,10 @@ Icônes : `vendor/lucide-react.js` ne contient que les icônes importées (en-t�
   colorent `<strong>` et le texte devenait bicolore.
 - Les onglets natifs injectent leur `<style>` après style.css : une règle
   mobile qui doit l'emporter va dans ce `<style>` (ex. qcm.js), pas dans style.css.
+- **Mode clair et couleurs codées en dur** : beaucoup d'écrans natifs ont été dessinés en sombre
+  avec des `style="background:#1e293b;color:#cbd5e1"`. La fin de style.css contient une couche
+  `body.light-mode #mainContent [style*="background:#…"]` / `[style^="color:#…"]` qui remplace
+  ces fonds sombres par des teintes claires et fonce les textes vifs. Pour du nouveau code, préférer
+  des classes avec variantes `body.light-mode …` ou `color-mix(in srgb, var(--c) …)` plutôt que
+  des couleurs en ligne. Les cartes retournables de la Révision active empilent leurs faces en grille
+  (`.trainer-card-inner { display:grid }`) : ne pas remettre `position:absolute`.

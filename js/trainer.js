@@ -58,12 +58,14 @@ function trainerFormatTime(ms) {
 }
 
 function trainerCategoryColor(cat) {
-    if (!cat) return { accent: '#64748b', bg: '#1e293b' };
-    if (cat.includes('Swiss GAAP') || cat.includes('RPC')) return { accent: '#3182ce', bg: '#1a365d' };
-    if (cat.includes('IFRS') || cat.includes('IAS')) return { accent: '#38a169', bg: '#22543d' };
-    if (cat.includes('Audit') || cat.includes('ISA')) return { accent: '#805ad5', bg: '#553c9a' };
-    if (cat.includes('Fiscal') || cat.includes('TVA')) return { accent: '#dd6b20', bg: '#9c4221' };
-    return { accent: '#64748b', bg: '#1e293b' };
+    // accent = couleur du texte des étiquettes sur le fond « bg » (sombre) ; en mode clair,
+    // la couche générique de style.css remplace le fond par une teinte claire et fonce le texte.
+    if (!cat) return { accent: '#cbd5e1', bg: '#1e293b' };
+    if (cat.includes('Swiss GAAP') || cat.includes('RPC')) return { accent: '#93c5fd', bg: '#1a365d' };
+    if (cat.includes('IFRS') || cat.includes('IAS')) return { accent: '#86efac', bg: '#22543d' };
+    if (cat.includes('Audit') || cat.includes('ISA')) return { accent: '#c4b5fd', bg: '#553c9a' };
+    if (cat.includes('Fiscal') || cat.includes('TVA')) return { accent: '#fdba74', bg: '#9c4221' };
+    return { accent: '#cbd5e1', bg: '#1e293b' };
 }
 
 function trainerMasteryLabel(mastery) {
@@ -192,6 +194,8 @@ async function renderTrainer(main) {
             body.light-mode .trainer-rec-banner[data-window="optimal"] { background: #ecfdf5 !important; }
             body.light-mode .trainer-rec-banner[data-window="degraded"] { background: #fef2f2 !important; }
             body.light-mode .trainer-tag[style*="color:#c4b5fd"] { color: #6d28d9 !important; background: #f5f3ff !important; }
+            .trainer-fc-link { color: #c4b5fd; }
+            body.light-mode .trainer-fc-link { color: #6d28d9; }
             .trainer-mode-card:hover {
                 transform: translateY(-3px);
                 box-shadow: 0 8px 24px rgba(0,0,0,0.4);
@@ -276,6 +280,10 @@ async function renderTrainer(main) {
                 transform: rotateY(180deg);
                 border-color: #10b981;
             }
+            /* Faces empilées dans la même cellule de grille : la carte prend la hauteur
+               de la face la plus longue (une réponse longue ne passe plus sous les boutons). */
+            .trainer-card-inner { display: grid; }
+            .trainer-card-inner > .trainer-card-face { position: relative; grid-area: 1 / 1; }
             .trainer-lesson-option {
                 background: #1e293b;
                 border: 1px solid #334155;
@@ -299,10 +307,26 @@ async function renderTrainer(main) {
                 font-weight: 700;
                 text-transform: uppercase;
                 letter-spacing: 1.5px;
-                color: #64748b;
+                color: #94a3b8;
                 margin-bottom: 12px;
                 margin-top: 24px;
             }
+            .trainer-btn-green { background: #059669; }
+            /* ── Mode clair : cartes, boutons et barres lisibles ── */
+            body.light-mode .trainer-section-title { color: #64748b; }
+            body.light-mode .trainer-card-face {
+                background: #ffffff; border-color: #e2e8f0; color: #1e293b;
+                box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+            }
+            body.light-mode .trainer-card-back { border-color: #10b981; background: #fbfffd; }
+            body.light-mode .trainer-btn-outline { background: #ffffff; border-color: #cbd5e1; color: #334155; }
+            body.light-mode .trainer-btn-outline:hover { border-color: #64748b; }
+            body.light-mode .trainer-progress-bar,
+            body.light-mode .trainer-timer-bar { background: #e2e8f0; }
+            body.light-mode .trainer-lesson-option { background: #ffffff; border-color: #e2e8f0; color: #1e293b; }
+            body.light-mode .trainer-lesson-option:hover:not(:disabled) { background: #ecfdf5; }
+            body.light-mode .trainer-lesson-option.correct { background: #ecfdf5 !important; color: #047857 !important; }
+            body.light-mode .trainer-lesson-option.wrong { background: #fef2f2 !important; color: #b91c1c !important; }
         `;
         document.head.appendChild(style);
     }
@@ -340,7 +364,7 @@ async function renderTrainer(main) {
 
 async function renderTrainerHome(main) {
     trainerState.mode = 'home';
-    main.innerHTML = `<div style="text-align:center;padding:60px;color:#64748b">Chargement...</div>`;
+    main.innerHTML = `<div style="text-align:center;padding:60px;color:#94a3b8">Chargement...</div>`;
 
     let statsRaw, recRaw;
     try {
@@ -356,7 +380,7 @@ async function renderTrainerHome(main) {
             <div style="max-width:500px;margin:60px auto;text-align:center;padding:20px">
                 <div style="font-size:48px;margin-bottom:16px">⚠️</div>
                 <div style="font-size:16px;color:#f1f5f9;margin-bottom:12px">Erreur de chargement</div>
-                <div style="font-size:13px;color:#64748b;margin-bottom:20px">${err.message || 'Impossible de charger les données'}</div>
+                <div style="font-size:13px;color:#94a3b8;margin-bottom:20px">${err.message || 'Impossible de charger les données'}</div>
                 <button onclick="navigate('trainer')" style="background:#3b82f6;color:white;border:none;padding:8px 16px;border-radius:6px;cursor:pointer;font-size:13px">Réessayer</button>
             </div>`;
         return;
@@ -383,7 +407,7 @@ async function renderTrainerHome(main) {
                     <span style="font-size:28px;font-weight:800;color:#f1f5f9">⚡ Révision active</span>
                 </div>
                 <div style="height:3px;width:60px;background:#10b981;border-radius:2px;margin-bottom:8px"></div>
-                <div style="font-size:14px;color:#64748b">Révision active • Méthode SM-2 • Cours intégrés</div>
+                <div style="font-size:14px;color:#94a3b8">Révision active • Méthode SM-2 • Cours intégrés</div>
             </div>
 
             <!-- Cognitive window banner -->
@@ -399,19 +423,19 @@ async function renderTrainerHome(main) {
             <div style="display:flex;gap:12px;margin-bottom:24px;flex-wrap:wrap">
                 <div style="background:#1e293b;border:1px solid #334155;border-radius:10px;padding:14px 20px;flex:1;min-width:120px;text-align:center">
                     <div style="font-size:22px;font-weight:800;color:#f59e0b">🔥 ${streak.streak}</div>
-                    <div style="font-size:11px;color:#64748b;margin-top:3px">Jours consécutifs</div>
+                    <div style="font-size:11px;color:#94a3b8;margin-top:3px">Jours consécutifs</div>
                 </div>
                 <div style="background:#1e293b;border:1px solid #334155;border-radius:10px;padding:14px 20px;flex:1;min-width:120px;text-align:center">
                     <div style="font-size:22px;font-weight:800;color:#ef4444">${stats.due || 0}</div>
-                    <div style="font-size:11px;color:#64748b;margin-top:3px">Cartes dues</div>
+                    <div style="font-size:11px;color:#94a3b8;margin-top:3px">Cartes dues</div>
                 </div>
                 <div style="background:#1e293b;border:1px solid #334155;border-radius:10px;padding:14px 20px;flex:1;min-width:120px;text-align:center">
                     <div style="font-size:22px;font-weight:800;color:#10b981">${stats.pct_mastered || 0}%</div>
-                    <div style="font-size:11px;color:#64748b;margin-top:3px">Maîtrisées</div>
+                    <div style="font-size:11px;color:#94a3b8;margin-top:3px">Maîtrisées</div>
                 </div>
                 <div style="background:#1e293b;border:1px solid #334155;border-radius:10px;padding:14px 20px;flex:1;min-width:120px;text-align:center">
                     <div style="font-size:22px;font-weight:800;color:#3b82f6">${stats.total || 0}</div>
-                    <div style="font-size:11px;color:#64748b;margin-top:3px">Cartes totales</div>
+                    <div style="font-size:11px;color:#94a3b8;margin-top:3px">Cartes totales</div>
                 </div>
             </div>
 
@@ -423,7 +447,7 @@ async function renderTrainerHome(main) {
                 <div class="trainer-mode-card" style="border-color:#10b981;" onclick="startTrainerSprint()">
                     <div style="font-size:28px;margin-bottom:10px">⚡</div>
                     <div style="font-size:16px;font-weight:700;color:#f1f5f9;margin-bottom:4px">SPRINT</div>
-                    <div style="font-size:13px;color:#64748b;margin-bottom:12px">${stats.due || 0} cartes dues • ~15 min</div>
+                    <div style="font-size:13px;color:#94a3b8;margin-bottom:12px">${stats.due || 0} cartes dues • ~15 min</div>
                     <div style="display:flex;gap:6px;flex-wrap:wrap">
                         <span class="trainer-tag" style="background:#064e3b;color:#6ee7b7">SM-2</span>
                         <span class="trainer-tag" style="background:#064e3b;color:#6ee7b7">Dues uniquement</span>
@@ -434,7 +458,7 @@ async function renderTrainerHome(main) {
                 <div class="trainer-mode-card" style="border-color:#3b82f6;" onclick="showTrainerCours()">
                     <div style="font-size:28px;margin-bottom:10px">📖</div>
                     <div style="font-size:16px;font-weight:700;color:#f1f5f9;margin-bottom:4px">COURS</div>
-                    <div style="font-size:13px;color:#64748b;margin-bottom:12px">Par norme • ~20 min</div>
+                    <div style="font-size:13px;color:#94a3b8;margin-bottom:12px">Par norme • ~20 min</div>
                     <div style="display:flex;gap:6px;flex-wrap:wrap">
                         <span class="trainer-tag" style="background:#1e3a5f;color:#93c5fd">Leçons</span>
                         <span class="trainer-tag" style="background:#1e3a5f;color:#93c5fd">Quiz intégrés</span>
@@ -445,22 +469,25 @@ async function renderTrainerHome(main) {
                 <div class="trainer-mode-card" style="border-color:#8b5cf6;" onclick="showTrainerFlashcards()">
                     <div style="font-size:28px;margin-bottom:10px">🃏</div>
                     <div style="font-size:16px;font-weight:700;color:#f1f5f9;margin-bottom:4px">FLASHCARDS</div>
-                    <div style="font-size:13px;color:#64748b;margin-bottom:12px">Filtres avancés • SM-2 pondéré par étoiles</div>
+                    <div style="font-size:13px;color:#94a3b8;margin-bottom:12px">Filtres avancés • SM-2 pondéré par étoiles</div>
                     <div style="display:flex;gap:6px;flex-wrap:wrap">
                         <span class="trainer-tag" style="background:#2e1065;color:#c4b5fd">Filtres avancés</span>
                         <span class="trainer-tag" style="background:#2e1065;color:#c4b5fd">Normes étudiées</span>
                     </div>
-                    <div style="margin-top:10px;font-size:11px;color:#64748b;font-style:italic">
-                        💡 Modes Libre/Quiz/Rappel libre/Examen blanc : <a onclick="event.stopPropagation();navigate('flashcards')" style="color:#c4b5fd;cursor:pointer;text-decoration:underline">onglet Flashcards principal →</a>
+                    <div style="margin-top:10px;font-size:11px;color:#94a3b8;font-style:italic">
+                        💡 Modes Libre/Quiz/Rappel libre/Examen blanc : <a class="trainer-fc-link" onclick="event.stopPropagation();navigate('flashcards')" style="cursor:pointer;text-decoration:underline">onglet Flashcards principal →</a>
                     </div>
                 </div>
             </div>
 
-            <!-- Back link -->
-            <div style="margin-top:24px;text-align:center">
-                <button onclick="navigate('modules')" style="background:none;border:none;color:#3b82f6;cursor:pointer;font-size:13px;text-decoration:underline;">
-                    ↩ Retour à la consultation →
-                </button>
+            <!-- Plus de choix : séance sur mesure -->
+            <div class="trainer-mode-card trainer-more" onclick="navigate('practice')" style="display:flex;align-items:center;gap:14px;border-color:#6366f1">
+                <div style="font-size:28px">🧭</div>
+                <div style="flex:1">
+                    <div style="font-size:15px;font-weight:700;color:#f1f5f9">Envie de choisir précisément ?</div>
+                    <div style="font-size:13px;color:#94a3b8;margin-top:2px">Séance sur mesure : un module ou un thème précis, QCM, examen chronométré, flashcards ou cas pratiques.</div>
+                </div>
+                <div style="font-size:20px;color:#94a3b8">→</div>
             </div>
 
         </div>
@@ -478,7 +505,7 @@ async function startTrainerSprint() {
     const main = trainerState._container || document.getElementById('mainContent');
     if (!main) return;
 
-    main.innerHTML = `<div style="text-align:center;padding:60px;color:#64748b">Chargement...</div>`;
+    main.innerHTML = `<div style="text-align:center;padding:60px;color:#94a3b8">Chargement...</div>`;
 
     // Load review stats + norm progress for smart sprint
     const [statsRaw, normProgressRaw] = await Promise.all([
@@ -501,7 +528,7 @@ async function startTrainerSprint() {
                     onclick="trainerGoHome()">← Retour</button>
                 <div>
                     <div style="font-size:22px;font-weight:800;color:#f1f5f9">⚡ Sprint</div>
-                    <div style="font-size:12px;color:#64748b">Choisis ton mode d'entraînement</div>
+                    <div style="font-size:12px;color:#94a3b8">Choisis ton mode d'entraînement</div>
                 </div>
             </div>
 
@@ -514,7 +541,7 @@ async function startTrainerSprint() {
                         <div style="font-size:16px;font-weight:700;color:#f1f5f9;margin-bottom:4px">
                             Répétition espacée (SM-2)
                         </div>
-                        <div style="font-size:13px;color:#64748b;margin-bottom:10px">
+                        <div style="font-size:13px;color:#94a3b8;margin-bottom:10px">
                             Uniquement les normes déjà étudiées · Pondéré par tes étoiles
                         </div>
                         <div style="display:flex;gap:6px;flex-wrap:wrap">
@@ -549,7 +576,7 @@ async function startTrainerSprint() {
             </div>
 
             <!-- Option 3: Aléatoire toutes cartes -->
-            <div class="trainer-mode-card" style="border-color:#475569;margin-bottom:14px"
+            <div class="trainer-mode-card" style="border-color:#94a3b8;margin-bottom:14px"
                 onclick="launchSprintRandom()">
                 <div style="display:flex;align-items:flex-start;gap:14px">
                     <span style="font-size:32px">🎲</span>
@@ -557,7 +584,7 @@ async function startTrainerSprint() {
                         <div style="font-size:16px;font-weight:700;color:#f1f5f9;margin-bottom:4px">
                             Quiz aléatoire
                         </div>
-                        <div style="font-size:13px;color:#64748b">
+                        <div style="font-size:13px;color:#94a3b8">
                             Toutes les cartes mélangées · Sans SM-2 · Pour découvrir de nouvelles normes
                         </div>
                     </div>
@@ -572,7 +599,7 @@ async function startTrainerSprint() {
 async function launchSprintStudied() {
     const main = trainerState._container || document.getElementById('mainContent');
     if (!main) return;
-    main.innerHTML = `<div style="text-align:center;padding:60px;color:#64748b">Chargement des cartes...</div>`;
+    main.innerHTML = `<div style="text-align:center;padding:60px;color:#94a3b8">Chargement des cartes...</div>`;
 
     const cards = await api('get_flashcards_for_sprint', null, true, 25);
     if (!cards || cards.length === 0) {
@@ -582,10 +609,10 @@ async function launchSprintStudied() {
                 <div style="font-size:22px;font-weight:700;color:#f1f5f9;margin-bottom:8px">
                     Toutes tes cartes sont à jour !
                 </div>
-                <div style="font-size:14px;color:#64748b;margin-bottom:8px">
+                <div style="font-size:14px;color:#94a3b8;margin-bottom:8px">
                     Aucune carte due parmi les normes étudiées.
                 </div>
-                <div style="font-size:13px;color:#475569;margin-bottom:24px">
+                <div style="font-size:13px;color:#94a3b8;margin-bottom:24px">
                     💡 Ajoute des étoiles sur les normes dans <strong style="color:#94a3b8">Stats → Progression des normes</strong> pour qu'elles apparaissent ici.
                 </div>
                 <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
@@ -610,7 +637,7 @@ async function launchSprintStudied() {
 async function launchSprintCategory(category) {
     const main = trainerState._container || document.getElementById('mainContent');
     if (!main) return;
-    main.innerHTML = `<div style="text-align:center;padding:60px;color:#64748b">Chargement...</div>`;
+    main.innerHTML = `<div style="text-align:center;padding:60px;color:#94a3b8">Chargement...</div>`;
 
     // Get due cards for this category (all, not just studied)
     const cards = await api('get_flashcards_for_sprint', category, false, 25);
@@ -621,7 +648,7 @@ async function launchSprintCategory(category) {
     const allCards = cards && cards.length > 0 ? cards : trainerShuffleArray(fallback || []).slice(0, 25);
 
     if (!allCards || allCards.length === 0) {
-        main.innerHTML = `<div style="text-align:center;padding:60px;color:#64748b">Aucune carte pour cette catégorie.</div>`;
+        main.innerHTML = `<div style="text-align:center;padding:60px;color:#94a3b8">Aucune carte pour cette catégorie.</div>`;
         setTimeout(() => startTrainerSprint(), 2000);
         return;
     }
@@ -641,12 +668,12 @@ const FCDB_SPRINT_MAX = 100;
 async function launchSprintFromIds(ids) {
     const main = trainerState._container || document.getElementById('mainContent');
     if (!main) return;
-    main.innerHTML = `<div style="text-align:center;padding:60px;color:#64748b">Chargement de ta sélection...</div>`;
+    main.innerHTML = `<div style="text-align:center;padding:60px;color:#94a3b8">Chargement de ta sélection...</div>`;
     const wanted = new Set(ids);
     const all = await api('get_flashcards') || [];
     const cards = trainerShuffleArray(all.filter(c => wanted.has(c.id))).slice(0, FCDB_SPRINT_MAX);
     if (!cards.length) {
-        main.innerHTML = `<div style="text-align:center;padding:60px;color:#64748b">Aucune carte trouvée pour cette sélection.</div>`;
+        main.innerHTML = `<div style="text-align:center;padding:60px;color:#94a3b8">Aucune carte trouvée pour cette sélection.</div>`;
         setTimeout(() => renderTrainerHome(main), 2000);
         return;
     }
@@ -664,7 +691,7 @@ async function launchSprintFromIds(ids) {
 async function launchSprintRandom() {
     const main = trainerState._container || document.getElementById('mainContent');
     if (!main) return;
-    main.innerHTML = `<div style="text-align:center;padding:60px;color:#64748b">Chargement...</div>`;
+    main.innerHTML = `<div style="text-align:center;padding:60px;color:#94a3b8">Chargement...</div>`;
     const cards = await api('get_flashcards', null, null, null, false, null, null);
     const shuffled = trainerShuffleArray(cards || []).slice(0, 20);
     trainerState.sprintCards = shuffled;
@@ -675,7 +702,7 @@ async function launchSprintRandom() {
     trainerState.sprintFailed = [];
     trainerState.sprintStartTime = Date.now();
     if (shuffled.length === 0) {
-        main.innerHTML = `<div style="text-align:center;padding:60px;color:#64748b">Aucune carte disponible.</div>`;
+        main.innerHTML = `<div style="text-align:center;padding:60px;color:#94a3b8">Aucune carte disponible.</div>`;
         return;
     }
     renderTrainerSprintActive(main);
@@ -715,7 +742,7 @@ function renderTrainerSprintActive(main) {
                     ← Quitter
                 </button>
                 <span style="font-size:13px;color:#94a3b8;font-weight:600">${idx + 1} / ${total}</span>
-                <span id="sprintTimerLabel" style="font-size:12px;color:#64748b;font-weight:600">⏱ --:--</span>
+                <span id="sprintTimerLabel" style="font-size:12px;color:#94a3b8;font-weight:600">⏱ --:--</span>
             </div>
 
             <!-- Timer bar -->
@@ -734,7 +761,7 @@ function renderTrainerSprintActive(main) {
                 <span class="trainer-tag" style="background:${catColor.bg};color:${catColor.accent}">
                     ${trainerEscapeHtml(card.category || 'Général')}
                 </span>
-                ${card.subcategory ? `<span class="trainer-tag" style="margin-left:6px;background:#1e293b;color:#64748b">${trainerEscapeHtml(card.subcategory)}</span>` : ''}
+                ${card.subcategory ? `<span class="trainer-tag" style="margin-left:6px;background:#1e293b;color:#94a3b8">${trainerEscapeHtml(card.subcategory)}</span>` : ''}
             </div>
 
             <!-- Flip card -->
@@ -747,7 +774,7 @@ function renderTrainerSprintActive(main) {
                                 ${trainerEscapeHtml(card.question)}
                             </div>
                         </div>
-                        <div style="text-align:center;font-size:12px;color:#475569;margin-top:16px">
+                        <div style="text-align:center;font-size:12px;color:#94a3b8;margin-top:16px">
                             Cliquer pour voir la réponse
                         </div>
                     </div>
@@ -947,28 +974,28 @@ async function renderSprintSummary(main) {
     main.innerHTML = `
         <div style="max-width:560px;margin:40px auto;text-align:center;padding:0 16px 40px">
             <div style="background:#1e293b;border:1px solid #334155;border-radius:16px;padding:32px">
-                <div style="font-size:13px;text-transform:uppercase;letter-spacing:2px;color:#64748b;margin-bottom:8px">
+                <div style="font-size:13px;text-transform:uppercase;letter-spacing:2px;color:#94a3b8;margin-bottom:8px">
                     Résultat du Sprint
                 </div>
                 <div style="font-size:72px;font-weight:800;color:${scoreColor};line-height:1">
                     ${pct}%
                 </div>
-                <div style="font-size:13px;color:#64748b;margin-top:4px;margin-bottom:20px">
+                <div style="font-size:13px;color:#94a3b8;margin-top:4px;margin-bottom:20px">
                     ${trainerState.sprintCorrect} correct${trainerState.sprintCorrect !== 1 ? 's' : ''} sur ${total}
                 </div>
 
                 <div style="display:flex;justify-content:center;gap:28px;margin-bottom:16px">
                     <div>
                         <div style="font-size:28px;font-weight:800;color:#6ee7b7">${trainerState.sprintCorrect}</div>
-                        <div style="font-size:11px;color:#64748b">Corrects</div>
+                        <div style="font-size:11px;color:#94a3b8">Corrects</div>
                     </div>
                     <div>
                         <div style="font-size:28px;font-weight:800;color:#fca5a5">${trainerState.sprintWrong}</div>
-                        <div style="font-size:11px;color:#64748b">Erreurs</div>
+                        <div style="font-size:11px;color:#94a3b8">Erreurs</div>
                     </div>
                     <div>
                         <div style="font-size:28px;font-weight:800;color:#3b82f6">${trainerFormatTime(duration)}</div>
-                        <div style="font-size:11px;color:#64748b">Durée</div>
+                        <div style="font-size:11px;color:#94a3b8">Durée</div>
                     </div>
                 </div>
 
@@ -1009,7 +1036,7 @@ async function showTrainerCours() {
     const main = trainerState._container || document.getElementById('mainContent');
     if (!main) return;
 
-    main.innerHTML = `<div style="text-align:center;padding:60px;color:#64748b">Chargement des cours...</div>`;
+    main.innerHTML = `<div style="text-align:center;padding:60px;color:#94a3b8">Chargement des cours...</div>`;
 
     const [coursRaw, progressRaw] = await Promise.all([
         api('get_trainer_courses'),
@@ -1033,7 +1060,7 @@ function renderCoursModulePicker(main) {
                 <div style="font-size:20px;font-weight:700;color:#f1f5f9;margin-bottom:8px">
                     Cours en cours de préparation
                 </div>
-                <div style="font-size:14px;color:#64748b;margin-bottom:24px">
+                <div style="font-size:14px;color:#94a3b8;margin-bottom:24px">
                     Les leçons seront disponibles prochainement.
                 </div>
                 <button class="trainer-btn trainer-btn-outline" onclick="trainerGoHome()">← Retour</button>
@@ -1134,7 +1161,7 @@ function renderCoursModulePicker(main) {
                     <div style="font-size:13px;font-weight:600;color:#f1f5f9;margin-bottom:6px;line-height:1.3">
                         ${trainerEscapeHtml(c.norm_title || c.norm_code)}
                     </div>
-                    <div style="font-size:11px;color:#64748b;margin-bottom:8px">
+                    <div style="font-size:11px;color:#94a3b8;margin-bottom:8px">
                         ${total} leçon${total !== 1 ? 's' : ''} • ${duration} min
                     </div>
                     <div class="trainer-progress-bar" style="height:4px">
@@ -1148,7 +1175,7 @@ function renderCoursModulePicker(main) {
             <section style="margin-bottom:28px">
                 <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:10px;border-left:3px solid ${modColor};padding-left:10px">
                     <h3 style="font-size:14px;font-weight:700;color:#f1f5f9;margin:0">${trainerEscapeHtml(modName)}</h3>
-                    <span style="font-size:11px;color:#64748b">${norms.length} norme${norms.length !== 1 ? 's' : ''} • ${modDone}/${modLessons} leçons • ${modPct}%</span>
+                    <span style="font-size:11px;color:#94a3b8">${norms.length} norme${norms.length !== 1 ? 's' : ''} • ${modDone}/${modLessons} leçons • ${modPct}%</span>
                 </div>
                 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px">
                     ${normsHtml}
@@ -1165,7 +1192,7 @@ function renderCoursModulePicker(main) {
                     onclick="trainerGoHome()">← Retour</button>
                 <div style="flex:1;min-width:200px">
                     <div style="font-size:20px;font-weight:800;color:#f1f5f9">📖 Cours — ${totalNorms} normes</div>
-                    <div style="font-size:12px;color:#64748b">${doneLessons}/${totalLessons} leçons terminées — ${globalPct}% global</div>
+                    <div style="font-size:12px;color:#94a3b8">${doneLessons}/${totalLessons} leçons terminées — ${globalPct}% global</div>
                 </div>
                 <div class="trainer-progress-bar" style="flex:1;min-width:180px;max-width:260px;height:6px">
                     <div class="trainer-progress-fill" style="width:${globalPct}%"></div>
@@ -1179,11 +1206,11 @@ function renderCoursModulePicker(main) {
                     oninput="trainerCoursSearch(this.value)"
                     style="width:100%;padding:10px 14px;background:#0f172a;border:1px solid #334155;border-radius:8px;
                         color:#f1f5f9;font-size:13px;outline:none">
-                ${searchQuery ? `<span style="position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:11px;color:#64748b">${filteredNorms} résultat${filteredNorms !== 1 ? 's' : ''}</span>` : ''}
+                ${searchQuery ? `<span style="position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:11px;color:#94a3b8">${filteredNorms} résultat${filteredNorms !== 1 ? 's' : ''}</span>` : ''}
             </div>
 
             ${modules.length === 0 ? `
-                <div style="text-align:center;padding:40px;color:#64748b">
+                <div style="text-align:center;padding:40px;color:#94a3b8">
                     Aucune norme ne correspond à "${trainerEscapeHtml(searchQuery)}"
                 </div>
             ` : sectionsHtml}
@@ -1240,12 +1267,12 @@ function renderCoursNormPicker(main) {
                     <span class="trainer-tag" style="background:${catColor.bg};color:${catColor.accent}">
                         ${trainerEscapeHtml(c.norm_code)}
                     </span>
-                    <span style="font-size:11px;color:#64748b">${done}/${total} leçons</span>
+                    <span style="font-size:11px;color:#94a3b8">${done}/${total} leçons</span>
                 </div>
                 <div style="font-size:15px;font-weight:700;color:#f1f5f9;margin:6px 0 4px">
                     ${trainerEscapeHtml(c.norm_title || c.norm_code)}
                 </div>
-                <div style="font-size:12px;color:#64748b;margin-bottom:10px">
+                <div style="font-size:12px;color:#94a3b8;margin-bottom:10px">
                     ${total} leçon${total !== 1 ? 's' : ''} • ${lessons.reduce((s, l) => s + (l.duration_min || 0), 0)} min
                 </div>
                 <div class="trainer-progress-bar">
@@ -1264,11 +1291,11 @@ function renderCoursNormPicker(main) {
                 </button>
                 <div>
                     <div style="font-size:20px;font-weight:800;color:#f1f5f9">📖 ${trainerEscapeHtml(modName)}</div>
-                    <div style="font-size:12px;color:#64748b">Choisir une norme</div>
+                    <div style="font-size:12px;color:#94a3b8">Choisir une norme</div>
                 </div>
             </div>
             <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px">
-                ${normsHtml || '<div style="color:#64748b">Aucune norme disponible.</div>'}
+                ${normsHtml || '<div style="color:#94a3b8">Aucune norme disponible.</div>'}
             </div>
         </div>
     `;
@@ -1307,12 +1334,12 @@ function renderCoursLessonList(main) {
                     <div style="font-size:14px;font-weight:600;color:#f1f5f9;margin-bottom:2px">
                         ${i + 1}. ${trainerEscapeHtml(l.title)}
                     </div>
-                    <div style="font-size:12px;color:#64748b">
+                    <div style="font-size:12px;color:#94a3b8">
                         ~${l.duration_min || 10} min
                         ${l.questions && l.questions.length > 0 ? ` • ${l.questions.length} question${l.questions.length !== 1 ? 's' : ''}` : ''}
                     </div>
                 </div>
-                <span style="color:#475569;font-size:14px">›</span>
+                <span style="color:#94a3b8;font-size:14px">›</span>
             </div>
         `;
     }).join('');
@@ -1329,7 +1356,7 @@ function renderCoursLessonList(main) {
                         <span class="trainer-tag" style="background:${catColor.bg};color:${catColor.accent}">${trainerEscapeHtml(normCode)}</span>
                         <span style="font-size:16px;font-weight:700;color:#f1f5f9">${trainerEscapeHtml(course.norm_title || normCode)}</span>
                     </div>
-                    <div style="font-size:12px;color:#64748b;margin-top:2px">
+                    <div style="font-size:12px;color:#94a3b8;margin-top:2px">
                         ${trainerEscapeHtml(course.module || '')} • ${done}/${lessons.length} leçons • ${totalTime} min estimées
                     </div>
                 </div>
@@ -1341,7 +1368,7 @@ function renderCoursLessonList(main) {
                     style="width:${lessons.length > 0 ? Math.round((done/lessons.length)*100) : 0}%"></div>
             </div>
 
-            ${lessonsHtml || '<div style="color:#64748b;padding:20px">Aucune leçon disponible.</div>'}
+            ${lessonsHtml || '<div style="color:#94a3b8;padding:20px">Aucune leçon disponible.</div>'}
         </div>
     `;
     trainerFadeIn(main.firstElementChild);
@@ -1404,7 +1431,7 @@ function renderCoursLessonReader(main) {
                 </button>
                 <div style="flex:1">
                     <div style="font-size:16px;font-weight:700;color:#f1f5f9">${trainerEscapeHtml(lesson.title)}</div>
-                    <div style="font-size:12px;color:#64748b;margin-top:2px">
+                    <div style="font-size:12px;color:#94a3b8;margin-top:2px">
                         <span class="trainer-tag" style="background:${catColor.bg};color:${catColor.accent};margin-right:6px">${trainerEscapeHtml(normCode)}</span>
                         ~${lesson.duration_min || 10} min
                         ${isDone ? '<span style="color:#10b981;margin-left:8px">✅ Complétée</span>' : ''}
@@ -1638,7 +1665,7 @@ async function showTrainerFlashcards() {
     const main = trainerState._container || document.getElementById('mainContent');
     if (!main) return;
 
-    main.innerHTML = `<div style="text-align:center;padding:60px;color:#64748b">Chargement...</div>`;
+    main.innerHTML = `<div style="text-align:center;padding:60px;color:#94a3b8">Chargement...</div>`;
 
     // Stats + premier chargement via le nouveau chemin (backend filters)
     trainerState.fcStats = (await api('get_review_stats')) || { due: 0, total: 0, mastered: 0 };
@@ -1710,7 +1737,7 @@ function renderTrainerFlashcards(main) {
     const advActive = [f.module, f.mastery, f.neverSeen, f.notSeenDays, f.maxAccuracy, f.dueOnly]
         .filter(x => x !== null && x !== undefined && x !== false && x !== '').length;
 
-    const catColor = card ? trainerCategoryColor(card.category) : { accent: '#64748b', bg: '#1e293b' };
+    const catColor = card ? trainerCategoryColor(card.category) : { accent: '#cbd5e1', bg: '#1e293b' };
 
     const masteryInfo = card ? trainerMasteryLabel(card.mastery) : null;
 
@@ -1723,9 +1750,9 @@ function renderTrainerFlashcards(main) {
                     onclick="trainerGoHome()">← Retour</button>
                 <div>
                     <div style="font-size:18px;font-weight:800;color:#f1f5f9">🃏 Flashcards</div>
-                    <div style="font-size:12px;color:#64748b">${filteredCards.length} cartes • ${dueCount} dues • ${masteredCount} maîtrisées</div>
+                    <div style="font-size:12px;color:#94a3b8">${filteredCards.length} cartes • ${dueCount} dues • ${masteredCount} maîtrisées</div>
                 </div>
-                <div style="margin-left:auto;font-size:11px;color:#475569">Espace=flip · →=correct · ←=faux</div>
+                <div style="margin-left:auto;font-size:11px;color:#94a3b8">Espace=flip · →=correct · ←=faux</div>
             </div>
 
             <!-- Smart mode toggle + strategy bar -->
@@ -1737,7 +1764,7 @@ function renderTrainerFlashcards(main) {
                             style="width:16px;height:16px;cursor:pointer">
                         🧠 Mode Smart — l'app choisit selon ta stratégie + tes filtres
                     </label>
-                    <span style="margin-left:auto;font-size:11px;color:#64748b">
+                    <span style="margin-left:auto;font-size:11px;color:#94a3b8">
                         ${f.useSmart ? `Stratégie : ${TRAINER_SMART_STRATEGIES[f.smartStrategy].label} · ${f.smartLimit} cartes` : ''}
                     </span>
                 </div>
@@ -1821,7 +1848,7 @@ function renderTrainerFlashcards(main) {
                     <div style="margin-top:12px;padding-top:12px;border-top:1px solid #334155;
                                 display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px">
                         <div>
-                            <label style="font-size:11px;color:#64748b;display:block;margin-bottom:4px">Module</label>
+                            <label style="font-size:11px;color:#94a3b8;display:block;margin-bottom:4px">Module</label>
                             <select onchange="trainerFcSetFilter('module', this.value || null)"
                                 style="width:100%;background:#0f172a;color:#e2e8f0;border:1px solid #334155;
                                     border-radius:6px;padding:6px 8px;font-size:12px">
@@ -1832,7 +1859,7 @@ function renderTrainerFlashcards(main) {
                             </select>
                         </div>
                         <div>
-                            <label style="font-size:11px;color:#64748b;display:block;margin-bottom:4px">Mastery</label>
+                            <label style="font-size:11px;color:#94a3b8;display:block;margin-bottom:4px">Mastery</label>
                             <select onchange="trainerFcSetFilter('mastery', this.value || null)"
                                 style="width:100%;background:#0f172a;color:#e2e8f0;border:1px solid #334155;
                                     border-radius:6px;padding:6px 8px;font-size:12px">
@@ -1845,7 +1872,7 @@ function renderTrainerFlashcards(main) {
                             </select>
                         </div>
                         <div>
-                            <label style="font-size:11px;color:#64748b;display:block;margin-bottom:4px">Pas vu depuis</label>
+                            <label style="font-size:11px;color:#94a3b8;display:block;margin-bottom:4px">Pas vu depuis</label>
                             <select onchange="trainerFcSetFilter('notSeenDays', this.value ? parseInt(this.value) : null)"
                                 style="width:100%;background:#0f172a;color:#e2e8f0;border:1px solid #334155;
                                     border-radius:6px;padding:6px 8px;font-size:12px">
@@ -1857,7 +1884,7 @@ function renderTrainerFlashcards(main) {
                             </select>
                         </div>
                         <div>
-                            <label style="font-size:11px;color:#64748b;display:block;margin-bottom:4px">Taux de réussite max</label>
+                            <label style="font-size:11px;color:#94a3b8;display:block;margin-bottom:4px">Taux de réussite max</label>
                             <select onchange="trainerFcSetFilter('maxAccuracy', this.value ? parseFloat(this.value) : null)"
                                 style="width:100%;background:#0f172a;color:#e2e8f0;border:1px solid #334155;
                                     border-radius:6px;padding:6px 8px;font-size:12px">
@@ -1897,7 +1924,7 @@ function renderTrainerFlashcards(main) {
                     </div>`;
                 }
                 return `<div style="background:#1e293b;border:1px solid #334155;border-radius:8px;
-                    padding:8px 12px;margin-bottom:14px;font-size:12px;color:#64748b">
+                    padding:8px 12px;margin-bottom:14px;font-size:12px;color:#94a3b8">
                     🃏 ${filteredCards.length} cartes · tes notes alimentent la répétition espacée
                 </div>`;
             })() : ''}
@@ -1905,7 +1932,7 @@ function renderTrainerFlashcards(main) {
             ${filteredCards.length === 0 ? `
                 <div style="text-align:center;padding:60px">
                     <div style="font-size:40px;margin-bottom:12px">📭</div>
-                    <div style="font-size:15px;color:#64748b">Aucune carte ne correspond aux filtres</div>
+                    <div style="font-size:15px;color:#94a3b8">Aucune carte ne correspond aux filtres</div>
                 </div>
             ` : `
                 <!-- Progress -->
@@ -1919,7 +1946,7 @@ function renderTrainerFlashcards(main) {
                 <!-- Category + mastery badges -->
                 <div style="margin-bottom:10px;display:flex;gap:6px;flex-wrap:wrap">
                     ${card ? `<span class="trainer-tag" style="background:${catColor.bg};color:${catColor.accent}">${trainerEscapeHtml(card.category || 'Général')}</span>` : ''}
-                    ${card && card.subcategory ? `<span class="trainer-tag" style="background:#1e293b;color:#64748b">${trainerEscapeHtml(card.subcategory)}</span>` : ''}
+                    ${card && card.subcategory ? `<span class="trainer-tag" style="background:#1e293b;color:#94a3b8">${trainerEscapeHtml(card.subcategory)}</span>` : ''}
                     ${card && masteryInfo ? `<span class="trainer-tag" style="background:#1e293b;color:${masteryInfo.color}">${masteryInfo.label}</span>` : ''}
                     ${card && card.difficulty ? `<span class="trainer-tag" style="background:#1e293b;color:#94a3b8">${trainerEscapeHtml(card.difficulty)}</span>` : ''}
                 </div>
@@ -1933,7 +1960,7 @@ function renderTrainerFlashcards(main) {
                                     ${card ? trainerEscapeHtml(card.question) : ''}
                                 </div>
                             </div>
-                            <div style="text-align:center;font-size:12px;color:#475569;margin-top:16px">
+                            <div style="text-align:center;font-size:12px;color:#94a3b8;margin-top:16px">
                                 Cliquer ou Espace pour retourner
                             </div>
                         </div>
@@ -1942,7 +1969,7 @@ function renderTrainerFlashcards(main) {
                                 ${card ? (typeof formatAnswer === 'function' ? formatAnswer(card.answer) : trainerEscapeHtml(card.answer)) : ''}
                             </div>
                             ${card && card.review_count > 0 ? `
-                                <div style="margin-top:12px;font-size:11px;color:#475569;border-top:1px solid #334155;padding-top:8px">
+                                <div style="margin-top:12px;font-size:11px;color:#94a3b8;border-top:1px solid #334155;padding-top:8px">
                                     ${card.correct_count || 0} correct${(card.correct_count || 0) !== 1 ? 's' : ''} •
                                     ${card.wrong_count || 0} erreur${(card.wrong_count || 0) !== 1 ? 's' : ''} •
                                     ${card.review_count} révision${card.review_count !== 1 ? 's' : ''}

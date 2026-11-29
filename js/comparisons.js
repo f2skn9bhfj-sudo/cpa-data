@@ -112,6 +112,9 @@ function renderCompPage(container) {
         .comp-norm-ifrs { background: rgba(56,161,105,0.15); color: #68d391; }
         .comp-norm-rpc { background: rgba(49,130,206,0.15); color: #63b3ed; }
         .comp-norm-co { background: rgba(180,83,9,0.15); color: #f6ad55; }
+        body.light-mode .comp-norm-ifrs { background: #f0fdf4; color: #166534; }
+        body.light-mode .comp-norm-rpc { background: #eff6ff; color: #1e40af; }
+        body.light-mode .comp-norm-co { background: #fff7ed; color: #9a3412; }
     </style>`;
 }
 

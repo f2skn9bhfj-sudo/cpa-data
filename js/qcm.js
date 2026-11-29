@@ -180,6 +180,15 @@ async function renderQcm(container) {
             const data = await api('get_qcm_catalog');
             qcm.catalog = (data && data.questions) || [];
             qcm.summary = (data && data.summary) || [];
+            // Modules dans l'ordre M1 → M16 puis l'annuaire ISA, avec leur vrai nom.
+            const ord = m => m === 'AUDIT' ? 99 : (parseInt(String(m).replace(/\D/g, ''), 10) || 98);
+            qcm.summary.sort((x, y) => ord(x.module) - ord(y.module));
+            try {
+                const mods = await api('get_modules');
+                const nm = {};
+                (mods || []).forEach(m => { nm[m.code] = m.name; });
+                qcm.summary.forEach(s => { if (nm[s.module]) s.module_name = nm[s.module]; });
+            } catch (e) { /* noms facultatifs */ }
         } catch (e) {
             container.innerHTML = `<div style="padding:40px;text-align:center;color:#ef4444">Erreur catalogue : ${escapeHtml(String(e))}</div>`;
             return;
@@ -450,10 +459,11 @@ function _qcmRenderChips() {
             const c = getModuleColor ? getModuleColor(m) : '#64748b';
             const active = qcm.filters.modules.has(m);
             const count = (qcm.summary.find(s => s.module === m) || {}).total || 0;
-            return `<button class="qcm-chip ${active ? 'active' : ''}"
+            const nm = (qcm.summary.find(s => s.module === m) || {}).module_name || '';
+            return `<button class="qcm-chip ${active ? 'active' : ''}" title="${escapeAttr(nm)}"
                 data-kind="module" data-val="${escapeAttr(m)}"
                 style="${active ? `background:${c};color:#fff;border-color:${c}` : `border-color:${c}44`}">
-                ${escapeHtml(m)} <span class="qcm-chip-count">${count}</span>
+                ${escapeHtml(m === 'AUDIT' ? 'ISA' : m)} <span class="qcm-chip-count">${count}</span>
             </button>`;
         }).join('') +
         `<button class="qcm-chip qcm-chip-clear" data-kind="module" data-val="__clear__">✕ Tous</button>`;
@@ -722,7 +732,7 @@ function _qcmRenderCoverage() {
         const cov = s.total ? Math.round(((qcm.tracking.counts && qcm.tracking.counts.total_questions_seen) || 0) / s.total * 100) : 0;
         return `<div class="qcm-cov-item" style="border-top:3px solid ${c}">
             <div class="qcm-cov-head">
-                <span class="qcm-cov-code" style="color:${c}">${escapeHtml(s.module)}</span>
+                <span class="qcm-cov-code" style="color:${c}">${escapeHtml(s.module === 'AUDIT' ? 'ISA' : s.module)}</span>
                 <span class="qcm-cov-total">${s.total}</span>
             </div>
             <div class="qcm-cov-name">${escapeHtml(s.module_name || '')}</div>
@@ -788,7 +798,7 @@ function _qcmStartFocus(p) {
         qcm.catalog.forEach(q => { byId[q.id] = q; });
         pool = p.ids.map(id => byId[id] || (p.snaps && p.snaps[id] ? Object.assign({ id, difficulty: 'medium' }, p.snaps[id]) : null)).filter(Boolean);
         if (!pool.length) { alert('Aucune question pour cette sélection.'); return false; }
-        _qcmStartSession(_qcmShuffle(pool), { mode: 'training', specialSelection: p.special || null, shuffleOptions: qcm.shuffleOptions });
+        _qcmStartSession(p.special === 'practice' ? pool : _qcmShuffle(pool), { mode: p.mode || 'training', timerSeconds: p.timerSeconds || null, specialSelection: p.special || null, shuffleOptions: qcm.shuffleOptions });
         return true;
     }
     if (p.lessonId) pool = qcm.catalog.filter(q => q.lesson_id === p.lessonId);
@@ -1906,9 +1916,11 @@ function _qcmInjectStyles() {
     }
     .qcm-norm-item:hover { border-color: #3b82f6; transform: translateY(-1px); }
     .qcm-norm-item.active { font-weight: 600; }
-    .qcm-norm-code { font-weight: 800; white-space: nowrap; }
+    .qcm-norm-code { font-weight: 800; white-space: nowrap; filter: brightness(1.35); }
+    body.light-mode .qcm-norm-code, body.light-mode .qcm-cov-code, body.light-mode .qcm-cov-diffs span { filter: brightness(0.72) saturate(1.2); }
+    .qcm-cov-diffs span { font-weight: 700; }
     .qcm-norm-title { color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 220px; }
-    .qcm-norm-count { background: rgba(148,163,184,.18); color: var(--text-muted); font-size: 10px; padding: 1px 6px; border-radius: 8px; flex-shrink: 0; }
+    .qcm-norm-count { background: rgba(148,163,184,.18); color: var(--text-secondary); font-size: 10px; padding: 1px 6px; border-radius: 8px; flex-shrink: 0; }
     .qcm-norm-empty { color: var(--text-muted); font-size: 13px; padding: 12px 4px; font-style: italic; }
     .qcm-norm-selected { margin-top: 10px; font-size: 12px; color: var(--text-muted); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .qcm-norm-sel-lbl { font-weight: 600; color: var(--text-secondary); }
@@ -1999,7 +2011,7 @@ function _qcmInjectStyles() {
         display: flex; gap: 6px; float: right; margin-top: -30px;
     }
     .qcm-q-action {
-        width: 32px; height: 32px; background: var(--bg-tertiary); border: 1px solid var(--border);
+        min-width: 32px; height: 32px; padding: 0 8px; white-space: nowrap; background: var(--bg-tertiary); border: 1px solid var(--border);
         border-radius: 6px; cursor: pointer; font-size: 14px;
         display: flex; align-items: center; justify-content: center;
         color: var(--text-muted); transition: all .15s;

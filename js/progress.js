@@ -262,7 +262,7 @@ function _renderModuleGrid(modStats) {
 function _moduleCard(m) {
     const color = (typeof getModuleColor === 'function' ? getModuleColor(m.code) : '#64748b');
     const pct = Math.round(m.progress_percent);
-    const pctColor = pct >= 80 ? '#10b981' : pct >= 40 ? '#eab308' : pct > 0 ? '#f59e0b' : '#475569';
+    const pctColor = pct >= 80 ? '#10b981' : pct >= 40 ? '#eab308' : pct > 0 ? '#f59e0b' : 'var(--text-muted)';
 
     // Flashcards mini-bar
     const fcKnown = m.fc_mastered + m.fc_good;
@@ -307,7 +307,7 @@ function _moduleCard(m) {
 
         <div class="pg-mc-pct-wrap">
             <div class="pg-mc-pct" style="color:${pctColor}">${pct}%</div>
-            <div class="pg-mc-bar"><div class="pg-mc-bar-fill" style="width:${pct}%;background:linear-gradient(90deg,${pctColor},${pctColor}88)"></div></div>
+            <div class="pg-mc-bar"><div class="pg-mc-bar-fill" style="width:${pct}%;background:${pctColor}"></div></div>
         </div>
 
         <!-- 3 sous-métriques cliquables -->
@@ -706,6 +706,13 @@ function _progressStyles() {
     .pg-hm-cell.level-2 { background: #166534; }
     .pg-hm-cell.level-3 { background: #16a34a; }
     .pg-hm-cell.level-4 { background: #22c55e; }
+    body.light-mode .pg-hm-cell { background: #e2e8f0; }
+    body.light-mode .pg-hm-cell.level-1 { background: #bbf7d0; }
+    body.light-mode .pg-hm-cell.level-2 { background: #86efac; }
+    body.light-mode .pg-hm-cell.level-3 { background: #22c55e; }
+    body.light-mode .pg-hm-cell.level-4 { background: #15803d; }
+    .pg-mc-code { filter: brightness(1.3); }
+    body.light-mode .pg-mc-code { filter: brightness(0.72) saturate(1.2); }
     .pg-heatmap-legend {
         display: flex; align-items: center; gap: 4px;
         margin-top: 10px; font-size: 11px; color: var(--text-muted);

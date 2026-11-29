@@ -27,6 +27,7 @@ const HUB_SECTIONS = [
     {
         title: "🎯 S'entraîner",
         cards: [
+            { tab: 'practice', d: 'Choisis le sujet (module ou thème précis), le format — QCM, examen chronométré, flashcards, cas pratiques — et le nombre.' },
             { tab: 'trainer', d: 'Sprints de flashcards en répétition espacée (SM-2) et cours guidés.' },
             { tab: 'qcm', d: '4 098 questions corrigées sur les 16 modules, Focus IFRS, examen blanc noté sur 6.' },
             { tab: 'carnet', d: 'Tes questions ratées, à refaire jusqu\'à les maîtriser (2 bonnes réponses d\'affilée).' },
@@ -78,7 +79,11 @@ async function renderDashboard(container) {
     .hub-qod-q { font-size: 15px; color: #e2e8f0; line-height: 1.55; font-weight: 500; }
     .hub-qod-meta { font-size: 12px; color: #94a3b8; margin-bottom: 10px; }
     .hub-qod-btn { background: #10b981; color: #fff; border: none; padding: 8px 15px; border-radius: 9px; cursor: pointer; font-size: 12.5px; font-weight: 700; }
-    .hub-qod-btn:hover { background: #059669; }
+    .hub-qod-btn:hover { background: #047857; }
+    .hub-qod-btn { background: #059669; }
+    body.light-mode .hub-sub { color: #64748b; }
+    .hub-cat { background: color-mix(in srgb, var(--tc) 24%, transparent); color: color-mix(in srgb, var(--tc) 55%, #fff); }
+    body.light-mode .hub-cat { background: color-mix(in srgb, var(--tc) 12%, #fff); color: color-mix(in srgb, var(--tc) 70%, #000); }
     .hub-qod-a { display: none; margin-top: 14px; padding-top: 14px; border-top: 1px solid #334155; font-size: 13.5px; color: #cbd5e1; line-height: 1.65; white-space: pre-wrap; }
     body.light-mode .hub-title { color: #0f172a; }
     body.light-mode .hub-search { background: #fff; border-color: #e2e8f0; color: #94a3b8; }
@@ -330,7 +335,7 @@ async function renderDashCardOfDay() {
                     <div>
                         <div class="hub-qod-k">💡 Question du jour</div>
                         <div class="hub-qod-meta">
-                            <span style="background:${catColor.bg};color:${catColor.accent};padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700">${escapeHtml(card.category)}</span>
+                            <span class="hub-cat" style="--tc:${catColor.accent};padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700">${escapeHtml(card.category)}</span>
                             <span style="margin-left:8px">• ${escapeHtml(card.subcategory || '')}</span>
                             <span style="margin-left:8px">• ${diffBadge}</span>
                         </div>

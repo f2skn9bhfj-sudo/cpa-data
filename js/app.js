@@ -93,6 +93,7 @@ const TAB_META = {
     hec:        { ic: '🎓', label: 'HEC' },
     english:    { ic: '🇬🇧', label: 'Anglais' },
     podcasts:   { ic: '🎧', label: 'Podcasts' },
+    practice:   { ic: '🧭', label: 'Séance sur mesure' },
     trainer:    { ic: '⚡', label: 'Révision active' },
     qcm:        { ic: '❓', label: 'QCM' },
     carnet:     { ic: '📕', label: "Carnet d'erreurs" },
@@ -110,7 +111,7 @@ const TAB_META = {
 const NAV_GROUPS = [
     { id: 'accueil',      ic: '🏠', label: 'Accueil',      tabs: ['dashboard'] },
     { id: 'cours',        ic: '📚', label: 'Cours',        tabs: ['modules', 'audit', 'conso', 'fusion', 'social', 'hec', 'english', 'podcasts'] },
-    { id: 'entrainement', ic: '🎯', label: "S'entraîner",  tabs: ['trainer', 'qcm', 'carnet', 'fcdb', 'oral', 'progress'] },
+    { id: 'entrainement', ic: '🎯', label: "S'entraîner",  tabs: ['practice', 'trainer', 'qcm', 'carnet', 'fcdb', 'oral', 'progress'] },
     { id: 'ressources',   ic: '🧰', label: 'Ressources',   tabs: ['plancompta', 'references', 'compare', 'fs', 'recherche'] },
 ];
 // Pages sans entrée propre dans la sous-barre → entrée qu'on y surligne.
@@ -245,6 +246,7 @@ function navigate(tab, subTab) {
         case 'progress': renderProgress(main); break;
         case 'qcm': renderQcm(main); break;
         case 'carnet': renderErrbook(main); break;
+        case 'practice': renderPractice(main); break;
         case 'trainer': renderTrainer(main); break;
         case 'audit': renderAudit(main, subTab); break;
         case 'english':

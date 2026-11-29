@@ -616,9 +616,11 @@ function stStyles() {
 .st-clear:hover { color: #e2e8f0; }
 .st-meta { min-height: 22px; margin: 10px 0 4px; font-size: 13px; color: #94a3b8; }
 .st-ok { color: #34d399; font-weight: 700; } .st-ms { color: #64748b; } .st-build { color: #fbbf24; }
+body.light-mode .st-ok { color: #047857; } body.light-mode .st-build { color: #b45309; } body.light-mode .st-sub { color: #64748b; }
 .st-chips { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin: 8px 0 4px; }
 .st-chip { font-size: 12.5px; font-weight: 700; color: #cbd5e1; background: #1e293b; border: 1px solid #334155; border-radius: 999px; padding: 5px 12px; cursor: pointer; transition: all .12s; }
 .st-chip b { color: var(--c); }
+body.light-mode .st-chip:not(.st-chip-on) b { filter: brightness(0.7) saturate(1.2); }
 .st-chip:hover { border-color: var(--c); }
 .st-chip-on { background: var(--c); color: #fff; border-color: var(--c); } .st-chip-on b { color: #fff; }
 .st-chip-static { cursor: default; }
