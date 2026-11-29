@@ -12902,5 +12902,117 @@
     "d": "moyen",
     "q": "Hypothèque légale des **artisans et entrepreneurs** ?",
     "a": "Art. 837 ss CC : garantit les entrepreneurs qui ont fourni travail et matériaux pour un immeuble.\n- Inscription au **registre foncier** au plus tard **4 mois** après l'achèvement des travaux (839 CC).\n- Risque pour le maître : payer deux fois (entreprise générale + sous-traitant impayé)."
+  },
+  {
+    "id": 2302,
+    "cat": "IFRS / IAS",
+    "sub": "Tests de dépréciation (IAS 36, IFRS 9, IAS 2)",
+    "d": "facile",
+    "q": "Comment se calcule la valeur recouvrable selon IAS 36 ?",
+    "a": "**Max**(juste valeur diminuée des coûts de sortie ; valeur d'utilité).\nPerte de valeur = valeur comptable − valeur recouvrable (si positive)."
+  },
+  {
+    "id": 2303,
+    "cat": "IFRS / IAS",
+    "sub": "Tests de dépréciation (IAS 36, IFRS 9, IAS 2)",
+    "d": "moyen",
+    "q": "Quels actifs faut-il tester chaque année selon IAS 36, même sans indice ?",
+    "a": "• Le goodwill\n• Les incorporelles à durée d'utilité indéterminée\n• Les incorporelles pas encore prêtes à l'emploi\nTest à la même date chaque année."
+  },
+  {
+    "id": 2304,
+    "cat": "IFRS / IAS",
+    "sub": "Tests de dépréciation (IAS 36, IFRS 9, IAS 2)",
+    "d": "moyen",
+    "q": "Dans quel ordre impute-t-on une perte de valeur sur une UGT ?",
+    "a": "1) Le goodwill, jusqu'à zéro\n2) Les autres actifs au prorata de leur valeur comptable\n⚠️ Aucun actif sous max(JV nette ; valeur d'utilité ; 0) : le reliquat va aux autres actifs."
+  },
+  {
+    "id": 2305,
+    "cat": "IFRS / IAS",
+    "sub": "Tests de dépréciation (IAS 36, IFRS 9, IAS 2)",
+    "d": "piège",
+    "q": "Jusqu'où peut aller la reprise d'une perte de valeur (IAS 36 / RPC 20) ?",
+    "a": "Jusqu'à la valeur comptable qu'aurait l'actif **sans** la dépréciation (coût − amortissements normaux), pas jusqu'au coût d'origine.\n⚠️ Goodwill : jamais de reprise."
+  },
+  {
+    "id": 2306,
+    "cat": "IFRS / IAS",
+    "sub": "Tests de dépréciation (IAS 36, IFRS 9, IAS 2)",
+    "d": "moyen",
+    "q": "Quels flux exclure de la valeur d'utilité (IAS 36) ?",
+    "a": "Flux de financement (intérêts, dividendes), impôts sur le résultat, restructurations non engagées, investissements d'amélioration.\nFlux et taux d'actualisation **avant impôt**."
+  },
+  {
+    "id": 2307,
+    "cat": "IFRS / IAS",
+    "sub": "Tests de dépréciation (IAS 36, IFRS 9, IAS 2)",
+    "d": "moyen",
+    "q": "Quelles sont les 3 étapes des pertes de crédit attendues (IFRS 9) ?",
+    "a": "1 : risque pas significativement accru → ECL à 12 mois\n2 : risque significativement accru (> 30 jours) → ECL durée de vie\n3 : actif déprécié (> 90 jours) → ECL durée de vie + intérêts sur la valeur nette"
+  },
+  {
+    "id": 2308,
+    "cat": "IFRS / IAS",
+    "sub": "Tests de dépréciation (IAS 36, IFRS 9, IAS 2)",
+    "d": "facile",
+    "q": "Qu'est-ce que l'approche simplifiée d'IFRS 9 ?",
+    "a": "Pour les créances clients et actifs sur contrat sans financement important : ECL sur toute la durée de vie dès l'origine, souvent via une **matrice de provisionnement** par ancienneté."
+  },
+  {
+    "id": 2309,
+    "cat": "IFRS / IAS",
+    "sub": "Tests de dépréciation (IAS 36, IFRS 9, IAS 2)",
+    "d": "facile",
+    "q": "Comment teste-t-on les stocks selon IAS 2 ?",
+    "a": "Au plus bas du coût et de la **valeur nette de réalisation** (prix de vente estimé − coûts d'achèvement − coûts de vente).\nReprise obligatoire si la VNR remonte, sans dépasser le coût."
+  },
+  {
+    "id": 2310,
+    "cat": "IFRS / IAS",
+    "sub": "Tests de dépréciation (IAS 36, IFRS 9, IAS 2)",
+    "d": "moyen",
+    "q": "Comment évalue-t-on un actif destiné à être cédé (IFRS 5) ?",
+    "a": "Au plus bas de sa valeur comptable et de sa JV diminuée des coûts de la vente.\nL'amortissement s'arrête ; un gain ultérieur est limité aux pertes déjà constatées."
+  },
+  {
+    "id": 2311,
+    "cat": "IFRS / IAS",
+    "sub": "Tests de dépréciation (IAS 36, IFRS 9, IAS 2)",
+    "d": "piège",
+    "q": "Mise en équivalence : teste-t-on séparément le goodwill inclus dans la participation ?",
+    "a": "Non. S'il y a une indication objective de dépréciation, c'est la participation **entière** qui est testée selon IAS 36 ; la perte n'est affectée à aucun actif → reprise possible en totalité."
+  },
+  {
+    "id": 2312,
+    "cat": "IFRS / IAS",
+    "sub": "Tests de dépréciation (IAS 36, IFRS 9, IAS 2)",
+    "d": "moyen",
+    "q": "Goodwill : quelle différence entre Swiss GAAP RPC 20 et IAS 36 ?",
+    "a": "RPC : goodwill amorti (en principe 5 ans, 20 ans au maximum) ou compensé avec les capitaux propres ; test seulement s'il y a un indice.\nIAS 36 : pas d'amortissement, test annuel.\nReprise interdite dans les deux."
+  },
+  {
+    "id": 2313,
+    "cat": "IFRS / IAS",
+    "sub": "Tests de dépréciation (IAS 36, IFRS 9, IAS 2)",
+    "d": "piège",
+    "q": "Au CO, faut-il dissoudre une correction de valeur devenue inutile ?",
+    "a": "Non : l'art. 960a al. 4 CO permet de la garder (réserve latente).\n⚠️ Fiscalement, sur une participation d'au moins 10 %, elle est ajoutée au bénéfice imposable dès qu'elle n'est plus justifiée (art. 62 al. 4 LIFD)."
+  },
+  {
+    "id": 2314,
+    "cat": "IFRS / IAS",
+    "sub": "Tests de dépréciation (IAS 36, IFRS 9, IAS 2)",
+    "d": "facile",
+    "q": "Quelle est la base légale du test de dépréciation au CO ?",
+    "a": "Art. 960 al. 3 CO : en présence d'indices concrets de surévaluation, vérifier les valeurs et les adapter si nécessaire.\nStocks : art. 960c CO (valeur de vente nette si elle est plus basse que le coût)."
+  },
+  {
+    "id": 2315,
+    "cat": "IFRS / IAS",
+    "sub": "Tests de dépréciation (IAS 36, IFRS 9, IAS 2)",
+    "d": "moyen",
+    "q": "Pourquoi une hausse des taux d'intérêt est-elle un indice de dépréciation ?",
+    "a": "Le taux d'actualisation de la valeur d'utilité augmente → la valeur actuelle des flux futurs baisse → la valeur recouvrable peut passer sous la valeur comptable."
   }
 ]

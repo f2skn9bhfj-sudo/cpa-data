@@ -16369,7 +16369,7 @@
           "sections": [
             {
               "title": "1. Champ d'application et indices de dépréciation — indicateurs internes et externes (RPC 20/2)",
-              "content": "**Champ d'application (RPC 20/1) :**\n\nRPC 20 s'applique à TOUS les actifs susceptibles de perte de valeur :\n- Immobilisations corporelles (RPC 18)\n- Immobilisations incorporelles (RPC 10)\n- Goodwill (RPC 30)\n- Participations et prêts (RPC 15, 28)\n- Créances et actifs financiers (RPC 29)\n- Stocks non couverts par RPC 17 (règles séparées)\n\n**Timing (RPC 20/2, 20/22) :**\n\n- Révision OBLIGATOIRE à chaque clôture de bilan (au minimum)\n- Si indices identifiés entre deux clôtures → examen intermédiaire requis\n\n**Indicateurs INTERNES de dépréciation :**\n\n| Indicateur | Exemples concrets |\n|------------|------------------|\n| Performance inférieure au budget | Flux de trésorerie réels < projections de 30%+ |\n| Dommages physiques | Incendie partiel, dégâts des eaux, choc mécanique |\n| Obsolescence technologique | Machine remplacée par nouvelle technologie, logiciel dépassé |\n| Changement d'utilisation | Actif retiré du service, affectation modifiée |\n| Plan de cession avant durée prévue | Décision de vendre un site industriel |\n| Restructuration / discontinuation | Fermeture d'une unité d'exploitation |\n\n**Indicateurs EXTERNES de dépréciation :**\n\n| Indicateur | Exemples concrets |\n|------------|------------------|\n| Baisse significative du marché | Chute du prix des matières premières liées à l'actif |\n| Changements défavorables sectoriels | Réglementation restrictive, disruption technologique |\n| Hausse des taux d'intérêt | ↑ taux → ↓ valeur actuelle des flux futurs |\n| Capitalisation boursière < actif net | Signal que le marché valorise moins que les livres |\n| Concurrence accrue | Entrée d'un concurrent à coûts bas sur le marché |\n\n⚠️ **Point crucial :** La présence d'un indicateur ne signifie PAS automatiquement qu'il y a dépréciation — elle déclenche seulement l'obligation de procéder au test (calcul de la valeur réalisable). Si valeur réalisable > VCN → pas de perte.\n\n💡 **Goodwill — règle spéciale (RPC 30) :**\nLe goodwill doit être testé CHAQUE année (présomption d'indicateur permanent). En pratique, le test goodwill est intégré au test UGT auquel il est alloué.",
+              "content": "**Champ d'application (RPC 20/1) :**\n\nRPC 20 s'applique à TOUS les actifs susceptibles de perte de valeur :\n- Immobilisations corporelles (RPC 18)\n- Immobilisations incorporelles (RPC 10)\n- Goodwill (RPC 30)\n- Participations et prêts (RPC 15, 28)\n- Créances et actifs financiers (RPC 29)\n- Stocks non couverts par RPC 17 (règles séparées)\n\n**Timing (RPC 20/2, 20/22) :**\n\n- Révision OBLIGATOIRE à chaque clôture de bilan (au minimum)\n- Si indices identifiés entre deux clôtures → examen intermédiaire requis\n\n**Indicateurs INTERNES de dépréciation :**\n\n| Indicateur | Exemples concrets |\n|------------|------------------|\n| Performance inférieure au budget | Flux de trésorerie réels < projections de 30%+ |\n| Dommages physiques | Incendie partiel, dégâts des eaux, choc mécanique |\n| Obsolescence technologique | Machine remplacée par nouvelle technologie, logiciel dépassé |\n| Changement d'utilisation | Actif retiré du service, affectation modifiée |\n| Plan de cession avant durée prévue | Décision de vendre un site industriel |\n| Restructuration / discontinuation | Fermeture d'une unité d'exploitation |\n\n**Indicateurs EXTERNES de dépréciation :**\n\n| Indicateur | Exemples concrets |\n|------------|------------------|\n| Baisse significative du marché | Chute du prix des matières premières liées à l'actif |\n| Changements défavorables sectoriels | Réglementation restrictive, disruption technologique |\n| Hausse des taux d'intérêt | ↑ taux → ↓ valeur actuelle des flux futurs |\n| Capitalisation boursière < actif net | Signal que le marché valorise moins que les livres |\n| Concurrence accrue | Entrée d'un concurrent à coûts bas sur le marché |\n\n⚠️ **Point crucial :** La présence d'un indicateur ne signifie PAS automatiquement qu'il y a dépréciation — elle déclenche seulement l'obligation de procéder au test (calcul de la valeur réalisable). Si valeur réalisable > VCN → pas de perte.\n\n💡 **Goodwill — règle spéciale (RPC 30) :**\nLe goodwill n'est testé que s'il existe un indice (pas de test annuel automatique, contrairement à IAS 36). Le test est alors intégré à celui de l'UGT à laquelle il est alloué.",
               "section_id": "rpc20_s1",
               "key_point": "RPC 20 couvre tous les actifs susceptibles de perte de valeur (corporels, incorporels, goodwill, participations, créances). La dépréciation se révise au minimum à chaque clôture, et tout indice repéré entre deux clôtures déclenche un examen intermédiaire — mais un indice oblige seulement à effectuer le test, il ne constate pas la perte par lui-même.",
               "example": "Une PME industrielle vaudoise constate que les flux réels d'une ligne de production sont 35 % en dessous du budget : cet indice interne l'oblige à calculer la valeur réalisable de la ligne, même si elle ne sait pas encore s'il faudra déprécier.",
@@ -29818,6 +29818,637 @@
               "title": "Test de dépréciation",
               "caption": "valeur comptable vs valeur recouvrable",
               "svg": "<svg viewBox='0 0 700 260' xmlns='http://www.w3.org/2000/svg' role='img'><defs><marker id='ah' markerWidth='9' markerHeight='9' refX='7' refY='3' orient='auto'><path d='M0,0 L7,3 L0,6 Z' fill='#64748b'/></marker></defs><rect x='40' y='14' width='620' height='62' rx='12' fill='#f1f5f9' stroke='#475569' stroke-width='1.6'/><text x='350' y='36' text-anchor='middle' dominant-baseline='middle' font-size='13.5' font-weight='800' fill='#475569' font-family='system-ui,-apple-system,Segoe UI,sans-serif'>Indice de dépréciation — ou test ANNUEL obligatoire</text><text x='350' y='54' text-anchor='middle' dominant-baseline='middle' font-size='12' font-weight='600' fill='#1e293b' font-family='system-ui,-apple-system,Segoe UI,sans-serif'>goodwill · incorporels à durée indéterminée · incorporels pas encore en service</text><rect x='40' y='94' width='290' height='44' rx='12' fill='#f1f5f9' stroke='#334155' stroke-width='1.6'/><text x='185' y='116' text-anchor='middle' dominant-baseline='middle' font-size='13.5' font-weight='800' fill='#334155' font-family='system-ui,-apple-system,Segoe UI,sans-serif'>Valeur comptable (VC)</text><rect x='360' y='94' width='290' height='62' rx='12' fill='#dbeafe' stroke='#2563eb' stroke-width='1.6'/><text x='505' y='116' text-anchor='middle' dominant-baseline='middle' font-size='13.5' font-weight='800' fill='#2563eb' font-family='system-ui,-apple-system,Segoe UI,sans-serif'>Valeur recouvrable (VR)</text><text x='505' y='134' text-anchor='middle' dominant-baseline='middle' font-size='12' font-weight='600' fill='#1e293b' font-family='system-ui,-apple-system,Segoe UI,sans-serif'>= MAX( juste valeur − coûts de sortie ; valeur d'utilité )</text><line x1='330' y1='116' x2='360' y2='116' stroke='#64748b' stroke-width='2.2' marker-end='url(#ah)'/><text x='345' y='106' text-anchor='middle' dominant-baseline='middle' font-size='11' font-weight='700' fill='#64748b' font-family='system-ui,-apple-system,Segoe UI,sans-serif'>comparer</text><line x1='330' y1='156' x2='330' y2='182' stroke='#64748b' stroke-width='2.2' marker-end='url(#ah)'/><rect x='40' y='182' width='300' height='62' rx='12' fill='#fee2e2' stroke='#dc2626' stroke-width='1.6'/><text x='190' y='204' text-anchor='middle' dominant-baseline='middle' font-size='13.5' font-weight='800' fill='#dc2626' font-family='system-ui,-apple-system,Segoe UI,sans-serif'>VC &gt; VR → PERTE DE VALEUR</text><text x='190' y='222' text-anchor='middle' dominant-baseline='middle' font-size='12' font-weight='600' fill='#1e293b' font-family='system-ui,-apple-system,Segoe UI,sans-serif'>perte = VC − VR (résultat) · reprise possible sauf goodwill</text><rect x='360' y='182' width='290' height='62' rx='12' fill='#dcfce7' stroke='#16a34a' stroke-width='1.6'/><text x='505' y='204' text-anchor='middle' dominant-baseline='middle' font-size='13.5' font-weight='800' fill='#16a34a' font-family='system-ui,-apple-system,Segoe UI,sans-serif'>VC ≤ VR → aucune dépréciation</text><text x='505' y='222' text-anchor='middle' dominant-baseline='middle' font-size='12' font-weight='600' fill='#1e293b' font-family='system-ui,-apple-system,Segoe UI,sans-serif'>valeur comptable maintenue</text></svg>"
+            }
+          ]
+        },
+        {
+          "id": "impairment",
+          "code": "Impairment",
+          "title": "Tests de dépréciation — tous les tests, comparés et expliqués",
+          "category": "IFRS / IAS",
+          "sections": [
+            {
+              "section_id": "impairment_s1",
+              "title": "1. L'idée commune : un actif ne vaut jamais plus que ce qu'il rapporte",
+              "content": "Tous les tests de dépréciation répondent à la même question : **la valeur comptable de cet actif est-elle encore récupérable ?** Si l'entreprise ne peut plus récupérer ce montant — en vendant l'actif ou en l'utilisant —, le bilan est surévalué : il faut constater une **perte de valeur** (*impairment loss*) dans le résultat.\n\n**Amortissement ≠ dépréciation**\n- L'**amortissement** répartit le coût sur la durée d'utilité : l'usure est **prévue** dès l'achat.\n- La **dépréciation** constate une perte **imprévue** : nouvelle technologie, crise, client en faillite, marchandise démodée.\n\n**Les 4 questions à poser pour chaque test** — moyen mnémotechnique **Q-N-C-R**\n1. **Q**uand tester ? À chaque clôture s'il y a un indice, chaque année même sans indice, ou en continu ?\n2. **N**iveau : l'actif seul, un groupe d'actifs (UGT), un portefeuille de créances ?\n3. **C**omparaison : à quelle valeur compare-t-on la valeur comptable ?\n4. **R**eprise : peut-on annuler la perte si la situation s'améliore, et jusqu'où ?\n\n**Le vocabulaire (FR → EN)**\n| Français | English |\n|---|---|\n| Valeur comptable | Carrying amount |\n| Valeur recouvrable | Recoverable amount |\n| Juste valeur diminuée des coûts de sortie | Fair value less costs of disposal (FVLCD) |\n| Valeur d'utilité | Value in use (VIU) |\n| Unité génératrice de trésorerie (UGT) | Cash-generating unit (CGU) |\n| Perte de valeur / reprise | Impairment loss / reversal |\n| Pertes de crédit attendues | Expected credit losses (ECL) |\n| Valeur nette de réalisation | Net realisable value (NRV) |\n| Valeur réalisable (Swiss GAAP RPC 20) | Recoverable amount (Swiss GAAP FER 20) |",
+              "key_point": "Un seul principe : **valeur comptable ≤ montant récupérable**. Chaque test se décrit par 4 réponses : Quand ? Niveau ? Comparé à quoi ? Reprise ?",
+              "warning": "Ne confonds pas l'amortissement (répartition prévue du coût) et la dépréciation (perte imprévue, constatée par un test).",
+              "tip": "À l'examen, commence toujours par nommer l'actif et la norme qui s'applique : tout le raisonnement en découle."
+            },
+            {
+              "section_id": "impairment_s2",
+              "title": "2. La carte des tests : quel test pour quel actif ?",
+              "content": "| Actif | Norme | Quand tester ? | Comparé à… | Reprise ? |\n|---|---|---|---|---|\n| Immobilisations corporelles, incorporelles à durée définie, droits d'utilisation (IFRS 16), immeubles de placement au coût | **IAS 36** | Indice à chaque clôture | Valeur recouvrable = max(JV − coûts de sortie ; valeur d'utilité) | Oui, plafonnée |\n| Goodwill, incorporelles à durée indéterminée ou pas encore prêtes | **IAS 36** | **Chaque année** + dès qu'il y a un indice | Valeur recouvrable de l'UGT | Goodwill : **jamais** ; autres : oui |\n| Créances, prêts, obligations au coût amorti ou à la JV par OCI, actifs sur contrat | **IFRS 9** | **En continu**, sans attendre un événement | Pertes de crédit **attendues** (12 mois ou durée de vie) | Oui : la correction suit le risque |\n| Stocks | **IAS 2** | À chaque clôture | Valeur nette de réalisation | Oui, jusqu'au coût |\n| Actifs (ou groupes) destinés à être cédés | **IFRS 5** | Au classement, puis à chaque clôture | JV diminuée des coûts de la vente | Oui, dans la limite des pertes constatées |\n| Participation mise en équivalence | **IAS 28 → IAS 36** | Indication objective de dépréciation | Valeur recouvrable de la participation entière | Oui |\n| Impôts différés actifs | **IAS 12** | À chaque clôture | Bénéfices imposables futurs probables | Oui |\n\n**Pas de test du tout** pour les actifs évalués à la **juste valeur par le résultat** (titres détenus à des fins de transaction selon IFRS 9, immeubles de placement à la JV selon IAS 40, actifs biologiques selon IAS 41) : la baisse de valeur passe déjà par le résultat.\n\n**En Suisse** : Swiss GAAP **RPC 20** reprend la logique d'IAS 36 (« valeur réalisable ») ; le **CO** pose le principe à l'**art. 960 al. 3** et prévoit une règle propre pour les stocks (**art. 960c**).",
+              "key_point": "Avant tout calcul : identifier l'actif → la norme → la valeur de comparaison.",
+              "warning": "IAS 36 exclut notamment les stocks (IAS 2), les actifs financiers (IFRS 9), les impôts différés actifs (IAS 12), les actifs sur contrat (IFRS 15) et les actifs destinés à être cédés (IFRS 5) : chacun a son propre test.",
+              "example": "Le même 31 décembre, un groupe industriel applique quatre tests : IAS 2 sur ses pièces démodées, IFRS 9 sur ses débiteurs, IAS 36 sur l'UGT qui porte le goodwill d'une acquisition et IAS 12 sur l'impôt différé actif de ses pertes reportées."
+            },
+            {
+              "section_id": "impairment_s3",
+              "title": "3. IAS 36 — quand faut-il tester ?",
+              "content": "**Règle générale** : à chaque date de clôture, l'entité **cherche des indices** de perte de valeur. S'il y en a un, elle calcule la valeur recouvrable ; sinon, aucun calcul n'est exigé.\n\n**Indices externes**\n- valeur de marché de l'actif en baisse nettement plus forte que l'usure normale ;\n- évolution défavorable de l'environnement technologique, commercial, économique ou juridique ;\n- **hausse des taux d'intérêt** du marché : le taux d'actualisation monte, la valeur d'utilité baisse ;\n- **capitalisation boursière inférieure à l'actif net comptable**.\n\n**Indices internes**\n- obsolescence ou dégradation physique ;\n- changement d'utilisation : actif inutilisé, restructuration, cession prévue, durée d'utilité qui devient définie ;\n- **performance inférieure aux attentes** selon le reporting interne (flux de trésorerie, résultat d'exploitation, budgets dépassés) ;\n- dans les comptes individuels : dividende d'une filiale supérieur à son résultat global de l'exercice.\n\n**Test annuel obligatoire, même sans indice**\n- le **goodwill** acquis dans un regroupement d'entreprises ;\n- les immobilisations incorporelles à **durée d'utilité indéterminée** (une marque, par exemple) ;\n- les immobilisations incorporelles **pas encore prêtes à l'emploi** (un projet de développement en cours).\n\nLe test annuel peut avoir lieu à n'importe quel moment de l'exercice, mais **à la même date chaque année** ; deux UGT peuvent être testées à des dates différentes.",
+              "key_point": "Indice → calcul obligatoire. Goodwill, incorporelles à durée indéterminée et incorporelles pas encore prêtes → test chaque année, indice ou pas.",
+              "warning": "Un indice ne prouve pas une perte : il oblige seulement à calculer la valeur recouvrable. Même sans perte, il peut imposer de revoir la durée d'utilité, la méthode d'amortissement ou la valeur résiduelle.",
+              "tip": "« Capitalisation boursière inférieure aux capitaux propres comptables » est l'indice externe le plus souvent cité à l'examen."
+            },
+            {
+              "section_id": "impairment_s4",
+              "title": "4. IAS 36 — la valeur recouvrable : vendre ou garder ?",
+              "content": "**Valeur recouvrable = MAX( JV diminuée des coûts de sortie ; valeur d'utilité )**\n**Perte de valeur = valeur comptable − valeur recouvrable** (seulement si le résultat est positif).\n\nPourquoi le **maximum** ? Un dirigeant rationnel choisit la meilleure option : **vendre** l'actif (il touche la JV moins les frais) ou le **garder** (il encaisse ses flux futurs). La perte n'existe que si **les deux** options rapportent moins que la valeur comptable. Dès que l'une des deux dépasse la valeur comptable, inutile de calculer l'autre.\n\n**① JV diminuée des coûts de sortie (FVLCD)**\n- prix obtenu entre participants de marché (IFRS 13 : cours coté, transactions comparables, modèle d'évaluation) ;\n- moins les coûts **directs** de la cession : frais juridiques, droits de mutation, démontage, remise en état pour la vente ;\n- **sans** les charges financières ni l'impôt sur le résultat.\n\n**② Valeur d'utilité (VIU)** = valeur actuelle des flux de trésorerie que l'actif générera **dans son état actuel**\n- base : derniers budgets approuvés, **5 ans au maximum** sauf justification ;\n- au-delà : extrapolation avec un taux de croissance **stable ou décroissant**, pas supérieur à la croissance à long terme du marché ;\n- **exclus** : flux de financement (intérêts, dividendes), impôts sur le résultat, restructurations **non encore engagées**, investissements qui **amélioreront** l'actif ;\n- taux d'actualisation **avant impôt**, qui reflète la valeur temps de l'argent et les risques propres à l'actif (souvent un WACC retraité).\n\n**Formules utiles**\n- valeur actuelle d'un flux : CF ÷ (1 + r)ᵗ ;\n- rente constante sur n années : CF × [1 − (1 + r)⁻ⁿ] ÷ r ;\n- valeur terminale (Gordon) : flux de l'année n+1 ÷ (r − g).\n\n**Écriture** : Perte de valeur (résultat) **au débit** / Dépréciations cumulées de l'actif **au crédit**. Pour un actif réévalué selon IAS 16, la perte s'impute d'abord sur l'écart de réévaluation (OCI). Ensuite, l'amortissement est recalculé sur la nouvelle valeur comptable.\n\n**Projet en cours** : l'IASB a proposé en 2024 (projet « Regroupements d'entreprises — informations, goodwill et dépréciation ») d'autoriser une valeur d'utilité calculée **après impôt** et d'y inclure les flux de restructurations futures. En juillet 2026, ces propositions étaient encore en délibération : à l'examen, applique le texte actuel (flux et taux **avant impôt**).",
+              "key_point": "Valeur recouvrable = le PLUS ÉLEVÉ de la JV nette et de la valeur d'utilité. Perte = valeur comptable − valeur recouvrable.",
+              "warning": "Valeur d'utilité : flux et taux AVANT impôt, sans flux de financement, sans restructurations non engagées ni améliorations futures.",
+              "example": "Valeur comptable 100 ; JV nette 70 ; valeur d'utilité 85 → valeur recouvrable 85 → perte 15. Avec une valeur d'utilité de 104, aucune perte, quelle que soit la JV nette."
+            },
+            {
+              "section_id": "impairment_s5",
+              "title": "🧩 Cas 1 — La machine dépassée (un actif isolé)",
+              "content": "**Énoncé** (en milliers de CHF) — Au 31.12.2027, Helvetec SA détient une machine de production : coût 1'200, amortissements cumulés 400, **valeur comptable 800**, durée d'utilité restante **4 ans** (amortissement linéaire de 200 par an). Un concurrent lance une machine deux fois plus rapide : c'est un **indice**.\n- Prix de vente possible : 550 ; frais de démontage et de transport à la charge du vendeur : 30.\n- Flux de trésorerie nets attendus de la machine : **200 par an** pendant 4 ans (avant impôt, sans intérêts).\n- Taux d'actualisation avant impôt : **8 %**.\n\nCalcule la valeur recouvrable, la perte de valeur, l'écriture et l'amortissement de 2028.\n⁣⁣**1. JV diminuée des coûts de sortie** = 550 − 30 = **520**.\n**2. Valeur d'utilité** = 200 × [1 − 1,08⁻⁴] ÷ 0,08 = 200 × 3,3121 = **662,4**.\n**3. Valeur recouvrable** = max(520 ; 662,4) = **662,4** → Helvetec a intérêt à **garder** la machine.\n**4. Perte de valeur** = 800 − 662,4 = **137,6**.\n\n| Compte | Débit | Crédit |\n|---|---|---|\n| Perte de valeur sur immobilisations (résultat) | 137,6 | |\n| Dépréciations cumulées — machines | | 137,6 |\n\n**5. Amortissement 2028** = 662,4 ÷ 4 = **165,6** (au lieu de 200).\n\nAu CO, la correction de valeur serait la même (art. 960 al. 3 CO), au compte 6800 du plan PME.",
+              "key_point": "Le maximum des deux valeurs décide : garder (662,4) vaut mieux que vendre (520).",
+              "warning": "Erreur classique : comparer à la plus FAIBLE des deux valeurs (520) et comptabiliser une perte de 280 au lieu de 137,6.",
+              "tip": "Facteur de rente à 8 % sur 4 ans = (1 − 1,08⁻⁴) ÷ 0,08 = 3,3121 : refais-le une fois à la calculatrice."
+            },
+            {
+              "section_id": "impairment_s6",
+              "title": "5. IAS 36 — UGT et goodwill : tester en groupe",
+              "content": "Beaucoup d'actifs ne génèrent pas de flux **à eux seuls** (une machine au milieu d'une chaîne de production, un siège administratif). On teste alors l'**unité génératrice de trésorerie (UGT)** : le plus petit groupe d'actifs dont les entrées de trésorerie sont **largement indépendantes** de celles des autres actifs. Exemples : une ligne de produits, une usine, un magasin, un hôtel.\n\n**Le goodwill n'a pas de flux propres** : dès l'acquisition, il est réparti entre les UGT (ou groupes d'UGT) qui profitent des synergies, sans dépasser le niveau d'un **secteur opérationnel** (IFRS 8). Les **actifs de support** (siège, centre informatique) sont eux aussi répartis sur une base raisonnable.\n\n**Imputation d'une perte sur une UGT — l'ordre est imposé**\n1. d'abord le **goodwill** de l'UGT, jusqu'à zéro ;\n2. ensuite les **autres actifs** de l'UGT, **au prorata** de leur valeur comptable.\n\n**Plancher** : aucun actif ne descend sous le **plus élevé** de sa JV diminuée des coûts de sortie (si on la connaît), de sa valeur d'utilité (si on peut la calculer) et de **zéro**. La part de perte bloquée par le plancher est reportée sur les autres actifs, toujours au prorata.\n\n**Intérêts minoritaires** : si les minoritaires sont évalués à leur quote-part de l'actif net (goodwill « partiel »), on majore théoriquement le goodwill pour le test (*grossing up*), puis on ne comptabilise que la part du groupe dans la perte sur goodwill.\n\n**Participation mise en équivalence (IAS 28)** : le goodwill compris dans la valeur de la participation n'est **pas** testé séparément ; c'est la participation **entière** qui est testée selon IAS 36 lorsqu'il existe une indication objective de dépréciation.",
+              "key_point": "UGT : goodwill d'abord, puis prorata des autres actifs, sans descendre sous le plancher de chaque actif.",
+              "warning": "Ne répartis pas la perte au prorata de tous les actifs dès le départ : le goodwill absorbe toujours la perte en premier.",
+              "example": "UGT avec goodwill 200, autres actifs 800 et valeur recouvrable 900 : perte 100, entièrement absorbée par le goodwill (ramené à 100). Les autres actifs ne bougent pas."
+            },
+            {
+              "section_id": "impairment_s7",
+              "title": "🧩 Cas 2 — L'UGT « Logistique » et son goodwill",
+              "content": "**Énoncé** (en milliers de CHF) — Test annuel au 31.12.2027 de l'UGT « Logistique » de Transalp SA, qui porte le goodwill d'une acquisition :\n\n| Actif de l'UGT | Valeur comptable |\n|---|---|\n| Goodwill | 100 |\n| Entrepôts et équipements | 600 |\n| Logiciel de gestion (incorporel) | 200 |\n| **Total** | **900** |\n\nValeur d'utilité de l'UGT : **700** ; JV diminuée des coûts de sortie : **650**. Un éditeur propose de racheter le logiciel pour **185**, net de frais.\nRépartis la perte de valeur et passe l'écriture.\n⁣⁣**1. Valeur recouvrable** de l'UGT = max(650 ; 700) = **700** → **perte 200** (900 − 700).\n**2. Goodwill d'abord** : 100 → goodwill à **0**. Il reste **100** à répartir.\n**3. Prorata** sur 800 (600 + 200) :\n- entrepôts : 100 × 600/800 = 75 ;\n- logiciel : 100 × 200/800 = 25 → 200 − 25 = 175, **sous son plancher de 185** !\n**4. Plancher** : le logiciel ne perd que **15** (200 → 185). Les **10** restants vont aux entrepôts : 75 + 10 = **85**.\n\n| Actif | Avant | Perte | Après |\n|---|---|---|---|\n| Goodwill | 100 | 100 | 0 |\n| Entrepôts et équipements | 600 | 85 | 515 |\n| Logiciel | 200 | 15 | 185 |\n| **Total** | **900** | **200** | **700** |\n\n| Compte | Débit | Crédit |\n|---|---|---|\n| Perte de valeur (résultat d'exploitation) | 200 | |\n| Goodwill | | 100 |\n| Dépréciations cumulées — entrepôts et équipements | | 85 |\n| Dépréciations cumulées — logiciel | | 15 |\n\n**Et l'an prochain ?** Si la valeur recouvrable remonte, la perte sur les entrepôts et le logiciel peut être reprise ; celle du goodwill (100), **jamais**.",
+              "key_point": "Ordre : goodwill → prorata → plancher → report du reliquat sur les autres actifs.",
+              "warning": "Oublier le plancher du logiciel (185) coûte des points : la perte totale reste 200, mais sa répartition change.",
+              "tip": "Contrôle final : la somme des valeurs après imputation doit égaler la valeur recouvrable de l'UGT (ici 700)."
+            },
+            {
+              "section_id": "impairment_s8",
+              "title": "6. Reprises de perte de valeur — jusqu'où remonter ?",
+              "content": "À chaque clôture, l'entité vérifie aussi s'il existe un indice que la perte a **diminué** (les mêmes indices, à l'envers). Si oui, elle recalcule la valeur recouvrable.\n\n**Plafond** : après reprise, la valeur comptable ne peut pas dépasser celle qu'aurait eue l'actif **sans la dépréciation** (coût − amortissements normaux). Aller au-delà reviendrait à réévaluer l'actif par le résultat.\n\n**Où va la reprise ?** En produit, au résultat (pour un actif réévalué selon IAS 16 : au résultat à hauteur de la perte passée en résultat, le surplus en OCI). L'amortissement futur est ensuite recalculé.\n\n**Goodwill : jamais de reprise** (IAS 36.124), même dans les comptes annuels si la perte avait été constatée dans un rapport intermédiaire (IFRIC 10). Raison : la hausse proviendrait d'un goodwill **créé en interne**, qu'on n'a pas le droit d'activer.\n\n**UGT** : la reprise est répartie au prorata entre les actifs **autres que le goodwill**, chacun dans la limite de son propre plafond.\n\n**🧩 Suite du cas 1** — Fin 2029 (deux ans plus tard), le concurrent accumule les problèmes techniques : la valeur recouvrable de la machine d'Helvetec remonte à **450**. Quelle reprise comptabiliser ?\n⁣⁣- Valeur comptable fin 2029 = 662,4 − 2 × 165,6 = **331,2**.\n- Plafond (valeur sans dépréciation) = 800 − 2 × 200 = **400**.\n- Reprise = min(450 ; 400) − 331,2 = **68,8** (et non 118,8).\n\n| Compte | Débit | Crédit |\n|---|---|---|\n| Dépréciations cumulées — machines | 68,8 | |\n| Reprise de perte de valeur (résultat) | | 68,8 |\n\nLes amortissements 2030 et 2031 redeviennent **200** par an (400 ÷ 2).",
+              "key_point": "Reprise = min(nouvelle valeur recouvrable ; valeur sans dépréciation) − valeur comptable actuelle. Goodwill : jamais.",
+              "warning": "Le plafond n'est PAS le coût d'origine : c'est le coût diminué des amortissements qu'on aurait pratiqués sans la perte."
+            },
+            {
+              "section_id": "impairment_s9",
+              "title": "7. IFRS 9 — les pertes de crédit attendues (créances, prêts, obligations)",
+              "content": "Pour les actifs financiers, IFRS 9 a remplacé l'ancien modèle des pertes **subies** (on attendait un défaut) par un modèle des pertes **attendues** (*expected credit losses*, ECL) : on constitue une correction **dès le premier jour**, en tenant compte des prévisions économiques.\n\n**Champ** : actifs au **coût amorti** (créances, prêts), obligations à la **JV par OCI**, créances de location, actifs sur contrat (IFRS 15), engagements de prêt et garanties financières. **Pas** les actions ni les actifs à la JV par le résultat.\n\n**Approche générale — les 3 étapes**\n| Étape | Situation | Correction de valeur | Intérêts calculés sur |\n|---|---|---|---|\n| 1 | Risque de crédit **pas significativement accru** depuis l'origine | ECL à **12 mois** | Valeur brute |\n| 2 | Risque **significativement accru** (présomption : retard de plus de **30 jours**) | ECL sur **toute la durée de vie** | Valeur brute |\n| 3 | Actif **déprécié** (défaut ; présomption : retard de plus de **90 jours**) | ECL sur toute la durée de vie | Valeur **nette** (après correction) |\n\n**ECL = probabilité de défaut × perte en cas de défaut × exposition au moment du défaut**, actualisées et pondérées entre plusieurs scénarios.\n\n**Approche simplifiée** : pour les **créances clients et actifs sur contrat** sans composante de financement importante, on comptabilise **toujours** l'ECL sur toute la durée de vie, sans suivre les étapes. Outil pratique : la **matrice de provisionnement** (un taux de perte par tranche d'ancienneté, ajusté des prévisions).\n\n**Obligations à la JV par OCI** : la correction de valeur est comptabilisée en **OCI** (elle ne réduit pas la juste valeur au bilan), mais la charge passe bien au résultat.\n\n**Reprise** : automatique. Si le risque diminue, la correction diminue (retour possible en étape 1).",
+              "key_point": "IFRS 9 n'attend pas l'événement de perte : étape 1 = 12 mois, étapes 2 et 3 = toute la durée de vie ; créances clients = approche simplifiée (durée de vie).",
+              "warning": "« 30 jours » et « 90 jours » sont des présomptions réfutables, pas des seuils automatiques.",
+              "example": "Une banque accorde un prêt sain : étape 1, correction = pertes attendues des défauts possibles dans les 12 prochains mois. Le débiteur perd son principal client : risque nettement accru → étape 2, correction sur toute la durée du prêt."
+            },
+            {
+              "section_id": "impairment_s10",
+              "title": "🧩 Cas 3 — La matrice de provisionnement des débiteurs",
+              "content": "**Énoncé** — Au 31.12.2027, les créances clients de Novadis SA (approche simplifiée d'IFRS 9) se répartissent ainsi ; les taux de perte historiques ont été ajustés des prévisions économiques :\n\n| Ancienneté | Créances (CHF) | Taux de perte attendu |\n|---|---|---|\n| Non échues | 600'000 | 0,5 % |\n| Échues de 1 à 30 jours | 250'000 | 2 % |\n| Échues de 31 à 90 jours | 100'000 | 8 % |\n| Échues depuis plus de 90 jours | 50'000 | 40 % |\n\nLa correction de valeur existante (ducroire) s'élève à **28'000**. Calcule la correction nécessaire et passe l'écriture.\n⁣⁣| Ancienneté | Calcul | ECL |\n|---|---|---|\n| Non échues | 600'000 × 0,5 % | 3'000 |\n| 1 à 30 jours | 250'000 × 2 % | 5'000 |\n| 31 à 90 jours | 100'000 × 8 % | 8'000 |\n| Plus de 90 jours | 50'000 × 40 % | 20'000 |\n| **Total** | | **36'000** |\n\nDotation = 36'000 − 28'000 = **8'000**.\n\n| Compte | Débit | Crédit |\n|---|---|---|\n| Pertes de valeur sur créances (résultat) | 8'000 | |\n| Correction de valeur sur créances (ducroire) | | 8'000 |\n\n**En Suisse (CO)** : même logique de ducroire (plan PME : 3805 au débit, 1109 au crédit). **Fiscalement**, l'administration admet sans justification un ducroire forfaitaire de **5 %** des créances suisses et **10 %** des créances étrangères ; au-delà, il faut prouver le risque.",
+              "key_point": "Matrice : montant × taux par tranche, puis comparaison avec le ducroire existant pour trouver la dotation (ou la dissolution).",
+              "tip": "Si le total calculé est inférieur au ducroire existant, on dissout la différence en produit."
+            },
+            {
+              "section_id": "impairment_s11",
+              "title": "8. Les autres tests : stocks, actifs à céder, impôts différés, mise en équivalence",
+              "content": "**IAS 2 — Stocks : le plus bas du coût et de la valeur nette de réalisation**\n- **VNR** = prix de vente estimé − coûts pour achever le produit − coûts nécessaires pour vendre.\n- Test article par article (ou par groupes d'articles semblables), à chaque clôture.\n- Les **matières premières** ne sont pas dépréciées si les produits finis dans lesquels elles entrent se vendront au moins à leur coût.\n- **Reprise** obligatoire si la VNR remonte, plafonnée au montant déprécié : on ne dépasse jamais le coût.\n- *Exemple* : 1'000 pièces au coût de 50 ; prix de vente 55, finitions 4, commission 3 → VNR 48 → dépréciation de 1'000 × 2 = **2'000** (charge de stocks).\n\n**IFRS 5 — Actifs (ou groupes) destinés à être cédés**\n- Évalués au **plus bas** de leur valeur comptable et de leur **JV diminuée des coûts de la vente** ; l'amortissement **s'arrête**.\n- Une perte sur un groupe destiné à être cédé s'impute dans l'ordre d'IAS 36 (goodwill d'abord) sur les actifs non courants concernés.\n- Un gain ultérieur n'est reconnu que dans la limite des pertes déjà constatées.\n\n**IAS 12 — Impôts différés actifs**\n- Reconnus seulement s'il est **probable** que des bénéfices imposables futurs permettront de les utiliser (par exemple des pertes fiscales reportables, limitées à 7 ans en Suisse).\n- Revue à chaque clôture : on réduit l'actif si ce n'est plus probable, on le reconnaît à nouveau si ça le redevient.\n\n**IAS 28 — Participation mise en équivalence**\n- Après la mise en équivalence, on vérifie s'il existe une **indication objective** de dépréciation (difficultés financières importantes de l'entreprise associée, défaut de paiement…).\n- Si oui, la participation **entière** est testée selon IAS 36 ; la perte n'est affectée à aucun actif particulier (pas même au goodwill inclus), d'où une reprise possible en totalité.",
+              "key_point": "Stocks : min(coût ; VNR). Actifs à céder : min(valeur comptable ; JV − coûts de la vente). Impôts différés actifs : seulement si des bénéfices futurs sont probables.",
+              "warning": "Les stocks ne relèvent jamais d'IAS 36 : leur test est la VNR d'IAS 2, avec reprise obligatoire."
+            },
+            {
+              "section_id": "impairment_s12",
+              "title": "9. En Suisse : Swiss GAAP RPC 20 et Code des obligations",
+              "content": "**Swiss GAAP RPC 20 — Dépréciation d'actifs**\n- À chaque clôture, on vérifie s'il existe des **indices** de perte de valeur ; si oui, on calcule la **valeur réalisable** = max(**valeur nette de marché** ; **valeur d'usage**).\n- Même mécanique qu'IAS 36 (UGT, goodwill imputé d'abord, plancher), mais **pas de test annuel automatique** du goodwill : il est généralement **amorti** (en principe sur 5 ans, au maximum 20 ans) ou **compensé avec les capitaux propres** lors de l'acquisition (RPC 30) ; dans ce cas, l'annexe présente les effets d'une activation théorique, y compris une éventuelle dépréciation.\n- **Reprise** possible si les raisons de la perte ont disparu, plafonnée à la valeur sans dépréciation ; **jamais pour le goodwill**.\n\n**Code des obligations**\n- **Art. 960 al. 3 CO** : en présence d'**indices concrets** de surévaluation d'actifs (ou de provisions insuffisantes), les valeurs doivent être **vérifiées et, si nécessaire, adaptées**. C'est le « test de dépréciation » du CO, sans méthode imposée : en pratique, on s'inspire de RPC 20 ou d'IAS 36.\n- **Art. 960a al. 3 CO** : l'usure se constate par les **amortissements**, les autres pertes de valeur par des **corrections de valeur**.\n- **Art. 960c CO — stocks** : si la valeur de vente, diminuée des coûts encore à engager, est **inférieure** au coût, c'est elle qui est retenue (même logique que la VNR).\n- **Créances** : valeur nominale diminuée du **ducroire**.\n- **Reprise** : jamais obligatoire. L'art. 960a al. 4 CO permet de **ne pas dissoudre** des corrections devenues inutiles → **réserves latentes** (interdites en IFRS et en Swiss GAAP RPC).\n- **Art. 725c CO** : en cas de perte de capital ou de surendettement, immeubles et participations peuvent être **réévalués** au-dessus du coût (jusqu'à leur valeur réelle), avec une réserve de réévaluation : c'est l'inverse d'une dépréciation.\n\n**Fiscalité (LIFD)** : une correction de valeur justifiée par l'usage commercial est déductible. Sur les **participations d'au moins 10 %**, la correction qui **n'est plus justifiée** est **ajoutée au bénéfice imposable** (art. 62 al. 4 LIFD), même si elle n'est pas dissoute dans les comptes.\n\n| | IFRS | Swiss GAAP RPC | CO |\n|---|---|---|---|\n| Déclencheur | Indice + test **annuel** du goodwill | Indice | Indices **concrets** (art. 960 al. 3) |\n| Valeur de référence | max(JV nette ; valeur d'utilité) | max(valeur nette de marché ; valeur d'usage) | Pas de méthode imposée |\n| Goodwill | Non amorti, testé chaque année | Amorti (≤ 20 ans) ou compensé avec les capitaux propres | Amorti |\n| Reprise | Obligatoire (sauf goodwill) | Oui (sauf goodwill) | Facultative (réserves latentes) |",
+              "key_point": "RPC 20 ≈ IAS 36 sans test annuel du goodwill. CO : art. 960 al. 3 (indices concrets), reprise facultative. Fiscal : art. 62 al. 4 LIFD pour les participations.",
+              "warning": "Les réserves latentes (garder une correction devenue inutile) sont admises par le CO, mais interdites en IFRS et en Swiss GAAP RPC."
+            },
+            {
+              "section_id": "impairment_xc1",
+              "title": "🧮 Cas d'examen avec écritures — une participation, trois référentiels",
+              "content": "**Énoncé** (en milliers de CHF) — Alpenholding SA détient **100 %** de Beta SA, inscrite dans ses comptes **individuels** au coût de **1'000**.\n- **Fin 2027** : Beta perd son principal client. Valeur recouvrable de la participation (valeur d'utilité) : **700**.\n- **Fin 2028** : Beta a trouvé de nouveaux clients. Valeur recouvrable : **950**.\n\nComptabilise 2027 et 2028 selon (a) les IFRS (comptes individuels, participation au coût : IAS 27 → IAS 36) et (b) le CO, puis donne (c) la conséquence fiscale en 2028.\n⁣⁣**2027 — dépréciation : même résultat partout**\n\n| Compte | Débit | Crédit |\n|---|---|---|\n| Perte de valeur sur participations (résultat) | 300 | |\n| Correction de valeur — participations | | 300 |\n\nIFRS : indice → test IAS 36 → perte de 1'000 − 700 = **300**. CO : indice concret → adaptation **obligatoire** (art. 960 al. 3 CO), même montant.\n\n**2028 — la valeur remonte à 950**\n- **(a) IFRS** : reprise **obligatoire**, plafonnée à la valeur sans dépréciation (1'000 : une participation ne s'amortit pas) → reprise de **250** (700 → 950).\n\n| Compte | Débit | Crédit |\n|---|---|---|\n| Correction de valeur — participations | 250 | |\n| Reprise de perte de valeur (résultat) | | 250 |\n\n- **(b) CO** : reprise **facultative**. Alpenholding peut garder la participation à 700 (art. 960a al. 4 CO), ce qui crée une **réserve latente de 250**, ou dissoudre tout ou partie de la correction.\n- **(c) Fiscal** : la correction n'est plus justifiée à hauteur de 250 → **ajout de 250 au bénéfice imposable** (art. 62 al. 4 LIFD), même si les comptes CO ne la dissolvent pas. Ce montant n'est pas un rendement de participation : il ne donne pas droit à la réduction pour participations.\n- Une fois imposée, cette réserve latente est « taxée » : sa dissolution comptable ultérieure ne sera pas imposée une seconde fois.",
+              "key_point": "Dépréciation : obligatoire partout. Reprise : obligatoire en IFRS (sauf goodwill), facultative au CO, mais imposable dès qu'elle n'est plus justifiée (art. 62 al. 4 LIFD).",
+              "warning": "Le CO permet de garder la correction (réserve latente) ; le fisc l'impose quand même si elle n'est plus justifiée.",
+              "tip": "Grand classique de l'oral : expliquer pourquoi le même événement donne trois résultats différents en IFRS, au CO et en fiscalité."
+            }
+          ],
+          "key_rules": [
+            "Principe commun : valeur comptable ≤ montant récupérable",
+            "IAS 36 : valeur recouvrable = max(JV diminuée des coûts de sortie ; valeur d'utilité)",
+            "Test annuel : goodwill, incorporelles à durée indéterminée ou pas encore prêtes",
+            "UGT : goodwill d'abord, puis prorata des autres actifs, plancher par actif",
+            "Reprise plafonnée à la valeur sans dépréciation — goodwill : jamais",
+            "IFRS 9 : pertes attendues à 12 mois (étape 1) ou sur la durée de vie (étapes 2-3, approche simplifiée)",
+            "IAS 2 : min(coût ; VNR) — IFRS 5 : min(valeur comptable ; JV − coûts de la vente)",
+            "CO : art. 960 al. 3 (indices concrets) ; reprise facultative (réserves latentes) ; art. 62 al. 4 LIFD"
+          ],
+          "thresholds": [],
+          "cross_refs": [
+            "IAS 36",
+            "IFRS 9",
+            "IAS 2",
+            "IFRS 5",
+            "IAS 12",
+            "IAS 27",
+            "IAS 28",
+            "IAS 16",
+            "IAS 38",
+            "IFRS 3",
+            "IFRS 13",
+            "IFRIC 10",
+            "RPC 20",
+            "RPC 30",
+            "Art. 960 CO",
+            "Art. 960a CO",
+            "Art. 960c CO",
+            "Art. 725c CO",
+            "Art. 62 LIFD"
+          ],
+          "flashcard_ids": [
+            2302,
+            2303,
+            2304,
+            2305,
+            2306,
+            2307,
+            2308,
+            2309,
+            2310,
+            2311,
+            2312,
+            2313,
+            2314,
+            2315
+          ],
+          "comparisons": {
+            "ifrs": "IAS 36",
+            "rpc": "RPC 20",
+            "co": "art. 960 CO"
+          },
+          "file_path": "",
+          "memo_items": [
+            {
+              "norm": "Tests de dépréciation",
+              "items": [
+                {
+                  "t": "IAS 36",
+                  "c": "Valeur recouvrable = max(JV − coûts de sortie ; valeur d'utilité)"
+                },
+                {
+                  "t": "IFRS 9",
+                  "c": "ECL 12 mois (étape 1) / durée de vie (étapes 2-3, créances clients)"
+                },
+                {
+                  "t": "IAS 2",
+                  "c": "Min(coût ; valeur nette de réalisation), reprise obligatoire"
+                },
+                {
+                  "t": "IFRS 5",
+                  "c": "Min(valeur comptable ; JV − coûts de la vente), plus d'amortissement"
+                },
+                {
+                  "t": "CO",
+                  "c": "Art. 960 al. 3 : indices concrets → adapter ; reprise facultative"
+                }
+              ]
+            }
+          ],
+          "course_items": [
+            {
+              "title": "Tests de dépréciation",
+              "subtitle": "IAS 36, IFRS 9, IAS 2, IFRS 5, RPC 20, CO",
+              "sections": [
+                {
+                  "t": "Contenu",
+                  "c": "Carte de tous les tests, valeur recouvrable, UGT et goodwill, reprises, pertes de crédit attendues, VNR, RPC 20 et CO, 4 cas chiffrés."
+                }
+              ]
+            }
+          ],
+          "additional_references": [],
+          "has_html": false,
+          "summary": "Un **test de dépréciation** (impairment test) vérifie qu'un actif ne figure pas au bilan pour plus que ce qu'il permettra de récupérer. Toutes les normes appliquent la même idée — **valeur comptable ≤ montant récupérable** — mais chaque catégorie d'actifs a son propre test : **IAS 36** (immobilisations, goodwill, UGT), **IFRS 9** (pertes de crédit attendues), **IAS 2** (valeur nette de réalisation des stocks), **IFRS 5** (actifs destinés à être cédés), **IAS 12** (impôts différés actifs), et en Suisse **RPC 20** et l'**art. 960 CO**. Ce cours les met côte à côte, avec 4 cas chiffrés, pour savoir lequel appliquer, comment le calculer, l'écriture à passer et quand reprendre la perte.",
+          "exam_tips": [
+            "⚠️ **Valeur recouvrable = le PLUS ÉLEVÉ** des deux valeurs (JV nette, valeur d'utilité), jamais le plus faible",
+            "⚠️ **Goodwill** : test annuel en IFRS, **jamais de reprise** (IFRS comme RPC), même après un rapport intermédiaire (IFRIC 10)",
+            "⚠️ **UGT** : goodwill d'abord, puis prorata — sans descendre sous le plancher de chaque actif",
+            "⚠️ **Reprise plafonnée** à la valeur sans dépréciation (coût − amortissements normaux), pas au coût d'origine",
+            "⚠️ **Stocks** → IAS 2 (VNR), **créances** → IFRS 9 (ECL) : jamais IAS 36",
+            "💡 **Valeur d'utilité** : flux et taux **avant impôt**, sans financement ni restructurations non engagées",
+            "💡 **CO** : reprise facultative (réserves latentes), mais **art. 62 al. 4 LIFD** impose la correction devenue injustifiée sur les participations",
+            "💡 **Mise en équivalence** : la participation entière est testée, le goodwill inclus n'est pas isolé"
+          ],
+          "key_differences": {
+            "ifrs": "IFRS : un test par catégorie d'actifs (IAS 36, IFRS 9, IAS 2, IFRS 5, IAS 12). Goodwill non amorti, testé chaque année ; reprises obligatoires sauf goodwill.",
+            "rpc": "RPC 20 : valeur réalisable = max(valeur nette de marché ; valeur d'usage), test seulement s'il y a un indice ; goodwill amorti ou compensé avec les capitaux propres ; reprise sauf goodwill.",
+            "co": "CO : art. 960 al. 3 (indices concrets → adapter), art. 960c pour les stocks ; pas de méthode imposée ; reprise facultative (réserves latentes, art. 960a al. 4)."
+          },
+          "mnemonics": "**Q-N-C-R** pour chaque test : **Q**uand ? **N**iveau ? **C**omparé à quoi ? **R**eprise ? — IAS 36 : « **le MAX décide, le goodwill ne revient jamais** ». Ordre UGT : « **G-P-P** » = Goodwill, Prorata, Plancher.",
+          "related_topics": [
+            "IAS 36 — Dépréciation d'actifs",
+            "IFRS 9 — Pertes de crédit attendues",
+            "IAS 2 — Stocks",
+            "IFRS 5 — Actifs destinés à être cédés",
+            "RPC 20 — Dépréciation",
+            "Art. 960 CO — Évaluation"
+          ],
+          "questions": [
+            {
+              "id": "impairment_q1",
+              "type": "mcq",
+              "question": "Quelle est la différence essentielle entre un amortissement et une dépréciation ?",
+              "options": [
+                "L'amortissement répartit un coût prévu, la dépréciation constate une perte imprévue",
+                "L'amortissement est facultatif en IFRS, alors que la dépréciation est toujours exigée",
+                "L'amortissement passe en OCI, alors que la dépréciation passe toujours au résultat",
+                "L'amortissement concerne les actifs corporels, la dépréciation les seuls incorporels"
+              ],
+              "answer": 0,
+              "explanation": "L'amortissement répartit le coût sur la durée d'utilité (usure prévue) ; la dépréciation constate une perte de valeur imprévue, révélée par un test.",
+              "difficulty": "easy",
+              "section_id": "impairment_s1"
+            },
+            {
+              "id": "impairment_q2",
+              "type": "mcq",
+              "question": "Selon les IFRS, quel test s'applique à un stock de marchandises devenues invendables au prix prévu ?",
+              "options": [
+                "La JV moins coûts de vente selon IFRS 5",
+                "La valeur nette de réalisation selon IAS 2",
+                "Les pertes de crédit attendues selon IFRS 9",
+                "La valeur recouvrable selon IAS 36"
+              ],
+              "answer": 1,
+              "explanation": "Les stocks sont exclus d'IAS 36 : IAS 2 impose le plus bas du coût et de la valeur nette de réalisation.",
+              "difficulty": "easy",
+              "section_id": "impairment_s2"
+            },
+            {
+              "id": "impairment_q3",
+              "type": "vrai_faux",
+              "question": "Un immeuble de placement évalué à la juste valeur selon IAS 40 doit faire l'objet d'un test de dépréciation IAS 36 à chaque clôture.",
+              "options": null,
+              "answer": false,
+              "explanation": "Faux : un actif évalué à la juste valeur par le résultat n'a pas de test de dépréciation, la baisse de valeur passe déjà par le résultat. Seuls les immeubles de placement au coût relèvent d'IAS 36.",
+              "difficulty": "medium",
+              "section_id": "impairment_s2"
+            },
+            {
+              "id": "impairment_q4",
+              "type": "mcq",
+              "question": "Lequel de ces actifs doit être testé chaque année selon IAS 36, même en l'absence d'indice ?",
+              "options": [
+                "Un droit d'utilisation de locaux (IFRS 16)",
+                "Un logiciel acquis, amorti sur trois ans",
+                "Une machine amortie sur huit ans",
+                "Une marque à durée d'utilité indéterminée"
+              ],
+              "answer": 3,
+              "explanation": "Test annuel obligatoire : goodwill, incorporelles à durée d'utilité indéterminée et incorporelles pas encore prêtes à l'emploi.",
+              "difficulty": "easy",
+              "section_id": "impairment_s3"
+            },
+            {
+              "id": "impairment_q5",
+              "type": "mcq",
+              "question": "Lequel de ces éléments est un indice EXTERNE de perte de valeur selon IAS 36 ?",
+              "options": [
+                "Dégradation physique d'une machine constatée à l'inventaire",
+                "Capitalisation boursière inférieure à l'actif net comptable",
+                "Résultats d'une division inférieurs au budget interne",
+                "Projet de restructuration annoncé par la direction"
+              ],
+              "answer": 1,
+              "explanation": "La capitalisation boursière inférieure à l'actif net est un indice externe ; les trois autres sont des indices internes.",
+              "difficulty": "medium",
+              "section_id": "impairment_s3"
+            },
+            {
+              "id": "impairment_q6",
+              "type": "mcq",
+              "question": "Actif : valeur comptable 500, juste valeur diminuée des coûts de sortie 380, valeur d'utilité 460. Quelle perte de valeur selon IAS 36 ?",
+              "options": [
+                "80",
+                "40",
+                "0",
+                "120"
+              ],
+              "answer": 1,
+              "explanation": "Valeur recouvrable = max(380 ; 460) = 460 ; perte = 500 − 460 = 40.",
+              "difficulty": "easy",
+              "section_id": "impairment_s4"
+            },
+            {
+              "id": "impairment_q7",
+              "type": "mcq",
+              "question": "Lequel de ces flux peut entrer dans le calcul de la valeur d'utilité selon IAS 36 ?",
+              "options": [
+                "Les dépenses d'entretien courant de l'actif",
+                "L'impôt sur le bénéfice généré par l'actif",
+                "Les intérêts de l'emprunt qui finance l'actif",
+                "Les économies d'une restructuration non engagée"
+              ],
+              "answer": 0,
+              "explanation": "L'entretien courant fait partie des flux de l'actif dans son état actuel ; flux de financement, impôts et restructurations non engagées sont exclus.",
+              "difficulty": "medium",
+              "section_id": "impairment_s4"
+            },
+            {
+              "id": "impairment_q8",
+              "type": "vrai_faux",
+              "question": "Si la juste valeur diminuée des coûts de sortie dépasse déjà la valeur comptable, il est inutile de calculer la valeur d'utilité.",
+              "options": null,
+              "answer": true,
+              "explanation": "Vrai : la valeur recouvrable est le maximum des deux ; si l'une dépasse la valeur comptable, il n'y a pas de perte.",
+              "difficulty": "easy",
+              "section_id": "impairment_s4"
+            },
+            {
+              "id": "impairment_q9",
+              "type": "mcq",
+              "question": "Cas Helvetec : quel est l'amortissement 2028 de la machine après la dépréciation ?",
+              "options": [
+                "200",
+                "130",
+                "137,6",
+                "165,6"
+              ],
+              "answer": 3,
+              "explanation": "Nouvelle valeur comptable 662,4 répartie sur les 4 ans restants : 662,4 ÷ 4 = 165,6.",
+              "difficulty": "medium",
+              "section_id": "impairment_s5"
+            },
+            {
+              "id": "impairment_q10",
+              "type": "mcq",
+              "question": "Dans une UGT, comment impute-t-on une perte de valeur selon IAS 36 ?",
+              "options": [
+                "Au prorata de tous les actifs, goodwill compris",
+                "D'abord sur les actifs corporels, ensuite sur le goodwill",
+                "Uniquement sur l'actif dont la valeur de marché a le plus baissé",
+                "D'abord sur le goodwill, puis au prorata des autres actifs"
+              ],
+              "answer": 3,
+              "explanation": "IAS 36.104 : le goodwill absorbe la perte en premier, puis les autres actifs au prorata de leur valeur comptable.",
+              "difficulty": "easy",
+              "section_id": "impairment_s6"
+            },
+            {
+              "id": "impairment_q11",
+              "type": "mcq",
+              "question": "Lors de l'imputation d'une perte sur une UGT, un actif ne peut pas descendre en dessous…",
+              "options": [
+                "du plus élevé de sa JV nette, de sa VIU et de zéro",
+                "de la moyenne entre sa JV nette et sa valeur d'utilité",
+                "de sa valeur comptable au moment de son acquisition",
+                "de la part de goodwill qui lui a été allouée au départ"
+              ],
+              "answer": 0,
+              "explanation": "Plancher d'IAS 36.105 : le plus élevé de la JV diminuée des coûts de sortie, de la valeur d'utilité et de zéro.",
+              "difficulty": "medium",
+              "section_id": "impairment_s6"
+            },
+            {
+              "id": "impairment_q12",
+              "type": "mcq",
+              "question": "Cas Transalp : quelle perte de valeur est finalement imputée aux entrepôts et équipements ?",
+              "options": [
+                "100",
+                "75",
+                "57",
+                "85"
+              ],
+              "answer": 3,
+              "explanation": "75 au prorata, plus les 10 que le plancher du logiciel (185) empêche d'imputer à celui-ci.",
+              "difficulty": "hard",
+              "section_id": "impairment_s7"
+            },
+            {
+              "id": "impairment_q13",
+              "type": "mcq",
+              "question": "Machine : valeur comptable 300, valeur qu'elle aurait sans dépréciation 380, nouvelle valeur recouvrable 420. Quelle reprise selon IAS 36 ?",
+              "options": [
+                "120",
+                "80",
+                "0",
+                "40"
+              ],
+              "answer": 1,
+              "explanation": "Reprise plafonnée : min(420 ; 380) − 300 = 80.",
+              "difficulty": "medium",
+              "section_id": "impairment_s8"
+            },
+            {
+              "id": "impairment_q14",
+              "type": "vrai_faux",
+              "question": "Une perte de valeur sur goodwill constatée dans un rapport intermédiaire peut être reprise dans les comptes annuels si la situation s'est améliorée entre-temps.",
+              "options": null,
+              "answer": false,
+              "explanation": "Faux : IFRIC 10 interdit de reprendre une perte sur goodwill constatée dans des comptes intermédiaires (IAS 36.124 : jamais de reprise du goodwill).",
+              "difficulty": "hard",
+              "section_id": "impairment_s8"
+            },
+            {
+              "id": "impairment_q15",
+              "type": "mcq",
+              "question": "Selon IFRS 9, quelle correction comptabilise-t-on pour un prêt dont le risque de crédit a augmenté de façon significative, sans défaut ?",
+              "options": [
+                "Les pertes attendues sur toute la durée de vie",
+                "Une correction égale à la totalité du prêt",
+                "Les pertes attendues sur les 12 prochains mois",
+                "Aucune correction tant qu'il n'y a pas de défaut"
+              ],
+              "answer": 0,
+              "explanation": "Étape 2 : risque significativement accru → pertes de crédit attendues sur toute la durée de vie.",
+              "difficulty": "medium",
+              "section_id": "impairment_s9"
+            },
+            {
+              "id": "impairment_q16",
+              "type": "mcq",
+              "question": "Pour des créances clients sans composante de financement importante, IFRS 9 impose…",
+              "options": [
+                "l'approche simplifiée : ECL sur toute la durée de vie",
+                "un ducroire forfaitaire de 5 % des créances suisses",
+                "une correction seulement après 90 jours de retard de paiement",
+                "l'approche générale en trois étapes, comme les prêts"
+              ],
+              "answer": 0,
+              "explanation": "Créances clients et actifs sur contrat sans financement important : approche simplifiée obligatoire (durée de vie).",
+              "difficulty": "easy",
+              "section_id": "impairment_s9"
+            },
+            {
+              "id": "impairment_q17",
+              "type": "vrai_faux",
+              "question": "Pour une obligation évaluée à la juste valeur par OCI, la correction de valeur IFRS 9 réduit la valeur de l'obligation au bilan.",
+              "options": null,
+              "answer": false,
+              "explanation": "Faux : l'obligation reste à sa juste valeur ; la correction est enregistrée en OCI, la charge passant au résultat.",
+              "difficulty": "hard",
+              "section_id": "impairment_s9"
+            },
+            {
+              "id": "impairment_q18",
+              "type": "mcq",
+              "question": "Cas Novadis : quelle écriture ajuste le ducroire au 31.12.2027 ?",
+              "options": [
+                "Débit pertes sur créances / Crédit ducroire 36'000",
+                "Débit pertes sur créances / Crédit ducroire 8'000",
+                "Débit débiteurs / Crédit ducroire 8'000",
+                "Débit ducroire / Crédit pertes sur créances 8'000"
+              ],
+              "answer": 1,
+              "explanation": "Correction nécessaire 36'000 − ducroire existant 28'000 = dotation de 8'000.",
+              "difficulty": "medium",
+              "section_id": "impairment_s10"
+            },
+            {
+              "id": "impairment_q19",
+              "type": "mcq",
+              "question": "Stock : coût 80, prix de vente estimé 90, coûts de finition 6, frais de vente 7. À quelle valeur figure-t-il au bilan selon IAS 2 ?",
+              "options": [
+                "90",
+                "77",
+                "80",
+                "84"
+              ],
+              "answer": 1,
+              "explanation": "VNR = 90 − 6 − 7 = 77 < coût 80 → le stock est porté à 77.",
+              "difficulty": "easy",
+              "section_id": "impairment_s11"
+            },
+            {
+              "id": "impairment_q20",
+              "type": "vrai_faux",
+              "question": "Selon IFRS 5, un actif classé comme destiné à être cédé continue d'être amorti jusqu'à sa vente.",
+              "options": null,
+              "answer": false,
+              "explanation": "Faux : l'amortissement s'arrête dès le classement ; l'actif est évalué au plus bas de sa valeur comptable et de sa JV diminuée des coûts de la vente.",
+              "difficulty": "easy",
+              "section_id": "impairment_s11"
+            },
+            {
+              "id": "impairment_q21",
+              "type": "mcq",
+              "question": "Au CO, que se passe-t-il lorsqu'une correction de valeur devient inutile ?",
+              "options": [
+                "Sa dissolution est obligatoire au prochain bouclement",
+                "Elle peut être maintenue (réserve latente admise)",
+                "Elle doit être virée en réserve de réévaluation",
+                "Elle est dissoute en OCI, sans passer par le résultat"
+              ],
+              "answer": 1,
+              "explanation": "Art. 960a al. 4 CO : on peut renoncer à dissoudre des corrections devenues inutiles (réserves latentes).",
+              "difficulty": "medium",
+              "section_id": "impairment_s12"
+            },
+            {
+              "id": "impairment_q22",
+              "type": "mcq",
+              "question": "Quelle est la principale différence entre RPC 20 et IAS 36 pour le goodwill ?",
+              "options": [
+                "RPC 20 ne prévoit pas de test annuel automatique",
+                "RPC 20 interdit de répartir le goodwill entre UGT",
+                "RPC 20 autorise la reprise d'une perte sur goodwill",
+                "RPC 20 impose une évaluation à la juste valeur"
+              ],
+              "answer": 0,
+              "explanation": "RPC 20 : test seulement en présence d'indices (goodwill amorti ou compensé) ; IAS 36 : test annuel. Reprise interdite dans les deux.",
+              "difficulty": "medium",
+              "section_id": "impairment_s12"
+            },
+            {
+              "id": "impairment_cx1",
+              "type": "mcq",
+              "question": "Cas Alpenholding (IFRS, comptes individuels) : quelle reprise comptabiliser fin 2028 ?",
+              "options": [
+                "250",
+                "300",
+                "0",
+                "50"
+              ],
+              "answer": 0,
+              "explanation": "Reprise obligatoire, plafonnée au coût de 1'000 (participation non amortie) : 950 − 700 = 250.",
+              "difficulty": "medium",
+              "section_id": "impairment_xc1"
+            },
+            {
+              "id": "impairment_cx2",
+              "type": "mcq",
+              "question": "Cas Alpenholding : la participation reste à 700 dans les comptes CO fin 2028. Conséquence fiscale ?",
+              "options": [
+                "Aucune, tant que la correction n'est pas dissoute",
+                "+250 au bénéfice imposable (art. 62 al. 4 LIFD)",
+                "Ajout de 300, soit toute la correction de 2027",
+                "Réduction pour participations sur la reprise"
+              ],
+              "answer": 1,
+              "explanation": "La correction n'est plus justifiée à hauteur de 250 : elle est ajoutée au bénéfice imposable, sans réduction pour participations.",
+              "difficulty": "hard",
+              "section_id": "impairment_xc1"
+            },
+            {
+              "id": "impairment_cx3",
+              "type": "vrai_faux",
+              "question": "Dans les comptes CO d'Alpenholding, la reprise de 250 en 2028 est obligatoire.",
+              "options": null,
+              "answer": false,
+              "explanation": "Faux : au CO, la dissolution d'une correction devenue inutile est facultative (art. 960a al. 4 CO).",
+              "difficulty": "medium",
+              "section_id": "impairment_xc1"
+            },
+            {
+              "id": "impairment_es1",
+              "type": "mcq",
+              "question": "Selon IAS 36, une perte de valeur est comptabilisée lorsque la valeur comptable d'un actif dépasse…\n(Identifiez la réponse correcte)",
+              "options": [
+                "…sa valeur d'utilité calculée avec un taux d'actualisation après impôt.",
+                "…le plus faible de sa juste valeur diminuée des coûts de sortie et de sa valeur d'utilité.",
+                "…le plus élevé de sa juste valeur diminuée des coûts de sortie et de sa valeur d'utilité.",
+                "…sa juste valeur diminuée des coûts de sortie, quelle que soit sa valeur d'utilité."
+              ],
+              "answer": 2,
+              "explanation": "IAS 36.59 : perte si la valeur comptable dépasse la valeur recouvrable, c'est-à-dire la plus élevée des deux valeurs.",
+              "difficulty": "easy",
+              "section_id": null
+            },
+            {
+              "id": "impairment_es2",
+              "type": "mcq",
+              "question": "Selon IAS 36, une perte de valeur comptabilisée sur un goodwill…\n(Identifiez la réponse correcte)",
+              "options": [
+                "…ne peut jamais être reprise lors d'un exercice ultérieur.",
+                "…doit être reprise lorsque les indices de perte ont disparu.",
+                "…peut être reprise, mais uniquement par les autres éléments du résultat global.",
+                "…peut être reprise si la valeur recouvrable de l'UGT augmente."
+              ],
+              "answer": 0,
+              "explanation": "IAS 36.124 : jamais de reprise d'une perte de valeur sur goodwill.",
+              "difficulty": "easy",
+              "section_id": null
+            },
+            {
+              "id": "impairment_es3",
+              "type": "mcq",
+              "question": "Selon IFRS 9, une créance dont le risque de crédit a augmenté de manière significative depuis sa comptabilisation initiale…\n(Identifiez la réponse correcte)",
+              "options": [
+                "…fait l'objet d'une correction égale aux pertes de crédit attendues sur les douze mois suivants.",
+                "…fait l'objet d'une correction uniquement lorsque le débiteur se trouve en défaut de paiement.",
+                "…fait l'objet d'une correction égale aux pertes de crédit attendues sur toute sa durée de vie.",
+                "…fait l'objet d'une correction égale aux pertes de crédit déjà subies à la date de clôture."
+              ],
+              "answer": 2,
+              "explanation": "Étape 2 d'IFRS 9 : pertes de crédit attendues sur toute la durée de vie.",
+              "difficulty": "medium",
+              "section_id": null
+            }
+          ],
+          "audio_files": [],
+          "mindmap_md": "# Tests de dépréciation\n## Un principe : valeur comptable ≤ montant récupérable\n\n### IAS 36 — immobilisations, goodwill\n- Indice à chaque clôture ; **test annuel** : goodwill, incorporelles indéterminées ou pas prêtes\n- Valeur recouvrable = **MAX**(JV − coûts de sortie ; valeur d'utilité)\n- Valeur d'utilité : flux **avant impôt**, 5 ans, sans financement\n- UGT : **goodwill d'abord**, puis prorata, plancher\n- Reprise plafonnée ; **goodwill jamais**\n\n### IFRS 9 — actifs financiers\n- Pertes **attendues**, pas subies\n- Étape 1 : 12 mois · étapes 2-3 : durée de vie\n- Créances clients : **approche simplifiée** (matrice)\n\n### Autres tests\n- IAS 2 : min(coût ; **VNR**)\n- IFRS 5 : min(VC ; JV − coûts de la vente)\n- IAS 12 : bénéfices futurs **probables**\n- IAS 28 : participation **entière** testée\n\n### Suisse\n- RPC 20 : valeur réalisable, test si **indice**\n- CO 960 al. 3 : indices concrets → adapter\n- CO 960a al. 4 : reprise **facultative** (réserves latentes)\n- LIFD 62 al. 4 : correction injustifiée **imposée**",
+          "title_en": "Impairment tests — all tests compared and explained",
+          "summary_en": "Every impairment test checks that an asset is not carried above the amount it will recover. IAS 36 covers property, plant and equipment, intangibles, right-of-use assets and goodwill (recoverable amount = higher of fair value less costs of disposal and value in use; goodwill tested annually, never reversed). IFRS 9 uses expected credit losses (12-month or lifetime), IAS 2 the lower of cost and net realisable value, IFRS 5 the lower of carrying amount and fair value less costs to sell, IAS 12 the probability of future taxable profits. In Switzerland, Swiss GAAP FER 20 mirrors IAS 36 (test only when indicators exist) and art. 960 para. 3 CO requires values to be adjusted when there are concrete indications of overvaluation.",
+          "diagrams": [
+            {
+              "title": "Quel test de dépréciation ?",
+              "caption": "un test par catégorie d'actifs",
+              "svg": "<svg viewBox='0 0 700 420' xmlns='http://www.w3.org/2000/svg' role='img'><defs><marker id='ahimp' markerWidth='9' markerHeight='9' refX='7' refY='3' orient='auto'><path d='M0,0 L7,3 L0,6 Z' fill='#64748b'/></marker></defs><rect x='20' y='8' width='660' height='40' rx='12' fill='#f1f5f9' stroke='#475569' stroke-width='1.6'/><text x='350' y='28' text-anchor='middle' dominant-baseline='middle' font-size='14' font-weight='800' fill='#334155' font-family='system-ui,-apple-system,Segoe UI,sans-serif'>Quel actif est concerné ?  →  quelle norme, comparée à quoi ?</text><rect x='20' y='62' width='230' height='48' rx='12' fill='#ffffff' stroke='#94a3b8' stroke-width='1.6'/><text x='135' y='78' text-anchor='middle' dominant-baseline='middle' font-size='12.5' font-weight='700' fill='#1e293b' font-family='system-ui,-apple-system,Segoe UI,sans-serif'>Immobilisations, goodwill,</text><text x='135' y='95' text-anchor='middle' dominant-baseline='middle' font-size='12.5' font-weight='700' fill='#1e293b' font-family='system-ui,-apple-system,Segoe UI,sans-serif'>droits d'utilisation</text><line x1='252' y1='86' x2='282' y2='86' stroke='#64748b' stroke-width='2.2' marker-end='url(#ahimp)'/><rect x='286' y='62' width='394' height='48' rx='12' fill='#dbeafe' stroke='#2563eb' stroke-width='1.6'/><text x='483' y='78' text-anchor='middle' dominant-baseline='middle' font-size='13.5' font-weight='800' fill='#2563eb' font-family='system-ui,-apple-system,Segoe UI,sans-serif'>IAS 36</text><text x='483' y='95' text-anchor='middle' dominant-baseline='middle' font-size='12' font-weight='600' fill='#1e293b' font-family='system-ui,-apple-system,Segoe UI,sans-serif'>max(JV − coûts de sortie ; valeur d'utilité)</text><rect x='20' y='120' width='230' height='48' rx='12' fill='#ffffff' stroke='#94a3b8' stroke-width='1.6'/><text x='135' y='136' text-anchor='middle' dominant-baseline='middle' font-size='12.5' font-weight='700' fill='#1e293b' font-family='system-ui,-apple-system,Segoe UI,sans-serif'>Créances, prêts,</text><text x='135' y='153' text-anchor='middle' dominant-baseline='middle' font-size='12.5' font-weight='700' fill='#1e293b' font-family='system-ui,-apple-system,Segoe UI,sans-serif'>obligations</text><line x1='252' y1='144' x2='282' y2='144' stroke='#64748b' stroke-width='2.2' marker-end='url(#ahimp)'/><rect x='286' y='120' width='394' height='48' rx='12' fill='#dcfce7' stroke='#16a34a' stroke-width='1.6'/><text x='483' y='136' text-anchor='middle' dominant-baseline='middle' font-size='13.5' font-weight='800' fill='#16a34a' font-family='system-ui,-apple-system,Segoe UI,sans-serif'>IFRS 9</text><text x='483' y='153' text-anchor='middle' dominant-baseline='middle' font-size='12' font-weight='600' fill='#1e293b' font-family='system-ui,-apple-system,Segoe UI,sans-serif'>pertes de crédit attendues (12 mois / durée de vie)</text><rect x='20' y='178' width='230' height='48' rx='12' fill='#ffffff' stroke='#94a3b8' stroke-width='1.6'/><text x='135' y='202' text-anchor='middle' dominant-baseline='middle' font-size='13' font-weight='700' fill='#1e293b' font-family='system-ui,-apple-system,Segoe UI,sans-serif'>Stocks</text><line x1='252' y1='202' x2='282' y2='202' stroke='#64748b' stroke-width='2.2' marker-end='url(#ahimp)'/><rect x='286' y='178' width='394' height='48' rx='12' fill='#fef3c7' stroke='#d97706' stroke-width='1.6'/><text x='483' y='194' text-anchor='middle' dominant-baseline='middle' font-size='13.5' font-weight='800' fill='#d97706' font-family='system-ui,-apple-system,Segoe UI,sans-serif'>IAS 2</text><text x='483' y='211' text-anchor='middle' dominant-baseline='middle' font-size='12' font-weight='600' fill='#1e293b' font-family='system-ui,-apple-system,Segoe UI,sans-serif'>min(coût ; valeur nette de réalisation)</text><rect x='20' y='236' width='230' height='48' rx='12' fill='#ffffff' stroke='#94a3b8' stroke-width='1.6'/><text x='135' y='252' text-anchor='middle' dominant-baseline='middle' font-size='12.5' font-weight='700' fill='#1e293b' font-family='system-ui,-apple-system,Segoe UI,sans-serif'>Actifs destinés</text><text x='135' y='269' text-anchor='middle' dominant-baseline='middle' font-size='12.5' font-weight='700' fill='#1e293b' font-family='system-ui,-apple-system,Segoe UI,sans-serif'>à être cédés</text><line x1='252' y1='260' x2='282' y2='260' stroke='#64748b' stroke-width='2.2' marker-end='url(#ahimp)'/><rect x='286' y='236' width='394' height='48' rx='12' fill='#ede9fe' stroke='#7c3aed' stroke-width='1.6'/><text x='483' y='252' text-anchor='middle' dominant-baseline='middle' font-size='13.5' font-weight='800' fill='#7c3aed' font-family='system-ui,-apple-system,Segoe UI,sans-serif'>IFRS 5</text><text x='483' y='269' text-anchor='middle' dominant-baseline='middle' font-size='12' font-weight='600' fill='#1e293b' font-family='system-ui,-apple-system,Segoe UI,sans-serif'>min(valeur comptable ; JV − coûts de la vente)</text><rect x='20' y='294' width='230' height='48' rx='12' fill='#ffffff' stroke='#94a3b8' stroke-width='1.6'/><text x='135' y='318' text-anchor='middle' dominant-baseline='middle' font-size='13' font-weight='700' fill='#1e293b' font-family='system-ui,-apple-system,Segoe UI,sans-serif'>Impôts différés actifs</text><line x1='252' y1='318' x2='282' y2='318' stroke='#64748b' stroke-width='2.2' marker-end='url(#ahimp)'/><rect x='286' y='294' width='394' height='48' rx='12' fill='#f1f5f9' stroke='#475569' stroke-width='1.6'/><text x='483' y='310' text-anchor='middle' dominant-baseline='middle' font-size='13.5' font-weight='800' fill='#475569' font-family='system-ui,-apple-system,Segoe UI,sans-serif'>IAS 12</text><text x='483' y='327' text-anchor='middle' dominant-baseline='middle' font-size='12' font-weight='600' fill='#1e293b' font-family='system-ui,-apple-system,Segoe UI,sans-serif'>bénéfices imposables futurs probables</text><rect x='20' y='356' width='660' height='58' rx='12' fill='#fee2e2' stroke='#dc2626' stroke-width='1.6'/><text x='350' y='376' text-anchor='middle' dominant-baseline='middle' font-size='12.5' font-weight='800' fill='#b91c1c' font-family='system-ui,-apple-system,Segoe UI,sans-serif'>Suisse : RPC 20 ≈ IAS 36 (test du goodwill seulement s'il y a un indice)</text><text x='350' y='396' text-anchor='middle' dominant-baseline='middle' font-size='12' font-weight='600' fill='#1e293b' font-family='system-ui,-apple-system,Segoe UI,sans-serif'>CO art. 960 al. 3 : indices concrets → vérifier et adapter · reprise facultative</text></svg>"
             }
           ]
         },

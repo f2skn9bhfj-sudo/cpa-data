@@ -410,14 +410,14 @@ function modRenderEmpty() {
 // Les normes de consolidation vivent dans le M11 : leurs cartes ouvrent la fiche du M11.
 const IFRS_THEMES = [
     { ic: '🧱', t: 'Présentation des comptes', d: 'Structure des états financiers, flux de trésorerie, méthodes et événements postérieurs.', codes: ['IFRS 18', 'IAS 1', 'IAS 7', 'IAS 8', 'IAS 10', 'IAS 24', 'IAS 33', 'OCI'] },
-    { ic: '🏭', t: 'Actifs non financiers', d: 'Stocks, immobilisations, immeubles de placement, dépréciation et actifs destinés à la vente.', codes: ['IAS 2', 'IAS 16', 'IAS 38', 'IAS 40', 'IAS 36', 'IFRS 5', 'IAS 23', 'IAS 20'] },
+    { ic: '🏭', t: 'Actifs non financiers', d: 'Stocks, immobilisations, immeubles de placement, dépréciation et actifs destinés à la vente.', codes: ['Impairment', 'IAS 2', 'IAS 16', 'IAS 38', 'IAS 40', 'IAS 36', 'IFRS 5', 'IAS 23', 'IAS 20'] },
     { ic: '💰', t: "Chiffre d'affaires & locations", d: 'Le modèle en 5 étapes et le droit d\'utilisation au bilan du preneur.', codes: ['IFRS 15', 'IFRS 16'] },
     { ic: '📈', t: 'Instruments financiers, juste valeur & change', d: 'Classement et dépréciation (ECL), dettes ou capitaux propres, juste valeur, monnaies étrangères.', codes: ['IFRS 9', 'IAS 32', 'IFRS 7', 'IFRS 13', 'IAS 21'] },
     { ic: '🧾', t: 'Passifs, personnel & impôts', d: 'Provisions, prévoyance (IAS 19), impôts différés et paiements en actions.', codes: ['IAS 37', 'IAS 19', 'IAS 12', 'IFRS 2'] },
     { ic: '🏢', t: 'Groupes & consolidation', d: 'Contrôle, regroupements et goodwill, partenariats, mise en équivalence (fiches du M11).', codes: ['IFRS 10', 'IFRS 3', 'IFRS 11', 'IAS 28'], ext: 'M11' },
 ];
 const IFRS_PRIORITY = ['IFRS 15', 'IFRS 16', 'IFRS 9', 'IAS 36', 'IAS 12', 'IAS 19', 'IAS 37', 'IFRS 3', 'IFRS 10', 'IAS 16', 'IAS 21', 'IFRS 18'];
-const IFRS_NEW = { 'IFRS 18': 'Dès 2027' };
+const IFRS_NEW = { 'IFRS 18': 'Dès 2027', 'Impairment': 'Cours transversal' };
 
 function _modIfrsFind(code) {
     for (const mm of modData || []) {
