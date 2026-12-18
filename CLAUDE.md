@@ -198,12 +198,19 @@ et un `<script id="fm-src|fusion-src">` classique + une petite amorce.
 ⚠️ `conso/lesson_engine.jsx` est partagé par **5** sous-apps (audit, conso, fs,
 fusion, oral).
 
-**Accueil Audit** (`AuditHome` dans audit_app.jsx) : tuiles regroupées par
-`AUDIT_HOME_GROUPS` (6 groupes). Une entrée `"@x"` = vue spéciale déclarée dans
-`SPECIAL` (revision, book, nestle, plan, fraudepostes, annexes,
-amortissements, seuils) ; sinon une section de
-data/audit.json. Une section non listée tombe dans le dernier groupe. Les
-compteurs (normes ISA, schémas de fraude, tests, chapitres) sont calculés.
+**Navigation Audit** (audit_app.jsx) : en-tête avec recherche (`AuditSearch` : normes ISA → cours,
+pages du module), barre de 6 espaces `AUDIT_SPACES` (Accueil, Normes, Cadre suisse, Mission, Comptes,
+S'entraîner) + sous-barre des pages de l'espace, fil d'Ariane. Une page = vue spéciale
+(`AUDIT_SPECIAL_VIEWS` : revision, book, nestle, plan, fraudepostes, annexes, amortissements, seuils,
+annuaire, nas) ou section de data/audit.json ; titres et phrases courtes dans `AUDIT_PAGES` (aussi
+utilisés par `SectionHero`) ; une section non listée tombe dans « Mission ». Accueil `AuditStart` :
+« Par où commencer ? » (4 étapes), « Reprendre » (localStorage `swisscpa_audit_last`, `course:<num>`
+pour un cours ISA) et « Tout le module ». Les boutons « ← Accueil Audit » des vues sont retirés (`ABack`
+avec le libellé par défaut ne rend rien) ; les retours internes (« Tous les arbres », « Menu Quiz »…) restent.
+**Navigation Consolidation** (wizard.jsx) : 6 espaces `CONSO_SPACES` (Accueil, Apprendre, Pas à pas,
+Périmètre, Calculs, Quiz) → pages (`CONSO_PAGES` : titre + phrase, en-tête de chaque page) ; ids de
+section inchangés (+ `methode` = décideur de méthode) ; accueil `ConsoStart` (4 étapes, reprise
+`swisscpa_conso_last`, recherche dans les cours, « Tout le module ») ; l'espace rouvre sa dernière page.
 Canvas Perso et Mission Lab (desktop uniquement) ont été retirés, puis (nov. 2026,
 à la demande de l'utilisateur) « Une journée d'auditeur », « Catalogue des tests
 d'audit », « Référencement croisé » et « Terrain EY » : code, données embarquées

@@ -429,7 +429,7 @@ function Glossary({ terms }) {
     </div>
   );
 }
-function ABack({ onBack, label = "Accueil Audit" }) { return <button onClick={onBack} className="flex items-center gap-1.5 text-sm text-slate-500 hover:text-indigo-600 mb-3"><ArrowLeft size={15} /> {label}</button>; }
+function ABack({ onBack, label = "Accueil Audit" }) { if (label === "Accueil Audit") return null; /* la barre de navigation remplace le retour à l'accueil */ return <button onClick={onBack} className="flex items-center gap-1.5 text-sm text-slate-500 hover:text-indigo-600 mb-3"><ArrowLeft size={15} /> {label}</button>; }
 /* Templates Excel EY (desktop : générés par le backend openpyxl) */
 function ExcelTemplates() {
   const [tpls, setTpls] = useState(null);
@@ -493,7 +493,7 @@ function SectionHero({ section, fallbackIcon }) {
     <div className="rounded-2xl border border-slate-200 bg-white p-5 mb-5 shadow-sm flex items-start gap-4">
       <span className={`text-2xl w-12 h-12 flex items-center justify-center rounded-2xl text-white shadow-sm shrink-0 ${th.badge || "bg-violet-500"}`}>{section._icon || fallbackIcon || "📋"}</span>
       <div className="min-w-0">
-        <h2 className="text-xl font-bold text-slate-800 leading-tight">{section._label}</h2>
+        <h2 className="text-xl font-bold text-slate-800 leading-tight">{(AUDIT_PAGES[section.__key] || {}).t || section._label}</h2>
         {section._description && <p className="text-sm text-slate-500 mt-1 leading-relaxed"><MdInline text={section._description} /></p>}
       </div>
     </div>
@@ -1451,7 +1451,6 @@ function AuditNas({ nas, cours, annuaire, onOpenCourse, onBack }) {
   }).map((n) => ({ ...n, _cat: c.label }))) : [];
   return (
     <div>
-      <button onClick={onBack} className="flex items-center gap-1.5 text-sm text-slate-500 hover:text-indigo-600 mb-3"><ArrowLeft size={15} /> Accueil Audit</button>
       <SectionHero section={nas} fallbackIcon="📐" />
       <div className="relative mb-4">
         <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -1541,95 +1540,195 @@ function StdRow({ st, onOpen, hasCourse }) {
 function AuditGeneric({ section, onBack }) {
   return (
     <div>
-      <button onClick={onBack} className="flex items-center gap-1.5 text-sm text-slate-500 hover:text-indigo-600 mb-3"><ArrowLeft size={15} /> Accueil Audit</button>
       <SectionHero section={section} fallbackIcon="📋" />
       <AnyAudit data={omitKeys(section, ["_label", "_icon", "_description"])} />
     </div>
   );
 }
 
-/* ── Accueil Audit (hub) ── */
-/* ── Accueil Audit : tuiles regroupées par usage ──
-   Une entrée "@x" désigne une vue spéciale (clé de SPECIAL ci-dessous),
-   sinon une section de data/audit.json (data[k]._icon / _label / _description).
-   Toute section de data non listée ici est ajoutée au dernier groupe. */
+/* ── Accueil et navigation du module Audit (AUDIT_SPACES plus bas) ── */
 /* Rubriques masquées à la demande de l'utilisateur (code et données conservés) :
    pour réafficher, retirer la clé de ce Set. */
 const AUDIT_HIDDEN = new Set(["cas_pratiques"]);
 /* « Tips terrain EY » des cycles masqués (données ey_tips conservées). */
 const SHOW_EY_TIPS = false;
-const AUDIT_HOME_GROUPS = [
-  { id: "normes",    label: "Apprendre les normes",       icon: "📖", items: ["@revision", "annuaire", "nas", "@book", "cadre_legal", "independance"] },
-  { id: "methode",   label: "Méthode & cycles",           icon: "🔍", items: ["timeline", "cycles", "procedures_assertions"] },
-  { id: "risques",   label: "Fraude & continuité",        icon: "⚠️", items: ["fraude", "@fraudepostes", "goingconcern"] },
-  { id: "comptes",   label: "Comptes & états financiers", icon: "📊", items: ["@nestle", "@annexes", "@amortissements", "@plan", "comparatifs"] },
-  { id: "entrainer", label: "S'entraîner",                icon: "🎮", items: ["quiz", "cas_pratiques", "examens_blancs", "arbres", "@seuils"] },
-  { id: "outils",    label: "Boîte à outils & veille",    icon: "🧰", items: ["outils", "modeles", "lexique", "actualites"] },
+/* Six espaces, dans l'ordre logique d'un réviseur : normes → cadre suisse → mission → comptes → entraînement.
+   Une page = une vue spéciale (revision, book, nestle, plan, fraudepostes, annexes, amortissements, seuils,
+   annuaire, nas) ou une section de data/audit.json. Une section absente de AUDIT_SPACES va dans « Mission ». */
+const AUDIT_SPACES = [
+  { id: "home", ic: "🏠", t: "Accueil", pages: [] },
+  { id: "normes", ic: "📖", t: "Normes", d: "Les ISA et les normes suisses", pages: ["annuaire", "revision", "nas", "book", "lexique"] },
+  { id: "cadre", ic: "⚖️", t: "Cadre suisse", d: "Loi, indépendance, seuils, réformes", pages: ["cadre_legal", "independance", "seuils", "actualites"] },
+  { id: "mission", ic: "🔍", t: "Mission", d: "Une mission d'audit, dans l'ordre", pages: ["timeline", "cycles", "procedures_assertions", "fraude", "fraudepostes", "goingconcern", "outils", "modeles"] },
+  { id: "comptes", ic: "📊", t: "Comptes", d: "Lire et vérifier des états financiers", pages: ["nestle", "annexes", "amortissements", "plan", "comparatifs"] },
+  { id: "train", ic: "🎯", t: "S'entraîner", d: "Quiz, examens blancs, arbres de décision", pages: ["quiz", "examens_blancs", "arbres"] },
 ];
-function AuditTile({ icon, chip, label, desc, md, sub, subColor, onClick }) {
+const AUDIT_PAGES = {
+  annuaire: { t: "Les normes ISA, une par une", d: "Les 47 ISA en cours complets : objectif, exigences, pièges, QCM." },
+  revision: { t: "Méga-fiche de révision", d: "Toutes les ISA condensées : l'essentiel, les repères et les pièges." },
+  nas: { t: "Normes suisses ↔ ISA", d: "Les normes d'audit suisses (NA-CH) et leur équivalent ISA." },
+  book: { t: "Manuel suisse d'audit", d: "Le cours chapitre par chapitre : contrôle ordinaire et restreint." },
+  lexique: { t: "Lexique", d: "Les termes de l'audit expliqués, en français et en anglais." },
+  cadre_legal: { t: "Cadre légal suisse", d: "CO 727 ss, LSR, OSRev : qui doit être révisé, et comment." },
+  independance: { t: "Indépendance & éthique", d: "Code IESBA, menaces et sauvegardes, art. 728 CO." },
+  seuils: { t: "Seuils & exercices", d: "Seuils légaux, matérialité et exercices corrigés." },
+  actualites: { t: "Actualités & réformes", d: "Les normes révisées récemment : ISA 315, 540, 600, ISQM…" },
+  timeline: { t: "La mission de A à Z", d: "De l'acceptation au rapport : étapes, livrables et normes." },
+  cycles: { t: "Cycles d'audit", d: "Risques, assertions, contrôles et tests, cycle par cycle." },
+  procedures_assertions: { t: "Procédures par assertion", d: "Quelle procédure pour tester quelle assertion." },
+  fraude: { t: "Fraude & NOCLAR", d: "ISA 240 et non-respect des lois : responsabilités et réponses." },
+  fraudepostes: { t: "Fraude poste par poste", d: "Schémas de fraude, signaux d'alerte et procédures, ligne par ligne." },
+  goingconcern: { t: "Continuité d'exploitation", d: "ISA 570 et art. 725 CO : indices, évaluation, rapport." },
+  outils: { t: "Calculateurs & outils", d: "Matérialité, échantillonnage, indicateurs de continuité." },
+  modeles: { t: "Modèles de rapports", d: "Rapports et formulations types, prêts à adapter." },
+  nestle: { t: "Cas réel : Nestlé", d: "Les états financiers 2025 de Nestlé, commentés poste par poste." },
+  annexes: { t: "L'annexe des comptes", d: "Ce que l'annexe doit contenir selon le CO, les RPC et les IFRS." },
+  amortissements: { t: "Amortissements", d: "Linéaire et dégressif pas à pas, taux AFC, calculateur." },
+  plan: { t: "Plans comptables", d: "Plan PME suisse et plan français, classe par classe." },
+  comparatifs: { t: "CO vs RPC vs IFRS", d: "Les différences de traitement qui comptent pour l'auditeur." },
+  quiz: { t: "Quiz audit", d: "Séries par thème : normes, cycles, rapports, indépendance, CO 727." },
+  examens_blancs: { t: "Examens blancs", d: "Des épreuves chronométrées, corrigées à la fin." },
+  arbres: { t: "Arbres de décision", d: "Quelle opinion ? Quel régime de révision ? Quelle méthode ? Pas à pas." },
+};
+const AUDIT_SPECIAL_VIEWS = { revision: "revision", book: "book", nestle: "nestle", plan: "plancomptable", fraudepostes: "fraudepostes", annexes: "annexes", amortissements: "amortissements", seuils: "seuils", annuaire: "annuaire", nas: "nas" };
+const auditWin = () => (typeof window !== "undefined" ? window : {});
+function auditPageAvailable(id, data, book) {
+  const W = auditWin(), len = (x) => (Array.isArray(x) ? x.length : 0);
+  if (AUDIT_HIDDEN.has(id)) return false;
+  switch (id) {
+    case "revision": case "annuaire": return !!data.annuaire;
+    case "book": return !!(book && (book.controle_ordinaire || book.controle_restreint));
+    case "nestle": return len((W.__NESTLE__ || {}).statements) > 0;
+    case "plan": return len((W.__PLAN_COMPTABLE__ || {}).plans) > 0;
+    case "fraudepostes": return len((W.__FRAUDE_POSTES__ || {}).sections) > 0;
+    case "annexes": return len((W.__ANNEXES__ || {}).referentiels) > 0;
+    case "amortissements": return len((W.__AMORTISSEMENTS__ || {}).lecons) > 0;
+    case "seuils": return len((W.__AUDIT_SEUILS__ || {}).categories) > 0;
+    default: return !!data[id];
+  }
+}
+function auditSpaces(data, book) {
+  const sp = AUDIT_SPACES.map((s) => ({ ...s, pages: s.pages.filter((p) => auditPageAvailable(p, data, book)) }));
+  const placed = new Set(AUDIT_SPACES.flatMap((s) => s.pages));
+  Object.keys(data).forEach((k) => {
+    if (k[0] !== "_" && k !== "annuaire_cours" && !placed.has(k) && !AUDIT_HIDDEN.has(k)) sp.find((s) => s.id === "mission").pages.push(k);
+  });
+  return sp.filter((s) => s.id === "home" || s.pages.length);
+}
+function auditPageMeta(id, data) {
+  const s = data[id] || {};
+  return AUDIT_PAGES[id] || { t: s._label || id, d: (s._description || "").replace(/\*\*/g, "").slice(0, 110) };
+}
+function auditViewOf(id, data) {
+  if (/^course:/.test(id)) {
+    const num = id.slice(7);
+    const st = ((data.annuaire || {}).series || []).flatMap((sr) => sr.standards || []).find((x) => String(x.num) === num);
+    return st ? { k: "course", std: st, from: "annuaire" } : { k: "annuaire" };
+  }
+  return AUDIT_SPECIAL_VIEWS[id] ? { k: AUDIT_SPECIAL_VIEWS[id] } : { k: "section", key: id };
+}
+function auditPageOfView(v) {
+  if (!v || v.k === "home") return null;
+  if (v.k === "section") return v.key;
+  if (v.k === "plancomptable") return "plan";
+  if (v.k === "course") return v.from === "nas" ? "nas" : "annuaire";
+  return v.k;
+}
+
+/* Recherche : normes ISA (ouvre le cours) et pages du module */
+function AuditSearch({ data, spaces, onOpen }) {
+  const [q, setQ] = useState("");
+  const norm = (x) => String(x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const query = norm(q.trim());
+  const results = useMemo(() => {
+    if (query.length < 2) return [];
+    const toks = query.split(/\s+/).filter(Boolean);
+    const hit = (txt) => { const h = norm(txt); return toks.every((t) => h.includes(t)); };
+    const out = [];
+    ((data.annuaire || {}).series || []).forEach((sr) => (sr.standards || []).forEach((st) => {
+      if (hit(st.code + " " + st.num + " " + st.title_fr + " " + (st.title_en || ""))) out.push({ id: "course:" + st.num, ic: "📘", t: st.code, d: st.title_fr });
+    }));
+    spaces.forEach((sp) => sp.pages.forEach((p) => {
+      const m = auditPageMeta(p, data), s = data[p] || {};
+      if (hit(m.t + " " + m.d + " " + (s._label || "") + " " + (s._description || ""))) out.push({ id: p, ic: sp.ic, t: m.t, d: m.d });
+    }));
+    return out.slice(0, 12);
+  }, [query]);
   return (
-    <button onClick={onClick} className="text-left bg-white border border-slate-200 rounded-xl p-3.5 hover:shadow-md hover:-translate-y-0.5 transition-all flex items-start gap-3">
-      <span className={`w-9 h-9 grid place-items-center rounded-lg border text-base shrink-0 ${chip || "bg-violet-50 text-violet-700 border-violet-100"}`}>{icon || "📋"}</span>
-      <span className="min-w-0">
-        <span className="block font-bold text-sm text-slate-800 leading-tight">{label}</span>
-        {desc && <span className="block text-xs text-slate-500 leading-snug mt-0.5">{md ? <MdInline text={desc} /> : desc}</span>}
-        {sub && <span className={`block text-[11px] font-medium mt-1 ${subColor || "text-violet-500"}`}>{sub}</span>}
-      </span>
-    </button>
+    <div className="relative w-full sm:w-80">
+      <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Chercher : 315, fraude, matérialité…"
+        className="w-full rounded-lg bg-white/10 border border-white/20 text-white placeholder-violet-200 px-3 py-2 text-sm outline-none focus:bg-white/20 focus:border-white/50" />
+      {query.length >= 2 && (
+        <div className="absolute right-0 left-0 mt-1 z-30 rounded-xl bg-white text-slate-800 border border-slate-200 shadow-xl max-h-96 overflow-auto">
+          {results.length === 0 && <div className="p-3 text-sm text-slate-400">Rien trouvé pour « {q} ».</div>}
+          {results.map((r) => (
+            <button key={r.id} onClick={() => { setQ(""); onOpen(r.id); }} className="w-full text-left px-3 py-2 hover:bg-violet-50 flex items-start gap-2 border-b border-slate-100 last:border-0">
+              <span className="shrink-0">{r.ic}</span>
+              <span className="min-w-0"><span className="block text-sm font-semibold">{r.t}</span><span className="block text-xs text-slate-500 truncate">{r.d}</span></span>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }
-function AuditHome({ data, book, onSection, onBook, onSeuils, onRevision, onPlanComptable, onFraudePostes, onAnnexes, onAmortissements, onNestle }) {
-  const W = typeof window !== "undefined" ? window : {};
-  const len = (x) => (Array.isArray(x) ? x.length : 0);
-  const hasBook = !!(book && (book.controle_ordinaire || book.controle_restreint));
-  const bookChapters = hasBook ? ["controle_ordinaire", "controle_restreint"].reduce((a, vk) => a + (((book[vk] || {}).parties || []).reduce((b, p) => b + (p.fiches || []).filter(f => f.fiche).length, 0)), 0) : 0;
-  const postes = ((W.__FRAUDE_POSTES__ || {}).sections || []).flatMap((s) => s.postes || []);
-  const nbSchemes = postes.reduce((a, p) => a + len(p.schemes), 0);
-  const nbIsa = ((data.annuaire || {}).series || []).reduce((a, s) => a + len(s.standards), 0);
-  const SPECIAL = {
-    revision: { show: true, on: onRevision, icon: "📋", chip: "bg-violet-50 text-violet-700 border-violet-100", label: `Révision — méga-fiche des ${nbIsa} ISA`, desc: "Toutes les normes ISA condensées : essentiel, repères, pièges, mnémo · navigable et PDF." },
-    book: { show: hasBook, on: onBook, icon: "📚", chip: "bg-fuchsia-50 text-fuchsia-700 border-fuchsia-100", label: "Base de cours — Manuel suisse d'audit", desc: `Le cours chapitre par chapitre · ${bookChapters} chapitres (MSA contrôle ordinaire + NCR restreint).` },
-    nestle: { show: len((W.__NESTLE__ || {}).statements) > 0, on: onNestle, icon: "🏭", chip: "bg-amber-50 text-amber-700 border-amber-100", label: "Nestlé — états financiers réels commentés", desc: "Les 5 états + 18 notes des comptes consolidés 2025, commentés poste par poste (cas réel)." },
-    plan: { show: len((W.__PLAN_COMPTABLE__ || {}).plans) > 0, on: onPlanComptable, icon: "🗂️", chip: "bg-emerald-50 text-emerald-700 border-emerald-100", label: "Plans comptables (Suisse PME / France PCG)", desc: "Plan suisse PME & plan français, classe par classe ; comptes reliés au bilan et au compte de résultat." },
-    fraudepostes: { show: postes.length > 0, on: onFraudePostes, icon: "🕵️", chip: "bg-rose-50 text-rose-700 border-rose-100", label: "Fraude par poste", desc: "Schémas de fraude, signaux d'alerte & procédures de détection, ligne par ligne du bilan et du compte de résultat.", sub: `${postes.length} postes · ${nbSchemes} schémas`, subColor: "text-rose-500" },
-    annexes: { show: len((W.__ANNEXES__ || {}).referentiels) > 0, on: onAnnexes, icon: "📎", chip: "bg-teal-50 text-teal-700 border-teal-100", label: "Annexes des états financiers", desc: "Tout ce que doit contenir l'annexe selon le CO, les Swiss GAAP RPC et les IFRS, avec les bases légales et un comparatif des trois référentiels.", sub: "CO · Swiss GAAP RPC · IFRS · comparatif", subColor: "text-teal-600" },
-    amortissements: { show: len((W.__AMORTISSEMENTS__ || {}).lecons) > 0, on: onAmortissements, icon: "⏳", chip: "bg-sky-50 text-sky-700 border-sky-100", label: "Amortissements", desc: "Linéaire et dégressif expliqués pas à pas, taux fiscaux AFC, écritures direct/indirect, et un calculateur qui déroule le calcul année par année.", sub: "cas interactif · surtout le dégressif", subColor: "text-sky-600" },
-    seuils: { show: len((W.__AUDIT_SEUILS__ || {}).categories) > 0, on: onSeuils, icon: "📏", chip: "bg-red-50 text-red-700 border-red-100", label: "Seuils & Exercices", desc: "Tous les seuils (ordinaire/restreint, matérialité) + exercices pas-à-pas." },
-  };
-  const groups = AUDIT_HOME_GROUPS.map((g) => ({ ...g, items: g.items.filter((it) => !AUDIT_HIDDEN.has(it)) }));
-  const placed = new Set(groups.flatMap((g) => g.items));
-  Object.keys(data).forEach((k) => { if (k[0] !== "_" && k !== "annuaire_cours" && !placed.has(k) && !AUDIT_HIDDEN.has(k)) groups[groups.length - 1].items.push(k); });
-  const tileFor = (it) => {
-    if (it[0] === "@") {
-      const s = SPECIAL[it.slice(1)];
-      return s && s.show ? <AuditTile key={it} {...s} onClick={s.on} /> : null;
-    }
-    const s = data[it];
-    if (!s) return null;
-    const th = MODULE_THEME[it] || {};
-    return <AuditTile key={it} icon={s._icon} chip={th.chip} label={s._label || it} desc={s._description} md
-      sub={it === "annuaire" ? `${nbIsa} normes · cours complets` : null} onClick={() => onSection(it)} />;
-  };
+
+/* Accueil : par où commencer, reprise, plan du module */
+function AuditStart({ data, spaces, onOpen, last }) {
+  const nbIsa = ((data.annuaire || {}).series || []).reduce((a, s) => a + ((s.standards || []).length), 0);
+  const avail = (id) => spaces.some((sp) => sp.pages.includes(id));
+  const steps = [
+    { n: 1, id: "cadre_legal", ic: "⚖️", t: "Le cadre suisse", d: "Qui doit être révisé, contrôle ordinaire ou restreint, l'organe de révision." },
+    { n: 2, id: "timeline", ic: "🔍", t: "Une mission de A à Z", d: "Acceptation, planification, risques, tests, rapport : dans l'ordre." },
+    { n: 3, id: "annuaire", ic: "📖", t: "Les normes ISA", d: `Les ${nbIsa} normes en cours complets, avec leurs pièges.` },
+    { n: 4, id: "quiz", ic: "🎯", t: "S'entraîner", d: "Quiz par thème, puis examens blancs chronométrés." },
+  ].filter((st) => avail(st.id));
+  let lastLabel = null;
+  if (last) {
+    if (/^course:/.test(last)) { const v = auditViewOf(last, data); if (v.std) lastLabel = `📘 ${v.std.code} — ${v.std.title_fr}`; }
+    else if (avail(last)) { const sp = spaces.find((x) => x.pages.includes(last)); lastLabel = `${sp ? sp.ic : ""} ${auditPageMeta(last, data).t}`; }
+  }
   return (
-    <div className="space-y-5">
-      <div className="hidden sm:block rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white p-5 shadow">
-        <h2 className="text-xl font-bold">Module Audit — NAS / ISA</h2>
-        <p className="text-sm text-violet-100 mt-1">Les {nbIsa} normes ISA en cours complets, le cadre légal suisse, les cycles, les QCM et tous les outils du réviseur.</p>
+    <div className="space-y-6">
+      {lastLabel && (
+        <button onClick={() => onOpen(last)} className="w-full text-left flex items-center gap-3 rounded-xl border border-violet-200 bg-violet-50 px-4 py-3 hover:bg-violet-100 transition-colors">
+          <span className="text-xl">↩</span>
+          <span className="flex-1 min-w-0"><span className="block text-xs font-semibold text-violet-500 uppercase tracking-wide">Reprendre où tu t'es arrêté</span><span className="block text-sm font-bold text-violet-900 truncate">{lastLabel}</span></span>
+          <ChevronRight size={18} className="text-violet-500" />
+        </button>
+      )}
+      <div>
+        <h2 className="text-base font-bold text-slate-800 mb-1">Par où commencer ?</h2>
+        <p className="text-sm text-slate-500 mb-3">Quatre étapes, dans cet ordre. Pour réviser vite avant l'examen : la <button onClick={() => onOpen("revision")} className="font-semibold text-violet-700 underline underline-offset-2">méga-fiche des {nbIsa} ISA</button>.</p>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3">
+          {steps.map((st) => (
+            <button key={st.id} onClick={() => onOpen(st.id)} className="text-left rounded-xl bg-white border border-slate-200 p-3 sm:p-4 hover:shadow-md hover:-translate-y-0.5 hover:border-violet-300 transition-all flex flex-col">
+              <span className="flex items-center gap-2"><span className="w-7 h-7 rounded-full bg-violet-600 text-white text-sm font-bold grid place-items-center">{st.n}</span><span className="text-xl">{st.ic}</span></span>
+              <span className="mt-2 font-bold text-slate-800">{st.t}</span>
+              <span className="text-[11px] sm:text-xs text-slate-500 leading-snug mt-1 flex-1">{st.d}</span>
+              <span className="hidden sm:flex text-xs font-semibold text-violet-600 items-center gap-1 mt-2">{auditPageMeta(st.id, data).t} <ChevronRight size={12} /></span>
+            </button>
+          ))}
+        </div>
       </div>
-      {groups.map((g) => {
-        const tiles = g.items.map(tileFor).filter(Boolean);
-        if (!tiles.length) return null;
-        return (
-          <div key={g.id}>
-            <div className="flex items-center gap-2 mb-2.5 mt-1">
-              <span className="text-base">{g.icon}</span>
-              <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400">{g.label}</span>
-              <span className="flex-1 h-px bg-slate-200"></span>
+      <div>
+        <h2 className="text-base font-bold text-slate-800 mb-3">Tout le module</h2>
+        <div className="grid md:grid-cols-2 gap-3">
+          {spaces.filter((sp) => sp.id !== "home").map((sp) => (
+            <div key={sp.id} className="rounded-xl bg-white border border-slate-200 p-3.5">
+              <div className="flex items-baseline gap-2 mb-2 flex-wrap"><span className="text-lg">{sp.ic}</span><span className="font-bold text-slate-800">{sp.t}</span><span className="text-xs text-slate-400">{sp.d}</span></div>
+              <div className="space-y-0.5">
+                {sp.pages.map((pid) => { const m = auditPageMeta(pid, data); return (
+                  <button key={pid} onClick={() => onOpen(pid)} className="w-full text-left rounded-lg px-2.5 py-1.5 hover:bg-violet-50 flex items-start gap-2 group">
+                    <ChevronRight size={13} className="text-slate-300 group-hover:text-violet-500 mt-1 shrink-0" />
+                    <span className="min-w-0"><span className="block text-sm font-semibold text-slate-700 group-hover:text-violet-700">{m.t}</span><span className="block text-xs text-slate-500 leading-snug">{m.d}</span></span>
+                  </button>
+                ); })}
+              </div>
             </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5">{tiles}</div>
-          </div>
-        );
-      })}
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
@@ -1688,7 +1787,6 @@ function AuditRevision({ data, onBack }) {
 
   return (
     <div>
-      <button onClick={onBack} className="flex items-center gap-1.5 text-sm text-slate-500 hover:text-indigo-600 mb-3"><ArrowLeft size={15} /> Accueil Audit</button>
 
       <div className="rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white p-5 shadow mb-4">
         <div className="flex items-start gap-3 flex-wrap">
@@ -1862,7 +1960,6 @@ function AuditPlanComptable({ data, onBack }) {
 
   return (
     <div>
-      <button onClick={onBack} className="flex items-center gap-1.5 text-sm text-slate-500 hover:text-indigo-600 mb-3"><ArrowLeft size={15} /> Accueil Audit</button>
 
       {/* hero */}
       <div className="rounded-2xl bg-gradient-to-r from-slate-900 to-violet-900 text-white p-5 shadow mb-4">
@@ -2315,7 +2412,6 @@ function AuditFraudePostes({ data, onBack }) {
 
   return (
     <div>
-      <button onClick={onBack} className="flex items-center gap-1.5 text-sm text-slate-500 hover:text-rose-700 mb-3"><ArrowLeft size={15} /> Accueil Audit</button>
 
       {/* hero — dossier d'enquête */}
       <div className="relative overflow-hidden rounded-2xl text-white p-5 sm:p-6 shadow mb-4" style={{ background: "linear-gradient(135deg,#0f172a 0%,#221a2e 55%,#3b1020 100%)" }}>
@@ -2559,13 +2655,11 @@ function AuditAnnexes({ data, onBack }) {
   const cur = refs.find((r) => r.key === lens);
   if (!refs.length) return (
     <div className="max-w-[920px] mx-auto">
-      <button onClick={onBack} className="flex items-center gap-1.5 text-sm text-slate-500 hover:text-teal-700 mb-3"><ArrowLeft size={15} /> Accueil Audit</button>
       <div className="text-center text-slate-400 py-12">Données indisponibles.</div>
     </div>
   );
   return (
     <div className="max-w-[920px] mx-auto">
-      <button onClick={onBack} className="flex items-center gap-1.5 text-sm text-slate-500 hover:text-teal-700 mb-3"><ArrowLeft size={15} /> Accueil Audit</button>
 
       <div className="relative overflow-hidden rounded-2xl text-white p-5 sm:p-6 shadow mb-4" style={{ background: "linear-gradient(135deg,#0f172a 0%,#134e4a 70%,#115e59 100%)" }}>
         <div className="flex items-center gap-2 text-[10.5px] font-mono uppercase tracking-[0.18em] text-teal-300 mb-2"><FileText size={13} /> Annexe · notes aux états financiers</div>
@@ -2849,7 +2943,6 @@ function AuditAmortissements({ data, onBack }) {
   const TABS = [["cours", "📚 Cours"], ["calc", "🧮 Calculateur"], ["taux", "📊 Taux AFC"]];
   return (
     <div className="max-w-[920px] mx-auto">
-      <button onClick={onBack} className="flex items-center gap-1.5 text-sm text-slate-500 hover:text-sky-700 mb-3"><ArrowLeft size={15} /> Accueil Audit</button>
 
       <div className="relative overflow-hidden rounded-2xl text-white p-5 sm:p-6 shadow mb-4" style={{ background: "linear-gradient(135deg,#0f172a 0%,#0c4a6e 65%,#0284c7 100%)" }}>
         <div className="flex items-center gap-2 text-[10.5px] font-mono uppercase tracking-[0.18em] text-sky-300 mb-2">📉 Immobilisations · dépréciation</div>
@@ -3051,7 +3144,6 @@ function NestleApp({ onBack }) {
   return (
     <div>
       <style>{"@keyframes fadein{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}"}</style>
-      <button onClick={onBack} className="flex items-center gap-1.5 text-sm text-slate-500 hover:text-indigo-600 mb-3"><ArrowLeft size={15} /> Accueil Audit</button>
 
       {/* En-tête Nestlé */}
       <div className="rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-stone-800 text-white p-5 shadow mb-4">
@@ -3199,21 +3291,70 @@ function AuditApp() {
     })();
     return () => { dead = true; };
   }, []);
-  const go = (v) => { setView(v); try { window.scrollTo(0, 0); } catch (e) {} };
+  const [lastPage] = useState(() => { try { return localStorage.getItem("swisscpa_audit_last"); } catch (e) { return null; } });
+  const [spaceLast, setSpaceLast] = useState({});
+  const go = (v) => {
+    setView(v);
+    const pid = auditPageOfView(v);
+    if (pid) {
+      const spId = (AUDIT_SPACES.find((sp) => sp.pages.includes(pid)) || { id: "mission" }).id;
+      setSpaceLast((m) => ({ ...m, [spId]: pid }));
+      try { localStorage.setItem("swisscpa_audit_last", v.k === "course" && v.std ? "course:" + v.std.num : pid); } catch (e) {}
+    }
+    try { window.scrollTo(0, 0); } catch (e) {}
+  };
   if (loadErr) return <div className="min-h-screen bg-slate-100 flex items-center justify-center p-8 text-center text-rose-600 text-sm">{loadErr}</div>;
   if (!data) return <div className="min-h-screen bg-slate-100 flex items-center justify-center p-8 text-center text-slate-400 text-sm">Chargement du module Audit…</div>;
   const cours = data.annuaire_cours || {};
   const book = (typeof window !== "undefined" && window.__AUDIT_BOOK__) || {};
+  const spaces = auditSpaces(data, book);
+  const openPage = (id) => go(auditViewOf(id, data));
+  const curPage = auditPageOfView(view);
+  const curSpace = curPage ? (spaces.find((sp) => sp.pages.includes(curPage)) || spaces[0]) : spaces[0];
   return (
     <div className="min-h-screen bg-slate-100 text-slate-900">
       <header className="bg-gradient-to-r from-slate-900 to-violet-900 text-white">
-        <div className="max-w-5xl mx-auto px-4 py-4 flex items-center gap-3">
-          <Search size={22} className="text-violet-300" />
-          <div><h1 className="text-lg font-bold">Audit — NAS / ISA</h1><p className="text-xs text-violet-200">47 normes ISA · cadre suisse · cycles · QCM · outils</p></div>
+        <div className="max-w-5xl mx-auto px-4 py-3 sm:py-4 flex items-center gap-3 flex-wrap">
+          <Search size={22} className="text-violet-300 shrink-0 hidden sm:block" />
+          <button onClick={() => go({ k: "home" })} className="text-left flex-1 min-w-[180px]"><h1 className="text-lg font-bold">Audit — NAS / ISA</h1><p className="hidden sm:block text-xs text-violet-200">Normes · cadre suisse · mission · comptes · entraînement</p></button>
+          <AuditSearch data={data} spaces={spaces} onOpen={openPage} />
         </div>
       </header>
+      <nav className="bg-white border-b border-slate-200 sticky top-0 z-20 shadow-sm">
+        <div className="max-w-5xl mx-auto px-2 flex gap-1 overflow-x-auto">
+          {spaces.map((sp) => {
+            const on = curSpace.id === sp.id;
+            return (
+              <button key={sp.id} onClick={() => { if (sp.id === "home") go({ k: "home" }); else if (!on) openPage(spaceLast[sp.id] || sp.pages[0]); }}
+                className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-2.5 sm:py-3 text-[13px] sm:text-sm font-semibold whitespace-nowrap border-b-2 transition-colors ${on ? "border-violet-600 text-violet-700" : "border-transparent text-slate-500 hover:text-slate-800"}`}>
+                <span>{sp.ic}</span>{sp.t}
+              </button>
+            );
+          })}
+        </div>
+        {curSpace.id !== "home" && (
+          <div className="border-t border-slate-100 bg-slate-50">
+            <div className="max-w-5xl mx-auto px-3 py-2 flex gap-1.5 overflow-x-auto">
+              {curSpace.pages.map((pid) => (
+                <button key={pid} onClick={() => openPage(pid)}
+                  className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition-colors ${curPage === pid ? "bg-violet-600 text-white border-violet-600" : "bg-white text-slate-600 border-slate-200 hover:border-violet-300 hover:text-violet-700"}`}>
+                  {auditPageMeta(pid, data).t}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+      </nav>
       <main className="max-w-5xl mx-auto px-4 py-6">
-        {view.k === "home" && <AuditHome data={data} book={book} onBook={() => go({ k: "book" })} onSeuils={() => go({ k: "seuils" })} onRevision={() => go({ k: "revision" })} onPlanComptable={() => go({ k: "plancomptable" })} onFraudePostes={() => go({ k: "fraudepostes" })} onAnnexes={() => go({ k: "annexes" })} onAmortissements={() => go({ k: "amortissements" })} onNestle={() => go({ k: "nestle" })} onSection={(k) => go(k === "annuaire" ? { k: "annuaire" } : k === "nas" ? { k: "nas" } : { k: "section", key: k })} />}
+        {view.k === "home" && <AuditStart data={data} spaces={spaces} onOpen={openPage} last={lastPage} />}
+        {view.k !== "home" && curPage && (
+          <div className="text-xs font-semibold text-slate-400 flex items-center gap-1.5 mb-2 flex-wrap">
+            <button onClick={() => go({ k: "home" })} className="hover:text-violet-600">Audit</button><span>›</span>
+            <span>{curSpace.ic} {curSpace.t}</span><span>›</span>
+            <button onClick={() => openPage(curPage)} className="hover:text-violet-600">{auditPageMeta(curPage, data).t}</button>
+            {view.k === "course" && view.std && <><span>›</span><span className="text-slate-500">{view.std.code}</span></>}
+          </div>
+        )}
         {view.k === "nestle" && <NestleApp onBack={() => go({ k: "home" })} />}
         {view.k === "revision" && <AuditRevision data={data} onBack={() => go({ k: "home" })} />}
         {view.k === "plancomptable" && <AuditPlanComptable data={(typeof window !== "undefined" && window.__PLAN_COMPTABLE__) || { plans: [] }} onBack={() => go({ k: "home" })} />}
@@ -3225,7 +3366,6 @@ function AuditApp() {
         {view.k === "annuaire" && (
           <div>
             <div className="flex items-center gap-2 mb-3 flex-wrap">
-              <button onClick={() => go({ k: "home" })} className="flex items-center gap-1.5 text-sm text-slate-500 hover:text-indigo-600"><ArrowLeft size={15} /> Accueil Audit</button>
               <button onClick={() => go({ k: "revision" })} className="ml-auto flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-semibold bg-violet-600 text-white hover:bg-violet-700">📋 Méga-fiche de révision</button>
             </div>
             <AuditAnnuaire annuaire={data.annuaire} cours={cours} onOpen={(st) => go({ k: "course", std: st, from: "annuaire" })} />
