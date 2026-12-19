@@ -15,6 +15,7 @@ const HUB_SECTIONS = [
         cards: [
             { tab: 'modules', d: 'Les 16 modules du diplôme : cours, normes CO / RPC / IFRS, leçons et fiches.' },
             { tab: 'audit', d: "NAS/ISA, Manuel suisse d'audit, cycles, fraude, Nestlé, seuils…" },
+            { tab: 'normes', d: "Se repérer dans la NA-CH 2026 et le MSA : carte des normes, paragraphes clés, ajouts suisses, « Où trouves-tu… ? », onglets ; tes PDF s'ouvrent à la bonne page." },
             // Masqué (HIDDEN_TABS) : { tab: 'grandlivre', d: 'La comptabilité suisse de A à Z : écritures, TVA, bouclement, cas.' },
             { tab: 'conso', d: 'Consolidation IFRS et Swiss GAAP pas à pas, avec fil rouge chiffré.' },
             { tab: 'fusion', d: "Fusions, apports partiels d'actif et scissions : parité, prime, mali, écritures." },

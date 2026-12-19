@@ -34,9 +34,11 @@ vendor/               React 18.3.1, lucide-react 1.74.0 (seulement les icônes
                       qu'à l'outil de compilation (jamais chargé par les pages)
 vendor/pdf/           générateur de PDF (pdfmake 0.2.15, html-to-pdfmake 2.5.13, DejaVu Sans
                       réduite → vfs_dejavu.js) chargé au 1er export (tools/build_pdf_vendor.sh)
+vendor/pdfjs/         PDF.js 4.10.38 (build legacy, pdf.min.mjs + worker + standard_fonts) : lecteur
+                      des PDF NA-CH / MSA de l'utilisateur (tools/build_pdfjs_vendor.sh)
 audio/*.m4a           39 podcasts (531 Mo) lus par l'onglet Podcasts
 tools/                sync_subapps.py (+ compile_jsx.js, build_qcm_catalog.js),
-                      build_vendor.sh, build_pdf_vendor.sh, smoke_test.js
+                      build_vendor.sh, build_pdf_vendor.sh, build_pdfjs_vendor.sh, smoke_test.js
 ```
 
 **Cache-busting** : toutes les balises de `index.html` portent `?v=<nombre>`
@@ -59,7 +61,7 @@ d'écran sur téléphone (≤ 768 px).
 | Rubrique | Pages (ordre de la sous-barre) |
 |---|---|
 | 🏠 Accueil | dashboard |
-| 📚 Cours | modules, audit, conso, fusion, social, hec, english, podcasts |
+| 📚 Cours | modules, audit, normes, conso, fusion, social, hec, english, podcasts |
 | 🎯 S'entraîner | practice (« Séance sur mesure »), trainer (« Révision active »), qcm, carnet, fcdb, oral, progress |
 | 🧰 Ressources | plancompta, references, compare, fs, recherche |
 
@@ -83,6 +85,7 @@ depuis la Révision active) est un alias de `fcdb` pour la navigation
 | plancompta | plancompta.js `renderPlanCompta` : « 📒 Plan comptable suisse » — vues Bilan (art. 959a CO, actif/passif par poste), Compte de résultat (par nature, paliers marge brute → EBITDA → EBIT → EBT → bénéfice), Tous les comptes (recherche n°/FR/EN/opération, filtre par classe), Teste-toi (10 questions générées : nom, numéro, anglais, débit/crédit, nature, poste, écriture) ; fiche du compte en panneau (compte en T, ce qu'on y trouve, poste CO, piège, écritures types cliquables, « 🎯 Mode défi » qui floute les écritures, 🔊 nom anglais) ; « 💰 Exemple chiffré » (Alpina Négoce SA, bilan équilibré + ratios) ; préférences `swisscpa_pc_prefs`, meilleur score `swisscpa_pc_quiz` | natif | data/plan_comptable.json |
 | compare | comparisons.js `renderComparisons` | natif | comparisons.json (25 thèmes) ; boutons « Normes liées » → `compGoNorm` |
 | progress | progress.js `renderProgress` | natif | `get_module_stats` (liste par module : flashcards, leçons de la Révision active, QCM réussis) + sauvegarde/restauration |
+| normes | normes.js `renderNormes` : « 🗂️ NA-CH & MSA » — vues `NA_VIEWS` : **Carte** (10 blocs → 44 fiches de normes : essentiel + mnémo, paragraphes à connaître, ajouts suisses, plan complet, définitions FR/EN/DE, annexes, « Où le MSA en parle », situations liées ; glossaire `__gl` et correspondance `__corr`), **MSA** (chapitres, 64 tableaux, index alphabétique), **Chercher** (accès direct « 320 A8 », « 240.27 », « nas 700 45-1 », « isqm 1 a63-1 », « nm 1195 », « III 1195 », « p 507 » + index + plein-texte des PDF indexés), **Entraînement** « Où trouves-tu… ? » (`NA_MODES` : mix, situations, numéros, ajouts suisses, définitions, MSA, FR/EN/DE, chrono 20×40 s ; SRS `swisscpa_na_srs`), **Par cœur** (paquets normes/titres/ajouts/mnémos), **Onglets** (plan d'onglets à cocher `swisscpa_na_tabs`, export PDF), **Mes PDF**. Lecteur intégré (`naOpenPar(id, par)`, `naOpenSec(num)`, `naOpenPdf(doc, page, y)`) : PDF.js, pages virtualisées, bande jaune sur le paragraphe ; MSA : page imprimée = page PDF − 37. Depuis ailleurs : `normesOpen(id)`, `normesOpenView(view, q)` ; « 📘 Cours » → sessionStorage `swisscpa_audit_open` (« course:320 ») lu par la sous-app Audit | natif | data/normes_audit.json + PDF de l'utilisateur (IndexedDB) |
 | fs, references, audit, english, oral, conso, hec, social, fusion | js/<app>.js → iframe `<app>/index.html` | sous-app | embarquées (voir plus bas) |
 | podcasts | podcasts.js → iframe persistante dans `#podcastHost` (l'audio continue en changeant de page ; mini-lecteur `_pcRenderMini`) | sous-app | `__PODCASTS__` |
 | eymanual, grandlivre | **masqués** (voir ci-dessous) | sous-app | — |
@@ -113,6 +116,7 @@ sont dans aucune rubrique ni dans `HUB_SECTIONS`, et figurent dans
 | financial_statements.json | sous-app fs | `{statements[4],notes[23]}` |
 | fraude_postes, audit_annexes, audit_amortissements | sous-app audit | — |
 | podcasts_extra.json | sous-app podcasts | groupe « ISA+ » |
+| normes_audit.json (0,5 Mo) | normes, recherche | **structure** de la NA-CH 09-2026 (1102 p.) et du MSA contrôle ordinaire 2024 (677 p.) : `meta` (pages, tailles de page, décalage MSA 37), `blocs[10]`, `norms[44] {id,code,t,p,e,ess,keys,mn,som,h[[niv,titre,page,y]],ann,sw (ajouts suisses),def,par[[n°,page,y]],c}`, `gl` (glossaire FR/EN/DE), `corr`, `msa {parts,chap,sec,tab,idx,nm}`, `scen[186]` (situations « quelle norme ? »), `tabs` (plan d'onglets). **Généré hors dépôt** par les scripts d'extraction (PDF sous licence personnelle) : ne contient que titres, numéros, pages, termes de glossaire et des résumés écrits en mots propres ; modifications ponctuelles = remplacements ciblés dans le JSON compact (une ligne) |
 
 Autres sources : `audit/manifest.json` + `audit/controle_{ordinaire,restreint}/**`
 (54 fiches MSA/NCR, toutes « complet »), `hec/manifest.json` + `hec/cours_*/`,
@@ -168,6 +172,12 @@ catalogue des tests, mais reste sauvegardé s'il existe), propre à chaque
 appareil. Onglet Progression → « Sauvegarde » : export/import d'un fichier JSON
 (`progressExportBackup` / `progressImportBackup`, progress.js ; la clé Mistral
 n'est jamais exportée).
+
+**PDF NA-CH / MSA** (page `normes`) : les PDF sont sous **licence personnelle** (filigrane au nom de
+l'utilisateur) → **jamais publiés** dans le dépôt, ni leur texte. L'utilisateur les charge sur chaque
+appareil (« 📂 Charger mes PDF ») : IndexedDB `swisscpa_pdfs` (stores `files` : nach/msa →
+`{name,size,pages,added,indexed,blob}` ; `text` : texte par page si « Indexer le texte »), reconnus par
+leur nombre de pages (1102 / 677), `navigator.storage.persist()` demandé. Non inclus dans la sauvegarde JSON.
 
 ## Sous-apps
 
@@ -259,7 +269,7 @@ Icônes : `vendor/lucide-react.js` ne contient que les icônes importées (en-t�
 
 ## Vérifications
 
-- `node tools/smoke_test.js` : serveur local + Chromium, parcourt les 21 pages
+- `node tools/smoke_test.js` : serveur local + Chromium, parcourt les 22 pages
   des rubriques (attend le rendu des iframes), vérifie que la navigation suit
   la page, signale erreurs JS, fichiers locaux
   manquants et sous-apps vides. Tout est vérifiable hors ligne (vendor/).

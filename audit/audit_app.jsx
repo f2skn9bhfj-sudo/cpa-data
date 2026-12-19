@@ -1716,6 +1716,13 @@ function AuditStart({ data, spaces, onOpen, last }) {
           ))}
         </div>
       </div>
+      {typeof window !== "undefined" && window.parent && window.parent !== window && typeof window.parent.navigate === "function" && (
+        <button onClick={() => { try { window.parent.navigate("normes"); } catch (e) {} }} className="w-full text-left flex items-center gap-3 rounded-xl border border-indigo-200 bg-gradient-to-r from-indigo-50 to-violet-50 px-4 py-3 hover:shadow-md transition-all">
+          <span className="text-2xl">🗂️</span>
+          <span className="flex-1 min-w-0"><span className="block text-sm font-bold text-indigo-900">NA-CH 2026 &amp; Manuel suisse d'audit : se repérer</span><span className="block text-xs text-indigo-700/80 leading-snug">Carte des normes, paragraphes à connaître, ajouts suisses, « Où trouves-tu… ? », plan d'onglets ; tes PDF s'ouvrent à la bonne page.</span></span>
+          <ChevronRight size={18} className="text-indigo-500" />
+        </button>
+      )}
       <div>
         <h2 className="text-base font-bold text-slate-800 mb-3">Tout le module</h2>
         <div className="grid md:grid-cols-2 gap-3">
@@ -3297,6 +3304,13 @@ function AuditApp() {
     return () => { dead = true; };
   }, []);
   const [lastPage] = useState(() => { try { return localStorage.getItem("swisscpa_audit_last"); } catch (e) { return null; } });
+  // Lien direct depuis l'app (ex. fiche NA-CH → « Cours dans le module Audit ») : sessionStorage swisscpa_audit_open = "course:320"
+  useEffect(() => {
+    if (!data) return;
+    let want = null;
+    try { want = sessionStorage.getItem("swisscpa_audit_open"); sessionStorage.removeItem("swisscpa_audit_open"); } catch (e) {}
+    if (want) { const v = auditViewOf(want, data); if (v && (v.k !== "course" || v.std)) go(v); }
+  }, [data]);
   const [spaceLast, setSpaceLast] = useState({});
   const go = (v) => {
     setView(v);

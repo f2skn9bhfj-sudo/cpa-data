@@ -13,7 +13,7 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.jsx': 'text/plain', '.css': 'text/css',
-  '.json': 'application/json', '.md': 'text/markdown', '.m4a': 'audio/mp4', '.svg': 'image/svg+xml' };
+  '.json': 'application/json', '.mjs': 'text/javascript', '.md': 'text/markdown', '.m4a': 'audio/mp4', '.svg': 'image/svg+xml' };
 
 const server = http.createServer((req, res) => {
   const p = decodeURIComponent(req.url.split('?')[0]);

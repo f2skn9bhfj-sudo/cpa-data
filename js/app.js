@@ -86,6 +86,7 @@ const TAB_META = {
     dashboard:  { ic: '🏠', label: 'Accueil' },
     modules:    { ic: '📚', label: 'Modules M1–M16' },
     audit:      { ic: '🔍', label: 'Audit' },
+    normes:     { ic: '🗂️', label: 'NA-CH & MSA' },
     grandlivre: { ic: '📗', label: 'Grand Livre' },
     conso:      { ic: '📊', label: 'Consolidation' },
     fusion:     { ic: '🔀', label: 'Fusions' },
@@ -110,7 +111,7 @@ const TAB_META = {
 };
 const NAV_GROUPS = [
     { id: 'accueil',      ic: '🏠', label: 'Accueil',      tabs: ['dashboard'] },
-    { id: 'cours',        ic: '📚', label: 'Cours',        tabs: ['modules', 'audit', 'conso', 'fusion', 'social', 'hec', 'english', 'podcasts'] },
+    { id: 'cours',        ic: '📚', label: 'Cours',        tabs: ['modules', 'audit', 'normes', 'conso', 'fusion', 'social', 'hec', 'english', 'podcasts'] },
     { id: 'entrainement', ic: '🎯', label: "S'entraîner",  tabs: ['practice', 'trainer', 'qcm', 'carnet', 'fcdb', 'oral', 'progress'] },
     { id: 'ressources',   ic: '🧰', label: 'Ressources',   tabs: ['plancompta', 'references', 'compare', 'fs', 'recherche'] },
 ];
@@ -243,6 +244,7 @@ function navigate(tab, subTab) {
         case 'flashcards': renderFlashcards(main); break; // legacy
         case 'references': renderReferences(main, subTab); break;
         case 'plancompta': renderPlanCompta(main); break;
+        case 'normes': renderNormes(main); break;
         case 'progress': renderProgress(main); break;
         case 'qcm': renderQcm(main); break;
         case 'carnet': renderErrbook(main); break;

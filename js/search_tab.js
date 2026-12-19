@@ -25,6 +25,7 @@ const ST_TYPES = {
     oral:      { ic: '🎤', label: 'Oral',          color: '#ec4899' },
     reference: { ic: '📚', label: 'Références',    color: '#64748b' },
     compte:    { ic: '📒', label: 'Plan comptable', color: '#dc2626' },
+    naudit:    { ic: '🗂️', label: 'NA-CH & MSA',   color: '#4f46e5' },
 };
 
 /* ── Normalisation longueur-préservée (accents/casse) pour chercher ET surligner ── */
@@ -213,6 +214,20 @@ async function stBuildIndex(onProgress) {
         const ops = (a.ops || []).map(o => o.t).join(' · ');
         push('compte', a.num + ' ' + a.fr, 'Plan comptable · ' + a.en, (a.note || '') + ' ' + ops + ' ' + (a.tip || ''), { k: 'pc', num: a.num },
             '🇬🇧 ' + a.en + '\n\n' + (a.note || '') + (ops ? '\n\nOpérations types : ' + ops : ''));
+    }
+
+    // 11) NA-CH & MSA (repérage : normes, ajouts suisses, glossaire, sections du MSA)
+    prog('NA-CH & MSA…');
+    const na = await stFetchJson('normes_audit.json');
+    if (na) {
+        for (const n of (na.norms || [])) {
+            const short = n.num ? n.code : n.code;
+            push('naudit', short + ' — ' + n.t, 'NA-CH · p. ' + n.p + '–' + n.e, (n.ess || '') + ' ' + (n.keys || []).map(k => 'par. ' + k[0] + ' ' + k[1]).join(' · ') + ' ' + (n.mn || ''), { k: 'na', norm: n.id },
+                (n.ess || '') + ((n.keys || []).length ? '\n\nParagraphes à connaître : ' + n.keys.map(k => k[0] + ' ' + k[1]).join(' · ') : ''));
+            for (const w of (n.sw || [])) push('naudit', '🇨🇭 ' + w[1], short + ' par. ' + w[0] + (w[2] ? ' · ' + w[2] : ''), 'ajout suisse', { k: 'na', norm: n.id });
+        }
+        for (const g of (na.gl || [])) push('naudit', g[0], 'Glossaire NA-CH · ' + g[1] + ' · ' + g[2], (g[3] || []).join(' '), { k: 'na', view: 'chercher', q: g[0] });
+        for (const s of ((na.msa && na.msa.sec) || [])) if (s[0] && s[1] <= 3) push('naudit', 'MSA ' + s[0] + ' ' + s[2], 'Manuel suisse d\'audit · p. ' + (s[3] - na.meta.msa.offset), (na.msa.chap || {})[s[0]] || '', { k: 'nasec', num: s[0] });
     }
 
     prog('Finalisation…');
@@ -482,6 +497,8 @@ function stOpenDoc(d) {
     }
     if (a.k === 'tab') { navigate(a.tab); return; }
     if (a.k === 'pc' && typeof plancomptaOpen === 'function') { plancomptaOpen(a.num); return; }
+    if (a.k === 'na' && typeof normesOpen === 'function') { if (a.norm) normesOpen(a.norm); else normesOpenView(a.view || 'chercher', a.q || ''); return; }
+    if (a.k === 'nasec' && typeof naOpenSec === 'function') { normesOpenView('msa'); setTimeout(() => naOpenSec(a.num), 400); return; }
 }
 function stOpen(i) { stOpenDoc(_stResults[i]); }
 function stOpenAiHit(i) { stOpenDoc((window._stAiHits || [])[i]); }
