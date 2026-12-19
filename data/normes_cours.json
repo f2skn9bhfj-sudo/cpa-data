@@ -1718,6 +1718,639 @@
     ]
    ],
    "min": 8
+  },
+  {
+   "id": "msa-III.5",
+   "part": "III",
+   "t": "Achever l'audit : anomalies, événements postérieurs, déclarations écrites, entretien final",
+   "secs": [
+    "III.5"
+   ],
+   "tldr": "Avant de signer, l'auditeur fait des **procédures analytiques finales**, **cumule et évalue les anomalies** non corrigées,\nvérifie les **événements postérieurs** jusqu'à la date du rapport ([[nach:isa560]]), lit les **autres informations**, **revoit** le\ndossier, obtient la **déclaration d'intégralité** (datée du jour du rapport) et tient un **entretien final**. Anomalies non\ncorrigées supérieures au seuil global → opinion **avec réserve** ou **défavorable**.",
+   "blocks": [
+    {
+     "h": "Les étapes de l'achèvement",
+     "sec": "III.5",
+     "md": "1. Continuité d'exploitation : conclusion finale ([[msa:III.4.11.6]]).\n2. **Procédures analytiques finales** : les comptes sont-ils cohérents avec ce que l'auditeur sait ? Elles peuvent révéler un risque nouveau → procédures supplémentaires.\n3. **Évaluation des anomalies** et communication à la direction.\n4. **Événements postérieurs**.\n5. **Autres informations** (rapport de gestion, [[msa:III.5.5]]).\n6. **Revue** du dossier (principe des quatre yeux), tout est terminé et documenté.\n7. **Déclaration d'intégralité**.\n8. **Entretien final** avec le client et réunion de clôture de l'équipe (leçons pour l'an prochain).\n\nAu sens large, l'audit ne se termine qu'avec la **décision de l'AG** sur les comptes et l'emploi du bénéfice."
+    },
+    {
+     "h": "Évaluer les anomalies (tableau refait)",
+     "sec": "III.5.2",
+     "md": "| Étape | Question | Si oui… |\n|---|---|---|\n| 1 | Anomalies non corrigées **+ seuil de réalisation des travaux** > **seuil global** ? | Le risque d'anomalies non détectées est trop grand → **procédures supplémentaires** |\n| 2 | Anomalies non corrigées (et supposées) > **seuil global** ? | Les comptes contiennent une anomalie significative → **opinion avec réserve ou défavorable** |\n| 3 | Une anomalie est-elle significative par sa **nature** (fraude, bénéfice transformé en perte, covenant, partie liée, effet sur le dividende) ? | Opinion modifiée même sous le seuil |\n\n- Demander à la direction de **corriger** toutes les anomalies qui ne sont pas manifestement insignifiantes ; la **décision** de corriger appartient à l'entreprise.\n- Distinguer anomalies **certaines** (erreurs avérées), de **jugement** (estimations) et **extrapolées**.\n- Communiquer **par écrit** les anomalies significatives et les violations de la loi ; si c'est **urgent**, contacter la direction ou le CA **sans attendre** la fin de l'audit ([[nach:isa450]])."
+    },
+    {
+     "h": "Les événements postérieurs à la clôture",
+     "sec": "III.5.4",
+     "md": "| Type d'événement | Traitement comptable | Exemples |\n|---|---|---|\n| **Cause existant à la clôture** (événement qui confirme une situation) | **Ajuster** les comptes | Faillite d'un client après la clôture (créance déjà douteuse), jugement d'un procès en cours, découverte d'une fraude ou d'une erreur, bonus fixés après la clôture |\n| **Cause postérieure** à la clôture | **Pas d'ajustement** ; mention dans l'**annexe** si important (art. 959c al. 2 ch. 13 CO : nature et effet financier) | Chute des cours après la clôture, variation de change, incendie, acquisition |\n\nEn CO, la **prudence** permet parfois de tenir compte d'un événement **défavorable** postérieur, si le référentiel le permet.\n\n**Obligations de l'auditeur selon la période** :\n\n| Période | Obligation |\n|---|---|\n| Clôture → **date du rapport** | **Active** : procédures pour identifier tous les événements importants (entretiens, procès-verbaux, derniers comptes intermédiaires, budgets, avocats, déclaration écrite) |\n| Date du rapport → **publication** des comptes | **Passive** : s'il apprend un fait qui aurait changé son rapport → discuter, comptes modifiés ? nouveau rapport ; sinon empêcher l'usage du rapport |\n| Après la publication | **Passive** : si fait important → comptes modifiés et **nouveau rapport** avec paragraphe d'observation ou d'autres points ; informer les détenteurs ([[nach:isa560:16]]) |\n\n🇨🇭 En Suisse, la « publication » = remise des comptes à des **tiers**. Fait important connu **après l'audit mais avant l'AG**, alors que les comptes ne peuvent plus être modifiés : l'organe de révision veille à ce que le **CA le commente** (rapport annuel et/ou AG) ; sinon, son représentant le signale **à l'AG** ([[nach:isa560:17-1]])."
+    },
+    {
+     "h": "Les déclarations écrites (déclaration d'intégralité)",
+     "sec": "III.5.7",
+     "md": "- Fondement : [[nach:isa580]] ; en audit légal, la direction doit fournir toutes les informations nécessaires, par écrit sur demande.\n- Elles **complètent** les autres éléments probants, ne les **remplacent jamais** ; ce ne sont pas des éléments probants suffisants pour une assertion à elles seules. Doute sur leur fiabilité → procédures complémentaires et réflexion sur l'intégrité de la direction.\n- **Contenu type** : responsabilité du CA pour les comptes et le **SCI**, accès à **toutes les informations**, toutes les opérations comptabilisées, **fraudes** connues ou soupçonnées, **non-conformités**, **parties liées**, **événements postérieurs**, **litiges**, hypothèses des **estimations**, anomalies non corrigées jugées non significatives (avec la liste).\n- **Date** : en principe celle du **rapport** (au plus tard le jour du rapport) ; une déclaration séparée peut être demandée pour un événement particulier.\n- **Signataires** usuels : **président du CA** (ou du comité d'audit), **CEO** et **CFO** (ou responsable de la comptabilité).\n- Refus de signer → doute sérieux sur l'intégrité → en général **impossibilité d'exprimer une opinion**."
+    }
+   ],
+   "retenir": [
+    "Anomalies non corrigées > seuil global → réserve ou opinion défavorable ; nature qualitative aussi.",
+    "Événement postérieur avec cause à la clôture → ajuster ; cause postérieure → annexe si important.",
+    "Jusqu'à la date du rapport : recherche active ; après : réaction passive.",
+    "Déclaration d'intégralité datée du jour du rapport, signée par président du CA, CEO, CFO."
+   ],
+   "pieges": [
+    "Ajuster les comptes pour une chute de bourse survenue après la clôture.",
+    "Traiter la déclaration écrite comme un élément probant suffisant à lui seul.",
+    "Dater la déclaration d'intégralité après le rapport."
+   ],
+   "quiz": [
+    [
+     "Un client important fait faillite un mois après la clôture ; sa situation était déjà difficile au 31.12. Traitement ?",
+     "Événement qui confirme une situation existante → ajuster la créance (correction de valeur) dans les comptes de l'exercice."
+    ],
+    [
+     "Après la date du rapport, mais avant la remise des comptes, l'auditeur apprend un fait important. Que doit-il faire ?",
+     "En discuter avec la direction ; si les comptes sont modifiés, auditer la modification et émettre un nouveau rapport ; sinon empêcher l'utilisation de son rapport."
+    ]
+   ],
+   "min": 7
+  },
+  {
+   "id": "msa-III.5.5",
+   "part": "III",
+   "t": "Les autres informations (ISA-CH 720) et le rapport annuel",
+   "secs": [
+    "III.5.5"
+   ],
+   "tldr": "Les **autres informations** sont tout ce que contient le **rapport de gestion** à part les comptes audités et le rapport de\nl'auditeur (rapport annuel, lettre aux actionnaires, chiffres clés…). L'auditeur ne les audite pas, mais il doit les **lire** et\njuger s'il y a une **incohérence significative** avec les comptes ou avec ce qu'il sait, ou une autre **anomalie significative**. Son\nrapport contient une section **« Autres informations »** ([[nach:isa720]]).",
+   "blocks": [
+    {
+     "h": "Ce que sont les autres informations",
+     "sec": "III.5.5.1",
+     "md": "- **CO** : le rapport de gestion contient les comptes annuels (et consolidés) ; les sociétés au **contrôle ordinaire** doivent en plus établir un **rapport annuel** (art. 961 al. 3 CO) : marche des affaires et situation économique, effectif moyen, évaluations des risques, commandes, recherche et développement, événements exceptionnels, perspectives.\n- **ISA-CH 720** élargit la notion : tout document publié chaque année avec les comptes qui informe sur l'activité, les résultats et la situation financière.\n- **Ne sont pas** des autres informations : les comptes audités, la partie **auditée** du rapport de rémunération et les rapports d'audit.\n- **Groupe** : les autres informations des comptes individuels font partie de celles du groupe."
+    },
+    {
+     "h": "Ce que fait l'auditeur",
+     "sec": "III.5.5.2",
+     "md": "| Obligation | Contenu |\n|---|---|\n| **Lire et comparer** | Choisir des montants et éléments à rapprocher des comptes (pas tout) |\n| **Lire à la lumière de ses connaissances** | Une affirmation contredit-elle ce que l'audit lui a appris ? |\n| **Rester attentif** | Autres signes d'anomalie, même hors comptes |\n\n**Incohérence ou anomalie significative** → discuter avec la direction, investiguer (au besoin avis juridique).\n\n| L'anomalie est dans… | Si non corrigée |\n|---|---|\n| les **comptes** | Opinion **modifiée** ([[nach:isa705]]) ; après le rapport → [[nach:isa560]] |\n| les **autres informations** | Communiquer au **CA** ; toujours pas corrigée → **décrire** l'anomalie dans la section « Autres informations » (en respectant le secret de révision), voire envisager le retrait du mandat |"
+    },
+    {
+     "h": "La section « Autres informations » du rapport",
+     "sec": "III.5.5.4",
+     "md": "**Contenu standard** : titre ; responsabilité du **CA** ; ce que couvrent les autres informations ; l'opinion **ne s'étend pas** à elles et **aucune conclusion** d'audit n'est exprimée ; responsabilité de l'auditeur de les lire ; conclusion : rien à signaler, ou description de l'anomalie non corrigée.\n\n| Situation à la date du rapport | Section ? |\n|---|---|\n| Société **cotée** : autres informations reçues **ou attendues** | **Oui** (indiquer ce qui a été reçu et ce qui est attendu) |\n| Société **non cotée** : une partie ou la totalité **reçue** | **Oui** (indiquer ce qui a été lu) |\n| Société non cotée : **rien reçu** | **Non** |\n| **Impossibilité d'exprimer une opinion** | **Non** |\n\nOpinion **avec réserve ou défavorable** : se demander si la cause de la modification rend aussi les autres informations **trompeuses**. Documenter la **version définitive** des autres informations."
+    }
+   ],
+   "retenir": [
+    "Autres informations = rapport de gestion sauf comptes audités et rapports d'audit.",
+    "Lire, comparer, rester attentif ; pas d'audit, pas de conclusion.",
+    "Non coté sans autres informations reçues → pas de section ; coté → section dès qu'elles sont attendues.",
+    "Anomalie non corrigée dans les autres informations → décrite dans la section."
+   ],
+   "pieges": [
+    "Croire que l'auditeur audite le rapport annuel.",
+    "Omettre la section pour une société cotée parce que le rapport annuel n'est pas encore prêt.",
+    "Confondre anomalie dans les comptes (opinion modifiée) et dans les autres informations (description dans la section)."
+   ],
+   "quiz": [
+    [
+     "Société non cotée ; l'auditeur n'a reçu aucun élément du rapport annuel à la date de son rapport. Section « Autres informations » ?",
+     "Non, elle n'est pas obligatoire dans ce cas (ISA-CH 720 par. 21)."
+    ]
+   ],
+   "min": 4
+  },
+  {
+   "id": "msa-III.6",
+   "part": "III",
+   "t": "Vérifier l'existence du SCI (art. 728a al. 1 ch. 3 CO, NAS-CH 890)",
+   "secs": [
+    "III.6"
+   ],
+   "tldr": "En contrôle **ordinaire**, l'organe de révision confirme à l'AG qu'il **existe** un SCI pour le rapport financier. Il vérifie\nl'**existence** (conçu, documenté, adapté aux risques, connu et appliqué), **pas l'efficacité** durable (différence avec la loi\naméricaine SOX). Les contrôles au niveau de l'**entité** et les **ITGC** se vérifient **chaque année** ; les contrôles-clés des\nprocessus peuvent **tourner** sur un cycle de **3 ans au plus** ([[nach:nas890]]).",
+   "blocks": [
+    {
+     "h": "Responsabilités et conditions",
+     "sec": "III.6.1",
+     "md": "- **CA** : concevoir, mettre en place et maintenir un SCI adéquat (découle de l'art. **716a CO** : principes de la comptabilité et du contrôle financier). La loi ne définit pas le SCI.\n- **Organe de révision** : objet de contrôle **séparé**, seulement en **contrôle ordinaire** (pas en restreint).\n- **Conditions** pour confirmer l'existence : le SCI est **concrétisé et vérifiable** (en général **documenté**, par écrit ou électroniquement), **adapté** aux risques et à l'activité, **connu** des collaborateurs responsables et **appliqué**, avec une **conscience du contrôle** dans l'entité."
+    },
+    {
+     "h": "Existence du SCI vs SCI de l'audit des comptes",
+     "sec": "III.6.1.2",
+     "md": "| | SCI pour l'audit des comptes ([[nach:isa315]], [[nach:isa330]]) | Existence du SCI ([[nach:nas890]]) |\n|---|---|---|\n| But | Évaluer les risques, décider de tester des contrôles | **Confirmer** l'existence à l'AG |\n| Portée | Contrôles pertinents pour les risques importants / où la substance ne suffit pas | **Tous les contrôles-clés** importants pour le rapport financier |\n| Rotation | Pas pour les risques importants (tests chaque année) | **Possible** pour les contrôles des processus |\n| Synergies | Les procédures se **combinent** (pas de double travail) ; les tests faits pour l'audit servent à l'existence, et inversement l'existence peut réduire la substance | |"
+    },
+    {
+     "h": "Planifier et réaliser",
+     "sec": "III.6.2",
+     "md": "- Trois niveaux : **contrôles au niveau de l'entité** (intégrité, éthique, organisation, gestion des risques, clôture des comptes…), **contrôles au niveau des processus** (ventes, achats, salaires, stocks…), **ITGC**.\n- **Rotation** : entité + ITGC **chaque année** ; processus à risques importants **régulièrement** ; tous les contrôles-clés importants couverts sur un cycle de **3 ans au plus** ; vérifier qu'aucun changement majeur n'est intervenu depuis le dernier test ([[msa:III.6.3]]).\n- **Procédures** : vérifier que le SCI **documenté** correspond aux exigences du CA, qu'il couvre les risques, et qu'il est **réellement appliqué** (walkthrough, inspection, observation). Pas de test d'efficacité sur toute la période exigé par la loi suisse."
+    },
+    {
+     "h": "Rapport et groupe",
+     "sec": "III.6.5",
+     "md": "| Opinion sur le SCI (rapport à l'AG) | Quand |\n|---|---|\n| **Existence confirmée** | Même avec quelques lacunes ou un potentiel d'amélioration |\n| **Confirmée avec réserve** | Le SCI existe en principe mais **manque dans des domaines importants** (p. ex. une filiale ou succursale importante sans SCI documenté ; processus essentiels sans documentation) |\n| **Non confirmée** | Le SCI ne tient **aucun** compte des risques de l'entreprise, ou pas de **documentation** dans les domaines essentiels, ou il n'est **pas appliqué** au quotidien |\n\n- **Rapport détaillé au CA** (art. 728b al. 1 CO) : constatations sur le SCI, faiblesses et **propositions d'amélioration**.\n- **Groupe** : l'auditeur du groupe vérifie le **SCI à l'échelle du groupe** (consolidation, directives, contrôles du groupe) et donne des **instructions** aux auditeurs des composants pour les entités retenues."
+    }
+   ],
+   "retenir": [
+    "Existence, pas efficacité (≠ SOX).",
+    "Conditions : documenté, adapté aux risques, connu, appliqué.",
+    "Entité + ITGC chaque année ; processus en rotation, cycle ≤ 3 ans.",
+    "Trois opinions : confirmée, confirmée avec réserve, non confirmée.",
+    "Seulement en contrôle ordinaire."
+   ],
+   "pieges": [
+    "Confondre existence (Suisse) et efficacité (SOX).",
+    "Refuser la confirmation pour de simples lacunes : on peut confirmer avec des recommandations.",
+    "Croire que le contrôle restreint vérifie aussi le SCI."
+   ],
+   "quiz": [
+    [
+     "Une filiale importante du groupe n'a aucun SCI documenté. Opinion sur le SCI du groupe ?",
+     "Existence confirmée avec réserve (le SCI manque dans un domaine important)."
+    ],
+    [
+     "Les contrôles au niveau de l'entité peuvent-ils entrer dans la rotation sur 3 ans ?",
+     "Non : ils sont vérifiés chaque année, comme les ITGC."
+    ]
+   ],
+   "min": 5
+  },
+  {
+   "id": "msa-III.7-a",
+   "part": "III",
+   "t": "Emploi du bénéfice (1) : bases, compensation des pertes, dividende ordinaire",
+   "secs": [
+    "III.7",
+    "III.7.1",
+    "III.7.2"
+   ],
+   "tldr": "L'organe de révision vérifie que la **proposition du CA** sur l'emploi du bénéfice est **conforme à la loi et aux statuts**\n(art. 728a al. 1 ch. 2 CO) — pas qu'elle est économiquement sage. L'audit couvre **toute distribution** de capitaux propres hors\nréduction de capital. Points clés : **ordre de compensation des pertes** (art. 674 CO), **affectation de 5 %** à la réserve\nlégale issue du bénéfice tant que les réserves légales n'atteignent pas **50 %** du capital (**20 %** holding), **protection du\ncapital**, **liquidités** au moment du versement et **événements postérieurs**. Sans rapport de révision, les décisions de l'AG\nsont **nulles** (art. 731 al. 3 CO).",
+   "blocks": [
+    {
+     "h": "Ce qui est audité",
+     "sec": "III.7.1.1",
+     "md": "- Base : art. 728a al. 1 ch. 2 CO ; réserves : art. 671 ss CO ; compensation des pertes : art. 674 CO.\n- **Toutes les distributions** hors réductions légales du capital : dividende **ordinaire**, **extraordinaire**, **intermédiaire**, **remboursement** de la réserve légale issue du capital, distributions **en nature** ou par **compensation**.\n- La proposition ne fait pas partie des comptes, mais elle leur est **jointe** pour que l'auditeur puisse se prononcer.\n- **Autres formes** : Sàrl et coopérative par renvoi au droit de la SA. Coopérative : en principe tout le bénéfice va au patrimoine social sauf statuts contraires ; s'il est employé autrement, **un vingtième** est affecté au fonds de réserve (art. 860 CO).\n- **Monnaie étrangère** : conversion au cours du jour de l'AG (ou proche) ; prudence : un **plafond en francs** évite une distribution excessive due au change."
+    },
+    {
+     "h": "L'ordre de compensation des pertes (art. 674 CO)",
+     "sec": "III.7.1.3",
+     "md": "| Ordre | Avec quoi on compense | Obligatoire ? |\n|---|---|---|\n| 1 | **Bénéfice reporté** | Oui |\n| 2 | **Réserves facultatives** issues du bénéfice | Oui |\n| 3 | **Réserve légale issue du bénéfice** | Ou **report** de la perte à compte nouveau (al. 2) |\n| 4 | **Réserve légale issue du capital** | Ou **report** de la perte à compte nouveau (al. 2) |\n\n- S'il existe des réserves légales, le CA doit présenter à l'AG une proposition de compensation ou de report ; l'organe de révision vérifie l'**ordre**.\n- S'il n'y a ni proposition requise ni distribution d'autres réserves, l'organe n'a **pas** à prendre position sur la perte au bilan.\n- Même avec une **perte au bilan**, une distribution reste possible depuis les réserves facultatives, la réserve légale issue du bénéfice ou par remboursement de la réserve légale issue du capital, en respectant l'art. 674 CO (art. 673 al. 3 CO) ; la perte réduit les fonds propres **distribuables**."
+    },
+    {
+     "h": "Les vérifications minimales sur un dividende ordinaire",
+     "sec": "III.7.2.1",
+     "md": "1. **Calcul** de la proposition et concordance avec le bilan.\n2. **Statuts** : dispositions sur les réserves et les distributions (p. ex. dividende minimal, réserves statutaires).\n3. **Affectation aux réserves** conforme à la loi et aux statuts.\n4. **Protection du capital** : fonds propres distribuables suffisants, pas de **restitution interdite** (art. 680 al. 2 CO, [[msa:III.7.8]]), postes négatifs (propres actions…).\n5. **Liquidités** suffisantes à la date du **rapport** ou du **versement** (budgets, prévisions, entretiens) pour payer le dividende **et** les engagements courants (fournisseurs, salaires, charges sociales, loyers, investissements). Si le dividende est incompatible avec la situation → **recommander de rejeter** la proposition.\n6. **Événements postérieurs** qui s'opposeraient à une distribution (procédures sommaires, voire comptes intermédiaires).\n7. Autres restrictions : p. ex. **crédits COVID-19** (interdiction de dividendes tant que le crédit court).\n\n**Report à compte nouveau** sans distribution : à vérifier aussi (dividende minimal statutaire ? affectation légale ?)."
+    },
+    {
+     "h": "L'affectation à la réserve légale issue du bénéfice (exemple refait)",
+     "sec": "III.7.2.1.2",
+     "md": "**Règle** (art. 672 CO) : **5 %** du bénéfice de l'exercice va à la réserve légale issue du bénéfice tant que les réserves légales (capital + bénéfice, **sans** la réserve de réévaluation) n'atteignent pas **50 %** du capital-actions inscrit au RC (**20 %** pour une holding). En cas de **perte reportée**, celle-ci doit d'abord être couverte.\n\n🧮 Exemple (chiffres de l'app) : capital 200'000 ; réserve légale issue du capital 10'000 ; réserve légale issue du bénéfice 6'000, dont 2'000 de **réserve de réévaluation** ; bénéfice de l'exercice 30'000.\n- Réserves légales retenues = 10'000 + 6'000 − 2'000 = **14'000** = 7 % du capital < seuil de **100'000** (50 %).\n- Affectation minimale = 5 % × 30'000 = **1'500** → réserves légales 15'500 = 7,75 % : toujours sous le seuil, les affectations continueront.\n- Holding identique : seuil 20 % × 200'000 = 40'000 → l'affectation reste aussi nécessaire."
+    },
+    {
+     "h": "Autres cas",
+     "sec": "III.7.2.2",
+     "md": "- **Proposition modifiée** après le rapport mais avant l'AG → l'organe de révision **examine** la nouvelle proposition et prend position **séparément** (surtout si la distribution augmente). Si l'**AG** décide autre chose (dividende plus élevé), l'organe présent juge si la décision est conforme (fonds propres distribuables, protection du capital, statuts, liquidités).\n- **Dividende en nature** ou par **compensation** (spin-off, transfert de participations) : la proposition doit le prévoir expressément ; même audit ; liquidités → surtout l'**impôt anticipé**.\n- **Acompte sur dividende** : en réalité un **prêt** aux actionnaires jusqu'à la décision → respecter l'art. 680 al. 2 CO.\n- **Rapport** : la prise de position figure dans « Rapport sur d'autres obligations légales et réglementaires » ; pour un bénéfice au bilan simple, une phrase standard ; avec plusieurs propositions, on les énumère."
+    }
+   ],
+   "chiffres": [
+    "5 % du bénéfice ; seuil 50 % du capital (20 % holding).",
+    "Coopérative : 1/20 du bénéfice au fonds de réserve s'il n'est pas capitalisé."
+   ],
+   "retenir": [
+    "On vérifie la conformité à la loi et aux statuts, pas l'opportunité économique.",
+    "Ordre : bénéfice reporté → réserves facultatives → réserve légale issue du bénéfice → réserve légale issue du capital (report possible pour les deux dernières).",
+    "5 % du bénéfice tant que les réserves légales < 50 % du capital (20 % holding), sans la réserve de réévaluation.",
+    "Liquidités au moment du versement et événements postérieurs.",
+    "Sans rapport de révision : décisions de l'AG nulles (art. 731 al. 3 CO)."
+   ],
+   "pieges": [
+    "Compter la réserve de réévaluation dans le seuil de 50 %.",
+    "Compenser une perte avec la réserve légale avant les réserves facultatives.",
+    "Oublier la vérification des liquidités.",
+    "Traiter un acompte sur dividende comme un dividende."
+   ],
+   "quiz": [
+    [
+     "Capital 100'000, réserves légales 60'000, bénéfice 20'000 (non holding). Affectation obligatoire ?",
+     "Non : les réserves légales dépassent déjà 50 % du capital (50'000)."
+    ],
+    [
+     "La société a les fonds propres distribuables mais pas la trésorerie pour payer le dividende. Que fait l'organe de révision ?",
+     "Il recommande de rejeter la proposition (incompatible avec la situation de liquidités)."
+    ]
+   ],
+   "min": 8
+  },
+  {
+   "id": "msa-III.7-b",
+   "part": "III",
+   "t": "Emploi du bénéfice (2) : dividendes extraordinaire et intermédiaire, réserve issue du capital, distributions dissimulées, restitution interdite",
+   "secs": [
+    "III.7.3",
+    "III.7.4",
+    "III.7.5",
+    "III.7.6",
+    "III.7.7",
+    "III.7.8"
+   ],
+   "tldr": "Dividende **extraordinaire** : sur les derniers comptes **approuvés**, décidé par une AG extraordinaire. Dividende **intermédiaire**\n(art. 675a CO) : sur le bénéfice de l'**exercice en cours**, d'après des **comptes intermédiaires audités** (sauf accord de **tous**\nles actionnaires sans danger pour les créanciers, ou opting-out). Remboursement de la **réserve légale issue du capital** :\nseulement au-delà de **50 %** du capital (**20 %** holding). **Distributions dissimulées** → restitution (art. 678 CO).\n**Prêts aux actionnaires** au-delà des fonds propres libres et hors conditions de marché → **restitution interdite** (art. 680 al. 2 CO).",
+   "blocks": [
+    {
+     "h": "Les trois sortes de dividendes (tableau refait)",
+     "sec": "III.7.3",
+     "md": "| | Ordinaire | Extraordinaire | Intermédiaire (art. 675a CO) |\n|---|---|---|---|\n| Source | Bénéfice au bilan et réserves libres | Bénéfice au bilan et réserves **libres** des **derniers comptes approuvés** | Bénéfice de l'**exercice en cours** (après une éventuelle perte reportée) |\n| Décision | AG ordinaire | AG **extraordinaire** | AG ordinaire ou extraordinaire |\n| Base | Comptes annuels audités | Derniers comptes + informations **actuelles** (situation patrimoniale et liquidités au moment du versement) | **Comptes intermédiaires** (art. 960f CO) |\n| Audit | Proposition (rapport sur les comptes) | Proposition uniquement (pas de nouvelle affectation aux réserves : déjà faite) | Comptes intermédiaires **et** proposition, **avant** la décision ; selon la norme de la dernière révision (**NA-CH ou NCR**) ; **pas de confirmation du SCI ni de recommandation** |\n| Dispense d'audit | — | — | Si **tous** les actionnaires (pas seulement les présents) approuvent et que les créances ne sont pas compromises ; ou **opting-out** |\n\n- Dividende intermédiaire décidé **après** la clôture (p. ex. en janvier sur des comptes au 30 novembre) : **événement postérieur** à mentionner dans l'annexe.\n- Dans les comptes annuels suivants : « dividende intermédiaire distribué » en **poste négatif** sous le bénéfice de l'exercice ; l'auditeur vérifie les dividendes versés **sans audit** (procès-verbaux, documentation de la renonciation, conditions remplies).\n- **Combinaisons** (p. ex. dividende extraordinaire 100 + intermédiaire 50 non audité) : l'organe ne se prononce que sur ce qu'il audite, mais vérifie les **liquidités pour le total**."
+    },
+    {
+     "h": "Remboursement de la réserve légale issue du capital (art. 671 CO)",
+     "sec": "III.7.5",
+     "md": "| Société | Remboursement possible si… |\n|---|---|\n| **Non holding** | Réserves légales issues du capital **et** du bénéfice, **moins les pertes**, > **50 %** du capital-actions inscrit au RC (al. 2) |\n| **Holding** | Réserves légales issues du capital et du bénéfice > **20 %** du capital (al. 3) |\n\nLa réserve pour **propres parts du groupe** et la **réserve de réévaluation** ne comptent **pas** (al. 4). Seule la part **excédentaire** peut être remboursée. Le remboursement entre dans l'audit de l'« emploi du bénéfice ».\n\n🧮 Exemple : capital 500 ; réserve légale issue du capital 400 ; réserve légale issue du bénéfice 50 ; perte reportée 30. Réserves nettes = 420 ; seuil = 250 → **170** remboursables au maximum (sous réserve des liquidités et de la protection du capital)."
+    },
+    {
+     "h": "Distributions dissimulées de bénéfice",
+     "sec": "III.7.7",
+     "md": "**Définition** : prestation à un détenteur de parts (ou à une personne proche) **pas aux conditions de tiers**.\n\n| Type | Exemples |\n|---|---|\n| À la charge d'un compte de **charges** | Salaire ou honoraires **excessifs**, intérêts trop élevés sur un prêt de l'actionnaire, **frais privés** payés par la société |\n| Au détriment des **produits** | Vente à l'actionnaire **au-dessous** du prix de marché, prêt à l'actionnaire **sans intérêt** ou à taux trop bas |\n| Sur le **patrimoine** | Cession d'un actif à un prix trop bas, reprise d'un actif à un prix trop élevé |\n\n**Conséquences** : **droit à restitution** (art. 678 al. 2 CO) à comptabiliser comme **créance** envers le bénéficiaire ; fiscalement : **reprise** dans le bénéfice imposable et **impôt anticipé** (35 %).\n\n**Rôle de l'auditeur** : identifier ces prestations (parties liées, [[msa:III.4.11.5]]) ; si la restitution est voulue et possible → créance comptabilisée ; si le CA **refuse** de la demander → **paragraphe relatif à d'autres points** renvoyant à l'art. 678 CO ; une violation importante de la loi est signalée (art. 728c CO)."
+    },
+    {
+     "h": "La restitution interdite des versements (art. 680 al. 2 CO)",
+     "sec": "III.7.8",
+     "md": "Une société peut prêter à ses actionnaires (et à leurs proches), mais **pas** de manière à leur **rendre le capital** qu'ils ont apporté.\n\n**Test en deux étapes** :\n1. **Total des créances envers les actionnaires** (prêts directs *up-stream* et indirects *cross-stream* ; pas les créances **commerciales** normales) **≤ fonds propres librement disponibles** (fonds propres − capital libéré) → **pas de problème**.\n2. Au-delà → les prêts respectent-ils le **principe de pleine concurrence** (*arm's length*) ? Oui → pas de violation ; non → **violation** : prêt **nul**, renaissance de l'obligation de libérer ou **restitution** (art. 678 CO).\n\n**Critères arm's length** : contrat **écrit** (taux, échéance, résiliation, remboursement, **sûretés**), taux conforme au marché (monnaie, risque de l'emprunteur), **solvabilité** de l'emprunteur, analyse **documentée** par la société à l'octroi et périodiquement. L'absence de contrat écrit est un **indice**, pas une preuve.\n\n**Fonds propres distribuables** = fonds propres − capital libéré − capital non libéré − réserves légales **bloquées** (jusqu'à 50 % / 20 %) − réserve de réévaluation − réserve pour propres parts − **prêts aux actionnaires non conformes**.\n\n- **Date de référence** : la **date du bilan** (jurisprudence), mais les **événements postérieurs** importants (créances devenues douteuses, liquidités) sont pris en compte jusqu'au rapport.\n- **Rapport** : pas de remarque « conditionnelle » ; l'organe se prononce clairement sur la proposition ; il s'appuie sur l'**analyse écrite du CA** qu'il examine de façon critique (cash pool inclus)."
+    }
+   ],
+   "chiffres": [
+    "Impôt anticipé sur distributions (dissimulées comprises) : 35 %."
+   ],
+   "retenir": [
+    "Extraordinaire : derniers comptes approuvés ; intermédiaire : comptes intermédiaires audités sur l'exercice en cours.",
+    "Dispense d'audit du dividende intermédiaire : tous les actionnaires d'accord + créanciers pas en danger, ou opting-out.",
+    "Remboursement de réserve issue du capital : au-delà de 50 % (20 % holding), hors réévaluation et propres parts.",
+    "Distribution dissimulée → créance en restitution (art. 678 CO), conséquences fiscales.",
+    "Prêts aux actionnaires > fonds propres libres et non arm's length → violation de l'art. 680 al. 2 CO."
+   ],
+   "pieges": [
+    "Confondre dividende extraordinaire (comptes de l'an dernier) et intermédiaire (exercice en cours).",
+    "Croire que l'accord des actionnaires présents suffit pour renoncer à l'audit du dividende intermédiaire.",
+    "Compter la réserve de réévaluation pour permettre un remboursement de réserves issues du capital.",
+    "Conclure automatiquement à une violation de l'art. 680 CO dès que les prêts dépassent les fonds propres libres."
+   ],
+   "quiz": [
+    [
+     "Une AG extraordinaire en mai veut distribuer le bénéfice réalisé depuis janvier. Quel type de dividende et quelles conditions ?",
+     "Dividende intermédiaire (art. 675a CO) : comptes intermédiaires audités, sauf accord de tous les actionnaires sans danger pour les créanciers ou opting-out."
+    ],
+    [
+     "Le CA refuse de réclamer à l'actionnaire un salaire excessif qui lui a été versé. Effet sur le rapport ?",
+     "Paragraphe relatif à d'autres points renvoyant à l'art. 678 CO (distribution dissimulée non restituée)."
+    ]
+   ],
+   "min": 8
+  },
+  {
+   "id": "msa-III.8-a",
+   "part": "III",
+   "t": "Le rapport succinct à l'AG : structure, opinions, KAM, autres obligations légales",
+   "secs": [
+    "III.8.1",
+    "III.8.2"
+   ],
+   "tldr": "En contrôle ordinaire, l'organe de révision remet un **rapport succinct à l'AG** (art. 728b al. 2 CO, [[nach:nas700]]) et un\n**rapport détaillé au CA**. Le rapport succinct contient l'**opinion** sur les comptes, son **fondement** (dont l'indépendance),\nles **KAM** (sociétés cotées), les **autres informations**, les **responsabilités**, puis le **rapport sur d'autres obligations\nlégales** : **SCI**, **emploi du bénéfice**, **recommandation** d'approuver ou de refuser, **violations** de la loi. Il est signé par\nla personne qui a dirigé la révision.",
+   "blocks": [
+    {
+     "h": "La structure du rapport (tableau refait)",
+     "sec": "III.8.2.1",
+     "md": "| Section | Contenu |\n|---|---|\n| **Titre, destinataire** | « Rapport de l'organe de révision » ; à l'**AG** (SA), assemblée des associés (Sàrl), AG (coopérative, association), organe suprême (fondation) |\n| **Opinion d'audit** | En premier : CO → « conformes à la loi suisse et aux statuts » ; référentiel d'image fidèle (Swiss GAAP RPC, IFRS) → « donnent une image fidèle… conformément à [référentiel] et sont conformes à la loi suisse » |\n| **Fondement de l'opinion** | Audit selon la **loi suisse et les NA-CH** ; renvoi aux responsabilités ; **indépendance** (loi suisse + règles de la profession) ; éléments probants suffisants |\n| Paragraphe d'**observation** / **autres points** | Si nécessaire ([[nach:isa706]]) |\n| **Incertitude significative liée à la continuité** | Si applicable ([[nach:isa570]]) |\n| **Éléments clés de l'audit (KAM)** | Sociétés **cotées** ([[nach:isa701]]) |\n| **Autres informations** | [[nach:isa720]], [[msa:III.5.5]] |\n| **Responsabilités du CA** | Établissement des comptes, SCI, continuité |\n| **Responsabilités de l'organe de révision** | Objectif, assurance raisonnable, scepticisme, procédures (peut être placé en annexe ou sur le site d'EXPERTsuisse) |\n| **Rapport sur d'autres obligations légales et réglementaires** | **SCI** (confirmé / avec réserve / non confirmé), **emploi du bénéfice**, **recommandation** d'approuver ou de refuser, remarques (perte de capital, surendettement, postposition, violations de la loi) |\n| **Signature, lieu, date** | Personne qui a **dirigé la révision** (avec qualification « expert-réviseur agréé »), deuxième signature si pas de signature individuelle |"
+    },
+    {
+     "h": "Les opinions (tableau refait)",
+     "sec": "III.8.2.3",
+     "md": "| | Anomalies **non diffuses** | Anomalies **diffuses** |\n|---|---|---|\n| Comptes avec **anomalies significatives** | Opinion **avec réserve** | Opinion **défavorable** |\n| **Impossibilité** d'obtenir des éléments probants | Opinion **avec réserve** | **Impossibilité d'exprimer une opinion** |\n\n- **Diffus** = pas limité à quelques postes, ou touchant une grande partie des comptes, ou une information essentielle à la compréhension ([[nach:isa705]]).\n- Opinion défavorable aussi indiquée quand corriger aurait des **conséquences juridiques immédiates** (surendettement, impossibilité de distribuer) ou ferait voter les actionnaires autrement.\n- Impossibilité d'exprimer une opinion aussi en cas de **multiples incertitudes** cumulées (très rare).\n- Toute formulation qui s'écarte du texte standard est une **modification** du rapport."
+    },
+    {
+     "h": "Paragraphes additionnels et KAM",
+     "sec": "III.8.2.5",
+     "md": "| | Paragraphe d'**observation** | Paragraphe relatif à **d'autres points** | **KAM** |\n|---|---|---|---|\n| Porte sur | Une information **déjà bien présentée** dans les comptes, essentielle à leur compréhension | Un point **non présenté** dans les comptes, utile pour comprendre l'audit, les responsabilités ou le rapport | Les points **les plus importants** de l'audit de l'exercice |\n| Exemples | Litige incertain, événement postérieur majeur, catastrophe | Comptes de l'an dernier non audités / audités par un autre, perte de capital ou surendettement (Suisse), distribution dissimulée non restituée | Dépréciation du goodwill, revenus complexes, provisions |\n| Obligatoire ? | Selon le jugement (et certaines normes) | Selon le jugement (et la NAS-CH 700) | **Sociétés cotées** (y compris comptes de la société mère) ou volontaire |\n\n**KAM** : sélection en **deux étapes** parmi les points communiqués au CA → ceux qui ont demandé une **attention importante** (risques élevés, jugements importants, événements importants) → les **plus importants**. Ni opinion séparée, ni réserve déguisée, ni substitut à une opinion modifiée ou à la section sur la continuité. Pas de KAM → l'expliquer."
+    },
+    {
+     "h": "La recommandation et les autres obligations légales",
+     "sec": "III.8.2.10",
+     "md": "- **SCI** : confirmé, confirmé avec réserve, non confirmé ([[msa:III.6]]).\n- **Emploi du bénéfice** : conforme à la loi et aux statuts ? ([[msa:III.7]]).\n- **Recommandation** (art. 728b al. 2 ch. 4 CO) : **approuver** (avec ou sans réserve) ou **refuser** (renvoi au CA). Ce n'est **pas une proposition** (seuls le CA et les actionnaires en font) mais une **aide à la décision**. Une opinion **avec réserve** va en général avec une recommandation d'approuver ; une opinion **défavorable** avec une recommandation de **refuser**. **Pas de recommandation** pour : comptes selon une norme reconnue (art. 962a), comptes intermédiaires, fondations (pas d'approbation par une AG).\n- **Violations** de la loi ou des statuts : au CA par écrit ; à l'AG si **graves** ou si le CA ne réagit pas (art. 728c CO)."
+    },
+    {
+     "h": "Date, signature, remise et publication",
+     "sec": "III.8.2.11",
+     "md": "- **Date** : jour où l'auditeur a obtenu des éléments probants suffisants ; **pas avant** l'approbation des comptes par le **CA**.\n- **Signature** : la personne qui a **dirigé** la révision (qualifications indiquées) ; la société conserve le rapport **imprimé et signé** (art. 958f al. 2 CO).\n- Le rapport est remis **avec les comptes et la proposition** ; la société ne le publie qu'avec les comptes audités, **mot pour mot**.\n- **Avant l'AG** : accessible au siège au moins **20 jours** avant (art. 699a CO) ; envoi sur demande si pas accessible électroniquement. **Après** : pendant **1 an**, tout actionnaire peut demander les documents.\n- **Sans rapport** : approbation des comptes et emploi du bénéfice **nuls** (art. 731 al. 3 CO) ; organe absent sans renonciation **unanime** → décisions **annulables**.\n- **Annulation / modification** du rapport possible **avant** l'AG (le nouveau rapport le mentionne) ; plus après l'approbation des comptes.\n- **Publication** : sociétés cotées ou ayant un emprunt obligataire → FOSC ou envoi sur demande pendant 1 an (art. 958e al. 1 CO) ; autres → consultation par les **créanciers** ayant un intérêt digne de protection, auprès de la **société** (al. 2)."
+    }
+   ],
+   "retenir": [
+    "Opinion en premier ; puis fondement (NA-CH, indépendance), observations, continuité, KAM, autres informations, responsabilités, autres obligations légales.",
+    "Réserve (non diffus) ; défavorable (anomalies diffuses) ; impossibilité (éléments probants manquants, diffus).",
+    "Recommandation = aide à la décision, pas une proposition.",
+    "Sans rapport : décisions nulles ; organe absent sans renonciation unanime : décisions annulables.",
+    "Rapport signé par la personne qui a dirigé la révision ; daté au plus tôt de l'approbation des comptes par le CA."
+   ],
+   "pieges": [
+    "Mettre une réserve dans un paragraphe d'observation.",
+    "Utiliser un KAM pour éviter une opinion modifiée.",
+    "Dater le rapport avant que le CA ait approuvé les comptes.",
+    "Croire que l'organe de révision « propose » d'approuver les comptes."
+   ],
+   "quiz": [
+    [
+     "Anomalie significative limitée aux stocks, non corrigée. Opinion et recommandation ?",
+     "Opinion avec réserve ; en général recommandation d'approuver les comptes (avec réserve)."
+    ],
+    [
+     "L'AG approuve des comptes alors qu'aucun rapport de révision n'a été remis. Conséquence ?",
+     "Décisions d'approbation et d'emploi du bénéfice nulles (art. 731 al. 3 CO)."
+    ]
+   ],
+   "min": 8
+  },
+  {
+   "id": "msa-III.8-b",
+   "part": "III",
+   "t": "Rapport détaillé au CA, lettre à la direction, obligation de renseigner, comptes selon une norme reconnue",
+   "secs": [
+    "III.8.3",
+    "III.8.4",
+    "III.8.5",
+    "III.8.6"
+   ],
+   "tldr": "Le **rapport détaillé** (art. 728b al. 1 CO) s'adresse **au CA seulement** : constatations sur la **présentation des comptes**, le\n**SCI**, l'**exécution et le résultat** du contrôle. L'organe de révision doit renseigner **sans limite** le CA en tant qu'organe,\net répondre aux questions des actionnaires **à l'AG** sur son audit (pas sur les secrets d'affaires). Les comptes **supplémentaires**\nselon une **norme reconnue** (art. 962 CO) sont audités par un **expert-réviseur**, sans SCI, sans recommandation.",
+   "blocks": [
+    {
+     "h": "Le rapport détaillé au CA",
+     "sec": "III.8.3",
+     "md": "- **Obligatoire** en contrôle ordinaire (y compris après un opting-up) ; **pas** en contrôle restreint.\n- **Contenu** : constatations sur la **présentation des comptes**, le **SCI**, l'**exécution et le résultat** du contrôle ; en pratique aussi : étendue et calendrier, risques importants, **aspects qualitatifs** des pratiques comptables, **difficultés**, **anomalies** corrigées et non corrigées, **faiblesses** du SCI, **violations** de la loi (avis de l'art. 728c al. 1 CO), **indépendance** et **honoraires**, constatations sur le rapport de rémunération.\n- **Destinataire** : le **CA** ; l'organe ne peut pas le remettre à l'AG, aux actionnaires ou aux créanciers sans autorisation du CA ; le CA peut en déléguer la discussion au **comité d'audit**.\n- **Groupe** : un rapport combiné société mère + groupe (ou plusieurs entités) est possible si les entités sont clairement désignées et que **tous** les administrateurs de chaque entité le reçoivent."
+    },
+    {
+     "h": "Entretien final et lettre à la direction",
+     "sec": "III.8.4",
+     "md": "- **Entretien final** (pas obligatoire, mais attendu) : présenter les constatations avant de finaliser les rapports, discuter les **divergences**, éviter les surprises. Bien le **préparer** (sujets, documents, rôles dans l'équipe) et le **documenter**.\n- **Lettre à la direction** (*management letter*) : propositions d'amélioration (organisation, SCI, comptabilité, fiscalité…) issues de l'audit ; complète le rapport détaillé ; ton **constructif**."
+    },
+    {
+     "h": "L'obligation de renseigner (tableau refait)",
+     "sec": "III.8.5",
+     "md": "| Envers | Étendue |\n|---|---|\n| **CA en tant qu'organe** | **Illimitée** : pas de secret d'affaires opposable ; avis **écrits** des violations de la loi, des statuts, du règlement d'organisation (art. 728c al. 1 CO) |\n| Un **administrateur seul** | **Pas d'obligation** (hors séance, il s'informe auprès de la direction, art. 715a al. 3 CO) |\n| **Actionnaires à l'AG** (art. 697 al. 1 CO) | Seulement **à l'AG**, sur **l'exécution et le résultat** de l'audit ; jamais sur les **secrets d'affaires** ; réponses en principe **orales** ; pas d'obligation d'expliquer le rapport |\n| **AG** (art. 728c al. 2 CO) | Informer des violations **graves** ou restées sans réaction du CA |\n| **Tribunal** | Avis subsidiaire en cas de **surendettement manifeste** ([[msa:III.4.14.7]]) |\n\n- **Présence à l'AG** : droit **et** devoir ; dispense seulement par décision **unanime** de l'AG (art. 731 al. 2 CO). Quand le président demande s'il a des compléments, l'organe répond en principe **non**, sauf fait nouveau.\n- **Convocation subsidiaire** de l'AG (art. 699 al. 1 CO) : à interpréter restrictivement (CA empêché, retrait de l'organe à expliquer…) ([[msa:III.8.5.3.6]])."
+    },
+    {
+     "h": "Comptes supplémentaires selon une norme reconnue (art. 962 CO)",
+     "sec": "III.8.6",
+     "md": "| Qui doit les établir ? | Sur demande de… |\n|---|---|\n| Sociétés **ouvertes au public** ; **coopératives** d'au moins **2'000** associés ; **fondations** soumises au contrôle ordinaire | Associés représentant **20 %** du capital ; **10 %** des membres d'une coopérative ou **20 %** de ceux d'une association ; un associé **responsable personnellement** ou tenu à des versements supplémentaires |\n\n- **Audit** : par un **expert-réviseur agréé**, selon le contrôle ordinaire (art. 962a al. 3 CO) — en général l'organe de révision, en tant qu'**auditeur indépendant** (rapport selon ISA-CH 700).\n- **Pas** de vérification de l'existence du **SCI**, **pas** de recommandation d'approbation, **pas** de rapport détaillé ni d'avis de l'art. 728c CO au titre de ces comptes ; **KAM** si la société est cotée.\n- Comptes établis volontairement selon Swiss GAAP RPC (p. ex. **ZEWO**, RPC 21) → audit selon les NA-CH ou review (NAS 910) au choix ; lois spéciales (assureurs-maladie : RPC 41) → contrôle selon ces lois."
+    }
+   ],
+   "chiffres": [
+    "Coopérative ≥ 2'000 associés → comptes selon une norme reconnue.",
+    "Minorités : 20 % du capital ; 10 % des coopérateurs ; 20 % des membres d'une association."
+   ],
+   "retenir": [
+    "Rapport détaillé : au CA seulement ; présentation des comptes, SCI, exécution et résultat.",
+    "Renseignements : illimités au CA-organe ; aux actionnaires seulement à l'AG, sur l'audit, sans secrets d'affaires.",
+    "Présence à l'AG obligatoire sauf dispense unanime.",
+    "Norme reconnue (art. 962 CO) : expert-réviseur, sans SCI ni recommandation."
+   ],
+   "pieges": [
+    "Remettre le rapport détaillé à un actionnaire sans l'accord du CA.",
+    "Répondre à un administrateur isolé comme au CA.",
+    "Ajouter une confirmation du SCI sur des comptes IFRS supplémentaires."
+   ],
+   "quiz": [
+    [
+     "Un actionnaire demande à l'organe de révision, après l'AG, le détail de ses constatations sur le SCI. Doit-il répondre ?",
+     "Non : le droit de demander des renseignements s'exerce à l'AG, sur l'exécution et le résultat de l'audit ; le rapport détaillé est destiné au CA."
+    ]
+   ],
+   "min": 6
+  },
+  {
+   "id": "msa-III.9",
+   "part": "III",
+   "t": "Le rapport de rémunération des sociétés cotées",
+   "secs": [
+    "III.9"
+   ],
+   "tldr": "Le CA d'une société **cotée** établit chaque année un **rapport de rémunération** (art. 734 ss CO ; attribution intransmissible,\nart. 716a CO). L'organe de révision (entreprise **surveillée par l'État**) vérifie que les indications **chiffrées** sur les\n**indemnités, prêts, crédits, droits de participation et options** (art. 734a à 734d CO) sont **conformes à la loi et aux\nstatuts**, et que les informations sur les **mandats externes** (734e) et la **représentation des sexes** (734f) sont **complètes et\ncorrectement présentées**. Il remet un **rapport séparé** à l'AG.",
+   "blocks": [
+    {
+     "h": "Qui et quoi ?",
+     "sec": "III.9.1",
+     "md": "- **Sociétés visées** : actions cotées en Suisse ou à l'étranger ; les autres peuvent s'y soumettre volontairement par les statuts.\n- **Personnes** : membres du **CA**, de la **direction** (premier niveau sous le CA, chargé de la gestion) et du **conseil consultatif** ; **actuels** (en fonction à un moment de l'exercice) et **anciens** (indemnités liées à leur ancienne fonction ou non conformes au marché) ; proches dans certains cas.\n- **Contenu** (art. 734a–734d CO) : toutes les **indemnités** (honoraires, salaires, bonus, prestations en nature, **cotisations** aux assurances sociales et à la **prévoyance** qui fondent ou augmentent des droits, indemnités de départ, prohibitions de concurrence…), montant global et **individuel** pour le CA et le membre de la direction le mieux payé ; **prêts et crédits** ; **participations** et **options**.\n- Art. **734e** : activités dans d'**autres entreprises** ; art. **734f** : **représentation des sexes** (seuils de 30 % au CA et 20 % à la direction pour les grandes sociétés cotées, sinon explication)."
+    },
+    {
+     "h": "La vérification",
+     "sec": "III.9.2",
+     "md": "| Élément | Ce que fait l'organe de révision |\n|---|---|\n| Art. 734a–734d (chiffres) | **Conformité** à la loi et aux statuts : exhaustivité des personnes et des indemnités, évaluation (y compris actions et options), rapprochement avec la comptabilité, les contrats, les décisions de l'AG (votes sur les rémunérations), présentation |\n| Art. 734e–734f | Informations **complètes et correctement présentées** |\n| Informations volontaires (politique de rémunération, processus de fixation) | Doivent être **clairement séparées** ; **non vérifiées** ; lues selon [[nach:isa720]] |\n\n- Prévue dans la **lettre de mission** ; **déclaration écrite** distincte du CA.\n- Programme type : contrats, procès-verbaux du comité de rémunération, décomptes de salaires, plans de participation, rapprochement avec l'annexe et la comptabilité, contrôle des limites statutaires et des montants approuvés par l'AG."
+    },
+    {
+     "h": "Le rapport",
+     "sec": "III.9.3",
+     "md": "- **Rapport séparé** à l'AG (art. 728b CO par analogie), avec **assurance positive** (audit d'éléments spécifiques, au sens de [[nach:isa805]]) : opinion, indépendance, personne qui a dirigé la vérification et ses qualifications ; signé par cette personne (pas forcément la même que pour les comptes).\n- Si une correction est nécessaire, on en parle d'abord au **CA** ; s'il refuse → opinion **modifiée** ([[nach:isa705]]) ou paragraphe ([[nach:isa706]]) selon le cas ; une **violation grave** de la loi ou des statuts est un autre point à mentionner."
+    }
+   ],
+   "retenir": [
+    "Sociétés cotées ; CA, direction, conseil consultatif ; actuels et anciens.",
+    "Vérifié : chiffres des art. 734a–734d (conformité) ; 734e–734f (complets et correctement présentés).",
+    "Informations volontaires séparées et non vérifiées (ISA-CH 720).",
+    "Rapport séparé avec assurance positive, par une entreprise surveillée par l'État."
+   ],
+   "pieges": [
+    "Croire que l'organe juge si les rémunérations sont raisonnables.",
+    "Oublier les cotisations de prévoyance qui fondent des droits (ce sont des indemnités).",
+    "Intégrer la vérification de la rémunération dans le rapport sur les comptes au lieu d'un rapport séparé."
+   ],
+   "quiz": [
+    [
+     "L'organe de révision vérifie-t-il la description de la politique de rémunération ?",
+     "Non : seules les indications des art. 734a–734f sont vérifiées ; le reste doit être séparé et n'est que lu (ISA-CH 720)."
+    ]
+   ],
+   "min": 4
+  },
+  {
+   "id": "msa-IV.1",
+   "part": "IV",
+   "t": "Audit de groupe (1) : obligation de consolider, contrôle ordinaire, acceptation, ISA-CH 600",
+   "secs": [
+    "IV",
+    "IV.1",
+    "IV.2"
+   ],
+   "tldr": "Une personne morale qui **contrôle** d'autres entreprises tenues de tenir une comptabilité établit des **comptes consolidés**\n(art. 963 CO), sauf si le groupe ne dépasse pas **2 des 3 seuils** (20 Mio / 40 Mio / 250 EPT) — d'après la doctrine dominante,\n**ni l'un ni l'autre** des deux derniers exercices. Les comptes consolidés sont **toujours** soumis au **contrôle ordinaire**\n(art. 727 al. 1 ch. 3 CO). L'audit suit [[nach:isa600]] (révisée) : l'équipe du groupe **dirige** et reste **seule responsable** ;\nle rapport ne mentionne **jamais** les auditeurs des composants.",
+   "blocks": [
+    {
+     "h": "L'obligation de consolider (tableau refait)",
+     "sec": "IV.1.1",
+     "md": "Base : art. 963 CO (contrôle d'une ou plusieurs entreprises) ; exemption : art. 963a CO si le groupe **ne dépasse pas** deux des trois valeurs **20 Mio de bilan, 40 Mio de chiffre d'affaires, 250 EPT** au cours de **deux exercices consécutifs**.\n\n| Seuils dépassés en N-1 ? | Seuils dépassés en N ? | Consolidation en N ? |\n|---|---|---|\n| Non | Non | **Non** |\n| Non | Oui | **Oui** |\n| Oui | Non | **Oui** |\n| Oui | Oui | **Oui** |\n\n- Pas besoin que ce soient les **mêmes** critères les deux années ; un dépassement dû à un **événement isolé** peut, au cas par cas, ne pas déclencher l'obligation.\n- L'exemption ne joue pas si des comptes consolidés sont nécessaires pour une appréciation fiable, ou si une **minorité** les demande (20 % du capital, 10 % des coopérateurs, 20 % des membres d'une association) ou l'**autorité de surveillance** d'une fondation ; autre exemption : sous-groupe inclus dans les comptes d'une société mère supérieure (conditions de l'art. 963a CO).\n- **Groupe au sens du CO** = société mère + entreprises contrôlées ; **groupe au sens des NA-CH** = tous les **composants** dont l'information entre dans les comptes du groupe (y compris associées, coentreprises, succursales, divisions)."
+    },
+    {
+     "h": "Ce que l'audit de groupe ajoute",
+     "sec": "IV.1.2",
+     "md": "- **Contrôle ordinaire** obligatoire (art. 727 al. 1 ch. 3 CO) par un **expert-réviseur** (ou une entreprise **surveillée** si la société est ouverte au public).\n- En plus d'un audit « normal » : la **consolidation** (agréger, éliminer, convertir) ; le travail des **auditeurs des composants** ; les **directives** du groupe ; le **SCI à l'échelle du groupe** ([[msa:III.6.6]]).\n- **ISA-CH 600 (révisée)** : applicable aux exercices commençant dès le **15.12.2024** ; approche **fondée sur les risques** : l'équipe du groupe détermine où faire des travaux (*scoping*) plutôt que de classer mécaniquement les composants « importants »."
+    },
+    {
+     "h": "Accepter et poursuivre la mission",
+     "sec": "IV.2",
+     "md": "**Avant d'accepter** (ou d'accepter une réélection) : agrément et éligibilité, éthique et **indépendance** (aussi au niveau des composants), compétences et ressources, **accès** à l'information et aux personnes de tout le groupe, possibilité d'**impliquer** suffisamment l'équipe du groupe dans le travail des auditeurs des composants.\n\n⚠️ Si des **restrictions** imposées par la direction du groupe pourraient mener à une **impossibilité d'exprimer une opinion** : **refuser** une mission initiale ; pour une mission récurrente, **démissionner** si la loi le permet ; sinon auditer autant que possible et formuler l'impossibilité ([[nach:isa600:21]]).\n\n- **Connaître les auditeurs des composants** : activité et risques des composants, structure et flux d'information du groupe, **indépendance** et **compétence** des auditeurs des composants, environnement réglementaire.\n- **Lettre de mission** : souvent **combinée** (comptes de la société mère + comptes consolidés) ; nouvelle lettre en cas de changement important (structure, organes).\n- **Mission initiale** : [[nach:isa510]] ; contact avec l'ancien auditeur du groupe (avec accord) ; soldes d'ouverture consolidés.\n- **Chaque année** : revalider la poursuite ; mettre à jour la connaissance des contrôles au niveau du groupe, du **processus de consolidation** et des **instructions** de reporting."
+    }
+   ],
+   "chiffres": [
+    "20 Mio de bilan · 40 Mio de chiffre d'affaires · 250 EPT (groupe).",
+    "ISA-CH 600 révisée : exercices dès le 15.12.2024."
+   ],
+   "retenir": [
+    "Consolidation : contrôle ; exemption si 2 des 3 seuils (20/40/250) non dépassés deux années de suite.",
+    "Comptes consolidés → toujours contrôle ordinaire.",
+    "L'équipe du groupe garde toute la responsabilité ; aucun renvoi aux auditeurs des composants dans le rapport.",
+    "Restrictions menant à une impossibilité : refuser / démissionner ; sinon impossibilité d'exprimer une opinion."
+   ],
+   "pieges": [
+    "Croire qu'il faut dépasser les seuils deux années de suite pour devoir consolider (c'est l'exemption qui exige deux années sous les seuils).",
+    "Faire référence à l'auditeur d'un composant dans le rapport sur le groupe.",
+    "Penser qu'un groupe peut choisir le contrôle restreint pour ses comptes consolidés."
+   ],
+   "quiz": [
+    [
+     "Un groupe dépasse les seuils en N-1 mais pas en N. Doit-il consolider en N ?",
+     "Oui (selon la doctrine dominante) : il n'est exempté que s'il ne dépasse pas les seuils au cours de deux exercices consécutifs."
+    ],
+    [
+     "Le rapport sur les comptes consolidés peut-il citer l'auditeur d'une filiale importante ?",
+     "Non : l'équipe du groupe assume seule la responsabilité de l'opinion."
+    ]
+   ],
+   "min": 6
+  },
+  {
+   "id": "msa-IV.3",
+   "part": "IV",
+   "t": "Audit de groupe (2) : planifier, choisir les composants, fixer les seuils, piloter les auditeurs des composants",
+   "secs": [
+    "IV.3",
+    "IV.4",
+    "IV.5"
+   ],
+   "tldr": "L'équipe du groupe comprend le groupe, ses **contrôles au niveau du groupe** et la **consolidation**, évalue les risques,\ndécide **où et quels travaux** faire (*scoping*), fixe les **seuils** (groupe, composants, non-intervention) et envoie des\n**instructions** aux auditeurs des composants. Elle s'**implique** dans leur travail (selon l'importance et le risque), évalue leurs\n**rapports** et leur **indépendance**, et documente tout.",
+   "blocks": [
+    {
+     "h": "S'impliquer et répartir le travail",
+     "sec": "IV.3.1",
+     "md": "- Responsabilité **non délégable** de l'**associé responsable** du groupe.\n- L'équipe du groupe décide des travaux faits **par elle** ou **pour elle** par les auditeurs des composants : **audit** de l'information financière d'un composant, audit de **soldes ou d'opérations** précis, **procédures ciblées**, ou simples **procédures analytiques** au niveau du groupe pour les composants sans importance.\n- L'**implication** croît avec l'importance du composant, ses risques et ce qu'on sait de son auditeur : entretiens, revue de la stratégie et de l'évaluation des risques, **revue des dossiers**, participation à la réunion de clôture."
+    },
+    {
+     "h": "Les seuils dans un audit de groupe (tableau refait)",
+     "sec": "IV.3.3.2",
+     "md": "| Seuil | Qui le fixe | Règle |\n|---|---|---|\n| **Seuil global du groupe** | Équipe du groupe | Comme pour une entité ([[msa:III.3.5]]) |\n| **Seuils spécifiques** du groupe | Équipe du groupe | Si certains postes ou informations le justifient |\n| **Seuils des composants** | Équipe du groupe | **Inférieurs** au seuil du groupe (risque d'**agrégation**), souvent **différents** selon la taille et le risque ; communiqués aux auditeurs des composants |\n| **Seuil de planification des composants** | En pratique l'auditeur du composant | Évalué par l'équipe du groupe |\n| **Seuil de non-intervention du groupe** | Équipe du groupe | Une **fraction** du seuil global ; toute anomalie au-dessus est **remontée** et listée |\n\nSi les seuils des composants sont **plus élevés** que ceux qu'aurait fixés l'auditeur local pour son propre audit, celui-ci le signale (limitation). Les seuils sont **revus** si le bénéfice réel s'écarte fortement des prévisions, et la modification est communiquée à temps."
+    },
+    {
+     "h": "Instructions et communication",
+     "sec": "IV.3.5",
+     "md": "**Les instructions** de l'équipe du groupe contiennent typiquement : travaux à faire et utilisation prévue, **seuils**, **risques importants** et KAM du groupe, liste des **parties liées**, exigences d'**indépendance** et d'éthique, **calendrier**, forme du **rapport** à rendre (avec texte standard), événements postérieurs, demande de confirmer la collaboration.\n\n**Le rapport de l'auditeur du composant** à l'équipe du groupe contient : respect des exigences de **qualité**, d'**éthique** et d'**indépendance** (attestation écrite — inutilisable si des faits la contredisent, p. ex. l'auditeur fait aussi la clôture), identification de l'information auditée, **conclusion**, anomalies **non corrigées**, **non-conformités**, faiblesses du SCI, fraudes, autres points importants ; souvent un **mémorandum** et un **questionnaire**. Ce rapport s'adresse au **groupe**, pas aux organes du composant : **pas de recommandation** d'approbation.\n\nLa communication est **réciproque** et continue (les KAM du groupe tiennent compte des constatations des composants)."
+    },
+    {
+     "h": "Directives du groupe et informations « apurées »",
+     "sec": "IV.4",
+     "md": "- **Directives de présentation des comptes du groupe** : l'annexe doit indiquer les **règles d'évaluation** (et de consolidation) ; si on s'en écarte, le dire et donner l'information équivalente (art. 963b al. 3 CO). L'équipe vérifie qu'elles sont **complètes**, conformes au référentiel (CO, Swiss GAAP RPC, IFRS) et **appliquées** par les composants.\n- **Informations financières apurées** (*reporting packages*) : ce ne sont pas les comptes statutaires, mais les chiffres **retraités** selon les directives du groupe ; c'est en général **leur** audit qui est demandé aux auditeurs des composants ; rapprochement avec les comptes statutaires.\n- **Documentation** de l'équipe du groupe : analyse des composants, *scoping*, auditeurs et seuils, nature et étendue de l'implication, communications écrites, évaluation des rapports reçus."
+    }
+   ],
+   "retenir": [
+    "Responsabilité non délégable de l'associé responsable du groupe.",
+    "Scoping selon l'importance et le risque des composants.",
+    "Seuils des composants < seuil du groupe ; seuil de non-intervention = fraction du seuil global.",
+    "Instructions écrites ; rapport des auditeurs des composants avec attestation d'indépendance.",
+    "Audit des informations apurées selon les directives du groupe."
+   ],
+   "pieges": [
+    "Fixer des seuils de composants égaux au seuil du groupe.",
+    "Se fier à une attestation d'indépendance contredite par les faits.",
+    "Confondre comptes statutaires et informations apurées du composant."
+   ],
+   "quiz": [
+    [
+     "Pourquoi les seuils des composants doivent-ils être inférieurs au seuil du groupe ?",
+     "Pour couvrir le risque d'agrégation : des anomalies non détectées dans plusieurs composants peuvent ensemble dépasser le seuil du groupe."
+    ]
+   ],
+   "min": 5
+  },
+  {
+   "id": "msa-IV.6",
+   "part": "IV",
+   "t": "Audit de groupe (3) : contrôler la consolidation et terminer l'audit",
+   "secs": [
+    "IV.6",
+    "IV.7",
+    "IV.8"
+   ],
+   "tldr": "Au niveau du groupe, l'équipe vérifie le **périmètre**, la **reprise** des informations des composants, la **conversion des\nmonnaies**, puis chaque étape de la **consolidation** : capital et goodwill, **éliminations** (créances/dettes, produits/charges,\nbénéfices internes, dividendes), **mise en équivalence**, impôts différés, tableaux des flux, des capitaux propres et des\nimmobilisations, secteurs et annexe. Elle termine par des **procédures analytiques**, la **déclaration d'intégralité** du groupe,\nles **événements postérieurs** jusqu'à son rapport et la communication au CA.",
+   "blocks": [
+    {
+     "h": "Le processus de consolidation à contrôler (tableau refait)",
+     "sec": "IV.6",
+     "md": "| Étape | Contrôles clés |\n|---|---|\n| **Périmètre** | Liste des sociétés (participations, **droits de vote**, contrats, contrôle de fait) ; rapprochement avec le système ; exhaustivité (reporting, rapports des composants, communiqués) ; entrées et sorties |\n| **Reprise des données** | Informations auditées = informations saisies (interface, fichier, saisie manuelle) ; corrections documentées et conformes aux directives |\n| **Conversion** | Cours de **clôture**, **historiques**, **moyens** ; plausibilité des **différences de conversion** (fonds propres × variation de cours ; résultat × écart clôture/moyen) |\n| **Exactitude formelle** | **Piste d'audit** : comptes individuels → cumul → écritures de consolidation → comptes consolidés ; logiciel de consolidation testé |\n| **Consolidation du capital** | Élimination des participations et des fonds propres des filiales ; **goodwill** (calcul, amortissement ou compensation selon le référentiel, dépréciation) ; **minoritaires** ; première consolidation, changements de pourcentage, **déconsolidation** |\n| **Éliminations** | **Créances et dettes** internes (écarts expliqués), **produits et charges** internes, **bénéfices internes** dans les stocks et immobilisations, **dividendes** internes |\n| **Mise en équivalence** | Seules les **associées** (et coentreprises selon le référentiel) ; quote-part du résultat, dividendes reçus, permanence |\n| **Impôts différés** | Ajustés pour chaque correction de consolidation |\n| **Tableau des flux** | Méthode « dérivée » (variations du bilan consolidé) ou « originaire » (consolidation des tableaux) ; éliminer les flux internes et les opérations sans effet sur les liquidités |\n| **Tableau des capitaux propres** | Outil clé pour détecter les erreurs de consolidation et les imputations directes en réserves |\n| **Secteurs, annexe** | Délimitation selon les directives, chiffres de l'annexe consolidés et complets (gages, engagements conditionnels) |"
+    },
+    {
+     "h": "Les tests de procédures et le logiciel de consolidation",
+     "sec": "IV.6.1",
+     "md": "- Tester le **SCI** du processus de consolidation permet de réduire la substance, mais il faut toujours s'assurer de l'**exactitude et de l'exhaustivité** des données produites par le système du groupe.\n- **Logiciel de consolidation** (souvent intégré) : paramétrage, plan comptable du groupe, contrôles automatiques, droits d'accès, **gestion des changements** ; un logiciel sans erreur de bouclage ne prouve pas que le traitement programmé est **juste**.\n- **Pression des délais** : les comptes du groupe sont souvent bouclés avant la fin des audits locaux → corrections ultérieures et écritures de consolidation supplémentaires à contrôler."
+    },
+    {
+     "h": "Terminer l'audit du groupe",
+     "sec": "IV.8",
+     "md": "- **Procédures analytiques** finales sur les comptes consolidés (cohérence avec la connaissance du groupe).\n- **Déclaration d'intégralité** de la direction et du CA de la **société mère** (provisions, goodwill, corrections centrales, budgets) ; complétée par celles des composants.\n- **Événements postérieurs** : entre la date des informations des composants / de l'approbation des comptes consolidés et la **date du rapport du groupe** ; les auditeurs des composants les déclarent (formulaire).\n- **Rapport** : mêmes règles que pour une entité ([[msa:III.8]]) ; KAM déterminés **pour le groupe**.\n- **Communication** : entretien final avec la direction du groupe ; **lettre à la direction** ; **rapport détaillé** au CA de la société mère (éventuellement combiné avec les comptes individuels).\n- Les **anomalies** des composants, même individuellement faibles, ne doivent pas être significatives **une fois agrégées**."
+    }
+   ],
+   "retenir": [
+    "Contrôles clés : périmètre, reprise des données, conversion, consolidation du capital, éliminations, mise en équivalence, impôts différés.",
+    "Le tableau des capitaux propres consolidés révèle les erreurs de consolidation.",
+    "Logiciel de consolidation : tester paramétrage et changements, pas seulement le bouclage.",
+    "Fin : analytiques, déclaration d'intégralité du groupe, événements postérieurs jusqu'au rapport du groupe."
+   ],
+   "pieges": [
+    "Oublier les impôts différés sur les écritures de consolidation.",
+    "Mettre en équivalence une filiale contrôlée (elle doit être intégrée).",
+    "Arrêter les événements postérieurs à la date des rapports des composants."
+   ],
+   "quiz": [
+    [
+     "Comment vérifier rapidement la plausibilité des différences de conversion d'une filiale ?",
+     "Fonds propres × variation du cours de clôture, plus résultat × écart entre cours de clôture et cours moyen, comparés à la différence comptabilisée."
+    ]
+   ],
+   "min": 5
+  },
+  {
+   "id": "msa-V",
+   "part": "V",
+   "t": "L'audit des comptes intermédiaires",
+   "secs": [
+    "V",
+    "V.I"
+   ],
+   "tldr": "Le CO fixe le **contenu** des comptes intermédiaires (art. **960f** : bilan, compte de résultat, annexe, éventuellement tableau\ndes flux, selon les règles des comptes annuels, simplifications admises) mais pas **quand** il en faut : ce sont d'autres\nrègles (**dividende intermédiaire** art. 675a, **surendettement** art. 725b, **LFus**, liquidation…). Un **audit** (NA-CH) donne une\nassurance **raisonnable** ; une **review** (NAS 910) une assurance **limitée**. Le seuil se calcule **sur la période** (environ la\n**moitié** pour un semestre), sans vérification du SCI ni recommandation d'approbation.",
+   "blocks": [
+    {
+     "h": "Quand faut-il des comptes intermédiaires ?",
+     "sec": "V.I",
+     "md": "| Situation | Base | Audit |\n|---|---|---|\n| **Dividende intermédiaire** | art. 675a CO | Organe de révision, sauf accord de **tous** les actionnaires sans danger pour les créanciers, ou opting-out ([[msa:III.7.4]]) |\n| **Soupçon de surendettement** | art. 725b CO | Organe de révision ou réviseur agréé ; NA-CH / [[nach:nas290]] ([[msa:III.4.14.4]]) |\n| **Fusion, scission, transformation** (bilan trop ancien ou changements importants) | art. 11, 35, 58 LFus | Réviseur agréé |\n| **Liquidation** (bilan d'entrée / final, liquidation prolongée) | art. 742 ss CO | Selon le cas ([[msa:I.2.12]]) |\n\nLes règles visent l'**entité juridique**, pas le groupe."
+    },
+    {
+     "h": "Particularités de l'audit",
+     "sec": "V.I",
+     "md": "- **Audit** = **assurance raisonnable** (NA-CH) ; **review** = **assurance limitée** (NAS 910, future ISRE-CH 2400/2410).\n- **Seuil de signification** : référence tirée des **comptes intermédiaires** ; tenir compte des **effets saisonniers** ; avec le bénéfice comme référence, un seuil semestriel ≈ **la moitié** du seuil annuel.\n- **Dividende intermédiaire** : l'organe de révision fait un **contrôle ordinaire** des comptes intermédiaires (opinion de conformité à la loi et aux statuts selon la [[nach:nas700]]) ; la proposition de dividende est jugée dans le « Rapport sur d'autres obligations légales et réglementaires ».\n- **SCI** : pris en compte pour la planification, mais **pas** de vérification de son existence ni de confirmation ([[nach:nas890]]).\n- **Pas de recommandation** d'approbation.\n- **Autres informations** ([[nach:isa720]]) : si les comptes intermédiaires figurent dans un rapport intermédiaire ; société **non cotée** sans autres informations reçues → section supprimée.\n- **KAM** pour une société **cotée** si c'est un jeu complet d'états financiers à usage général ([[nach:isa701:5]]).\n- Audit sur **mandat** (pas comme organe) → rapport selon [[nach:isa700]] en tant qu'**auditeur indépendant** ; modèles d'EXPERTsuisse."
+    }
+   ],
+   "retenir": [
+    "Contenu : art. 960f CO ; cas d'application dans d'autres lois (675a, 725b, LFus, liquidation).",
+    "Audit = assurance raisonnable ; review (NAS 910) = assurance limitée.",
+    "Seuil calculé sur la période (≈ moitié pour un semestre), saisonnalité.",
+    "Pas de confirmation du SCI, pas de recommandation d'approbation."
+   ],
+   "pieges": [
+    "Reprendre le seuil annuel pour des comptes semestriels.",
+    "Confirmer l'existence du SCI dans un rapport sur des comptes intermédiaires.",
+    "Croire que le CO dit quand établir des comptes intermédiaires."
+   ],
+   "quiz": [
+    [
+     "Audit de comptes semestriels pour un dividende intermédiaire : que contient le rapport de l'organe de révision ?",
+     "Une opinion sur la conformité des comptes intermédiaires à la loi et aux statuts (NAS-CH 700) et, dans le rapport sur les autres obligations légales, la prise de position sur la proposition de dividende ; ni SCI ni recommandation."
+    ]
+   ],
+   "min": 4
   }
  ],
  "nach": {}
