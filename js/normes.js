@@ -18,7 +18,7 @@ const NA_DOCS = {
     msa: { label: 'MSA', ic: '📗', pages: 677, long: 'Manuel suisse d’audit — contrôle ordinaire (2024)' },
 };
 const NA_VIEWS = [
-    ['cours', '📖', 'Cours'], ['carte', '🧭', 'Carte NA-CH'], ['msa', '📗', 'MSA'], ['chercher', '🔎', 'Chercher'],
+    ['cours', '📖', 'Cours'], ['qcm', '❓', 'QCM'], ['carte', '🧭', 'Carte NA-CH'], ['msa', '📗', 'MSA'], ['chercher', '🔎', 'Chercher'],
     ['train', '🎯', "S'entraîner"], ['coeur', '🃏', 'Par cœur'], ['onglets', '📑', 'Onglets'], ['pdf', '📂', 'Mes PDF'],
 ];
 const NA = {
@@ -186,6 +186,7 @@ function _naRenderBody() {
     const b = document.getElementById('naBody');
     if (!b) return;
     switch (NA.view) {
+        case 'qcm': if (typeof naQcmRender === 'function') naQcmRender(b); else b.innerHTML = '<div class="na-loading">QCM indisponibles.</div>'; break;
         case 'cours': if (typeof naCoursRender === 'function') naCoursRender(b); else b.innerHTML = '<div class="na-loading">Cours indisponibles.</div>'; break;
         case 'msa': b.innerHTML = _naMsaHtml(); break;
         case 'chercher': {
@@ -675,7 +676,7 @@ function _naTrainHtml() {
       <label>Nombre de questions <select onchange="naCfg('n',this.value)">${[10, 20, 40].map(n => `<option ${+cfg.n === n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
       <label>Bloc <select onchange="naCfg('bloc',this.value)"><option value="">Tous les blocs</option>${d.blocs.slice(0, 9).map((b, i) => `<option value="${i}" ${String(cfg.bloc) === String(i) ? 'selected' : ''}>${_naEsc(b.t)}</option>`).join('')}</select></label>
     </div>
-    <button class="na-qcm-cta" onclick="naQcm()"><span class="na-mode-ic">🎓</span><span><b>QCM d'examen NA-CH &amp; MSA</b><br><span class="na-mode-d">Près de 300 questions de fond (seuils, rapport du contrôle ordinaire, art. 725 ss, SCI, emploi du bénéfice…), chacune avec le renvoi au paragraphe et le bouton 📍 vers ton PDF. Suivi dans le tableau de maîtrise de l'onglet QCM.</span></span><span class="na-qcm-go">▶ 20 questions</span></button>
+    <button class="na-qcm-cta" onclick="naQcm()"><span class="na-mode-ic">🎓</span><span><b>QCM d'examen NA-CH &amp; MSA</b><br><span class="na-mode-d">Près de 300 questions de fond (seuils, rapport du contrôle ordinaire, art. 725 ss, SCI, emploi du bénéfice…), chacune avec le renvoi au paragraphe et le bouton 📍 vers ton PDF. Tout se joue dans l'onglet ❓ QCM de cette page ; ta progression est commune avec l'onglet QCM.</span></span><span class="na-qcm-go">▶ 20 questions</span></button>
     <div class="na-modes">${NA_MODES.map(m => {
         const st = _naModeStats(m);
         const pct = st.tot ? Math.round(st.known * 100 / st.tot) : 0;
@@ -692,6 +693,7 @@ function naCfg(k, v) { NA.trainCfg[k] = k === 'n' ? +v : v; _naSavePrefs(); }
 // QCM d'examen (data/qcm_normes.json, intégrés au catalogue de l'onglet QCM) : une norme, ou toute
 // la banque NA-CH & MSA (20 questions : à revoir → ratées → nouvelles, 3 par norme au plus).
 function naQcm(id) {
+    if (typeof naqStartFor === 'function') { naqStartFor(id || null); return; }
     if (typeof qcmFocusStart !== 'function') return;
     if (id) qcmFocusStart({ lessonId: 'na_' + id, n: 20 });
     else qcmFocusStart({ prefix: 'na_', n: 20 });
