@@ -18,7 +18,7 @@ const NA_DOCS = {
     msa: { label: 'MSA', ic: '📗', pages: 677, long: 'Manuel suisse d’audit — contrôle ordinaire (2024)' },
 };
 const NA_VIEWS = [
-    ['cours', '📖', 'Cours'], ['qcm', '❓', 'QCM'], ['carte', '🧭', 'Carte NA-CH'], ['msa', '📗', 'MSA'], ['chercher', '🔎', 'Chercher'],
+    ['cours', '📖', 'Cours'], ['livres', '📕', 'Livres résumés'], ['qcm', '❓', 'QCM'], ['carte', '🧭', 'Carte NA-CH'], ['msa', '📗', 'MSA'], ['chercher', '🔎', 'Chercher'],
     ['train', '🎯', "S'entraîner"], ['coeur', '🃏', 'Par cœur'], ['onglets', '📑', 'Onglets'], ['pdf', '📂', 'Mes PDF'],
 ];
 const NA = {
@@ -165,6 +165,7 @@ function naSetView(v) {
     if (NA.train && NA.train.timer) { clearInterval(NA.train.timer); NA.train.timer = null; }
     if (v !== 'carte' || NA.view === 'carte') NA.norm = null;
     if (v === 'cours' && NA.view === 'cours' && typeof NAC !== 'undefined') NAC.cur = null;
+    if (v === 'livres' && NA.view === 'livres' && typeof NAL !== 'undefined') NAL.cur = null;
     NA.view = v;
     _naSavePrefs();
     document.querySelectorAll('#naRoot .na-tab').forEach(b => {
@@ -188,6 +189,7 @@ function _naRenderBody() {
     switch (NA.view) {
         case 'qcm': if (typeof naQcmRender === 'function') naQcmRender(b); else b.innerHTML = '<div class="na-loading">QCM indisponibles.</div>'; break;
         case 'cours': if (typeof naCoursRender === 'function') naCoursRender(b); else b.innerHTML = '<div class="na-loading">Cours indisponibles.</div>'; break;
+        case 'livres': if (typeof naLivresRender === 'function') naLivresRender(b); else b.innerHTML = '<div class="na-loading">Résumés indisponibles.</div>'; break;
         case 'msa': b.innerHTML = _naMsaHtml(); break;
         case 'chercher': {
             b.innerHTML = _naSearchViewHtml(); _naRunSearch();
@@ -291,7 +293,7 @@ function _naNormHtml(n) {
     const msa = n.num ? d.msa.sec.filter(s => s[7].includes(n.code)) : [];
     const msaHtml = msa.slice(0, 18).map(s => `<li><button class="na-ref msa" onclick="${_naOn('naOpenSec', s[0])}"><b>${_naEsc(s[0])}</b><span>${_naPageTxt('msa', s[3])}</span></button><span class="na-ref-l">${_naEsc(s[2])}</span></li>`).join('');
     const scen = d.scen.map((s, i) => [s, i]).filter(([s]) => s[1] === n.id);
-    const course = `<button class="na-btn primary" onclick="${_naOn('naCoursOpenNorm', n.id)}">📖 Cours complet</button>`;
+    const course = `<button class="na-btn primary" onclick="${_naOn('naCoursOpenNorm', n.id)}">📖 Cours complet</button><button class="na-btn" onclick="${_naOn('naLivresOpen', 'nach', n.id)}">📕 Résumé du livre</button>`;
     return `
     <div class="na-norm" style="--c:${c}">
       <button class="na-back" onclick="naBackToMap()">← Toutes les normes</button>
@@ -410,7 +412,7 @@ function _naMsaChapHtml() {
         ${d.chapters.filter(s => s[0].split('.')[0] === pt.n).map(ch => `
           <details class="na-chap">
             <summary><span class="na-chap-num">${_naEsc(ch[0])}</span><span class="na-chap-t"><b>${_naEsc(ch[2])}</b>${d.msa.chap[ch[0]] ? `<small>${_naEsc(d.msa.chap[ch[0]])}</small>` : ''}</span><span class="na-chap-p">${_naPageTxt('msa', ch[3])}${ch[5] != null ? ` · Nm ${ch[5]}` : ''}</span></summary>
-            <div class="na-chap-b"><div class="na-actions"><button class="na-btn sm primary" onclick="${_naOn('naCoursOpenMsa', ch[0])}">📖 Cours de ce chapitre</button><button class="na-btn sm" onclick="${_naOn('naOpenSec', ch[0])}">📍 Ouvrir dans le PDF</button></div>${tree(ch[0])}</div>
+            <div class="na-chap-b"><div class="na-actions"><button class="na-btn sm primary" onclick="${_naOn('naCoursOpenMsa', ch[0])}">📖 Cours de ce chapitre</button><button class="na-btn sm" onclick="${_naOn('naLivresOpen', 'msa', ch[0])}">📕 Résumé du livre</button><button class="na-btn sm" onclick="${_naOn('naOpenSec', ch[0])}">📍 Ouvrir dans le PDF</button></div>${tree(ch[0])}</div>
           </details>`).join('')}
       </section>`).join('') + `
       <section class="na-part"><div class="na-part-h"><span class="na-part-n">+</span><div><h2>Autres parties du manuel</h2><p>Avant-propos, abréviations, liste des tableaux, bibliographie, index.</p></div></div>

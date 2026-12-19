@@ -68,8 +68,10 @@ function _nacIn(s, ctx) {
     h = h.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/(^|[^*\w])\*(?!\s)([^*\n]+?)\*(?!\w)/g, '$1<em>$2</em>');
     if (ctx && ctx.norm) {
         const n = NA.data.byId[ctx.norm];
-        h = h.replace(/§\s?([A-Z]?\d+[a-z]?)((?:-\d+)?(?:\([a-z]+\))*)/g, (m, p1) => n && n.pm[p1]
-            ? `<button class="nac-par" onclick="${_naOn('naOpenPar', n.id, p1)}" title="Ouvrir la NA-CH à ce paragraphe">${m}</button>` : m);
+        h = h.replace(/§\s?([A-Z]?\d+[a-z]?)((?:-\d+)?(?:\([a-z]+\))*)(?:\s?–\s?[A-Z]?\d+[a-z]?(?:-\d+)?)?/g, (m, p1, p2) => {
+            const sw = (p2.match(/^-\d+/) || [''])[0], id = n && n.pm[p1 + sw] ? p1 + sw : p1;
+            return n && n.pm[id] ? `<button class="nac-par" onclick="${_naOn('naOpenPar', n.id, id)}" title="Ouvrir la NA-CH à ce paragraphe">${m}</button>` : m;
+        });
     }
     return h.replace(/\u0001([^\u0002]+)\u0002/g, (m, r) => _nacRef(decodeURIComponent(r), ctx));
 }
