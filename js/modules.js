@@ -1225,28 +1225,37 @@ async function modUndoRevised(normId) {
 
 // ── PDF export ──
 
-async function modExportNormPdf(normId, btn) {
-    if (!btn) btn = event && event.currentTarget;
+// Vrai fichier PDF généré dans le navigateur (js/pdf_maker.js) : fonctionne sur
+// téléphone comme sur ordinateur ; l'ancienne API bureau n'existe plus ici.
+async function _modMakePdf(item, title, btn) {
+    if (!btn) btn = (typeof event !== 'undefined' && event && event.currentTarget) || null;
     const original = btn ? btn.innerHTML : null;
-    if (btn) { btn.disabled = true; btn.innerHTML = '⏳ Export...'; }
+    if (btn) { btn.disabled = true; btn.innerHTML = '⏳ PDF…'; }
     try {
-        const res = await api('export_norm_pdf', normId);
-        modShowExportFeedback(btn, res, original, '📄 PDF');
+        if (!window.swisscpaPdf || typeof window.pdfBuildCoursHtml !== 'function') throw new Error('générateur PDF indisponible');
+        const html = await window.pdfBuildCoursHtml(item);
+        if (!html) throw new Error('fiche introuvable');
+        await window.swisscpaPdf.make({ title, html, filename: title });
     } catch (e) {
-        modShowExportFeedback(btn, { ok: false, error: String(e) }, original, '📄 PDF');
+        alert('Export PDF impossible : ' + (e && e.message || e));
+    } finally {
+        if (btn) { btn.disabled = false; btn.innerHTML = original; }
     }
 }
 
+async function modExportNormPdf(normId, btn) {
+    const owner = (modData || []).find(m => m.id === modSelectedId && (m.norms || []).some(n => n.id === normId))
+        || (modData || []).find(m => (m.norms || []).some(n => n.id === normId));
+    const n = owner && owner.norms.find(x => x.id === normId);
+    const title = n ? (n.code && n.title && !n.title.startsWith(n.code) ? n.code + ' — ' + n.title : (n.title || n.code)) : 'Fiche';
+    return _modMakePdf({ type: 'norm', moduleId: owner ? owner.id : null, id: normId }, title, btn);
+}
+
 async function modExportLessonPdf(moduleId, lessonId, btn) {
-    if (!btn) btn = event && event.currentTarget;
-    const original = btn ? btn.innerHTML : null;
-    if (btn) { btn.disabled = true; btn.innerHTML = '⏳ Export...'; }
-    try {
-        const res = await api('export_lesson_pdf', moduleId, lessonId);
-        modShowExportFeedback(btn, res, original, '📄 PDF');
-    } catch (e) {
-        modShowExportFeedback(btn, { ok: false, error: String(e) }, original, '📄 PDF');
-    }
+    const owner = (modData || []).find(m => m.id === moduleId);
+    const l = owner && (owner.lessons_ifp || []).find(x => x.id === lessonId);
+    const title = l ? ((owner.code ? owner.code + ' ' : '') + (l.title || l.id)) : 'Leçon';
+    return _modMakePdf({ type: 'lesson_ifp', moduleId, id: lessonId }, title, btn);
 }
 
 // ── Toggle EN/FR d'une norme via swap pré-traduit (translator.js v2) ──

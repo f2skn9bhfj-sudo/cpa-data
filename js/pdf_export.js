@@ -235,9 +235,26 @@
         renderModal();
     }
 
-    // ── Trigger : build print container, call window.print() ──
+    // ── Trigger : vrai PDF (pdf_maker.js) ; impression du navigateur en secours ──
     async function pdfExportTrigger() {
         if (pdfState.selected.size === 0) return;
+        if (window.swisscpaPdf) {
+            const selected = pdfState.items.filter(it => pdfState.selected.has(it.key))
+                .sort((a, b) => a.moduleCode !== b.moduleCode ? a.moduleCode.localeCompare(b.moduleCode, 'fr', { numeric: true }) : a.title.localeCompare(b.title, 'fr', { numeric: true }));
+            pdfExportClose();
+            let html = '';
+            for (const it of selected) html += await renderCoursForPrint(it);
+            const today = new Date().toLocaleDateString('fr-CH', { year: 'numeric', month: 'long', day: 'numeric' });
+            const res = await window.swisscpaPdf.make({
+                title: selected.length === 1 ? selected[0].title : 'Fiches de révision',
+                filename: selected.length === 1 ? selected[0].title : `Swiss CPA - ${selected.length} fiches`,
+                html,
+                cover: selected.length > 1 ? { title: 'Fiches de révision', subtitle: `${selected.length} fiches`, lines: [today] } : null,
+                toc: selected.length > 1,
+                breakBeforeH1: true,
+            });
+            if (res && res.ok) return;
+        }
         const container = document.getElementById('pdfPrintContainer');
         if (!container) {
             alert('Erreur : conteneur d\'impression introuvable.');
@@ -432,6 +449,18 @@
             <div class="pdf-callout-body">${formatAnswer(content)}</div>
         </aside>`;
     }
+
+    // HTML d'une fiche (norme ou leçon IFP) pour le générateur de PDF
+    window.pdfBuildCoursHtml = async function (item) {
+        if (!item || !item.id) return '';
+        if (!item.moduleId) {
+            const data = await api('get_unified_modules');
+            const m = ((data && data.modules) || []).find(x => ((item.type === 'norm' ? x.norms : x.lessons_ifp) || []).some(y => y && y.id === item.id));
+            if (!m) return '';
+            item = Object.assign({}, item, { moduleId: m.id });
+        }
+        return renderCoursForPrint(item);
+    };
 
     // ── Expose globally ──
     window.pdfExportOpen = pdfExportOpen;

@@ -1228,10 +1228,8 @@
             return { error: "L'assistant IA n'est dispo que sur la version desktop." };
         },
 
-        async export_norm_pdf() { return { ok: false, error: 'PDF export desktop only' }; },
-        async export_lesson_pdf() { return { ok: false, error: 'PDF export desktop only' }; },
-        async export_audit_fiche_pdf() { return { ok: false, error: 'PDF export desktop only' }; },
-        async export_hec_fiche_pdf() { return { ok: false, error: 'PDF export desktop only' }; },
+        // Exports PDF : générés dans le navigateur par js/pdf_maker.js (plus de stubs bureau ici,
+        // sinon les sous-apps affichaient « PDF export desktop only » avant leur repli).
         async list_audit_templates() { return []; },
         async download_audit_template() { return { ok: false, error: 'Excel export desktop only' }; },
 

@@ -328,6 +328,17 @@ function ficheInnerHtml(f) {
   return h;
 }
 function printFiche(f) {
+  try {
+    const P = window.parent && window.parent !== window ? window.parent.swisscpaPdf : null;
+    if (P && typeof P.make === "function") {
+      P.make({
+        title: f.title || "Fiche HEC",
+        html: ficheInnerHtml(f),
+        filename: f.title || "Fiche HEC"
+      });
+      return;
+    }
+  } catch (e) {}
   const w = window.open("", "_blank");
   if (!w) {
     try {

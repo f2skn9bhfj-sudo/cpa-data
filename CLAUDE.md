@@ -32,9 +32,11 @@ vendor/               React 18.3.1, lucide-react 1.74.0 (seulement les icônes
                       importées par les sous-apps), Tailwind 3.4.16 — copies locales
                       figées (tools/build_vendor.sh) ; babel.min.js 7.29.14 ne sert
                       qu'à l'outil de compilation (jamais chargé par les pages)
+vendor/pdf/           générateur de PDF (pdfmake 0.2.15, html-to-pdfmake 2.5.13, DejaVu Sans
+                      réduite → vfs_dejavu.js) chargé au 1er export (tools/build_pdf_vendor.sh)
 audio/*.m4a           39 podcasts (531 Mo) lus par l'onglet Podcasts
 tools/                sync_subapps.py (+ compile_jsx.js, build_qcm_catalog.js),
-                      build_vendor.sh, smoke_test.js
+                      build_vendor.sh, build_pdf_vendor.sh, smoke_test.js
 ```
 
 **Cache-busting** : toutes les balises de `index.html` portent `?v=<nombre>`
@@ -268,7 +270,20 @@ Icônes : `vendor/lucide-react.js` ne contient que les icônes importées (en-t�
 
 ## Pièges connus
 
-- Fonctions IA (correcteur anglais, chat_explain), exports PDF/Excel : stubs.
+- Fonctions IA (correcteur anglais, chat_explain), export Excel : stubs.
+- **Export PDF** : vrai fichier .pdf généré dans le navigateur par `js/pdf_maker.js`
+  (`window.swisscpaPdf.make({title, html, filename, cover?, toc?, breakBeforeH1?})`) : HTML →
+  nettoyage (émojis absents de la police retirés ou remplacés, `MOD_SOL` → « — Solution — »,
+  encadrés `.pdf-callout`/`.callout`/`.cr-note` → cellule colorée, texte « en vrac » regroupé en
+  paragraphes, « 1. » de `cr-num` retiré) → html-to-pdfmake → pdfmake (A4, pied de page, sommaire)
+  → panneau « Ton PDF est prêt » (Partager/Enregistrer dans Fichiers si `navigator.canShare`,
+  Télécharger, Ouvrir ; téléchargement automatique sur ordinateur). Branché sur les boutons
+  « 📄 PDF » des fiches de normes et des leçons (`modExportNormPdf` / `modExportLessonPdf` →
+  `pdfBuildCoursHtml`, pdf_export.js), l'export groupé du bouton 📄 (page de garde + sommaire) et,
+  via `window.parent.swisscpaPdf`, les exports des sous-apps Audit (`openPrint`) et HEC
+  (`printFiche`) ; ouvertes seules, elles retombent sur l'impression du navigateur. Police :
+  DejaVu Sans (Roboto n'a ni « → » ni « ① » ni « ✓ ») ; l'attribut `download` reçoit un nom sans
+  accents (Chrome l'ignorait sinon).
 - `api-client-static.js` doit renvoyer les mêmes formes que l'API desktop
   (ex. `get_trainer_progress` → liste) : un objet à la place d'une liste a
   déjà bloqué l'onglet Entraînement.

@@ -1419,6 +1419,18 @@ function ficheInnerHtml(std, c) {
   return h;
 }
 function openPrint(title, inner) {
+  try {
+    const P = window.parent && window.parent !== window ? window.parent.swisscpaPdf : null;
+    if (P && typeof P.make === "function") {
+      P.make({
+        title: title,
+        html: inner,
+        filename: title,
+        breakBeforeH1: false
+      });
+      return;
+    }
+  } catch (e) {}
   const w = window.open("", "_blank");
   if (!w) {
     try {

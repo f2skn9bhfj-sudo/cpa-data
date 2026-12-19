@@ -200,6 +200,11 @@ function ficheInnerHtml(f) {
   return h;
 }
 function printFiche(f) {
+  // Dans l'app : vrai fichier PDF via le générateur de la page parente (js/pdf_maker.js).
+  try {
+    const P = window.parent && window.parent !== window ? window.parent.swisscpaPdf : null;
+    if (P && typeof P.make === "function") { P.make({ title: f.title || "Fiche HEC", html: ficheInnerHtml(f), filename: f.title || "Fiche HEC" }); return; }
+  } catch (e) { /* page ouverte seule : impression du navigateur */ }
   const w = window.open("", "_blank");
   if (!w) { try { alert("Autorise les pop-ups pour imprimer/enregistrer en PDF."); } catch (e) {} return; }
   w.document.write('<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>' + hEsc(f.title || "Fiche HEC") + "</title><style>"
