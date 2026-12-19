@@ -62,7 +62,7 @@
      "Une assertion négative : pas d'éléments permettant de conclure à une non-conformité ; pas de recommandation d'approbation."
     ]
    ],
-   "min": 5
+   "min": 7
   },
   {
    "id": "msa-I.2-a",
@@ -126,7 +126,7 @@
      "Un expert-réviseur agréé (art. 653m CO)."
     ]
    ],
-   "min": 6
+   "min": 7
   },
   {
    "id": "msa-I.2-b",
@@ -195,7 +195,7 @@
      "Non : depuis le 1.1.2025, l'opting-out ne vaut que pour les exercices futurs et doit être annoncé avant leur début."
     ]
    ],
-   "min": 7
+   "min": 9
   },
   {
    "id": "msa-I.2-c",
@@ -273,7 +273,7 @@
      "Dans l'annexe aux comptes (art. 959c al. 2 ch. 14 CO)."
     ]
    ],
-   "min": 6
+   "min": 8
   },
   {
    "id": "msa-I.2-d",
@@ -340,7 +340,674 @@
      "L'augmentation du surendettement aux valeurs de liquidation entre la date où la faillite aurait dû être ouverte et la faillite effective."
     ]
    ],
+   "min": 8
+  },
+  {
+   "id": "msa-II.1",
+   "part": "II",
+   "t": "Éthique professionnelle : le cadre d'EXPERTsuisse et ses grands principes",
+   "secs": [
+    "II.1",
+    "II.2.1",
+    "II.2.2"
+   ],
+   "tldr": "Au-delà de la loi, l'auditeur suit le **cadre référentiel d'EXPERTsuisse** : les règles d'organisation et d'éthique\nprofessionnelle (concrétisées par les directives sur l'indépendance **DI**, sur la formation continue **DFC** et par la norme de\ncontrôle qualité), le **cadre conceptuel** des missions d'assurance et les **publications professionnelles**. Cinq principes :\n**diligence, secret, indépendance, loyauté entre confrères, honoraires appropriés** (jamais liés au résultat pour un audit).",
+   "blocks": [
+    {
+     "h": "Le cadre référentiel en un coup d'œil",
+     "sec": "II.1",
+     "md": "| Pilier | Contenu |\n|---|---|\n| **Règles d'éthique** | Règles d'organisation et d'éthique professionnelle + **DI** (indépendance), **DFC** (formation continue), norme de contrôle qualité |\n| **Cadre conceptuel** des missions d'assurance et des reviews | Repris du cadre de l'IAASB, adapté à la Suisse : définitions, acceptation, éléments d'une mission ([[nach:cadre]]) |\n| **Publications professionnelles** | Normes relatives aux mandats (audit, review, autres missions d'assurance, services connexes), recommandations d'audit (**RA**), norme sur le contrôle restreint (**NCR**), aides pratiques (le MSA, Q&A, communications) |\n\nLes infractions aux règles sont jugées, sur dénonciation, par la **Commission d'éthique professionnelle** d'EXPERTsuisse."
+    },
+    {
+     "h": "Les cinq principes d'éthique en Suisse",
+     "sec": "II.2.1",
+     "md": "1. **Diligence et responsabilité** : respecter la loi et les règles de la profession, garantir la qualité, se former en continu ; avant d'accepter un mandat, vérifier qu'on a les compétences et les ressources, et obtenir du client les informations pour évaluer la mission.\n2. **Secret professionnel** : il couvre tout ce qu'on apprend dans l'exercice de la profession (art. 730b al. 2 CO, art. 321 CP).\n3. **Indépendance** : éviter tout lien qui menace la liberté de jugement (détails dans les DI, [[msa:II.2.3]]).\n4. **Relations entre confrères** : concurrence libre et loyale ; pour une **contre-expertise**, contacter le premier expert (avec l'accord du client) pour qu'il expose les faits — si le client refuse, on **n'accepte pas** le mandat.\n5. **Honoraires** : appropriés à la difficulté et à la responsabilité, en général **au temps passé** ; **pas d'honoraires liés au résultat** pour un audit ; forfaits admis seulement s'ils ne compromettent pas la qualité (l'étendue de l'audit suit les **risques**, pas le budget)."
+    },
+    {
+     "h": "Le secret de révision : ce qu'il couvre, ses limites",
+     "sec": "II.2.1",
+     "md": "L'organe de révision protège les **secrets d'affaires** de la société quand il rédige son rapport, fait ses avis obligatoires ou répond à l'AG (art. 730b al. 2 CO). Il ne parle que si la loi l'y oblige :\n\n| Situation | Le secret cède ? |\n|---|---|\n| Rapport de révision, renseignements à l'AG, avis obligatoires | Oui, **dans la mesure** prévue par la loi, en ménageant les secrets d'affaires |\n| Renseignements à l'auditeur d'un **contrôle spécial** | Oui |\n| **ASR** : accès aux locaux (art. 13 LSR), obligation de renseigner (art. 15a LSR) | Oui |\n| Témoignage et production de pièces selon le **code de procédure pénale** | Oui |\n| Violations de la loi par le **client** | **Pas** d'annonce à l'ASR (elle contrôle la qualité de l'auditeur, pas le client) ; **pas** de dénonciation aux autorités pénales |\n\nLe client peut **délier** l'organe de révision du secret, **par écrit** ; si des secrets de tiers sont en jeu, leur accord est nécessaire."
+    },
+    {
+     "h": "Le contexte international",
+     "sec": "II.2.2",
+     "md": "L'**IFAC** chapeaute l'**IESBA** (éthique : *Code of Ethics for Professional Accountants, including International Independence Standards*) et l'**IAASB** (normes d'audit et de qualité). Membre de l'IFAC, EXPERTsuisse transpose le code IESBA dans ses règles d'éthique, ses **DI** et ses **DFC**, en respectant le droit suisse. Il n'y a **pas de différence fondamentale** entre le code IESBA et les DI."
+    }
+   ],
+   "retenir": [
+    "Cadre d'EXPERTsuisse = règles d'éthique (DI, DFC, qualité) + cadre conceptuel + publications professionnelles.",
+    "Cinq principes : diligence, secret, indépendance, loyauté entre confrères, honoraires appropriés.",
+    "Pas d'honoraires liés au résultat pour un audit.",
+    "Le secret cède devant l'ASR, la procédure pénale et un contrôle spécial, pas pour dénoncer le client."
+   ],
+   "pieges": [
+    "Croire que l'organe de révision doit signaler à l'ASR les violations de la loi commises par son client.",
+    "Penser que le client peut délier du secret oralement : il faut un écrit.",
+    "Accepter une contre-expertise sans contacter le premier expert."
+   ],
+   "quiz": [
+    [
+     "Un client refuse que tu contactes le premier expert pour une contre-expertise. Que fais-tu ?",
+     "Tu refuses le mandat de contre-expertise."
+    ],
+    [
+     "L'organe de révision doit-il annoncer à l'ASR une infraction de son client ?",
+     "Non : l'ASR surveille la qualité de l'auditeur, pas la conformité du client ; le secret exclut aussi une dénonciation pénale."
+    ]
+   ],
+   "min": 5
+  },
+  {
+   "id": "msa-II.2.3",
+   "part": "II",
+   "t": "L'indépendance : faits incompatibles, autres prestations, rotation, sociétés d'intérêt public",
+   "secs": [
+    "II.2.3"
+   ],
+   "tldr": "L'organe de révision doit être indépendant **dans les faits et en apparence** (art. 728 CO). La loi liste les situations\nincompatibles (CA ou emploi chez le client, participation, relation étroite, **comptabilité et autorévision**, dépendance\néconomique, contrat hors marché, cadeaux). En contrôle **restreint**, la tenue de la comptabilité est permise avec des mesures\net une mention dans le rapport. Pour les **sociétés d'intérêt public (EIP)**, les règles sont plus dures : honoraires ≤ 10 %,\naucune prestation d'autorévision, rotation de tous les réviseurs clés et viduité 5 / 3 / 2 ans.",
+   "blocks": [
+    {
+     "h": "Indépendance en apparence, indépendance effective",
+     "sec": "II.2.3.1",
+     "md": "- **Indépendance effective** (*of mind*) : l'attitude intérieure, l'objectivité = compétence + impartialité + intégrité + absence de conflit d'intérêts. Elle ne se réglemente pas : c'est une question de caractère.\n- **Indépendance en apparence** (*in appearance*) : ce que voit un tiers ; la loi et les DI la concrétisent. Sans elle, le rapport perd sa valeur même si l'auditeur est intègre.\n- Le **scepticisme professionnel** (esprit critique, [[nach:isa200]]) en est le prolongement : ne pas ignorer des faits suspects, ne pas trop généraliser, ne pas s'appuyer sur des hypothèses fausses. Il incombe à **chaque** membre de l'équipe.\n- Les **DI** s'appliquent aux audits légaux comme organe (sauf contrôle restreint), aux autres audits et reviews selon une norme, aux audits prudentiels, et aussi aux **contrôles spéciaux** (fondation, capital, art. 725b/725c/745 CO, LFus, LDIP)."
+    },
+    {
+     "h": "Les faits incompatibles (art. 728 al. 2 CO) — liste non exhaustive",
+     "sec": "II.2.3.2.1",
+     "md": "| Fait | Précisions |\n|---|---|\n| Membre du **CA**, autre fonction décisionnelle, **rapport de travail** chez le client | Vaut pour **tous** les collaborateurs de l'organe de révision, même ceux qui ne travaillent pas sur le mandat (art. 728 al. 4 CO) |\n| **Participation** directe, ou indirecte importante, au capital ; **dette ou créance importante** | Participation indirecte déterminante si elle dépasse **10 % de la fortune nette** de l'investisseur ; les fonds de placement sans influence ne comptent pas |\n| **Relation étroite** du réviseur responsable avec un administrateur, un dirigeant ou un actionnaire important | |\n| **Tenue de la comptabilité** ou prestations qui font **contrôler son propre travail** | Ex. : concevoir le système comptable, diriger le manuel de consolidation, calculer les provisions |\n| **Dépendance économique** | Honoraires du client (tout le groupe) > **10 %** (EIP) ou **30 %** (autres) des honoraires moyens de l'entreprise de révision sur **5 ans** |\n| Contrat **hors conditions de marché** ou **intérêt au résultat** du contrôle | Honoraires liés au chiffre d'affaires ou au résultat du client : interdits |\n| **Cadeaux** de valeur ou avantages particuliers | |\n\n« En particulier » : la liste est **ouverte**. Litiges, affaires communes ou rémunération du réviseur clé liée à la vente d'autres prestations peuvent aussi poser problème : on analyse **au cas par cas**."
+    },
+    {
+     "h": "Qui est visé ?",
+     "sec": "II.2.3.2.3",
+     "md": "- Toutes les **personnes qui participent** à la révision.\n- Les membres de l'**organe supérieur** de direction ou d'administration de la société de révision et toute personne qui peut **influencer** l'équipe (*chain of command*, art. 728 al. 3 CO).\n- Les **personnes proches** de ces personnes (art. 728 al. 5 CO) : en particulier le **cercle familial direct** (conjoint, partenaire…) et les parents proches.\n- Les sociétés **contrôlées par** l'organe de révision ou qui le contrôlent (art. 728 al. 6 CO), et en principe les entreprises du **réseau**."
+    },
+    {
+     "h": "Les autres prestations : ce qui passe, ce qui casse",
+     "sec": "II.2.3.2.2",
+     "md": "Principe : une autre prestation est **permise** tant que l'indépendance reste garantie, au besoin avec des **mesures de protection** (équipes et responsables distincts). Le client **décide toujours lui-même** : l'auditeur peut proposer des écritures, pas les passer à sa place.\n\n| Prestation | Contrôle ordinaire (non-EIP) | EIP |\n|---|---|---|\n| Remarques d'audit, propositions d'écritures, aide à rédiger l'annexe | **Normal** (fait partie de l'audit) | Normal |\n| Établir les comptes à partir des soldes, que le client reprend, comptabilise et **signe** | Admis | Admis (sans activité interdite par les DI) |\n| **Tenir la comptabilité** (salaires, livres auxiliaires) | **Interdit** | Interdit |\n| Responsabilités de **direction** chez le client | Interdit | Interdit |\n| **Évaluations** qui entrent dans les comptes | Interdit (autorévision) | Interdit |\n| Évaluation sans effet direct sur les comptes, due diligence | Possible avec mesures | Possible si pas d'autorévision |\n| Conseil **fiscal**, déclarations d'impôts, assurances sociales | Compatible avec mesures ; **pas** d'externalisation étendue ni de montages fiscaux **agressifs** (sauf ruling) | **Interdit** s'il crée une autorévision |\n| Conseil **juridique**, soutien en cas de **litiges** | Prudence (risque de juger ses propres provisions) | Interdit s'il crée une autorévision ; **jamais** de représentation devant un tribunal |\n| Conception / mise en place de **systèmes d'information financière** | Seulement avec mesures de protection | Interdit (autorévision) |\n| Formation, cahier des charges pour un logiciel standard, installation du logiciel | Compatible | Compatible |\n\n📌 **EIP** : une prestation qui crée une menace d'**autorévision** est interdite et **aucune mesure ne peut la sauver** ; une menace de **représentation des intérêts** peut être traitée par des mesures (sauf représentation en justice). Avant toute autre prestation, l'entreprise de révision **informe le CA**, qui doit **approuver** l'analyse de compatibilité."
+    },
+    {
+     "h": "Passages de collaborateurs (« revolving door »)",
+     "sec": "II.2.3.6",
+     "md": "| Situation | Non-EIP | EIP |\n|---|---|---|\n| Un **cadre du client** rejoint l'entreprise de révision | Il ne travaille pas sur l'audit de son ancien employeur pendant la **période couverte** par le rapport | Viduité de **2 ans** ; si c'était un administrateur, un directeur, le CFO ou un responsable comptable/controlling qui prend une fonction dirigeante : **aucune prestation de révision** pour ce client pendant **2 ans** |\n| Un **membre de l'équipe d'audit** part chez le client | Annonce immédiate du projet, retrait du mandat, revue de ses travaux | Le réviseur responsable, les membres du CA, de la direction et de la *chain of command* ne peuvent pas être engagés par le client pendant **2 ans** ; mesures pour les autres réviseurs clés |\n\nUn ancien associé passé chez le client ne doit plus toucher de paiements non convenus d'avance de la société d'audit, ni participer à ses activités."
+    },
+    {
+     "h": "Contrôle restreint : même principe, une grande différence",
+     "sec": "II.2.3.3",
+     "md": "L'art. 729 CO pose le principe sans liste : les faits de l'art. 728 al. 2 CO servent de **référence** et la **NCR (annexe B)** les reprend. Les faits incompatibles sont **les mêmes**, sauf un :\n\n⚠️ En contrôle **restreint**, l'organe de révision **peut collaborer à la tenue de la comptabilité** et fournir d'autres prestations même avec un risque d'autorévision, à condition de prendre des **mesures d'organisation et de personnel** (autres personnes) et de le **mentionner dans le rapport** de révision. En contrôle ordinaire : **interdit**."
+    },
+    {
+     "h": "Rotation et viduité",
+     "sec": "II.2.3.5",
+     "md": "| | Contrôle ordinaire non-EIP | Contrôle ordinaire EIP |\n|---|---|---|\n| Qui tourne ? | Le **réviseur responsable** seulement (pas le second signataire) | **Tous les réviseurs clés** |\n| Durée maximale | **7 ans** | **7 ans** |\n| Viduité (cooling-off) | **3 ans** | Réviseur responsable **5 ans** · responsable du contrôle qualité de la mission **3 ans** · autres réviseurs clés **2 ans** |\n| Pendant la viduité | Aucune influence sur l'audit | Aucune influence, et pas de contacts fréquents et importants avec la direction ou le CA du client |\n\nUne interruption **plus courte** que la viduité ne remet **pas** le compteur à zéro. Le mandat de l'**entreprise** de révision, lui, peut continuer au-delà de 7 ans."
+    },
+    {
+     "h": "Honoraires : EIP et non-EIP",
+     "sec": "II.2.3.6",
+     "md": "| | Non-EIP | EIP |\n|---|---|---|\n| Poids d'un client | > **30 %** des honoraires totaux sur 5 ans → mesures de protection | ≤ **10 %** des honoraires annuels totaux |\n| Autres prestations importantes | Évaluer la menace | Évaluer la menace ; si elles **dépassent les honoraires d'audit** sur un exercice → **annonce à l'ASR** |\n| Information du CA | Toutes les questions d'honoraires dans le **rapport détaillé** | Information **à temps** |"
+    }
+   ],
+   "chiffres": [
+    "Participation indirecte déterminante : > 10 % de la fortune nette.",
+    "Dépendance économique : 10 % (EIP) / 30 % (non-EIP), moyenne sur 5 ans.",
+    "Rotation : 7 ans ; viduité 3 ans (non-EIP) ; 5 / 3 / 2 ans (EIP).",
+    "Passages de personnel EIP : 2 ans."
+   ],
+   "retenir": [
+    "Indépendance dans les faits ET en apparence (art. 728 al. 1 CO).",
+    "Faits incompatibles : CA/emploi, participation, relation étroite, comptabilité/autorévision, dépendance économique (10 % EIP / 30 % autres), contrat hors marché ou lié au résultat, cadeaux.",
+    "Contrôle restreint : comptabilité permise avec mesures et mention dans le rapport.",
+    "EIP : pas d'autorévision possible même avec mesures ; rotation de tous les réviseurs clés ; viduité 5/3/2 ans.",
+    "Rotation du réviseur responsable : 7 ans puis 3 ans (non-EIP)."
+   ],
+   "pieges": [
+    "Croire que seule l'équipe d'audit est visée : aussi la chain of command, l'organe supérieur, les proches.",
+    "Dire qu'un collaborateur qui ne travaille pas sur le mandat peut siéger au CA du client : non (art. 728 al. 4 CO).",
+    "Penser qu'une interruption de 1 an remet le compteur de rotation à zéro.",
+    "Confondre les seuils de dépendance : 10 % (EIP) et 30 % (autres).",
+    "Croire que la liste de l'art. 728 al. 2 CO est exhaustive."
+   ],
+   "quiz": [
+    [
+     "Une SA au contrôle ordinaire demande à son organe de révision de tenir sa comptabilité des salaires. Possible ?",
+     "Non : la collaboration à la tenue de la comptabilité est incompatible avec le contrôle ordinaire (possible seulement en contrôle restreint, avec mesures et mention)."
+    ],
+    [
+     "Pour une EIP, une prestation fiscale crée une menace d'autorévision. Peut-on la sauver par des équipes séparées ?",
+     "Non : pour une EIP, une menace d'autorévision ne peut pas être réduite par des mesures ; la prestation est interdite."
+    ],
+    [
+     "Le réviseur responsable d'une banque cotée a signé 7 ans. Combien de temps doit-il attendre ?",
+     "5 ans (EIP) ; le responsable du contrôle qualité de la mission 3 ans, les autres réviseurs clés 2 ans."
+    ]
+   ],
+   "min": 11
+  },
+  {
+   "id": "msa-II.3",
+   "part": "II",
+   "t": "Les publications professionnelles et le contrôle qualité des cabinets",
+   "secs": [
+    "II.3"
+   ],
+   "tldr": "EXPERTsuisse publie les normes contraignantes pour ses membres : normes relatives aux mandats (dont les **NA-CH** pour l'audit\nd'informations financières historiques), **RA** (recommandées, moins contraignantes), **NCR** (contrôle restreint) et normes de\nqualité. Elles suivent la structure de l'IAASB (ISQM, ISA, ISRE, ISAE, ISRS). Tout cabinet qui fait des audits légaux doit avoir\nun **système qualité interne surveillé** ; le MSA 2024 décrit encore l'ISQC-CH 1, que la NA-CH 2026 remplace par\n**ISQM-CH 1 et 2**.",
+   "blocks": [
+    {
+     "h": "Les normes suisses et leur force obligatoire",
+     "sec": "II.3.1.1",
+     "md": "| Publication | Objet | Force |\n|---|---|---|\n| **NA-CH** (ISA-CH / NAS-CH) | Audit d'informations financières historiques | **Obligatoire** pour les membres |\n| **NAS 910** (future ISRE-CH 2400/2410) | Review d'états financiers | Obligatoire |\n| **NAS 940, 950, 980** | Autres missions d'assurance (p. ex. 980 : systèmes de compliance) | Obligatoire |\n| **NAS 920, 930** | Services connexes (procédures convenues, compilation) | Obligatoire |\n| **RA** (recommandations d'audit) | Avis des commissions d'experts sur des questions suisses, pour réduire les marges de manœuvre | **Recommandées** : moins contraignantes que les normes ([[nach:pp]]) |\n| **NCR** | Contrôle restreint (avec Fiduciaire Suisse) | Obligatoire pour le contrôle restreint |\n\nL'**ASR** peut en plus imposer certains principes aux entreprises surveillées pour les sociétés d'intérêt public. Les anciennes NAS 800/805/810 deviennent **ISA-CH 800/805/810** sans changement de contenu."
+    },
+    {
+     "h": "Les normes internationales (IAASB / IESBA)",
+     "sec": "II.3.1.2",
+     "md": "| Famille | Numéros | Objet |\n|---|---|---|\n| **ISQM** | 1–99 | Gestion de la qualité des cabinets |\n| **ISA** | 100–999 | Audits d'informations financières historiques |\n| **ISRE** | 2000–2699 | Reviews (examens limités) |\n| **ISAE** | 3000–3699 | Autres missions d'assurance |\n| **ISRS** | 4000–4699 | Services connexes |\n\n- Le **code IESBA** fixe l'éthique ; il lie les membres de l'IFAC sauf contradiction avec la loi locale.\n- Les **IAPN** (*practice notes*) aident sur des sujets spécialisés **sans** ajouter d'exigences.\n- Les ISA et les ISA-CH ont en principe la **même structure et le même contenu**, ou du moins ne se contredisent pas."
+    },
+    {
+     "h": "Le contrôle qualité : une obligation légale",
+     "sec": "II.3.2.1",
+     "md": "- **LSR** : une entreprise n'est agréée que si sa structure de direction garantit une **supervision suffisante** des mandats (art. 6 al. 1 let. d LSR).\n- **OSRev** (art. 9) : un **système d'assurance-qualité interne** + une **surveillance** de son adéquation et de son efficacité. Cela vaut pour **toute** entreprise qui fournit des prestations légales de révision, quel que soit son agrément (précisions : circulaire ASR 1/2014).\n- **Normes** : le cabinet applique la norme de qualité du cabinet et, pour chaque mission, [[nach:isa220]]."
+    },
+    {
+     "h": "Les six éléments de l'ISQC-CH 1 (MSA 2024)",
+     "sec": "II.3.2.3",
+     "md": "1. **Responsabilités de la direction** pour la qualité : culture de qualité, évaluations, promotions et rémunérations qui ne font pas passer le commercial avant la qualité ; un responsable qualité peut être désigné.\n2. **Règles d'éthique** : diligence, discrétion, indépendance ; formation, sanctions, confirmations d'indépendance.\n3. **Acceptation et maintien** des clients et missions : intégrité du client, temps, ressources et compétences, éthique ; procédure en cas de fin de relation.\n4. **Ressources humaines** : recrutement, compétences, composition des équipes, sanctions, évaluation et rémunération.\n5. **Réalisation des missions** : consultation, revue des dossiers, **revue de contrôle qualité de la mission**, divergences d'opinion, documentation.\n6. **Surveillance** : contrôle cyclique d'un échantillon de missions terminées, correction des erreurs, plaintes et allégations.\n\nLe système est **proportionné** à la taille du cabinet, **documenté** et **communiqué** aux collaborateurs.\n\n📌 **Mise à jour 2026** : la NA-CH 09-2026 remplace l'ISQC-CH 1 par [[nach:isqm1]] (gestion de la qualité **fondée sur les risques**, 8 composantes, dont le processus d'évaluation des risques du cabinet) et [[nach:isqm2]] (revue de la qualité des missions). Leur mise en place doit être faite au **15.12.2026**."
+    },
+    {
+     "h": "Les petites entreprises de révision",
+     "sec": "II.3.2.4",
+     "md": "- Une **personne seule** peut fournir des prestations légales de révision si elle est inscrite au RC en **entreprise individuelle** et que l'ASR a agréé la personne et l'entreprise.\n- Dans un cas **simple**, le réviseur responsable peut auditer **seul** ; s'il fait appel à des collaborateurs, il doit suivre l'avancement et **revoir** leurs travaux et leur documentation.\n- **Surveillance interne** : elle suppose **au moins deux** professionnels agréés (on ne peut pas juger son propre travail). Sinon → **surveillance externe** obligatoire, en préservant le secret de révision (art. 730b al. 2 CO) et le secret professionnel (art. 321 CP)."
+    }
+   ],
+   "retenir": [
+    "NA-CH obligatoires ; RA seulement recommandées ; NCR pour le contrôle restreint.",
+    "Familles IAASB : ISQM 1–99, ISA 100–999, ISRE 2000s, ISAE 3000s, ISRS 4000s.",
+    "Tout cabinet qui fait des révisions légales doit avoir un système qualité interne surveillé (OSRev art. 9).",
+    "Cabinet avec un seul professionnel agréé : surveillance externe.",
+    "NA-CH 2026 : ISQM-CH 1 et 2 remplacent l'ISQC-CH 1 (au 15.12.2026)."
+   ],
+   "pieges": [
+    "Donner aux RA la même force que les NA-CH.",
+    "Croire qu'un réviseur seul peut faire sa propre surveillance qualité.",
+    "Oublier que les IAPN n'ajoutent aucune exigence."
+   ],
+   "quiz": [
+    [
+     "Quelle est la différence de force entre une NA-CH et une RA ?",
+     "La NA-CH est obligatoire ; la RA est une recommandation qui oriente la pratique, sans la même force contraignante."
+    ],
+    [
+     "Un réviseur exerce seul en entreprise individuelle. Comment assure-t-il la surveillance de son système qualité ?",
+     "Par une surveillance externe, en préservant le secret de révision."
+    ]
+   ],
    "min": 6
+  },
+  {
+   "id": "msa-III.1",
+   "part": "III",
+   "t": "Le contrôle ordinaire : ce qu'on audite, pourquoi, et la lettre de mission",
+   "secs": [
+    "III.1",
+    "III.2"
+   ],
+   "tldr": "L'organe de révision vérifie **les comptes annuels** (et consolidés), **la proposition d'emploi du bénéfice** et **l'existence\ndu SCI** (art. 728a CO). Il ne contrôle ni la **gestion**, ni le respect général des lois, ni l'opportunité économique des\ndécisions. L'audit protège la société, les actionnaires, les créanciers et les minorités, avec une fonction **préventive** et\nde **détection**. La mission est fixée par écrit dans une **lettre de mission** ([[nach:isa210]]).",
+   "blocks": [
+    {
+     "h": "L'objet de l'audit (art. 728a CO)",
+     "sec": "III.1.2",
+     "md": "| Objet audité | Pas audité (sauf mandat spécial) |\n|---|---|\n| **Comptes annuels** : bilan, compte de résultat, annexe (+ tableau des flux pour les grandes entreprises) | La **gestion** de la SA (contrairement à la SCA) |\n| **Comptes consolidés** le cas échéant | Le rapport annuel, le budget, le bilan social |\n| **Proposition d'emploi du bénéfice** (ou de la perte) | La surveillance de la **solvabilité** (devoir du CA, art. 725 CO) |\n| **Existence du SCI** | Les décisions du CA sans lien avec les comptes |\n| **Comptes intermédiaires** en cas de soupçon de **surendettement** (art. 725b al. 2 CO) | L'évaluation de la situation économique (sauf pour juger la **continuité**) |\n\n- La **tenue de la comptabilité** n'est pas un objet séparé, mais elle est couverte par l'audit des comptes.\n- **Comptes selon une norme reconnue** (art. 962a CO, p. ex. Swiss GAAP RPC, IFRS) : audit par un **expert-réviseur** ; **pas de recommandation d'approbation** (ces comptes n'ont pas à être approuvés par l'AG)."
+    },
+    {
+     "h": "Ce que l'auditeur vérifie concrètement (par sondages)",
+     "sec": "III.1.3",
+     "md": "- **Actifs** : peuvent-ils figurer au bilan, existent-ils, sont-ils évalués selon la loi et les statuts ?\n- **Dettes et provisions** : toutes comptabilisées, y compris les pertes connues ou attendues ?\n- **Charges** complètes et justifiées ; **produits** : seulement ceux qui peuvent et doivent l'être.\n- **Événements postérieurs** pris en compte ; **présentation** non trompeuse et structure minimale respectée (art. 959a/959b CO) ; **annexe** complète et exacte.\n- **Réserves latentes** : elles ne dispensent pas de vérifier un poste ; le CA doit en connaître le montant ; une **dissolution nette** qui améliore sensiblement le résultat doit figurer dans l'**annexe** (art. 959c al. 1 ch. 3 CO).\n- **Principes de régularité** (art. 958c CO) : clarté, intégralité, fiabilité, importance relative, prudence, permanence, **non-compensation**.\n- **Continuité d'exploitation** : si elle est clairement assurée, rien de plus ; s'il y a des doutes, l'auditeur examine si l'hypothèse du CA tient encore.\n\n⚠️ L'audit n'est **pas** un contrôle général de la légalité (droit social, fiscal, pénal). Mais si l'auditeur **tombe** sur une violation, il doit avertir le CA par écrit, et l'AG si elle est grave ou si le CA ne réagit pas (art. 728c CO) : c'est une **obligation d'informer sans obligation de chercher**."
+    },
+    {
+     "h": "À quoi sert l'audit ?",
+     "sec": "III.1.4",
+     "md": "| Pour qui | Comment |\n|---|---|\n| **La société** | Autoprotection : des comptes conformes à la loi, ce qui protège aussi collaborateurs, créanciers et public |\n| **Les actionnaires** | Meilleure information pour voter ; rapport adressé à l'AG ; renseignements donnés **à l'AG** seulement |\n| **Les créanciers** | Respect des règles d'évaluation et de **prudence** (pas de distribution de bénéfices non réalisés) ; droit de consulter les rapports s'ils ont un **intérêt digne de protection** (art. 958e al. 2 CO) |\n| **Les minorités** | Opting-up dès **10 % du capital** (pas des voix) ; **un seul** actionnaire peut empêcher l'opting-out ; règles de présentation renforcées sur demande (art. 961d, 962, 963a CO) |\n\n**Fraudes** : l'audit vise une assurance raisonnable que les comptes ne contiennent pas d'anomalies significatives, **dues à des fraudes ou à des erreurs**. L'auditeur fait preuve d'esprit critique (risque de **contournement des contrôles par la direction**), mais **ne cherche pas systématiquement** les fraudes et peut tenir les documents pour authentiques sauf raison d'en douter ([[msa:III.3.9]]).\n\n**Autres buts** : effet **préventif** (on se sait contrôlé), effet de **détection** (erreurs, irrégularités, distributions dissimulées), et « sous-produits » utiles au client : faiblesses du SCI, problèmes d'efficience, questions fiscales, risques pour l'existence de l'entreprise."
+    },
+    {
+     "h": "Les référentiels comptables : conformité ou image fidèle",
+     "sec": "III.2.1",
+     "md": "| | Référentiel de **conformité** | Référentiel de **présentation sincère** (image fidèle) |\n|---|---|---|\n| Exemples | Droit comptable du **CO** (art. 957 ss) | **Swiss GAAP RPC**, **IFRS**, **US GAAP**, autres normes reconnues |\n| Réserves latentes | **Admises** (art. 960a CO), dissolution nette mentionnée en annexe | Interdites |\n| Opinion | « conformes à la loi suisse et aux statuts » | « donnent une image fidèle… et sont conformes à… » |\n\nDans tous les cas, l'assurance est **raisonnable, jamais absolue** : jugement, sondages, limites du SCI et éléments probants souvent seulement persuasifs. Les deux facteurs clés de la planification sont le **risque** et le **caractère significatif**."
+    },
+    {
+     "h": "La lettre de mission",
+     "sec": "III.2.2",
+     "md": "Elle met **par écrit** les termes de la mission, même pour un audit légal (valeur d'information et de preuve). Elle réduit l'**expectation gap**.\n\n**Contenu indispensable** : acceptation de la mission ; but, objet et étendue ; risques inévitables de l'audit ; **responsabilités** (direction / auditeur) ; accès **illimité** à l'information (et rappel de l'obligation légale de communiquer) ; forme du rapport ; **honoraires** ; règles d'éthique ; confidentialité et protection des données.\n\n**Souvent en plus** : comptes consolidés, langues et publication du rapport, déclarations écrites, calendrier, autres auditeurs ou experts, audit interne, accords avec l'auditeur précédent, responsabilité, communication électronique, signalement aux autorités…\n\n**Mise à jour** (audits récurrents) : à revoir en cas de malentendu, de changement de mission, de direction, de structure, de propriétaire, de référentiel ou de loi. Une mise à jour **périodique** est recommandée de toute façon.\n\n⚠️ Un audit **légal** ne peut pas être **limité** à la demande du client (une extension, oui). Si les raisons d'un changement ne sont pas claires ou semblent cacher des **anomalies**, l'auditeur refuse ; si la mission ne peut pas être achevée, il **se retire** et examine s'il doit informer des tiers (AG, autorité de surveillance)."
+    }
+   ],
+   "retenir": [
+    "Objet : comptes annuels (et consolidés), proposition d'emploi du bénéfice, existence du SCI ; comptes intermédiaires en cas de surendettement.",
+    "Pas d'audit de la gestion ni de la légalité générale ; mais avis obligatoires si l'auditeur découvre des violations (art. 728c CO).",
+    "Norme reconnue (art. 962a CO) : expert-réviseur, pas de recommandation d'approbation.",
+    "Lettre de mission écrite ; un audit légal ne peut pas être réduit."
+   ],
+   "pieges": [
+    "Dire que l'organe de révision contrôle la gestion ou la solvabilité de la SA.",
+    "Penser que les réserves latentes dispensent de vérifier un poste.",
+    "Croire qu'un créancier peut toujours consulter le rapport : il faut un intérêt digne de protection.",
+    "Confondre opting-up (10 % du capital) et refus de l'opting-out (un seul actionnaire suffit)."
+   ],
+   "quiz": [
+    [
+     "L'audit couvre-t-il le rapport annuel (rapport de gestion) ?",
+     "Non : il n'est pas un objet légal de l'audit ; il relève des « autres informations » (ISA-CH 720)."
+    ],
+    [
+     "Le client demande de ne pas auditer les stocks cette année. Que réponds-tu pour un audit légal ?",
+     "Refus : l'étendue d'un audit légal ne peut pas être limitée ; si la mission ne peut être achevée, retrait et examen des obligations d'information."
+    ]
+   ],
+   "min": 8
+  },
+  {
+   "id": "msa-III.3-a",
+   "part": "III",
+   "t": "Planifier l'audit : approche par les risques et modèle du risque d'audit",
+   "secs": [
+    "III.3.1",
+    "III.3.2",
+    "III.3.3"
+   ],
+   "tldr": "Une assurance raisonnable s'obtient en réduisant le **risque d'audit** à un niveau acceptable. Ce risque = **risque inhérent ×\nrisque de contrôle × risque de non-détection**. L'auditeur ne peut agir que sur le **risque de non-détection** (nature,\ncalendrier, étendue de ses contrôles de substance) : plus le risque d'anomalies significatives est élevé, plus ses contrôles\ndoivent être poussés. Avant de planifier, il revalide la mission (agrément, intégrité du client, indépendance, termes).",
+   "blocks": [
+    {
+     "h": "Pourquoi planifier ?",
+     "sec": "III.3.1",
+     "md": "L'audit a des **limites inhérentes** (estimations, nature des procédures, délais et coûts raisonnables). D'où la nécessité de :\n- **planifier** ([[nach:isa300]]) pour être efficace ;\n- **concentrer** les travaux sur les zones à risque d'anomalies significatives (et moins sur le reste) ;\n- tenir compte du **caractère significatif** ([[msa:III.3.5]])."
+    },
+    {
+     "h": "Le modèle du risque d'audit (tableau refait)",
+     "sec": "III.3.2",
+     "md": "| Composante | Définition simple | Qui peut l'influencer ? |\n|---|---|---|\n| **Risque d'audit** | L'auditeur donne une opinion sans réserve alors que les comptes contiennent une anomalie significative | Responsabilité de l'auditeur |\n| **Risque inhérent** | Un poste est sujet à anomalie **avant tout contrôle** (ex. : les **liquidités** pour l'assertion « existence ») | **Personne** (dépend de l'activité, de la complexité, des estimations) |\n| **Risque de contrôle** | Le **SCI** n'empêche pas ou ne détecte pas l'anomalie à temps | La **société** (conception du SCI) |\n| **Risque de non-détection** | Les **contrôles de substance** de l'auditeur ne trouvent pas l'anomalie | L'**auditeur** |\n\n📌 **Risque d'audit = RI × RC × RND**. Risque d'anomalies significatives (RAS) = RI × RC, à deux niveaux : **états financiers** dans leur ensemble et **assertions** (flux, soldes, informations).\n\n🧮 Exemple : créances clients. Si le SCI sur les créances est **efficace** (tests réussis), le RC baisse → l'auditeur peut accepter un RND plus élevé → **moins** de contrôles de substance. Si le SCI est faible → beaucoup plus de confirmations, de tests de recouvrement, etc.\n\n- Le **risque lié à l'activité** (risque d'entreprise) influence RI et RC ; l'auditeur n'a pas à l'identifier en entier, seulement en tant qu'il peut toucher les comptes (approche **top down** : objectifs, stratégies, SCI → comptes).\n- Même un contrôle **exhaustif** laisse un risque d'audit (une opération **non enregistrée** échappe)."
+    },
+    {
+     "h": "Les travaux préliminaires",
+     "sec": "III.3.3",
+     "md": "| Vérification avant de planifier | Résultat attendu |\n|---|---|\n| **Agrément** et capacité d'exercer | L'auditeur peut toujours exécuter le mandat |\n| **Intégrité** des dirigeants | Aucun doute qui ferait renoncer au mandat |\n| **Éthique et indépendance** ([[msa:II.2.3]]) | Indépendance garantie |\n| **Termes de la mission** ([[msa:III.2.2]]) | Pas de malentendu avec le client |\n\n- Identifier les **bons interlocuteurs** (direction, CA, comité d'audit). En Suisse, pour une SA, l'organe de révision communique l'essentiel à **tout le conseil d'administration**, par écrit dans le **rapport détaillé** (art. 728b CO) ([[nach:isa260]]).\n- Discuter avec la direction : **approche et étendue**, **calendrier** (AG, séances du CA), risques majeurs déjà identifiés. Une communication orale importante est **documentée** (procès-verbal).\n- Envoyer tôt une **liste de documents** : règlement d'organisation, comptes prêts pour l'audit, export des écritures (analyse de données), budgets et plans, documentation du SCI, inventaires, relevés, procès-verbaux, contrats…\n- Même pour un mandat récurrent : ne pas se fier à l'an dernier, **reprendre contact** et intégrer tous les changements."
+    }
+   ],
+   "retenir": [
+    "Risque d'audit = risque inhérent × risque de contrôle × risque de non-détection.",
+    "L'auditeur n'agit que sur le risque de non-détection (ses contrôles de substance).",
+    "RAS élevé → contrôles de substance plus poussés ; SCI efficace → moins de substance.",
+    "Avant de planifier : agrément, intégrité du client, indépendance, termes de la mission."
+   ],
+   "pieges": [
+    "Dire que l'auditeur peut réduire le risque inhérent.",
+    "Croire qu'un audit exhaustif supprime le risque d'audit.",
+    "Oublier qu'en Suisse le destinataire de la communication est le CA entier (rapport détaillé)."
+   ],
+   "quiz": [
+    [
+     "Quelle composante du risque d'audit l'auditeur contrôle-t-il ?",
+     "Le risque de non-détection, par la nature, le calendrier et l'étendue de ses contrôles de substance."
+    ],
+    [
+     "Le SCI d'un cycle est jugé faible. Quel effet sur les contrôles de substance ?",
+     "Risque de contrôle élevé → le risque de non-détection acceptable baisse → contrôles de substance plus étendus."
+    ]
+   ],
+   "min": 5
+  },
+  {
+   "id": "msa-III.3.4",
+   "part": "III",
+   "t": "Les soldes d'ouverture lors d'une première mission",
+   "secs": [
+    "III.3.4"
+   ],
+   "tldr": "Lors d'un **premier** audit, l'auditeur doit obtenir des éléments probants que les **soldes d'ouverture** ne contiennent pas\nd'anomalies significatives pour l'exercice en cours et que les méthodes comptables sont appliquées de façon permanente\n([[nach:isa510]]). La façon d'y arriver dépend de qui a fait quoi l'an dernier. S'il n'y arrive pas : **réserve** ou\n**impossibilité d'exprimer une opinion**.",
+   "blocks": [
+    {
+     "h": "Quatre situations de départ",
+     "sec": "III.3.4.1",
+     "md": "| Exercice précédent | Ce que fait l'auditeur |\n|---|---|\n| **Pas audité** | Ses propres procédures sur les soldes d'ouverture ; pour l'**existence physique** (stocks, immobilisations), procédures alternatives car on ne peut pas inventorier rétroactivement |\n| Audité par un **prédécesseur** | Revue des dossiers de l'ancien organe **si le client l'autorise** (pas de droit légal : secret de l'art. 730b CO) ; l'ancien demande souvent une **lettre de décharge** (convention-type d'EXPERTsuisse) ; apprécier sa **compétence** et son **indépendance** ; si la revue est impossible → **étendre** ses propres procédures |\n| **Contrôle restreint** par le **même** auditeur | Tenir compte que les éléments probants de l'an dernier n'ont pas la même nature ni la même étendue |\n| **Contrôle restreint** par un **autre** auditeur | Tenir compte de son rapport ; procédures et contacts comme avec un prédécesseur |\n\nLes soldes d'ouverture comprennent aussi les **informations de l'annexe** existant au début de l'exercice (passifs éventuels, engagements)."
+    },
+    {
+     "h": "Effet sur le rapport",
+     "sec": "III.3.4.2",
+     "md": "- Éléments probants **insuffisants** → opinion **avec réserve** ou **impossibilité** d'exprimer une opinion ([[nach:isa705]]).\n- Le rapport du prédécesseur contenait une **opinion modifiée** toujours pertinente → modifier l'opinion de l'exercice en cours ([[nach:isa710]]).\n- **Anomalie** dans les soldes d'ouverture → procédures complémentaires, discussion avec la direction et le CA ([[nach:isa450]]) ; si elle n'est pas corrigée correctement → opinion modifiée.\n- Les comptes de l'exercice précédent **n'ont pas été audités** → le mentionner dans un paragraphe relatif à d'autres points."
+    }
+   ],
+   "retenir": [
+    "Objectif : pas d'anomalie significative dans les soldes d'ouverture + permanence des méthodes.",
+    "Pas de droit légal de consulter les dossiers du prédécesseur : il faut l'accord du client.",
+    "Insuffisance d'éléments probants → réserve ou impossibilité d'exprimer une opinion."
+   ],
+   "pieges": [
+    "Croire que le nouvel organe a un droit d'accès aux dossiers de l'ancien.",
+    "Oublier que l'existence physique ne se vérifie pas rétroactivement : procédures alternatives."
+   ],
+   "quiz": [
+    [
+     "Le client refuse que tu consultes les dossiers de l'ancien organe. Conséquence ?",
+     "Tu dois étendre tes propres procédures sur les soldes d'ouverture et documenter ; si c'est insuffisant, opinion modifiée."
+    ]
+   ],
+   "min": 3
+  },
+  {
+   "id": "msa-III.3.5",
+   "part": "III",
+   "t": "Le caractère significatif : seuil global, seuil de planification, seuil de non-intervention",
+   "secs": [
+    "III.3.5"
+   ],
+   "tldr": "Une anomalie est **significative** si elle peut influencer les décisions économiques des utilisateurs (regard **extérieur**),\nseule ou cumulée, par son **montant ou sa nature**. L'auditeur fixe trois montants : le **seuil global** (p. ex. 3–10 % du\nbénéfice corrigé avant impôts), le **seuil pour la réalisation des travaux** (en pratique 50–80 % du global, pour couvrir le\nrisque d'agrégation) et le **seuil de non-intervention** (ce qui est manifestement insignifiant), plus des seuils **spécifiques**\nsi besoin. Les NA-CH ne donnent **aucun pourcentage** : ce sont des repères de pratique.",
+   "blocks": [
+    {
+     "h": "Le concept",
+     "sec": "III.3.5",
+     "md": "- Les anomalies (y compris les **omissions**) sont significatives si l'on peut raisonnablement s'attendre à ce qu'elles, **individuellement ou cumulées**, influencent les décisions des utilisateurs.\n- Le jugement dépend des **circonstances** (une fraude !), du **montant** et de la **nature**.\n- On raisonne sur les besoins **communs** des utilisateurs **en tant que groupe**, pas sur un utilisateur particulier ([[nach:isa320]]).\n- Le caractère significatif sert à la **planification**, à l'**exécution** et à l'**évaluation finale** (opinion, rapport ; [[nach:isa450]])."
+    },
+    {
+     "h": "Le seuil global : les repères du MSA (tableau refait)",
+     "sec": "III.3.5.1.1",
+     "md": "Le seuil global **ne découle pas** du risque d'audit : il exprime ce qui compte pour les **utilisateurs**. On prend un **pourcentage** d'une **valeur de référence**.\n\n| Type d'entreprise | Valeur de référence | Repère |\n|---|---|---|\n| Bénéficiaire, chiffre d'affaires et résultats **stables** | Bénéfice annuel **avant impôts**, corrigé des **réserves latentes** (moyennes possibles) | **3 – 10 %** |\n| **Déficitaire** | **Capitaux propres** | **3 – 5 %** |\n| Forte intensité d'actifs (p. ex. **holding** de participations) ayant aussi subi des **pertes** | **Total du bilan** | **1 – 3 %** |\n| Résultats **volatils** | **Chiffre d'affaires** (moyennes possibles) | **1 – 3 %** |\n| **Sans but lucratif** | **Charges totales** | **1 – 3 %** |\n| **Start-up** (peu de ventes, surtout du développement) | **Charges opérationnelles** | **2 – 5 %** |\n\n- Choix de la référence et du pourcentage = **jugement professionnel** (structure de l'actionnariat, cycle de vie, postes regardés par les utilisateurs, fonds propres, évolution du chiffre d'affaires). Autres références possibles : EBIT, EBITDA.\n- En **CO**, corriger le bénéfice des **réserves latentes** constituées ou dissoutes.\n- **Qualitatif** : en cas de menace de **manque de liquidités** ou de **surendettement**, prendre un seuil **plus bas** ; une petite erreur qui transforme un **bénéfice en perte** peut être significative."
+    },
+    {
+     "h": "Le seuil pour la réalisation des travaux (performance materiality)",
+     "sec": "III.3.5.1.2",
+     "md": "Il est **inférieur** au seuil global pour tenir compte du **risque d'agrégation** : plusieurs anomalies non détectées, chacune sous le seuil global, peuvent ensemble devenir significatives. Les NA-CH **ne donnent pas de fourchette** ; la pratique utilise par exemple :\n- des fourchettes : **60–80 %**, **70–80 %** ou **50–75 %** du seuil global ;\n- des valeurs selon la catégorie de risque : **50 %, 60 % ou 75 %** ;\n- des plafonds : p. ex. **75 %**.\n\n**Prendre un pourcentage plus bas** si : beaucoup d'anomalies (ou de gros montants) lors des audits précédents, environnement de contrôle faible ou faiblesses du SCI, beaucoup d'estimations incertaines, anomalies antérieures **non corrigées** qui subsistent.\n\nIl sert à évaluer les risques au niveau des **assertions** et à fixer la **nature, le calendrier et l'étendue** des procédures."
+    },
+    {
+     "h": "Le seuil de non-intervention et les seuils spécifiques",
+     "sec": "III.3.5.1.3",
+     "md": "- **Seuil de non-intervention** (*clearly trivial*) : en dessous, une anomalie (sans aspect qualitatif) n'est **pas approfondie**, **pas cumulée** et **pas portée** sur la liste des anomalies non corrigées. Il est **nettement inférieur** aux deux autres seuils ; on peut en avoir plusieurs. Ce n'est **pas** une mesure du caractère significatif.\n- **Seuils spécifiques** : pour des flux, soldes ou informations particuliers qui intéressent les utilisateurs même à un montant plus faible (ex. les frais de **R&D** publiés par un laboratoire pharmaceutique). Toujours **inférieurs** au seuil global, mais **sans rapport mathématique** avec lui (souvent un % du poste concerné). On fixe alors aussi un seuil **spécifique de réalisation des travaux**."
+    },
+    {
+     "h": "Pendant l'audit : adapter les seuils",
+     "sec": "III.3.5.2",
+     "md": "- Les seuils sont souvent calculés sur des **prévisions** (budget, estimation). Si les chiffres réels s'écartent fortement → **revoir** les seuils.\n- Conseil du MSA : prévoir une **marge de sécurité** sur les prévisions (p. ex. **5 % ou 10 %**, selon la précision passée des estimations du client) ; si les résultats sont **volatils**, prendre une **moyenne** des dernières années.\n\n🧮 **Exemple** (chiffres de l'app, en kCHF) : bénéfice avant impôts prévu 1'480, plus 20 de réserves latentes constituées → 1'500 ; marge de sécurité 10 % → **1'350**. Seuil global 6 % → **81**. Réalisation des travaux 70 % → **57**. Non-intervention 5 % du global → **4**. Toute anomalie de plus de 4'000 CHF est notée ; si le cumul approche 57 ou 81, l'auditeur étend ses procédures et demande des corrections."
+    }
+   ],
+   "chiffres": [
+    "3–10 % du bénéfice avant impôts corrigé (entreprise stable).",
+    "3–5 % des capitaux propres (perte).",
+    "1–3 % du bilan / du chiffre d'affaires / des charges totales.",
+    "2–5 % des charges opérationnelles (start-up).",
+    "Seuil de planification en pratique 50–80 % (plafond p. ex. 75 %) ; marge de sécurité 5 ou 10 %."
+   ],
+   "retenir": [
+    "Seuil global : point de vue de l'utilisateur ; pas dérivé du risque d'audit.",
+    "Repères MSA : 3–10 % du bénéfice corrigé ; 3–5 % des fonds propres (perte) ; 1–3 % du bilan (holding en perte), du chiffre d'affaires (volatil), des charges (sans but lucratif) ; 2–5 % des charges opérationnelles (start-up).",
+    "Seuil de planification < seuil global (risque d'agrégation) ; aucune fourchette dans les NA-CH.",
+    "Seuil de non-intervention : pas de cumul, pas de liste des anomalies non corrigées.",
+    "Seuils spécifiques < global, sans rapport mathématique."
+   ],
+   "pieges": [
+    "Dire que les NA-CH fixent 5 % du bénéfice : ce sont des repères de pratique du MSA.",
+    "Oublier de corriger le bénéfice des réserves latentes en CO.",
+    "Prendre le bénéfice comme référence pour une start-up ou une société en perte.",
+    "Cumuler les anomalies sous le seuil de non-intervention."
+   ],
+   "quiz": [
+    [
+     "Une holding qui a subi des pertes et détient surtout des participations : quelle base pour le seuil global ?",
+     "Le total du bilan, repère 1–3 %."
+    ],
+    [
+     "Pourquoi le seuil de réalisation des travaux est-il plus bas que le seuil global ?",
+     "Pour couvrir le risque d'agrégation : des anomalies non détectées sous le seuil global peuvent ensemble devenir significatives."
+    ],
+    [
+     "Une entreprise risque de manquer de liquidités. Effet sur le seuil ?",
+     "Prendre un seuil global plus bas (facteur qualitatif)."
+    ]
+   ],
+   "min": 7
+  },
+  {
+   "id": "msa-III.3.6",
+   "part": "III",
+   "t": "Stratégie d'audit : connaître l'entité, analyser les comptes, classer les risques et y répondre",
+   "secs": [
+    "III.3.6",
+    "III.3.7"
+   ],
+   "tldr": "L'auditeur établit une **stratégie générale** ([[nach:isa300]]) à partir de sa connaissance de l'entité, de son environnement\net de son SCI ([[nach:isa315]]), de l'**analyse des comptes** et du caractère significatif. Il classe chaque risque en **risque\nimportant**, **risque pour lequel la substance ne suffit pas** ou **autre risque**, puis choisit ses réponses : approche générale,\ntests de procédures, contrôles de substance ([[nach:isa330]]). La collecte d'informations dure **tout l'audit**.",
+   "blocks": [
+    {
+     "h": "Ce qu'il faut connaître de l'entité",
+     "sec": "III.3.6.3",
+     "md": "| Domaine | Exemples |\n|---|---|\n| **Secteur, réglementation, facteurs externes**, référentiel comptable | Concurrence, demande, capacités, prix, clients et fournisseurs, technologie, valeur ajoutée comparée aux concurrents |\n| **Caractéristiques de l'entité** | Activités, organisation, actionnariat et gouvernance, investissements et participations, financement, rentabilité, liquidités, **méthodes comptables** (et leurs changements) |\n| **Objectifs, stratégies et risques d'affaires** | Quels risques d'affaires peuvent toucher les comptes ? |\n| **Mesure de la performance** | Budgets, plans, indicateurs suivis par la direction (pression sur les résultats ?) |\n| **SCI** | Les 5 composantes ([[msa:III.3.8]]) |\n\n**Méthodes** : relation de longue date, analyses stratégiques (SWOT, 5 forces de Porter), **entretiens** à tous les niveaux (direction, comptabilité, audit interne), **observation** et **inspection**, **procédures analytiques**, échanges au sein de l'équipe, sources externes (analystes, banques, agences de notation, presse).\n\n⚠️ Un entretien seul n'est **jamais** un élément probant suffisant : il faut corroborer.\n\n**Documentation** : aspects clés de l'activité et du SCI, faiblesses et leur effet possible, **discussion d'équipe** sur les risques d'anomalies (fraude et erreur), risques importants identifiés."
+    },
+    {
+     "h": "Classer les risques (ISA-CH 315)",
+     "sec": "III.3.6.4",
+     "md": "| Catégorie | Quand ? | Conséquence |\n|---|---|---|\n| **Risque important** | Il demande une **attention particulière** : risque de **fraude**, opérations **importantes hors activité ordinaire**, transactions **complexes**, forte **subjectivité** (ex. test de dépréciation du **goodwill**), opérations importantes avec des **parties liées**, développements récents | Comprendre les contrôles qui le couvrent ; contrôles de substance **ciblés** (avec des **vérifications de détail** si on ne fait que de la substance) ; si l'on s'appuie sur les contrôles : les tester **chaque année** (**pas de rotation**) |\n| **Risque pour lequel la substance ne suffit pas** | Opérations de **masse** automatisées (ex. télécommunications, commerce de détail) | Tests de procédures **obligatoires** |\n| **Autres risques** | Le reste | L'auditeur décide si d'autres procédures sont nécessaires |\n\nApproche **descendante** (*top down*) : risques d'affaires → effet sur les comptes → domaines d'audit et assertions."
+    },
+    {
+     "h": "Répondre aux risques (ISA-CH 330)",
+     "sec": "III.3.6.5",
+     "md": "**Réponses générales** (niveau des états financiers) : rappeler l'**esprit critique**, affecter des personnes **expérimentées** ou des **experts**, **superviser** davantage, introduire de l'**imprévisibilité**, modifier la nature, le calendrier ou l'étendue des procédures.\n\n**Réponses au niveau des assertions** :\n- **Tests de procédures** : pour s'appuyer sur l'efficacité des contrôles ; plus on s'y fie, plus les éléments doivent être **convaincants**.\n- **Contrôles de substance** : **toujours** pour tous les flux, soldes et informations **significatifs**, quel que soit le risque ; procédures analytiques de substance, vérifications de détail, ou les deux ; envisager les **confirmations externes**.\n\n🧮 Exemple du MSA (refait) : une chaîne de magasins perd de l'argent dans certaines succursales sans en tirer les conséquences comptables → risque important sur l'**exhaustivité et l'évaluation** des provisions et des stocks → l'auditeur vérifie les contrôles de la direction (reporting mensuel, comparaison coût de fermeture / pertes futures, revue des stocks) et fait des **vérifications de détail** des provisions, des stocks et de l'annexe.\n\nSi des informations nouvelles contredisent l'évaluation des risques, l'auditeur **révise** son évaluation et ses procédures."
+    },
+    {
+     "h": "L'analyse des états financiers",
+     "sec": "III.3.7",
+     "md": "Des **procédures analytiques** sont **obligatoires** lors de la planification ([[nach:isa520]] / [[nach:isa315]]). L'analyse des comptes (ou des derniers comptes intermédiaires) sert à :\n- estimer la **situation financière** ;\n- compléter l'évaluation des risques et repérer les **zones à problème** ;\n- vérifier la **permanence** par rapport aux exercices précédents ;\n- identifier les risques d'erreur et fixer les **priorités** de l'audit.\n\nOutils typiques : comparaisons avec l'an dernier et le budget, **ratios** (liquidité, endettement, rotation des stocks et des créances, marges), analyse des **tendances** et comparaisons sectorielles."
+    }
+   ],
+   "retenir": [
+    "Stratégie générale (ISA-CH 300) ← connaissance de l'entité et du SCI (ISA-CH 315) + analyse des comptes + caractère significatif.",
+    "Trois catégories : risques importants, risques où la substance ne suffit pas, autres risques.",
+    "Risque important : contrôles de substance ciblés ; contrôles testés chaque année si on s'y fie.",
+    "Contrôles de substance toujours obligatoires pour les postes significatifs.",
+    "Procédures analytiques obligatoires à la planification."
+   ],
+   "pieges": [
+    "Croire qu'on peut faire tourner sur 3 ans les tests de contrôles couvrant un risque important.",
+    "Penser qu'un SCI excellent dispense de tout contrôle de substance.",
+    "Considérer un entretien comme suffisant à lui seul."
+   ],
+   "quiz": [
+    [
+     "Qu'est-ce qui caractérise un « risque pour lequel les contrôles de substance ne suffisent pas » ?",
+     "Des opérations de masse fortement automatisées où la substance seule ne donne pas assez d'éléments probants : les tests de procédures deviennent obligatoires."
+    ],
+    [
+     "Pour un risque important couvert uniquement par de la substance, que faut-il inclure ?",
+     "Des vérifications de détail (pas seulement des procédures analytiques)."
+    ]
+   ],
+   "min": 6
+  },
+  {
+   "id": "msa-III.3.8",
+   "part": "III",
+   "t": "Le système de contrôle interne : les 5 composantes (COSO) vues par l'auditeur",
+   "secs": [
+    "III.3.8"
+   ],
+   "tldr": "Le SCI regroupe les principes, procédures et mesures qui aident l'entité à atteindre ses objectifs : **gestion efficace**,\n**protection du patrimoine**, **fiabilité de l'information financière**, **respect des lois**. L'auditeur s'y intéresse deux fois :\npour **évaluer les risques** et décider de **tester** les contrôles, et pour vérifier l'**existence du SCI** (art. 728a al. 1\nch. 3 CO, [[msa:III.6]]). Il analyse les **5 composantes** du modèle COSO.",
+   "blocks": [
+    {
+     "h": "Pourquoi l'auditeur s'intéresse au SCI",
+     "sec": "III.3.8",
+     "md": "- **Objectifs** d'un SCI : déroulement régulier et efficace des activités, **protection du patrimoine**, prévention et détection des erreurs et des fraudes, **exactitude et exhaustivité** de la comptabilité, établissement **à temps** d'informations financières fiables, respect des lois.\n- Pour l'audit des comptes, seule compte la partie du SCI **pertinente pour l'information financière**.\n- **Limites** de tout SCI : erreurs humaines, **collusion**, **contournement par la direction**, contrôles coûteux par rapport au bénéfice, opérations inhabituelles non prévues."
+    },
+    {
+     "h": "Comprendre le SCI et évaluer les risques",
+     "sec": "III.3.8.1",
+     "md": "L'auditeur apprécie si le SCI pertinent est **conçu** de façon adéquate et **mis en œuvre** (il existe vraiment). Il le fait par des **entretiens**, des **procédures analytiques**, de l'**observation**, de l'**inspection** de documents et souvent un **walkthrough** (suivre une opération de bout en bout). La question clé : le SCI peut-il maintenir le **risque de contrôle** bas ?\n\n⚠️ Comprendre le SCI ≠ tester son **efficacité** : l'efficacité dans le temps ne s'établit que par des **tests de procédures** ([[msa:III.4.2]])."
+    },
+    {
+     "h": "Les 5 composantes (tableau refait)",
+     "sec": "III.3.8.2",
+     "md": "| Composante | Ce que l'auditeur regarde | Exemples de signaux |\n|---|---|---|\n| **1. Environnement de contrôle** (*tone at the top*) | Intégrité et valeurs éthiques, engagement envers la compétence, rôle du **CA** et du comité d'audit, style de la direction, organisation, délégation des pouvoirs, politique RH | Code de conduite vécu ? CA qui surveille vraiment ? Budget et contrôle budgétaire, audit interne efficace ? |\n| **2. Évaluation des risques par l'entité** | Comment l'entité identifie, analyse et traite les risques d'affaires qui touchent les comptes (internes et externes) | Changements d'activité, nouveaux systèmes, croissance rapide, nouvelles normes |\n| **3. Activités de contrôle** | **Préventifs / détectifs**, **automatiques / manuels**, contrôles de la **direction** ; séparation des tâches, autorisations, rapprochements, contrôles physiques | Double signature, rapprochement bancaire, inventaire, contrôles d'accès |\n| **4. Information et communication** | Système d'information de la comptabilité : comment les opérations sont **initiées, enregistrées, traitées, présentées** ; écritures standard et non standard ; communication interne et externe | Informations hors grand livre utilisées pour l'annexe |\n| **5. Surveillance (monitoring)** | Évaluations **continues** et **ponctuelles** du SCI, audit interne, suivi des faiblesses | Un SCI inchangé **se dégrade** avec le temps (routine, départs, nouveaux systèmes) |\n\n💡 L'environnement de contrôle est la **fondation** : un bon environnement ne garantit pas à lui seul l'efficacité des contrôles, mais un mauvais peut les rendre inutiles."
+    }
+   ],
+   "retenir": [
+    "5 composantes : environnement de contrôle, évaluation des risques, activités de contrôle, information et communication, surveillance.",
+    "Comprendre le SCI (conception + mise en œuvre) ≠ tester son efficacité.",
+    "Limites : erreur humaine, collusion, contournement par la direction, coût.",
+    "Le SCI sert à l'évaluation des risques ET à la vérification de son existence (art. 728a CO)."
+   ],
+   "pieges": [
+    "Croire qu'un walkthrough prouve l'efficacité des contrôles sur toute l'année.",
+    "Oublier le contournement des contrôles par la direction comme limite de tout SCI."
+   ],
+   "quiz": [
+    [
+     "Cite les 5 composantes du SCI selon COSO.",
+     "Environnement de contrôle, évaluation des risques, activités de contrôle, information et communication, surveillance (monitoring)."
+    ],
+    [
+     "Pourquoi un SCI inchangé perd-il en qualité ?",
+     "Routine, départs de personnel, changements d'organisation et de systèmes : d'où la nécessité de la surveillance."
+    ]
+   ],
+   "min": 4
+  },
+  {
+   "id": "msa-III.3.9",
+   "part": "III",
+   "t": "Les fraudes : triangle, responsabilités, risques présumés et réponses obligatoires",
+   "secs": [
+    "III.3.9"
+   ],
+   "tldr": "La fraude est **intentionnelle** (l'erreur ne l'est pas) et plus difficile à détecter. Deux formes : **information financière\nmensongère** et **détournement d'actifs**. Elle naît du **triangle** : incitation/pression, opportunité, rationalisation. La\nprévention incombe à la **direction et au CA** ; l'auditeur vise une assurance raisonnable avec **esprit critique**. Deux risques\nsont **présumés** : le **contournement des contrôles par la direction** (toujours) et la **comptabilisation des produits**\n([[nach:isa240]]).",
+   "blocks": [
+    {
+     "h": "Fraude ou erreur ?",
+     "sec": "III.3.9",
+     "md": "| | Erreur | Fraude |\n|---|---|---|\n| Intention | Non | **Oui** |\n| Formes | Erreur de calcul, mauvaise application d'une méthode, estimation erronée | **Information financière mensongère** (manipulation des comptes) et **détournement d'actifs** |\n| Détection | Plus facile | Plus difficile : faux documents, opérations non comptabilisées, mensonges à l'auditeur, **collusion** |"
+    },
+    {
+     "h": "Le triangle de la fraude",
+     "sec": "III.3.9.1",
+     "md": "| Facteur | Exemples de signaux |\n|---|---|\n| **Incitation / pression** | Rentabilité menacée (concurrence, marges en baisse, obsolescence), exigences des prêteurs (**covenants**) ou des analystes, bonus liés aux résultats, situation financière personnelle des dirigeants |\n| **Opportunité** | Opérations importantes avec des **parties liées**, position dominante qui permet d'imposer des conditions, **estimations** subjectives importantes, opérations complexes en fin d'exercice, entités dans des paradis fiscaux, surveillance faible par le CA, SCI déficient |\n| **Rationalisation / attitude** | Valeurs éthiques non vécues, dirigeants non financiers qui s'impliquent beaucoup dans les choix comptables, antécédents d'infractions, relations tendues avec l'auditeur, volonté de « lisser » les résultats |"
+    },
+    {
+     "h": "Qui est responsable de quoi ?",
+     "sec": "III.3.9.2",
+     "md": "- **Direction et CA** : responsabilité **première** de prévenir et détecter les fraudes ; culture d'honnêteté, **SCI**.\n- **Auditeur** : assurance raisonnable que les comptes ne contiennent pas d'anomalies significatives dues à la fraude ; **esprit critique** tout au long de l'audit, même s'il connaît la direction depuis longtemps ; **discussion d'équipe** sur la façon dont une fraude pourrait se produire ; entretiens avec la direction, le CA, l'audit interne.\n- Une anomalie non détectée **ne prouve pas** une faute de l'auditeur s'il a respecté les normes."
+    },
+    {
+     "h": "Les deux risques à traiter dans tous les cas",
+     "sec": "III.3.9.3",
+     "md": "| Risque | Pourquoi | Procédures (obligatoires) |\n|---|---|---|\n| **Contournement des contrôles par la direction** | La direction peut manipuler les écritures et contourner des contrôles qui semblent efficaces ; existe dans **toutes** les entités | **Tester les écritures** de journal et autres ajustements (surtout de clôture, manuelles, inhabituelles) ; **revoir les estimations** pour détecter un **parti pris** (y compris de façon rétrospective) ; comprendre la **justification économique** des opérations importantes inhabituelles |\n| **Comptabilisation des produits** | Présumé risque important de fraude (gonflement ou décalage du chiffre d'affaires) | Procédures analytiques **détaillées** (par mois, produit, division, avec analyse de données), **confirmation** des clauses des contrats et de l'absence d'**accords parallèles**, tests de **séparation des exercices** (cut-off), entretiens avec les vendeurs |\n\n**Réponses générales** : affecter des personnes compétentes, examiner les **méthodes comptables** (signe de manipulation ?), introduire de l'**imprévisibilité** (procédures, lieux, dates inattendus)."
+    },
+    {
+     "h": "Évaluer, déclarer, communiquer, documenter",
+     "sec": "III.3.9.5",
+     "md": "- Les **procédures analytiques de fin d'audit** peuvent révéler un risque de fraude non vu auparavant.\n- Une anomalie qui pourrait être une **fraude** → examiner l'effet sur le reste de l'audit et sur la **fiabilité des déclarations** de la direction : une fraude est **rarement isolée**.\n- **Déclarations écrites** ([[msa:III.5.7]]) : la direction confirme avoir communiqué tous les cas de fraude, avérés ou soupçonnés, impliquant la **direction**, des **employés clés** du contrôle interne, ou d'autres personnes si l'effet peut être significatif.\n- **Communication** : avertir **par écrit le CA** (art. 728c al. 1 CO) ; informer l'**AG** si la violation est **grave** ou si le CA ne réagit pas (art. 728c al. 2 CO).\n- **Démission** : discuter des raisons avec le CA ; lettre de démission au CA qui l'annonce au **registre du commerce** (l'organe peut aussi demander lui-même sa radiation) ; vérifier les obligations d'information.\n- **Documentation** : discussion d'équipe, risques identifiés, réponses, résultats, notamment sur le contournement des contrôles."
+    }
+   ],
+   "retenir": [
+    "Fraude = intentionnelle ; deux formes : information mensongère, détournement d'actifs.",
+    "Triangle : pression, opportunité, rationalisation.",
+    "Responsabilité première : direction et CA.",
+    "Risques présumés : contournement des contrôles (toujours) et comptabilisation des produits.",
+    "Contournement : tester les écritures, revoir les estimations, comprendre les opérations inhabituelles.",
+    "Fraude découverte : CA par écrit ; AG si grave ou sans réaction (art. 728c CO)."
+   ],
+   "pieges": [
+    "Croire que l'auditeur doit chercher systématiquement les fraudes.",
+    "Réduire le risque de contournement parce que la direction paraît honnête.",
+    "Penser qu'une fraude découverte est un cas isolé."
+   ],
+   "quiz": [
+    [
+     "Quelles procédures sont obligatoires face au risque de contournement des contrôles par la direction ?",
+     "Tester les écritures de journal et ajustements, revoir les estimations pour un parti pris, examiner la justification des opérations importantes inhabituelles."
+    ],
+    [
+     "À qui l'organe de révision signale-t-il une fraude grave que le CA ignore ?",
+     "Au CA par écrit d'abord ; à l'AG si la violation est grave ou si le CA ne prend pas de mesures (art. 728c al. 2 CO)."
+    ]
+   ],
+   "min": 6
+  },
+  {
+   "id": "msa-III.3.10",
+   "part": "III",
+   "t": "Sociétés de services (ISA-CH 402) et informatique dans l'audit",
+   "secs": [
+    "III.3.10",
+    "III.3.11"
+   ],
+   "tldr": "Quand l'entité **externalise** des processus (paie, informatique, gestion de fortune), l'auditeur doit comprendre ces\nprestations et les contrôles qui s'y rapportent ; il s'appuie en pratique sur un **rapport ISAE 3402** (ou SSAE 18), de préférence\nde **type 2**. L'informatique est partout : l'auditeur évalue les **contrôles IT généraux** et les **contrôles d'application**,\nau besoin avec des **spécialistes IT**, mais il garde l'entière responsabilité.",
+   "blocks": [
+    {
+     "h": "Les sociétés de services",
+     "sec": "III.3.10.1",
+     "md": "**Comprendre** : nature et importance des prestations, opérations et comptes concernés, interaction avec l'entité, contrat. Évaluer les **contrôles de l'entité utilisatrice** sur ces prestations (ex. : vérification des fiches de paie reçues du prestataire) et, au besoin, ceux du prestataire ([[nach:isa402]]).\n\n| Rapport sur les contrôles du prestataire | Contenu | Utilité |\n|---|---|---|\n| **Type 1** | Description du système + **conception et mise en œuvre** des contrôles **à une date** | Comprendre et évaluer les risques |\n| **Type 2** | Type 1 + **efficacité** des contrôles **sur une période** | Peut servir de base pour réduire les contrôles de substance |\n\n- Normes : **ISAE 3402** (IAASB) ; **SSAE 18** (AICPA, prestataires américains).\n- Utiliser un rapport : vérifier la **période couverte**, la **compétence et l'indépendance** de l'auditeur du prestataire, les **contrôles complémentaires** que l'utilisateur doit avoir (*complementary user entity controls*), les **exceptions** relevées.\n- Pas de rapport type 2 → tester soi-même chez le prestataire ou faire faire les tests par un autre auditeur.\n- Éléments probants insuffisants → **limitation** : opinion **avec réserve** ou **impossibilité**. On ne mentionne pas l'auditeur du prestataire dans son rapport, sauf exception (opinion modifiée à cause de son rapport)."
+    },
+    {
+     "h": "L'informatique : régularité de la comptabilité",
+     "sec": "III.3.11.2",
+     "md": "La comptabilité tenue avec l'informatique doit rester **régulière** (art. 957a CO, **Olico**) : enregistrement **intégral, exact et systématique**, pièces justificatives, **traçabilité** (piste d'audit), protection contre les modifications, conservation et consultation pendant **10 ans**. EXPERTsuisse l'a précisé dans sa prise de position **PP 10**."
+    },
+    {
+     "h": "Contrôles IT généraux et contrôles d'application",
+     "sec": "III.3.11.3",
+     "md": "| | Contrôles IT généraux (ITGC) | Contrôles d'application |\n|---|---|---|\n| Portée | Tout l'environnement informatique | Un processus / une application |\n| Exemples | **Gestion des accès**, gestion des **changements** de programmes, exploitation (sauvegardes, traitement des incidents), développement | Contrôles de saisie (plausibilité, champs obligatoires), calculs automatiques, rapprochements automatiques, blocages (ex. paiement sans bon de commande) |\n| Pourquoi c'est lié | Si les ITGC sont faibles, on ne peut pas se fier aux contrôles d'application ni aux rapports générés par le système | |\n\n**Démarche en 7 étapes** du MSA : 1–3 planification et identification des risques (postes et assertions → classes d'opérations → applications et flux), 4–5 stratégie et évaluation des risques, 6 tests de l'efficacité des contrôles, 7 appréciation globale (effet des faiblesses sur les comptes).\n\n📌 Les tests IT peuvent être confiés à des **spécialistes** intégrés à l'équipe, mais la **responsabilité** du résultat reste au réviseur responsable. L'**automatisation (RPA)** et le cloud créent aussi des risques à couvrir."
+    }
+   ],
+   "retenir": [
+    "Externalisation : comprendre les prestations ; rapport ISAE 3402 type 1 (conception, à une date) ou type 2 (efficacité, sur une période).",
+    "Vérifier les contrôles complémentaires de l'entité utilisatrice.",
+    "ITGC (accès, changements, exploitation) conditionnent la fiabilité des contrôles d'application.",
+    "Spécialistes IT possibles, responsabilité toujours chez le réviseur responsable."
+   ],
+   "pieges": [
+    "Se fier à un rapport type 1 pour réduire les contrôles de substance.",
+    "Mentionner l'auditeur du prestataire dans un rapport avec opinion non modifiée.",
+    "Tester des contrôles d'application sans s'être assuré des ITGC."
+   ],
+   "quiz": [
+    [
+     "Différence entre un rapport ISAE 3402 de type 1 et de type 2 ?",
+     "Type 1 : conception et mise en œuvre à une date ; type 2 : en plus l'efficacité des contrôles sur une période."
+    ],
+    [
+     "Les accès au système comptable ne sont pas maîtrisés. Peut-on se fier aux contrôles automatiques ?",
+     "Non sans autres éléments : des ITGC faibles (accès) empêchent de se fier aux contrôles d'application."
+    ]
+   ],
+   "min": 5
+  },
+  {
+   "id": "msa-III.3.12",
+   "part": "III",
+   "t": "La stratégie générale d'audit et le programme de travail",
+   "secs": [
+    "III.3.12",
+    "III.3.13"
+   ],
+   "tldr": "La **stratégie générale** donne le « fil rouge » de l'audit : étendue, calendrier, orientation et ressources, en réponse aux\nrisques évalués. Le **programme de travail** la traduit en procédures concrètes (nature, calendrier, étendue) par **domaine\nd'audit** et par **assertion** ; il sert d'instruction pour l'équipe et de preuve de la planification. On y ajoute un\n**calendrier** et une **planification du personnel**.",
+   "blocks": [
+    {
+     "h": "La stratégie générale",
+     "sec": "III.3.12",
+     "md": "Elle s'appuie sur tout ce qui précède : soldes d'ouverture, caractère significatif, analyse des comptes, SCI, fraudes, prestataires, informatique. Elle dépend de la **taille** et de la **complexité** de l'entité et de l'expérience de l'auditeur avec elle.\n\nElle fixe notamment :\n- l'**étendue** : référentiel, exigences sectorielles (banques, assurances), entités du groupe, recours à l'audit interne ou à des experts ;\n- les **objectifs de rapport** et le **calendrier** (dates clés, communications avec la direction et le CA) ;\n- les **facteurs importants** : seuils, zones à risque élevé, risques importants, changements récents ;\n- les **ressources** : qui, combien de temps, quand, avec quelle supervision."
+    },
+    {
+     "h": "Le programme de travail",
+     "sec": "III.3.13",
+     "md": "- Il découle de la stratégie (planification **stratégique** → planification **détaillée**) et décrit, pour chaque **domaine d'audit**, les **assertions** à couvrir et les procédures (tests de procédures, procédures analytiques, vérifications de détail), souvent avec un **budget-temps**.\n- **Domaines d'audit** : on regroupe des postes et processus **liés** (p. ex. ventes – créances – encaissements) plutôt que de voir chaque poste isolément.\n- **Calendrier** : intérim (tests de procédures, prise d'inventaire) et audit final ; plus l'entité est grande, plus les phases sont échelonnées ; communiquer régulièrement avec le client.\n- **Personnel** : composer l'équipe selon les compétences requises, intégrer des experts au besoin ; l'équipe responsable reste responsable de tout ce qu'elle délègue (encadrement, revue, documentation).\n- Stratégie et programme sont **mis à jour** pendant l'audit si les circonstances changent."
+    }
+   ],
+   "retenir": [
+    "Stratégie générale = fil rouge (étendue, calendrier, orientation, ressources).",
+    "Programme de travail = procédures concrètes par domaine d'audit et par assertion.",
+    "Domaines d'audit = postes et processus liés.",
+    "Stratégie et programme sont mis à jour en cours d'audit."
+   ],
+   "pieges": [
+    "Confondre stratégie générale (le « quoi et pourquoi ») et programme (le « comment »)."
+   ],
+   "quiz": [
+    [
+     "Quelle est la différence entre la stratégie générale et le programme d'audit ?",
+     "La stratégie fixe l'étendue, le calendrier, l'orientation et les ressources ; le programme détaille les procédures (nature, calendrier, étendue) par domaine et assertion."
+    ]
+   ],
+   "min": 3
   }
  ],
  "nach": {}
