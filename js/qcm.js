@@ -432,9 +432,9 @@ function _qcmRenderSetup() {
             <button class="qcm-btn-start" onclick="_qcmStartQuiz()">▶ Démarrer</button>
         </div>
 
-        <!-- Couverture par module -->
-        <div class="qcm-section-title">Couverture par module</div>
-        <div class="qcm-coverage" id="qcmCoverage"></div>
+        <!-- Tableau de maîtrise -->
+        <div class="qcm-section-title" id="qcmMasteryTitle">📊 Tableau de maîtrise</div>
+        <div class="qmt" id="qcmCoverage"></div>
     `;
 
     _qcmRenderChips();
@@ -724,28 +724,177 @@ function _qcmWeakCount() {
 }
 
 
+// ── Tableau de maîtrise (remplace l'ancienne « Couverture par module ») ──
+// Domaine d'examen → module → thème (norm_code) : questions vues, réussite (dernière réponse),
+// maîtrisées (2 bonnes d'affilée), à revoir (révision espacée), points faibles, état, et ▶ qui
+// lance 20 questions ciblées (à revoir → ratées → jamais vues → le reste).
+const QMT_KEY = 'swisscpa_qcm_mt';
+function _qmtPrefs() {
+    if (!qcm._mt) {
+        let p = {};
+        try { p = JSON.parse(localStorage.getItem(QMT_KEY) || '{}') || {}; } catch (e) { p = {}; }
+        qcm._mt = { filter: p.filter || 'all', sort: p.sort || 'prog', open: new Set(p.open || []) };
+    }
+    return qcm._mt;
+}
+function _qmtSave() {
+    const m = _qmtPrefs();
+    try { localStorage.setItem(QMT_KEY, JSON.stringify({ filter: m.filter, sort: m.sort, open: [...m.open] })); } catch (e) { /* stockage indisponible */ }
+}
+function _qmtNew(extra) { return Object.assign({ n: 0, seen: 0, ok: 0, mast: 0, due: 0, weak: 0 }, extra || {}); }
+function _qmtAdd(o, s, isDue) {
+    o.n++;
+    if (s && s.attempts) {
+        o.seen++;
+        if (s.last_was_correct) o.ok++;
+        if (s.last_was_correct && ((s.streak || 0) >= 2 || (s.attempts >= 2 && s.accuracy >= 80))) o.mast++;
+        if (s.attempts >= 2 && s.accuracy < 60) o.weak++;
+    }
+    if (isDue) o.due++;
+}
+function _qmtStats() {
+    const st = (qcm.tracking && qcm.tracking.stats) || {};
+    const due = new Set((qcm.tracking && qcm.tracking.due_ids) || []);
+    const mods = {}, doms = {};
+    QCM_EXAM_DOMAINS.forEach(d => { doms[d.id] = _qmtNew(); });
+    for (const q of qcm.catalog) {
+        const m = mods[q.module] || (mods[q.module] = _qmtNew({ mod: q.module, name: q.module_name || '', themes: {} }));
+        const code = q.norm_code || '—';
+        const t = m.themes[code] || (m.themes[code] = _qmtNew({ code, title: q.norm_title || '' }));
+        const s = st[q.id], isDue = due.has(q.id);
+        _qmtAdd(m, s, isDue); _qmtAdd(t, s, isDue);
+        const d = _qcmExamDomainOf(q.module);
+        if (d) _qmtAdd(doms[d.id], s, isDue);
+    }
+    return { mods, doms };
+}
+function _qmtLevel(o) {
+    if (!o.seen) return { ic: '⚪', t: 'Pas commencé', k: 'none' };
+    const acc = o.ok / o.seen, cov = o.seen / o.n;
+    if (o.seen >= 3 && acc < 0.6) return { ic: '🔴', t: 'À retravailler', k: 'bad' };
+    if (cov >= 0.7 && acc >= 0.8) return { ic: '🟢', t: 'Maîtrisé', k: 'good' };
+    return { ic: '🟠', t: 'En cours', k: 'mid' };
+}
+function _qmtPct(a, b) { return b ? Math.round(a / b * 100) : 0; }
+function _qmtBar(o) {
+    const w = x => (o.n ? (x / o.n * 100).toFixed(2) : 0) + '%';
+    const okNotMast = Math.max(0, o.ok - o.mast), wrong = Math.max(0, o.seen - o.ok);
+    return `<div class="qmt-bar" title="${o.mast} maîtrisées · ${okNotMast} réussies · ${wrong} ratées · ${o.n - o.seen} jamais vues"><i class="qmt-b-mast" style="width:${w(o.mast)}"></i><i class="qmt-b-ok" style="width:${w(okNotMast)}"></i><i class="qmt-b-ko" style="width:${w(wrong)}"></i></div>`;
+}
+function _qmtRow(o, kind, key, label, sub) {
+    const lv = _qmtLevel(o);
+    const acc = o.seen ? _qmtPct(o.ok, o.seen) + ' %' : '—';
+    return `<div class="qmt-row qmt-r-${kind}">
+        <div class="qmt-name">${label}${sub ? `<span class="qmt-sub">${sub}</span>` : ''}</div>
+        <div class="qmt-prog">${_qmtBar(o)}<span class="qmt-num">${o.seen}/${o.n} vues</span></div>
+        <div class="qmt-c qmt-acc" data-l="Réussite">${acc}</div>
+        <div class="qmt-c${o.due ? ' qmt-hot' : ''}" data-l="À revoir">${o.due || '<span class="qmt-z">0</span>'}</div>
+        <div class="qmt-c${o.weak ? ' qmt-bad' : ''}" data-l="Faibles">${o.weak || '<span class="qmt-z">0</span>'}</div>
+        <div class="qmt-lv qmt-lv-${lv.k}">${lv.ic} <span>${lv.t}</span></div>
+        <button class="qmt-go" onclick="event.preventDefault();event.stopPropagation();qmtStart('${kind}','${escapeAttr(key).replace(/'/g, '&#39;')}')" title="Lancer 20 questions ciblées" aria-label="Lancer 20 questions ciblées">▶</button>
+    </div>`;
+}
+function _qmtShow(o, f) {
+    if (f === 'all') return true;
+    const k = _qmtLevel(o).k;
+    return f === 'none' ? k === 'none' : (k === 'bad' || k === 'mid' || o.due > 0);
+}
+function _qmtSortThemes(list, sort) {
+    if (sort === 'weak') return list.sort((a, b) => {
+        const sa = a.seen ? a.ok / a.seen : 2, sb = b.seen ? b.ok / b.seen : 2;
+        return sa - sb || b.due - a.due || a.code.localeCompare(b.code, 'fr', { numeric: true });
+    });
+    return list.sort((a, b) => a.code.localeCompare(b.code, 'fr', { numeric: true }));
+}
+// Priorités : poids du domaine à l'examen × faiblesse (réussite < 70 %), puis questions à revoir,
+// puis grands thèmes jamais travaillés.
+function _qmtPriorities(mods) {
+    const out = [];
+    Object.values(mods).forEach(m => {
+        const d = _qcmExamDomainOf(m.mod), share = d ? d.share / 100 : 0.1;
+        Object.values(m.themes).forEach(t => {
+            if (t.n < 3) return;
+            const acc = t.seen ? t.ok / t.seen : 0;
+            let score, why;
+            if (t.seen >= 3 && acc < 0.7) { score = share * (1.2 - acc) * 2 + t.due * 0.05 + t.weak * 0.08; why = `${Math.round(acc * 100)} % de réussite`; }
+            else if (t.due) { score = share * 0.5 + t.due * 0.05; why = `${t.due} à revoir`; }
+            else if (!t.seen) { score = share * 0.35 * Math.min(1, t.n / 25); why = `${t.n} questions jamais vues`; }
+            else return;
+            out.push({ t, m, score, why });
+        });
+    });
+    return out.sort((a, b) => b.score - a.score).slice(0, 6);
+}
 function _qcmRenderCoverage() {
     const el = document.getElementById('qcmCoverage');
     if (!el) return;
-    el.innerHTML = qcm.summary.map(s => {
-        const c = getModuleColor ? getModuleColor(s.module) : '#64748b';
-        const cov = s.total ? Math.round(((qcm.tracking.counts && qcm.tracking.counts.total_questions_seen) || 0) / s.total * 100) : 0;
-        return `<div class="qcm-cov-item" style="border-top:3px solid ${c}">
-            <div class="qcm-cov-head">
-                <span class="qcm-cov-code" style="color:${c}">${escapeHtml(s.module === 'AUDIT' ? 'ISA' : s.module)}</span>
-                <span class="qcm-cov-total">${s.total}</span>
-            </div>
-            <div class="qcm-cov-name">${escapeHtml(s.module_name || '')}</div>
-            <div class="qcm-cov-breakdown">
-                <span>${s.mcq} QCM · ${s.vrai_faux} V/F</span>
-            </div>
-            <div class="qcm-cov-diffs">
-                <span style="color:#22c55e">${s.easy}</span>
-                <span style="color:#eab308">${s.medium}</span>
-                <span style="color:#ef4444">${s.hard}</span>
-            </div>
-        </div>`;
+    const P = _qmtPrefs();
+    const { mods, doms } = _qmtStats();
+    const domHtml = QCM_EXAM_DOMAINS.map(d => {
+        const o = doms[d.id], lv = _qmtLevel(o);
+        return `<button class="qmt-dom" onclick="qmtStart('dom','${d.id}')">
+            <div class="qmt-dom-h"><span>${d.ic} ${escapeHtml(d.label)}</span><b title="Poids indicatif à l'examen">${d.share} %</b></div>
+            ${_qmtBar(o)}
+            <div class="qmt-dom-s"><span><b>${_qmtPct(o.seen, o.n)} %</b> vues</span><span><b>${o.seen ? _qmtPct(o.ok, o.seen) + ' %' : '—'}</b> réussite</span><span><b>${o.due}</b> à revoir</span></div>
+            <div class="qmt-dom-go"><span class="qmt-lv-${lv.k}">${lv.ic} ${lv.t}</span><span>▶ 20 questions</span></div>
+        </button>`;
     }).join('');
+    const prio = _qmtPriorities(mods);
+    const prioHtml = prio.length ? `<div class="qmt-prio"><div class="qmt-prio-h">🎯 Tes priorités <span>poids à l'examen × points faibles</span></div><div class="qmt-prio-l">${
+        prio.map(p => `<button class="qmt-chip" onclick="qmtStart('theme','${escapeAttr(p.m.mod + '|' + p.t.code).replace(/'/g, '&#39;')}')"><b>${escapeHtml(p.t.code)}</b><span>${escapeHtml(p.why)}</span></button>`).join('')
+    }</div></div>` : '';
+    const order = (qcm.summary || []).map(s => s.module);
+    const modList = Object.values(mods).sort((a, b) => {
+        const ia = order.indexOf(a.mod), ib = order.indexOf(b.mod);
+        return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+    });
+    const rows = modList.map(m => {
+        const themes = _qmtSortThemes(Object.values(m.themes), P.sort).filter(t => _qmtShow(t, P.filter));
+        if (!themes.length && !_qmtShow(m, P.filter)) return '';
+        const c = (typeof getModuleColor === 'function') ? getModuleColor(m.mod) : '#64748b';
+        const code = m.mod === 'AUDIT' ? 'ISA' : m.mod;
+        const nT = Object.keys(m.themes).length;
+        const head = _qmtRow(m, 'mod', m.mod, `<span class="qmt-code">${escapeHtml(code)}</span> ${escapeHtml(m.name)}`, `${nT} thème${nT > 1 ? 's' : ''}`);
+        const body = themes.map(t => _qmtRow(t, 'theme', m.mod + '|' + t.code, escapeHtml(t.code), escapeHtml(_qcmCleanTitle(t.title) || ''))).join('')
+            || `<div class="qmt-empty">Aucun thème ne correspond au filtre.</div>`;
+        return `<details class="qmt-mod" data-mod="${escapeAttr(m.mod)}"${P.open.has(m.mod) ? ' open' : ''} style="--c:${c}">
+            <summary>${head}</summary><div class="qmt-themes">${body}</div></details>`;
+    }).join('');
+    const tot = _qmtNew();
+    Object.values(mods).forEach(m => { ['n', 'seen', 'ok', 'mast', 'due'].forEach(k => { tot[k] += m[k]; }); });
+    const chip = (k, v, l) => `<button class="qmt-f${P[k] === v ? ' on' : ''}" onclick="qmtSet('${k}','${v}')">${l}</button>`;
+    el.innerHTML = `
+        <div class="qmt-intro">Sur <b>${tot.n}</b> questions : <b>${tot.seen}</b> vues, <b>${tot.mast}</b> maîtrisées (2 bonnes réponses d'affilée), <b>${tot.due}</b> à revoir. Touche un module pour voir ses thèmes, ▶ pour lancer 20 questions ciblées.</div>
+        <div class="qmt-doms">${domHtml}</div>
+        ${prioHtml}
+        <div class="qmt-tools">
+            <div class="qmt-fs">${chip('filter', 'all', 'Tout')}${chip('filter', 'todo', 'À travailler')}${chip('filter', 'none', 'Pas commencés')}</div>
+            <div class="qmt-fs">${chip('sort', 'prog', 'Ordre du programme')}${chip('sort', 'weak', 'Plus faibles d’abord')}</div>
+        </div>
+        <div class="qmt-legend"><span><i class="qmt-b-mast"></i>maîtrisées</span><span><i class="qmt-b-ok"></i>réussies</span><span><i class="qmt-b-ko"></i>ratées</span><span><i class="qmt-b-none"></i>jamais vues</span></div>
+        <div class="qmt-head" aria-hidden="true"><div>Module / thème</div><div>Progression</div><div>Réussite</div><div>À revoir</div><div>Faibles</div><div>État</div><div></div></div>
+        <div class="qmt-list">${rows || '<div class="qmt-empty">Rien à afficher avec ce filtre.</div>'}</div>`;
+    el.querySelectorAll('details.qmt-mod').forEach(d => d.addEventListener('toggle', () => {
+        if (d.open) P.open.add(d.dataset.mod); else P.open.delete(d.dataset.mod);
+        _qmtSave();
+    }));
+}
+function qmtSet(k, v) { const P = _qmtPrefs(); P[k] = v; _qmtSave(); _qcmRenderCoverage(); }
+function qmtStart(kind, key) {
+    let pool;
+    if (kind === 'dom') { const d = QCM_EXAM_DOMAINS.find(x => x.id === key); pool = d ? qcm.catalog.filter(q => d.modules.includes(q.module)) : []; }
+    else if (kind === 'mod') pool = qcm.catalog.filter(q => q.module === key);
+    else {
+        const i = key.indexOf('|'), mod = key.slice(0, i), code = key.slice(i + 1);
+        pool = qcm.catalog.filter(q => q.module === mod && (q.norm_code || '—') === code);
+    }
+    if (!pool.length) return;
+    const st = (qcm.tracking && qcm.tracking.stats) || {};
+    const due = new Set((qcm.tracking && qcm.tracking.due_ids) || []);
+    const rank = q => { const s = st[q.id]; if (due.has(q.id)) return 0; if (s && s.attempts && s.last_was_correct === false) return 1; if (!s || !s.attempts) return 2; return 3; };
+    const buckets = [[], [], [], []];
+    _qcmShuffle(pool.slice()).forEach(q => buckets[rank(q)].push(q));
+    _qcmStartFocus({ ids: buckets.flat().slice(0, 20).map(q => q.id) });
 }
 
 
@@ -802,6 +951,7 @@ function _qcmStartFocus(p) {
         return true;
     }
     if (p.lessonId) pool = qcm.catalog.filter(q => q.lesson_id === p.lessonId);
+    else if (p.prefix) pool = qcm.catalog.filter(q => String(q.id).startsWith(p.prefix));
     else if (p.codes && p.codes.length) { const want = new Set(p.codes); pool = qcm.catalog.filter(q => want.has(q.norm_code)); }
     else pool = qcm.catalog.filter(_qcmIsIfrs);
     if (!pool.length) { alert('Aucune question pour cette sélection.'); return false; }
@@ -1112,7 +1262,7 @@ function _qcmRenderQuestion() {
                     🔖
                 </button>
                 ${q.norm_code ? `<button class="qcm-q-action" onclick="_qcmGoToNorm('${escapeAttr(q.module)}')" title="Voir la norme">📖</button>` : ''}
-                ${q.lesson_id ? `<button class="qcm-q-action" onclick="_qcmGoToLesson('${escapeAttr(q.module)}','${escapeAttr(q.lesson_id)}','${escapeAttr(q.section_id || '')}')" title="Voir la leçon liée">📖 Voir la leçon</button>` : ''}
+                ${q.lesson_id ? `<button class="qcm-q-action" onclick="_qcmGoToLesson('${escapeAttr(q.module)}','${escapeAttr(q.lesson_id)}','${escapeAttr(q.section_id || '')}')" title="Voir la leçon liée">${String(q.lesson_id).startsWith('na_') ? '🗂️ Voir la fiche' : '📖 Voir la leçon'}</button>` : ''}
             </div>
 
             <div class="qcm-question">${formatAnswer(q.question)}</div>
@@ -1276,6 +1426,7 @@ function _qcmShowFeedback() {
                 ${emoji} ${title}<span style="font-size:12px;color:var(--text-muted);font-weight:500">${confLabel}${signal}</span>
             </div>
             ${q.explanation ? `<div class="qcm-explanation">${formatAnswer(q.explanation)}</div>` : ''}
+            ${q.na && typeof naOpenPar === 'function' ? `<button class="qcm-na-btn" onclick="qcmOpenNa(${s.currentIdx})">📍 Ouvrir ${q.na[0] === 'msa' ? 'le MSA' : 'la NA-CH'} à ce passage</button>` : ''}
         `;
     }
 
@@ -1284,6 +1435,14 @@ function _qcmShowFeedback() {
     if (nextBtn) nextBtn.disabled = false;
 }
 
+
+// QCM NA-CH / MSA : ouvre le PDF de l'utilisateur au paragraphe ou à la section cités (normes.js).
+function qcmOpenNa(i) {
+    const q = qcm.session && qcm.session.questions[i];
+    if (!q || !q.na) return;
+    if (q.na[0] === 'msa') naOpenSec(q.na[1]);
+    else naOpenPar(q.na[0], q.na[1]);
+}
 
 function _qcmNext() {
     const s = qcm.session;
@@ -1492,6 +1651,12 @@ function _qcmGoToNorm(moduleCode) {
 // Persiste l'état QCM courant pour permettre la reprise via la bannière.
 function _qcmGoToLesson(moduleCode, lessonId, sectionId) {
     try { _qcmSaveState(); } catch (_) {}
+    // QCM NA-CH & MSA : la « leçon » est la fiche de la norme (ou le MSA) de la page NA-CH & MSA.
+    if (String(lessonId).startsWith('na_') && typeof normesOpen === 'function') {
+        const id = String(lessonId).slice(3);
+        if (id.startsWith('msa')) normesOpenView('msa'); else normesOpen(id);
+        return;
+    }
     if (typeof window.modOpenLessonAt === 'function') {
         window.modOpenLessonAt(moduleCode, lessonId, sectionId || null);
     } else if (typeof navigate === 'function') {
@@ -1917,8 +2082,7 @@ function _qcmInjectStyles() {
     .qcm-norm-item:hover { border-color: #3b82f6; transform: translateY(-1px); }
     .qcm-norm-item.active { font-weight: 600; }
     .qcm-norm-code { font-weight: 800; white-space: nowrap; filter: brightness(1.35); }
-    body.light-mode .qcm-norm-code, body.light-mode .qcm-cov-code, body.light-mode .qcm-cov-diffs span { filter: brightness(0.72) saturate(1.2); }
-    .qcm-cov-diffs span { font-weight: 700; }
+    body.light-mode .qcm-norm-code { filter: brightness(0.72) saturate(1.2); }
     .qcm-norm-title { color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 220px; }
     .qcm-norm-count { background: rgba(148,163,184,.18); color: var(--text-secondary); font-size: 10px; padding: 1px 6px; border-radius: 8px; flex-shrink: 0; }
     .qcm-norm-empty { color: var(--text-muted); font-size: 13px; padding: 12px 4px; font-style: italic; }
@@ -1947,17 +2111,6 @@ function _qcmInjectStyles() {
     .qcm-btn-secondary:hover { border-color: #3b82f6; }
 
     /* ── Coverage ── */
-    .qcm-coverage { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
-    .qcm-cov-item {
-        background: var(--bg-secondary); border: 1px solid var(--border);
-        border-radius: 8px; padding: 10px 12px;
-    }
-    .qcm-cov-head { display: flex; justify-content: space-between; align-items: baseline; }
-    .qcm-cov-code { font-size: 14px; font-weight: 800; }
-    .qcm-cov-total { font-size: 13px; font-weight: 700; color: var(--text-bright); }
-    .qcm-cov-name { font-size: 11px; color: var(--text-secondary); margin: 4px 0; }
-    .qcm-cov-breakdown { font-size: 10px; color: var(--text-muted); }
-    .qcm-cov-diffs { font-size: 11px; display: flex; gap: 8px; margin-top: 4px; }
 
     /* ── Quiz ── */
     .qcm-quiz-head {
@@ -2025,6 +2178,81 @@ function _qcmInjectStyles() {
         .qcm-question { margin-top: 14px; }
     }
 
+    /* Tableau de maîtrise */
+    .qmt { --qmt-ok: #3b82f6; --qmt-mast: #22c55e; --qmt-ko: #ef4444; --qmt-none: color-mix(in srgb, var(--text-muted) 22%, transparent); }
+    .qmt-intro { font-size: 13px; color: var(--text-secondary); line-height: 1.5; margin: 0 0 12px; }
+    .qmt-intro b { color: var(--text-bright); }
+    .qmt-doms { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .qmt-dom { text-align: left; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; cursor: pointer; color: var(--text-primary); display: flex; flex-direction: column; gap: 8px; font: inherit; transition: border-color .15s, transform .15s; }
+    .qmt-dom:hover { border-color: #3b82f6; transform: translateY(-1px); }
+    .qmt-dom-h { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 800; color: var(--text-bright); }
+    .qmt-dom-h b { font-size: 12px; color: var(--text-muted); font-weight: 700; white-space: nowrap; }
+    .qmt-dom-s { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--text-muted); }
+    .qmt-dom-s b { color: var(--text-bright); }
+    .qmt-dom-go { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 700; color: var(--text-secondary); }
+    .qmt-bar { position: relative; display: flex; height: 8px; border-radius: 6px; overflow: hidden; background: var(--qmt-none); min-width: 60px; flex: 1; }
+    .qmt-bar i, .qmt-legend i { display: block; height: 100%; }
+    .qmt-b-mast { background: var(--qmt-mast); } .qmt-b-ok { background: var(--qmt-ok); } .qmt-b-ko { background: var(--qmt-ko); } .qmt-b-none { background: var(--qmt-none); }
+    .qmt-prio { border: 1px solid color-mix(in srgb, #f59e0b 45%, var(--border)); background: color-mix(in srgb, #f59e0b 8%, var(--bg-secondary)); border-radius: 14px; padding: 10px 12px; margin-bottom: 14px; }
+    .qmt-prio-h { font-size: 13px; font-weight: 800; color: var(--text-bright); margin-bottom: 8px; }
+    .qmt-prio-h span { font-weight: 500; color: var(--text-muted); font-size: 12px; margin-left: 6px; }
+    .qmt-prio-l { display: flex; flex-wrap: wrap; gap: 8px; }
+    .qmt-chip { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 7px 11px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-tertiary); color: var(--text-primary); cursor: pointer; font: inherit; font-size: 12px; text-align: left; }
+    .qmt-chip b { font-size: 13px; color: var(--text-bright); }
+    .qmt-chip span { color: var(--text-muted); }
+    .qmt-chip:hover { border-color: #f59e0b; }
+    .qmt-tools { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .qmt-fs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .qmt-f { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-secondary); color: var(--text-secondary); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .qmt-f.on { background: #3b82f6; border-color: #3b82f6; color: #fff; }
+    .qmt-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 11px; color: var(--text-muted); margin: 6px 0 8px; }
+    .qmt-legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .qmt-legend i { width: 12px; height: 8px; border-radius: 3px; }
+    .qmt-head, .qmt-row { display: grid; grid-template-columns: minmax(180px, 2.2fr) minmax(140px, 1.6fr) 72px 70px 62px 128px 40px; gap: 10px; align-items: center; }
+    .qmt-head { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: .03em; padding: 0 12px 6px; border-bottom: 1px solid var(--border); }
+    .qmt-head > div:nth-child(n+3) { text-align: center; }
+    .qmt-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+    .qmt-mod { border: 1px solid var(--border); border-left: 4px solid var(--c, #64748b); border-radius: 12px; background: var(--bg-secondary); overflow: hidden; }
+    .qmt-mod > summary { list-style: none; cursor: pointer; }
+    .qmt-mod > summary::-webkit-details-marker { display: none; }
+    .qmt-row { padding: 9px 12px; }
+    .qmt-mod > summary .qmt-row:hover { background: color-mix(in srgb, var(--c, #64748b) 8%, transparent); }
+    .qmt-name { min-width: 0; font-size: 13px; color: var(--text-bright); font-weight: 700; display: flex; flex-direction: column; gap: 1px; }
+    .qmt-mod > summary .qmt-name::before { content: '▸'; position: absolute; margin-left: -10px; color: var(--text-muted); font-size: 10px; margin-top: 3px; }
+    .qmt-mod[open] > summary .qmt-name::before { content: '▾'; }
+    .qmt-mod > summary .qmt-name { padding-left: 10px; position: relative; }
+    .qmt-code { color: var(--c, #64748b); font-weight: 900; }
+    body.light-mode .qmt-code { filter: brightness(.75) saturate(1.2); }
+    .qmt-sub { font-size: 11.5px; font-weight: 500; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .qmt-prog { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .qmt-num { font-size: 11px; color: var(--text-muted); white-space: nowrap; }
+    .qmt-c { text-align: center; font-size: 13px; font-weight: 700; color: var(--text-secondary); }
+    .qmt-acc { color: var(--text-bright); }
+    .qmt-hot { color: #f59e0b; } .qmt-bad { color: #ef4444; } .qmt-z { opacity: .4; font-weight: 500; }
+    .qmt-lv { font-size: 12px; font-weight: 700; color: var(--text-secondary); white-space: nowrap; }
+    .qmt-lv-good { color: #16a34a; } .qmt-lv-bad { color: #dc2626; } .qmt-lv-mid { color: #d97706; } .qmt-lv-none { color: var(--text-muted); }
+    .qmt-go { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-tertiary); color: var(--text-bright); cursor: pointer; font-size: 13px; }
+    .qmt-go:hover { background: #3b82f6; border-color: #3b82f6; color: #fff; }
+    .qmt-themes { border-top: 1px solid var(--border); background: color-mix(in srgb, var(--c, #64748b) 4%, transparent); }
+    .qmt-themes .qmt-row { padding: 7px 12px 7px 24px; border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent); }
+    .qmt-themes .qmt-row:last-child { border-bottom: 0; }
+    .qmt-themes .qmt-name { font-weight: 700; font-size: 12.5px; }
+    .qmt-empty { padding: 12px; font-size: 13px; color: var(--text-muted); }
+    @media (max-width: 860px) {
+        .qmt-head { display: none; }
+        .qmt-head, .qmt-row { grid-template-columns: minmax(0, 1fr) auto auto auto 40px; grid-template-areas: "name name name lv go" "prog prog prog prog prog" "acc due weak . ."; gap: 6px 10px; }
+        .qmt-name { grid-area: name; } .qmt-prog { grid-area: prog; } .qmt-lv { grid-area: lv; } .qmt-go { grid-area: go; }
+        .qmt-c { text-align: left; font-size: 12px; white-space: nowrap; }
+        .qmt-c::before { content: attr(data-l) ' : '; font-weight: 500; color: var(--text-muted); }
+        .qmt-acc { grid-area: acc; } .qmt-c:nth-child(4) { grid-area: due; } .qmt-c:nth-child(5) { grid-area: weak; }
+        .qmt-lv span { display: none; }
+        .qmt-themes .qmt-row { padding-left: 16px; }
+        .qmt-doms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .qmt-dom { padding: 10px 11px; }
+        .qmt-dom-h { font-size: 13px; }
+    }
+    @media (max-width: 420px) { .qmt-doms { grid-template-columns: 1fr; } }
+
     .qcm-question { font-size: 16px; color: var(--text-bright); line-height: 1.5; margin: 20px 0; font-weight: 500; }
     .qcm-options { display: flex; flex-direction: column; gap: 10px; margin: 20px 0; }
     .qcm-opt {
@@ -2068,6 +2296,8 @@ function _qcmInjectStyles() {
     .qcm-fb-ok { color: #22c55e; }
     .qcm-fb-ko { color: #ef4444; }
     .qcm-explanation { font-size: 13px; line-height: 1.6; color: var(--text-primary); }
+    .qcm-na-btn { margin-top: 10px; padding: 8px 12px; border-radius: 10px; border: 1px solid color-mix(in srgb, #0ea5e9 45%, transparent); background: color-mix(in srgb, #0ea5e9 12%, transparent); color: var(--text-bright); font-size: 13px; font-weight: 700; cursor: pointer; }
+    .qcm-na-btn:hover { background: color-mix(in srgb, #0ea5e9 22%, transparent); }
 
     .qcm-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 24px; }
     .qcm-nav-btn {

@@ -1,0 +1,3958 @@
+{
+  "_note": "QCM NA-CH 2026 et MSA contrôle ordinaire 2024 — rédigés en mots propres ; chaque explication renvoie au paragraphe (NA-CH) ou à la section (MSA). Lu par _build_qcm_catalog (api-client-static.js) : relancer tools/sync_subapps.py --write qcm après modification.",
+  "groups": [
+    {
+      "key": "pp",
+      "module": "M2",
+      "norm_code": "Publications professionnelles",
+      "norm_title": "Publications professionnelles d’EXPERTsuisse",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Sauf réglementation spéciale, une nouvelle publication professionnelle d'EXPERTsuisse devient contraignante\n(Identifiez la réponse correcte)",
+          "options": [
+            "dès son approbation par l'ASR",
+            "au 1er janvier qui suit sa publication",
+            "dès sa publication dans la Feuille fédérale",
+            "dès sa transmission aux membres d'EXPERTsuisse"
+          ],
+          "answer": 3,
+          "explanation": "À défaut de règle particulière (date d'entrée en vigueur propre), une publication lie les membres dès qu'elle leur a été transmise.\n📍 Publications professionnelles, par. 36 (p. 22 de la NA-CH)",
+          "na": [
+            "pp",
+            "36"
+          ],
+          "id": "na_pp_q1"
+        },
+        {
+          "type": "vrai_faux",
+          "difficulty": "easy",
+          "question": "Les Recommandations d'audit (RA) ont la même force obligatoire que les NA-CH.",
+          "options": null,
+          "answer": false,
+          "explanation": "Les RA donnent une orientation (avis des instances spécialisées) ; leur application est recommandée, mais elles ne sont pas aussi contraignantes que les normes applicables aux mandats.\n📍 Publications professionnelles, par. 73 (p. 28 de la NA-CH)",
+          "na": [
+            "pp",
+            "73"
+          ],
+          "id": "na_pp_q2"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "Un auditeur a respecté toutes les NA-CH applicables, sauf une exigence qu'il jugeait superflue. Peut-il déclarer dans son rapport avoir effectué l'audit « conformément aux NA-CH » ?",
+          "options": [
+            "Oui, si l'associé qualité a approuvé l'écart par écrit",
+            "Oui, si l'exigence écartée n'a pas d'effet significatif sur l'opinion",
+            "Oui, à condition de le mentionner dans un paragraphe d'observation",
+            "Non : on ne peut se prévaloir des normes que si toutes les normes déterminantes ont été entièrement respectées"
+          ],
+          "answer": 3,
+          "explanation": "La référence aux normes suppose le respect intégral de toutes les normes pertinentes pour la mission ; un écart non justifié par les normes elles-mêmes empêche de s'en prévaloir.\n📍 Publications professionnelles, par. 31 (p. 21 de la NA-CH)",
+          "na": [
+            "pp",
+            "31"
+          ],
+          "id": "na_pp_q3"
+        }
+      ]
+    },
+    {
+      "key": "cadre",
+      "module": "M2",
+      "norm_code": "Cadre conceptuel des missions d’assurance",
+      "norm_title": "Cadre conceptuel des missions d’assurance et des reviews d’EXPERTsuisse",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Dans une mission d'assurance, la conclusion du praticien vise à renforcer la confiance\n(Identifiez la réponse correcte)",
+          "options": [
+            "de la partie responsable uniquement",
+            "des destinataires visés autres que la partie responsable",
+            "de l'autorité de surveillance (ASR)",
+            "du praticien lui-même dans son jugement"
+          ],
+          "answer": 1,
+          "explanation": "C'est la définition même d'une mission d'assurance : une conclusion qui renforce la confiance des utilisateurs visés, à l'exclusion de la partie responsable.\n📍 Cadre conceptuel des missions d’assurance, par. 10 (p. 35 de la NA-CH)",
+          "na": [
+            "cadre",
+            "10"
+          ],
+          "id": "na_cadre_q1"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "easy",
+          "question": "Selon le cadre conceptuel suisse, une mission d'assurance réunit trois parties. Lesquelles ?",
+          "options": [
+            "Conseil d'administration, direction, actionnaires",
+            "Praticien, direction, autorité de surveillance",
+            "Praticien, partie responsable, destinataires visés",
+            "Praticien, expert, partie responsable"
+          ],
+          "answer": 2,
+          "explanation": "La relation tripartite : le praticien, la partie responsable (de l'objet) et les destinataires visés de son rapport.\n📍 Cadre conceptuel des missions d’assurance, par. 27 (p. 40 de la NA-CH)",
+          "na": [
+            "cadre",
+            "27"
+          ],
+          "id": "na_cadre_q2"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Qu'est-ce qui distingue une mission d'assurance limitée d'une mission d'assurance raisonnable ?",
+          "options": [
+            "Le risque de mission accepté est plus élevé et la conclusion est formulée de façon négative (« rien n'a attiré notre attention… »)",
+            "Elle n'exige aucun élément probant, seulement des entretiens",
+            "Elle ne peut être réalisée que par un réviseur agréé",
+            "Elle porte uniquement sur des informations non financières"
+          ],
+          "answer": 0,
+          "explanation": "En assurance limitée, les procédures sont moins étendues et le risque de mission plus élevé (mais acceptable) ; la conclusion est exprimée sous une forme négative.\n📍 Cadre conceptuel des missions d’assurance, par. 14 (p. 36 de la NA-CH)",
+          "na": [
+            "cadre",
+            "14"
+          ],
+          "id": "na_cadre_q3"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "Dans une mission directe (par opposition à une mission d'attestation),\n(Identifiez la réponse correcte)",
+          "options": [
+            "le rapport est toujours adressé à la seule partie responsable",
+            "la partie responsable mesure l'objet et le praticien se prononce sur son affirmation",
+            "aucun critère n'est nécessaire",
+            "c'est le praticien lui-même qui mesure ou évalue l'objet considéré au regard des critères"
+          ],
+          "answer": 3,
+          "explanation": "Mission d'attestation : une autre partie mesure l'objet, le praticien conclut sur cette information. Mission directe : le praticien mesure lui-même l'objet.\n📍 Cadre conceptuel des missions d’assurance, par. 12 (p. 36 de la NA-CH)",
+          "na": [
+            "cadre",
+            "12"
+          ],
+          "id": "na_cadre_q4"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Laquelle de ces qualités n'est PAS une caractéristique de critères appropriés ?",
+          "options": [
+            "La neutralité",
+            "La pertinence",
+            "La confidentialité",
+            "La fiabilité"
+          ],
+          "answer": 2,
+          "explanation": "Des critères appropriés sont pertinents, complets, fiables, neutres et compréhensibles. La confidentialité n'en fait pas partie.\n📍 Cadre conceptuel des missions d’assurance, par. 42 (p. 43 de la NA-CH)",
+          "na": [
+            "cadre",
+            "42"
+          ],
+          "id": "na_cadre_q5"
+        },
+        {
+          "type": "vrai_faux",
+          "difficulty": "medium",
+          "question": "En Suisse, les équivalents des ISRS (missions de services connexes) figurent dans les normes suisses relatives aux autres prestations dans le domaine de l'audit, et non dans les NA-CH.",
+          "options": null,
+          "answer": true,
+          "explanation": "Ajout suisse du cadre conceptuel : les ISRS ont leurs équivalents dans les normes sur les autres prestations ; les NA-CH couvrent l'audit des états financiers.\n📍 Cadre conceptuel des missions d’assurance, par. 17-1 (p. 37 de la NA-CH)",
+          "na": [
+            "cadre",
+            "17-1"
+          ],
+          "id": "na_cadre_q6"
+        }
+      ]
+    },
+    {
+      "key": "isqm1",
+      "module": "M2",
+      "norm_code": "ISQM-CH 1",
+      "norm_title": "Gestion de la qualité par les cabinets qui réalisent des missions d’audit ou des reviews des états financiers, ou d’autres missions d’assurance ou de services connexes",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "Pour un cabinet NON soumis à la surveillance de l'État, le système de gestion de la qualité conforme à ISQM-CH 1 doit être en place\n(Identifiez la réponse correcte)",
+          "options": [
+            "d'ici le 1er janvier 2028, sans obligation d'évaluation annuelle",
+            "d'ici le 15 décembre 2026, la première évaluation du système ayant lieu dans l'année qui suit",
+            "d'ici le 15 décembre 2022, comme pour les cabinets surveillés",
+            "uniquement s'il audite des sociétés ouvertes au public"
+          ],
+          "answer": 1,
+          "explanation": "Ajout suisse : échéance du 15.12.2026 pour les entreprises de révision non surveillées par l'État ; l'évaluation exigée par les par. 53–54 doit suivre dans l'année.\n📍 ISQM-CH 1, par. 13-1 (p. 67 de la NA-CH)",
+          "na": [
+            "isqm1",
+            "13-1"
+          ],
+          "id": "na_isqm1_q1"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Selon ISQM-CH 1, l'évaluation du système de gestion de la qualité doit être faite",
+          "options": [
+            "au moins une fois par an, à un moment précis, par la ou les personnes ayant la responsabilité ultime du système",
+            "uniquement en cas de déficience constatée",
+            "après chaque mission d'audit, par l'associé responsable",
+            "tous les trois ans, par l'ASR"
+          ],
+          "answer": 0,
+          "explanation": "Par. 53 : évaluation au moins annuelle, à une date donnée, au nom du cabinet ; par. 54 : conclusion (assurance raisonnable ou non).\n📍 ISQM-CH 1, par. 53 (p. 81 de la NA-CH)",
+          "na": [
+            "isqm1",
+            "53"
+          ],
+          "id": "na_isqm1_q2"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "easy",
+          "question": "En contrôle ordinaire, combien de temps la personne qui dirige la révision peut-elle exercer le même mandat ?",
+          "options": [
+            "Aussi longtemps que l'AG la réélit",
+            "5 ans, puis 2 ans d'interruption",
+            "7 ans au plus, puis 3 ans d'interruption avant de le reprendre",
+            "10 ans, sans délai de carence"
+          ],
+          "answer": 2,
+          "explanation": "Art. 730a al. 2 CO, rappelé dans ISQM-CH 1 : 7 ans maximum, puis 3 ans de pause.\n📍 ISQM-CH 1, par. A63-1 (p. 96 de la NA-CH)",
+          "na": [
+            "isqm1",
+            "A63-1"
+          ],
+          "id": "na_isqm1_q3"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Le processus d'évaluation des risques du cabinet selon ISQM-CH 1 consiste à",
+          "options": [
+            "contrôler a posteriori 10 % des dossiers chaque année",
+            "fixer des objectifs qualité, identifier et évaluer les risques qualité, puis concevoir et mettre en œuvre des réponses",
+            "évaluer le risque d'audit de chaque client",
+            "calculer un seuil de signification pour le cabinet"
+          ],
+          "answer": 1,
+          "explanation": "L'approche d'ISQM-CH 1 est fondée sur les risques : objectifs qualité → risques qualité → réponses.\n📍 ISQM-CH 1, par. 23 (p. 71 de la NA-CH)",
+          "na": [
+            "isqm1",
+            "23"
+          ],
+          "id": "na_isqm1_q4"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "Lequel de ces éléments n'est PAS l'une des huit composantes du système de gestion de la qualité d'ISQM-CH 1 ?",
+          "options": [
+            "La politique de facturation des honoraires",
+            "L'information et la communication",
+            "La gouvernance et le leadership",
+            "Le processus de suivi et de mesures correctives"
+          ],
+          "answer": 0,
+          "explanation": "Les 8 composantes : processus d'évaluation des risques du cabinet, gouvernance et leadership, règles d'éthique, acceptation et maintien, réalisation des missions, ressources, information et communication, suivi et mesures correctives.\n📍 ISQM-CH 1, par. 19 (p. 70 de la NA-CH)",
+          "na": [
+            "isqm1",
+            "19"
+          ],
+          "id": "na_isqm1_q5"
+        },
+        {
+          "type": "vrai_faux",
+          "difficulty": "medium",
+          "question": "Le contrôle a posteriori d'un mandat (inspection) peut être confié à un membre de l'équipe qui a réalisé la mission, s'il est expérimenté.",
+          "options": null,
+          "answer": false,
+          "explanation": "L'inspection est faite par un professionnel suffisamment qualifié qui n'a pas participé à la mission (en général avec un agrément au moins équivalent à celui de l'associé responsable).\n📍 ISQM-CH 1, par. 39-1 (p. 78 de la NA-CH)",
+          "na": [
+            "isqm1",
+            "39-1"
+          ],
+          "id": "na_isqm1_q6"
+        }
+      ]
+    },
+    {
+      "key": "isqm2",
+      "module": "M2",
+      "norm_code": "ISQM-CH 2",
+      "norm_title": "Revues de la qualité des missions",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Avant qu'un associé responsable d'une mission puisse en devenir le réviseur qualité (EQR), le délai de viduité minimum prévu par ISQM-CH 2 est de\n(Identifiez la réponse correcte)",
+          "options": [
+            "1 an",
+            "3 ans dans tous les cas",
+            "aucun délai, s'il change de bureau",
+            "2 ans (ou plus si les règles d'éthique l'exigent)"
+          ],
+          "answer": 3,
+          "explanation": "Par. 19 : délai de carence d'au moins deux ans ; les directives d'EXPERTsuisse sur l'indépendance peuvent être plus strictes.\n📍 ISQM-CH 2, par. 19 (p. 145 de la NA-CH)",
+          "na": [
+            "isqm2",
+            "19"
+          ],
+          "id": "na_isqm2_q1"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "La revue de la qualité de la mission (EQR) consiste à",
+          "options": [
+            "évaluer objectivement les jugements importants de l'équipe et les conclusions qu'elle en a tirées",
+            "contrôler la facturation de la mission",
+            "refaire l'audit des postes les plus risqués",
+            "remplacer la revue de l'associé responsable"
+          ],
+          "answer": 0,
+          "explanation": "L'EQR n'est pas un second audit : il porte sur les jugements importants et les conclusions, avant la date du rapport.\n📍 ISQM-CH 2, par. 24 (p. 146 de la NA-CH)",
+          "na": [
+            "isqm2",
+            "24"
+          ],
+          "id": "na_isqm2_q2"
+        },
+        {
+          "type": "vrai_faux",
+          "difficulty": "hard",
+          "question": "En Suisse, les périodes de rotation et de viduité du réviseur qualité sont fixées par ISQM-CH 2 lui-même.",
+          "options": null,
+          "answer": false,
+          "explanation": "Ajout suisse : ce sont les directives sur l'indépendance d'EXPERTsuisse qui règlent la rotation et la viduité du responsable de la revue qualité.\n📍 ISQM-CH 2, par. A18-1 (p. 153 de la NA-CH)",
+          "na": [
+            "isqm2",
+            "A18-1"
+          ],
+          "id": "na_isqm2_q3"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "Pour un cabinet non surveillé par l'État, ISQM-CH 2 s'applique aux audits d'états financiers",
+          "options": [
+            "dès 2023, comme ISQM-CH 1",
+            "de toutes les sociétés cotées seulement",
+            "des exercices clos au 31 décembre 2025",
+            "des périodes ouvertes à compter du 15 décembre 2026"
+          ],
+          "answer": 3,
+          "explanation": "Ajout suisse (11-1) : périodes ouvertes à compter du 15.12.2026 (et autres missions commençant à cette date).\n📍 ISQM-CH 2, par. 11-1 (p. 144 de la NA-CH)",
+          "na": [
+            "isqm2",
+            "11-1"
+          ],
+          "id": "na_isqm2_q4"
+        }
+      ]
+    },
+    {
+      "key": "isa200",
+      "module": "M2",
+      "norm_code": "ISA-CH 200",
+      "norm_title": "Objectifs généraux de l’auditeur indépendant et conduite d’un audit selon les Normes suisses d’audit des états financiers (NA-CH)",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Lequel de ces points l'organe de révision ne vérifie-t-il PAS lors d'un contrôle ordinaire (art. 728a CO) ?",
+          "options": [
+            "La conformité des comptes annuels à la loi et aux statuts",
+            "La gestion du conseil d'administration",
+            "La proposition d'emploi du bénéfice",
+            "L'existence d'un système de contrôle interne"
+          ],
+          "answer": 1,
+          "explanation": "Art. 728a al. 1 CO : comptes, emploi du bénéfice, existence du SCI (et rapport de rémunération des sociétés cotées). La gestion du CA n'est pas un objet du contrôle (al. 3).\n📍 ISA-CH 200, par. A1-2 (p. 171 de la NA-CH)",
+          "na": [
+            "isa200",
+            "A1-2"
+          ],
+          "id": "na_isa200_q1"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "Lors d'un contrôle ordinaire d'une société dont les actions sont cotées, l'organe de révision vérifie en plus\n(Identifiez la réponse correcte)",
+          "options": [
+            "l'efficacité du système de contrôle interne",
+            "si le rapport de rémunération est conforme à la loi et aux statuts",
+            "la conformité du rapport de durabilité",
+            "le caractère approprié de la stratégie du CA"
+          ],
+          "answer": 1,
+          "explanation": "Ch. 4 de l'art. 728a al. 1 CO, rappelé en A1-2 : rapport de rémunération des sociétés cotées.\n📍 ISA-CH 200, par. A1-2 (p. 171 de la NA-CH)",
+          "na": [
+            "isa200",
+            "A1-2"
+          ],
+          "id": "na_isa200_q2"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Selon ISA-CH 200, les dispositions du CO sur la présentation des comptes (art. 957 ss) se réfèrent\n(Identifiez la réponse correcte)",
+          "options": [
+            "aux mêmes principes que les RPC",
+            "à l'image fidèle, comme les IFRS",
+            "au concept de prudence uniquement",
+            "au concept de conformité, alors que les Swiss GAAP RPC visent l'image fidèle"
+          ],
+          "answer": 3,
+          "explanation": "A7-1 : RPC = image fidèle (true and fair view) ; droit comptable du CO = conformité.\n📍 ISA-CH 200, par. A7-1 (p. 173 de la NA-CH)",
+          "na": [
+            "isa200",
+            "A7-1"
+          ],
+          "id": "na_isa200_q3"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Sur quelle composante du risque d'audit l'auditeur agit-il directement par l'étendue de ses procédures ?",
+          "options": [
+            "Le risque lié au contrôle",
+            "Le risque d'entreprise",
+            "Le risque inhérent",
+            "Le risque de non-détection"
+          ],
+          "answer": 3,
+          "explanation": "Le risque d'anomalies significatives (inhérent + contrôle) existe indépendamment de l'audit ; l'auditeur le réduit en ajustant nature, calendrier et étendue de ses procédures, donc le risque de non-détection.\n📍 ISA-CH 200, par. 13 (p. 166 de la NA-CH)",
+          "na": [
+            "isa200",
+            "13"
+          ],
+          "id": "na_isa200_q4"
+        },
+        {
+          "type": "vrai_faux",
+          "difficulty": "easy",
+          "question": "L'assurance raisonnable est un niveau d'assurance élevé, mais non absolu.",
+          "options": null,
+          "answer": true,
+          "explanation": "Les limites inhérentes à l'audit (jugement, sondages, nature des éléments probants) empêchent une assurance absolue.\n📍 ISA-CH 200, par. 13 (p. 166 de la NA-CH)",
+          "na": [
+            "isa200",
+            "13"
+          ],
+          "id": "na_isa200_q5"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "easy",
+          "question": "De quoi se composent les NA-CH ?",
+          "options": [
+            "Des ISA-CH et des recommandations d'audit (RA)",
+            "Des Swiss GAAP RPC et du CO",
+            "Des ISA-CH (ISA adaptées) et des NAS-CH (normes purement suisses)",
+            "Des seules normes ISA de l'IAASB"
+          ],
+          "answer": 2,
+          "explanation": "Ajout suisse 13-1 : NA-CH = ISA-CH + NAS-CH (p. ex. NAS-CH 290, 700, 890).\n📍 ISA-CH 200, par. 13-1 (p. 169 de la NA-CH)",
+          "na": [
+            "isa200",
+            "13-1"
+          ],
+          "id": "na_isa200_q6"
+        }
+      ]
+    },
+    {
+      "key": "isa210",
+      "module": "M2",
+      "norm_code": "ISA-CH 210",
+      "norm_title": "Accord sur les termes des missions d’audit",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Laquelle de ces conditions est une condition préalable à l'audit selon ISA-CH 210 ?",
+          "options": [
+            "L'entité n'a enregistré aucune perte durant l'exercice",
+            "La direction reconnaît sa responsabilité dans l'établissement des états financiers et le contrôle interne",
+            "Le CA a approuvé les comptes",
+            "L'auditeur a déjà fixé le seuil de signification"
+          ],
+          "answer": 1,
+          "explanation": "Par. 6 : un référentiel acceptable et l'accord de la direction sur ses responsabilités (EF, contrôle interne, accès aux informations).\n📍 ISA-CH 210, par. 6 (p. 197 de la NA-CH)",
+          "na": [
+            "isa210",
+            "6"
+          ],
+          "id": "na_isa210_q1"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Lequel de ces éléments n'est PAS un contenu obligatoire de la lettre de mission ?",
+          "options": [
+            "Les responsabilités de l'auditeur",
+            "La forme et le contenu attendus des rapports",
+            "Le référentiel comptable applicable",
+            "Le seuil de signification retenu"
+          ],
+          "answer": 3,
+          "explanation": "Par. 10 : objectif et étendue, responsabilités de l'auditeur et de la direction, référentiel, forme attendue des rapports. Le seuil relève du jugement de l'auditeur et n'y figure pas.\n📍 ISA-CH 210, par. 10 (p. 198 de la NA-CH)",
+          "na": [
+            "isa210",
+            "10"
+          ],
+          "id": "na_isa210_q2"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "easy",
+          "question": "Dans un audit prescrit par la loi (SA), qui élit l'organe de révision ?",
+          "options": [
+            "L'assemblée générale",
+            "La direction",
+            "Le registre du commerce",
+            "Le conseil d'administration"
+          ],
+          "answer": 0,
+          "explanation": "A1-1 : la loi désigne l'organe qui élit l'auditeur ; dans la SA, c'est l'AG (art. 698 CO).\n📍 ISA-CH 210, par. A1-1 (p. 200 de la NA-CH)",
+          "na": [
+            "isa210",
+            "A1-1"
+          ],
+          "id": "na_isa210_q3"
+        },
+        {
+          "type": "vrai_faux",
+          "difficulty": "medium",
+          "question": "Le droit comptable du CO (art. 957 ss) est considéré comme un référentiel à usage général.",
+          "options": null,
+          "answer": true,
+          "explanation": "Ajouts suisses A8-1 et A9-1 : les Swiss GAAP RPC et le droit comptable du CO sont des référentiels à usage général.\n📍 ISA-CH 210, par. A9-1 (p. 203 de la NA-CH)",
+          "na": [
+            "isa210",
+            "A9-1"
+          ],
+          "id": "na_isa210_q4"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "Avant d'accepter la mission, la direction annonce une limitation de l'étendue des travaux qui conduirait à une impossibilité d'exprimer une opinion. Sauf obligation légale, l'auditeur",
+          "options": [
+            "accepte et émet une opinion avec réserve",
+            "accepte et ajoute un paragraphe d'observation",
+            "accepte, la limitation n'ayant d'effet qu'à la fin",
+            "ne doit pas accepter la mission"
+          ],
+          "answer": 3,
+          "explanation": "Par. 7 : une limitation imposée qui mènerait à une impossibilité d'opinion empêche d'accepter la mission (sauf si la loi l'impose).\n📍 ISA-CH 210, par. 7 (p. 197 de la NA-CH)",
+          "na": [
+            "isa210",
+            "7"
+          ],
+          "id": "na_isa210_q5"
+        }
+      ]
+    },
+    {
+      "key": "isa220",
+      "module": "M2",
+      "norm_code": "ISA-CH 220",
+      "norm_title": "Gestion de la qualité d’un audit des états financiers",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Pour un audit légal, avant d'accepter son élection ou sa réélection, l'auditeur doit notamment s'assurer",
+          "options": [
+            "que l'entité a un audit interne",
+            "que l'AG a déjà approuvé les comptes",
+            "que les honoraires sont payés d'avance",
+            "de son éligibilité, de son agrément et de son indépendance"
+          ],
+          "answer": 3,
+          "explanation": "Ajout suisse 22-1 : éligibilité, agrément, indépendance, et conditions liées à l'entreprise (intégrité, risque d'audit…).\n📍 ISA-CH 220, par. 22-1 (p. 220 de la NA-CH)",
+          "na": [
+            "isa220",
+            "22-1"
+          ],
+          "id": "na_isa220_q1"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "easy",
+          "question": "Qui assume la responsabilité globale de la gestion et de l'atteinte de la qualité d'une mission d'audit ?",
+          "options": [
+            "L'associé responsable de la mission",
+            "Le réviseur qualité (EQR)",
+            "Le chef de mission sur le terrain",
+            "Le responsable qualité du cabinet"
+          ],
+          "answer": 0,
+          "explanation": "Par. 13 : l'associé responsable doit être suffisamment impliqué tout au long de la mission.\n📍 ISA-CH 220, par. 13 (p. 218 de la NA-CH)",
+          "na": [
+            "isa220",
+            "13"
+          ],
+          "id": "na_isa220_q2"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "Lorsqu'une revue de la qualité de la mission est requise, l'associé responsable",
+          "options": [
+            "ne peut pas dater le rapport avant l'achèvement de cette revue",
+            "peut se passer de la revue si l'opinion est non modifiée",
+            "peut signer le rapport puis transmettre le dossier au réviseur qualité",
+            "délègue la revue au chef de mission"
+          ],
+          "answer": 0,
+          "explanation": "Par. 36 : la date du rapport ne peut pas précéder la fin de la revue de la qualité de la mission.\n📍 ISA-CH 220, par. 36 (p. 222 de la NA-CH)",
+          "na": [
+            "isa220",
+            "36"
+          ],
+          "id": "na_isa220_q3"
+        },
+        {
+          "type": "vrai_faux",
+          "difficulty": "medium",
+          "question": "Les exigences suisses d'indépendance applicables à un contrôle ordinaire découlent notamment de l'art. 728 CO, de l'art. 730a CO (rotation) et, pour les sociétés d'intérêt public, de l'art. 11 LSR.",
+          "options": null,
+          "answer": true,
+          "explanation": "Ajout suisse 21-1 : renvoi aux exigences légales d'indépendance et de rotation.\n📍 ISA-CH 220, par. 21-1 (p. 219 de la NA-CH)",
+          "na": [
+            "isa220",
+            "21-1"
+          ],
+          "id": "na_isa220_q4"
+        }
+      ]
+    },
+    {
+      "key": "isa230",
+      "module": "M2",
+      "norm_code": "ISA-CH 230",
+      "norm_title": "Documentation d’audit",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "easy",
+          "question": "La documentation d'audit doit permettre à quelle personne de comprendre les travaux réalisés ?",
+          "options": [
+            "À un auditeur expérimenté n'ayant pas participé à la mission",
+            "Au conseil d'administration de l'entité",
+            "À un juge sans formation comptable",
+            "À l'actionnaire moyen"
+          ],
+          "answer": 0,
+          "explanation": "Par. 8 : le test de l'auditeur expérimenté (nature, calendrier, étendue, résultats, questions importantes et jugements).\n📍 ISA-CH 230, par. 8 (p. 256 de la NA-CH)",
+          "na": [
+            "isa230",
+            "8"
+          ],
+          "id": "na_isa230_q1"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "La mise en forme finale du dossier d'audit n'excède généralement pas\n(Identifiez la réponse correcte)",
+          "options": [
+            "60 jours après la date du rapport d'audit",
+            "90 jours après l'assemblée générale",
+            "10 ans",
+            "30 jours après la date du bilan"
+          ],
+          "answer": 0,
+          "explanation": "A21 (application du par. 14) : délai usuel de 60 jours après la date du rapport.\n📍 ISA-CH 230, par. A21 (p. 263 de la NA-CH)",
+          "na": [
+            "isa230",
+            "A21"
+          ],
+          "id": "na_isa230_q2"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "easy",
+          "question": "Combien de temps les rapports de révision et pièces importantes doivent-ils être conservés selon le CO ?",
+          "options": [
+            "Jusqu'à la fin du mandat",
+            "Au moins 10 ans",
+            "7 ans",
+            "5 ans"
+          ],
+          "answer": 1,
+          "explanation": "Art. 730c CO, repris en A23-1 : 10 ans au moins, y compris l'accès aux données électroniques.\n📍 ISA-CH 230, par. A23-1 (p. 264 de la NA-CH)",
+          "na": [
+            "isa230",
+            "A23-1"
+          ],
+          "id": "na_isa230_q3"
+        },
+        {
+          "type": "vrai_faux",
+          "difficulty": "medium",
+          "question": "Après la mise en forme finale du dossier, l'auditeur peut supprimer des documents devenus inutiles avant la fin de la période de conservation.",
+          "options": null,
+          "answer": false,
+          "explanation": "Par. 15 : aucune suppression avant la fin de la période de conservation ; toute modification ou ajout ultérieur doit être documenté (par. 16).\n📍 ISA-CH 230, par. 15 (p. 257 de la NA-CH)",
+          "na": [
+            "isa230",
+            "15"
+          ],
+          "id": "na_isa230_q4"
+        }
+      ]
+    },
+    {
+      "key": "isa240",
+      "module": "M2",
+      "norm_code": "ISA-CH 240",
+      "norm_title": "Les obligations de l’auditeur en matière de fraude lors d’un audit des états financiers",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Selon ISA-CH 240, l'auditeur part de quelle présomption ?",
+          "options": [
+            "Il existe des risques de fraude dans la comptabilisation des produits (présomption réfutable)",
+            "La direction est malhonnête",
+            "Les stocks sont toujours surévalués",
+            "Il n'y a pas de fraude sans indice concret"
+          ],
+          "answer": 0,
+          "explanation": "Par. 27 : présomption de risque de fraude sur les produits ; si elle est écartée, il faut documenter pourquoi (par. 48).\n📍 ISA-CH 240, par. 27 (p. 273 de la NA-CH)",
+          "na": [
+            "isa240",
+            "27"
+          ],
+          "id": "na_isa240_q1"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "Quel risque ISA-CH 240 considère-t-il comme présent dans toutes les entités et donc comme un risque important ?\n(Identifiez la réponse correcte)",
+          "options": [
+            "La fraude fiscale",
+            "Les erreurs de saisie",
+            "Le contournement des contrôles par la direction",
+            "Le détournement d'actifs par le personnel"
+          ],
+          "answer": 2,
+          "explanation": "Par. 31–33 : le risque de contournement des contrôles par la direction ne peut pas être écarté ; procédures obligatoires sur les écritures de journal, les estimations (parti pris) et les opérations inhabituelles.\n📍 ISA-CH 240, par. 32 (p. 274 de la NA-CH)",
+          "na": [
+            "isa240",
+            "32"
+          ],
+          "id": "na_isa240_q2"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "L'organe de révision légal découvre une fraude. Peut-il en informer directement les créanciers de la société ?",
+          "options": [
+            "Oui, si la fraude dépasse le seuil de signification",
+            "Oui, après en avoir informé le CA",
+            "En principe non : le secret de révision (art. 730b al. 2 CO) et le secret professionnel (art. 321 CP) l'en empêchent, sauf loi spéciale",
+            "Oui, s'il l'estime dans l'intérêt public"
+          ],
+          "answer": 2,
+          "explanation": "Ajout suisse 44-1 : pas de communication à des tiers sauf disposition légale spéciale (p. ex. société d'audit prudentiel envers la FINMA).\n📍 ISA-CH 240, par. 44-1 (p. 277 de la NA-CH)",
+          "na": [
+            "isa240",
+            "44-1"
+          ],
+          "id": "na_isa240_q3"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "easy",
+          "question": "Quand l'équipe d'audit doit-elle discuter de la manière dont les états financiers pourraient être affectés par une fraude ?",
+          "options": [
+            "Lors de la planification, en mettant l'accent sur la vulnérabilité des EF à la fraude",
+            "Jamais en présence de la direction de l'entité",
+            "Seulement si un indice de fraude est découvert",
+            "À la fin de l'audit, lors de l'entretien final"
+          ],
+          "answer": 0,
+          "explanation": "Par. 16 (et ISA-CH 315 par. 17) : discussion d'équipe obligatoire, axée sur la fraude.\n📍 ISA-CH 240, par. 16 (p. 271 de la NA-CH)",
+          "na": [
+            "isa240",
+            "16"
+          ],
+          "id": "na_isa240_q4"
+        },
+        {
+          "type": "vrai_faux",
+          "difficulty": "medium",
+          "question": "Si l'auditeur conclut que la présomption de fraude dans les produits ne s'applique pas, il n'a rien à documenter.",
+          "options": null,
+          "answer": false,
+          "explanation": "Par. 48 : il doit documenter les raisons pour lesquelles il a écarté la présomption.\n📍 ISA-CH 240, par. 48 (p. 278 de la NA-CH)",
+          "na": [
+            "isa240",
+            "48"
+          ],
+          "id": "na_isa240_q5"
+        }
+      ]
+    },
+    {
+      "key": "isa250",
+      "module": "M2",
+      "norm_code": "ISA-CH 250",
+      "norm_title": "Prise en considération des textes législatifs et réglementaires dans un audit des états financiers",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Pour les textes législatifs ayant une incidence directe sur les montants des états financiers (p. ex. lois fiscales), l'auditeur doit",
+          "options": [
+            "recueillir des éléments probants suffisants et appropriés sur leur respect",
+            "obtenir un avis juridique externe dans tous les cas",
+            "ne rien faire, ce n'est pas son rôle",
+            "se limiter à interroger la direction"
+          ],
+          "answer": 0,
+          "explanation": "Par. 14 (textes à incidence directe) vs par. 15 (autres textes : procédures limitées, entretiens et lecture des correspondances).\n📍 ISA-CH 250, par. 14 (p. 312 de la NA-CH)",
+          "na": [
+            "isa250",
+            "14"
+          ],
+          "id": "na_isa250_q1"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Dans une SA, où la loi prévoit-elle la manière dont l'organe de révision signale les violations de la loi, des statuts ou du règlement d'organisation ?\n(Identifiez la réponse correcte)",
+          "options": [
+            "À l'art. 958 CO",
+            "À l'art. 728c CO",
+            "À l'art. 716a CO",
+            "À l'art. 663b CO"
+          ],
+          "answer": 1,
+          "explanation": "Ajout suisse 25-1 : SA → art. 728c al. 1 CO ; Sàrl → art. 818 CO ; coopérative → art. 906 CO.\n📍 ISA-CH 250, par. 25-1 (p. 314 de la NA-CH)",
+          "na": [
+            "isa250",
+            "25-1"
+          ],
+          "id": "na_isa250_q2"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "Le CA empêche l'organe de révision de s'adresser à l'assemblée générale au sujet de violations graves. Que peut faire l'organe de révision ?",
+          "options": [
+            "Convoquer lui-même l'AG en contournant le CA (art. 699 al. 1 CO)",
+            "Démissionner sans autre formalité",
+            "Rien, seul le CA convoque l'AG",
+            "Informer la presse"
+          ],
+          "answer": 0,
+          "explanation": "Ajout suisse 25-3 : l'AG est convoquée par le CA et, au besoin, par les réviseurs.\n📍 ISA-CH 250, par. 25-3 (p. 314 de la NA-CH)",
+          "na": [
+            "isa250",
+            "25-3"
+          ],
+          "id": "na_isa250_q3"
+        },
+        {
+          "type": "vrai_faux",
+          "difficulty": "medium",
+          "question": "Dans les secteurs régis par des lois spéciales (banques, assurances…), il peut exister une obligation d'aviser immédiatement l'autorité de surveillance.",
+          "options": null,
+          "answer": true,
+          "explanation": "Ajout suisse 29-1 : les lois spéciales prévoient des obligations d'avis propres.\n📍 ISA-CH 250, par. 29-1 (p. 315 de la NA-CH)",
+          "na": [
+            "isa250",
+            "29-1"
+          ],
+          "id": "na_isa250_q4"
+        }
+      ]
+    },
+    {
+      "key": "isa260",
+      "module": "M2",
+      "norm_code": "ISA-CH 260",
+      "norm_title": "Communication avec les personnes constituant le gouvernement d’entreprise",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Dans une SA, à qui l'organe de révision communique-t-il les éléments importants de l'audit ?",
+          "options": [
+            "À l'assemblée générale dans le rapport succinct",
+            "À l'ensemble du conseil d'administration, par écrit dans le rapport détaillé",
+            "Au seul président du CA, oralement",
+            "À la direction générale uniquement"
+          ],
+          "answer": 1,
+          "explanation": "Ajout suisse 12-1 : rapport détaillé au CA (art. 728b al. 1 CO) ; le règlement d'organisation peut prévoir des modalités.\n📍 ISA-CH 260, par. 12-1 (p. 328 de la NA-CH)",
+          "na": [
+            "isa260",
+            "12-1"
+          ],
+          "id": "na_isa260_q1"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "Le rapport détaillé au conseil d'administration doit être remis\n(Identifiez la réponse correcte)",
+          "options": [
+            "après l'assemblée générale",
+            "avant que le CA approuve les comptes annuels",
+            "en même temps que le rapport succinct à l'AG, obligatoirement",
+            "dans les 60 jours qui suivent la date du rapport"
+          ],
+          "answer": 1,
+          "explanation": "A42-5 : le CA doit pouvoir tenir compte des résultats de l'audit lorsqu'il approuve les comptes.\n📍 ISA-CH 260, par. A42-5 (p. 344 de la NA-CH)",
+          "na": [
+            "isa260",
+            "A42-5"
+          ],
+          "id": "na_isa260_q2"
+        },
+        {
+          "type": "vrai_faux",
+          "difficulty": "medium",
+          "question": "Le rapport détaillé au CA n'est exigé que pour les sociétés anonymes cotées.",
+          "options": null,
+          "answer": false,
+          "explanation": "A42-3 : il est exigé pour toutes les formes juridiques soumises au contrôle ordinaire.\n📍 ISA-CH 260, par. A42-3 (p. 343 de la NA-CH)",
+          "na": [
+            "isa260",
+            "A42-3"
+          ],
+          "id": "na_isa260_q3"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "easy",
+          "question": "Qui signe le rapport détaillé au conseil d'administration ?",
+          "options": [
+            "Le réviseur qualité",
+            "Le réviseur responsable (art. 728b al. 3 CO)",
+            "L'associé gérant du cabinet",
+            "Le président du CA"
+          ],
+          "answer": 1,
+          "explanation": "A42-6 : les rapports sont signés par la personne qui a dirigé la révision.\n📍 ISA-CH 260, par. A42-6 (p. 344 de la NA-CH)",
+          "na": [
+            "isa260",
+            "A42-6"
+          ],
+          "id": "na_isa260_q4"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Lequel de ces points fait partie des « constatations importantes » à communiquer au gouvernement d'entreprise ?",
+          "options": [
+            "Le détail des heures facturées",
+            "Les seuils fixés pour chaque composant",
+            "Les aspects qualitatifs importants des pratiques comptables de l'entité",
+            "Le planning des vacances de l'équipe"
+          ],
+          "answer": 2,
+          "explanation": "Par. 16 : pratiques comptables, difficultés importantes, points importants discutés, déclarations écrites demandées, circonstances affectant le rapport…\n📍 ISA-CH 260, par. 16 (p. 329 de la NA-CH)",
+          "na": [
+            "isa260",
+            "16"
+          ],
+          "id": "na_isa260_q5"
+        }
+      ]
+    },
+    {
+      "key": "isa265",
+      "module": "M2",
+      "norm_code": "ISA-CH 265",
+      "norm_title": "Communication des faiblesses du contrôle interne aux personnes constituant le gouvernement d’entreprise et à la direction",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Les faiblesses significatives du contrôle interne relevées pendant l'audit doivent être communiquées",
+          "options": [
+            "par écrit, en temps opportun, au gouvernement d'entreprise",
+            "oralement à la direction uniquement",
+            "dans le rapport succinct à l'AG",
+            "à l'autorité de surveillance"
+          ],
+          "answer": 0,
+          "explanation": "Par. 9 : communication écrite au gouvernement d'entreprise ; par. 10 : information de la direction.\n📍 ISA-CH 265, par. 9 (p. 353 de la NA-CH)",
+          "na": [
+            "isa265",
+            "9"
+          ],
+          "id": "na_isa265_q1"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "En contrôle ordinaire, l'organe de révision doit vérifier l'existence du SCI et",
+          "options": [
+            "se prononcer à ce sujet dans son rapport à l'assemblée générale",
+            "en informer uniquement la direction",
+            "publier les faiblesses dans l'annexe",
+            "certifier son efficacité dans le rapport succinct"
+          ],
+          "answer": 0,
+          "explanation": "Ajout suisse 5-1 : art. 728a al. 1 ch. 3 CO (existence) et art. 728b al. 2 ch. 1 CO (rapport à l'AG). Voir NAS-CH 890.\n📍 ISA-CH 265, par. 5-1 (p. 353 de la NA-CH)",
+          "na": [
+            "isa265",
+            "5-1"
+          ],
+          "id": "na_isa265_q2"
+        },
+        {
+          "type": "vrai_faux",
+          "difficulty": "easy",
+          "question": "En Suisse, les faiblesses du contrôle interne sont typiquement communiquées au CA dans le rapport détaillé (art. 728b CO).",
+          "options": null,
+          "answer": true,
+          "explanation": "Ajout suisse 10-1.\n📍 ISA-CH 265, par. 10-1 (p. 354 de la NA-CH)",
+          "na": [
+            "isa265",
+            "10-1"
+          ],
+          "id": "na_isa265_q3"
+        }
+      ]
+    },
+    {
+      "key": "nas290",
+      "module": "M10",
+      "norm_code": "NAS-CH 290",
+      "norm_title": "Menace d’insolvabilité, perte de capital ou surendettement",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "En cas de menace d'insolvabilité (art. 725 CO), quelle obligation directe d'agir la loi impose-t-elle à l'organe de révision ?\n(Identifiez la réponse correcte)",
+          "options": [
+            "Aucune : c'est le CA qui surveille la solvabilité et prend les mesures",
+            "Convoquer l'AG dans les 30 jours",
+            "Aviser immédiatement le tribunal",
+            "Établir un plan de trésorerie"
+          ],
+          "answer": 0,
+          "explanation": "Par. 9–10 : le CA surveille la solvabilité ; l'art. 725 CO ne prévoit pas d'obligation directe pour l'organe de révision.\n📍 NAS-CH 290, par. 10 (p. 364 de la NA-CH)",
+          "na": [
+            "nas290",
+            "10"
+          ],
+          "id": "na_nas290_q1"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "Capital-actions 1'000 ; réserve légale issue du capital 300 ; réserve légale issue du bénéfice 100 (société non holding). Fonds propres selon le bilan : 600. Y a-t-il perte de capital (art. 725a CO) ?",
+          "options": [
+            "Oui : la valeur de référence est 700 (moitié de 1'400) et les fonds propres de 600 sont inférieurs",
+            "Non : les fonds propres sont positifs",
+            "Non : la référence est 500 (moitié du capital seul) et 600 > 500",
+            "Oui, parce que les fonds propres sont inférieurs au capital-actions"
+          ],
+          "answer": 0,
+          "explanation": "Fonds propres protégés = capital + réserves légales (capital et bénéfice) dans la limite cumulée de 50 % du capital (20 % holding) : 1'000 + 400 = 1'400 ; référence = 700. Fonds propres 600 ≥ 0 mais < 700 → perte de capital.\n📍 NAS-CH 290, par. 11 (p. 364 de la NA-CH)",
+          "na": [
+            "nas290",
+            "11"
+          ],
+          "id": "na_nas290_q2"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "Une SA sans organe de révision (opting-out) présente une perte de capital dans ses derniers comptes. Que prévoit la loi ?\n(Identifiez la réponse correcte)",
+          "options": [
+            "L'AG doit élire un organe de révision pour 3 ans",
+            "Rien, l'opting-out dispense de tout contrôle",
+            "Le CA doit aviser le juge",
+            "Les comptes doivent subir un contrôle restreint par un réviseur agréé désigné par le CA avant leur approbation, sauf demande de sursis concordataire"
+          ],
+          "answer": 3,
+          "explanation": "Par. 15 et A6 (art. 725a al. 2–3 CO) : le réviseur désigné n'est pas un organe ; le contrôle se fait selon le droit du mandat.\n📍 NAS-CH 290, par. 15 (p. 365 de la NA-CH)",
+          "na": [
+            "nas290",
+            "15"
+          ],
+          "id": "na_nas290_q3"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "Le CA craint un surendettement. Le bilan intermédiaire aux valeurs d'exploitation ne montre pas de surendettement et la continuité est assurée. Faut-il aussi un bilan aux valeurs de liquidation ?",
+          "options": [
+            "Oui, toujours les deux",
+            "Non, on peut y renoncer ; et il n'y a pas d'avis au tribunal",
+            "Non, mais il faut aviser le tribunal par précaution",
+            "Oui, mais seulement si l'organe de révision le demande"
+          ],
+          "answer": 1,
+          "explanation": "Par. 17–18 (art. 725b al. 1 CO) : on examine d'abord la continuité ; sans surendettement aux valeurs d'exploitation, le bilan aux valeurs de liquidation n'est pas nécessaire.\n📍 NAS-CH 290, par. 18 (p. 365 de la NA-CH)",
+          "na": [
+            "nas290",
+            "18"
+          ],
+          "id": "na_nas290_q4"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "Le CA d'une société surendettée peut renoncer à aviser le tribunal\n(Identifiez la réponse correcte)",
+          "options": [
+            "s'il présente un budget bénéficiaire pour l'exercice suivant",
+            "si des créanciers acceptent une postposition dans la mesure du surendettement, ou s'il existe des raisons sérieuses de supprimer le surendettement au plus dans les 90 jours suivant l'établissement des comptes intermédiaires",
+            "pendant 6 mois, le temps de trouver un repreneur",
+            "si l'organe de révision n'émet pas de réserve"
+          ],
+          "answer": 1,
+          "explanation": "Par. 21 (art. 725b al. 4 CO) : postposition, ou assainissement dans les 90 jours sans compromettre davantage les créances.\n📍 NAS-CH 290, par. 21 (p. 366 de la NA-CH)",
+          "na": [
+            "nas290",
+            "21"
+          ],
+          "id": "na_nas290_q5"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Quand l'organe de révision doit-il aviser lui-même le tribunal (à titre subsidiaire) ?",
+          "options": [
+            "Dès qu'il constate une perte de capital",
+            "Dès que la société est menacée d'insolvabilité",
+            "Si le surendettement est manifeste et que le CA omet l'avis après un rappel infructueux (art. 728c al. 3 CO)",
+            "Jamais : seul le CA peut aviser le tribunal"
+          ],
+          "answer": 2,
+          "explanation": "Par. 24–25 : rappel avec délai raisonnable, puis avis subsidiaire si le surendettement est manifeste.\n📍 NAS-CH 290, par. 25 (p. 366 de la NA-CH)",
+          "na": [
+            "nas290",
+            "25"
+          ],
+          "id": "na_nas290_q6"
+        },
+        {
+          "type": "vrai_faux",
+          "difficulty": "medium",
+          "question": "Pour échapper à son devoir d'aviser le tribunal à titre subsidiaire, l'organe de révision peut démissionner.",
+          "options": null,
+          "answer": false,
+          "explanation": "Par. 26 : il ne peut pas s'y soustraire en mettant fin à son mandat ; le CA ne peut pas non plus l'écarter par une révocation ou un opting-out (par. 27).\n📍 NAS-CH 290, par. 26 (p. 367 de la NA-CH)",
+          "na": [
+            "nas290",
+            "26"
+          ],
+          "id": "na_nas290_q7"
+        },
+        {
+          "type": "vrai_faux",
+          "difficulty": "hard",
+          "question": "Si le CA ne prend aucune mesure face à une perte de capital, l'organe de révision doit convoquer l'AG à titre subsidiaire (art. 699 al. 1 CO).",
+          "options": null,
+          "answer": false,
+          "explanation": "Par. 13–14 : ce n'est pas un cas de convocation subsidiaire ; l'organe de révision signale la violation de la loi (art. 728c al. 2 CO, NAS-CH 700 par. 45-2).\n📍 NAS-CH 290, par. 14 (p. 365 de la NA-CH)",
+          "na": [
+            "nas290",
+            "14"
+          ],
+          "id": "na_nas290_q8"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "L'AG peut-elle révoquer l'organe de révision à tout moment ?",
+          "options": [
+            "Oui, sans motif",
+            "Non, jamais avant la fin de son mandat",
+            "Oui, avec l'accord du CA",
+            "Non, seulement pour de justes motifs (art. 730a al. 4 CO)"
+          ],
+          "answer": 3,
+          "explanation": "Par. 28 ; les motifs de la révocation doivent figurer dans l'annexe (MSA I.2.10.5).\n📍 NAS-CH 290, par. 28 (p. 367 de la NA-CH)",
+          "na": [
+            "nas290",
+            "28"
+          ],
+          "id": "na_nas290_q9"
+        }
+      ]
+    },
+    {
+      "key": "isa300",
+      "module": "M5",
+      "norm_code": "ISA-CH 300",
+      "norm_title": "Planification d’un audit des états financiers",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Quelle est la différence entre la stratégie générale d'audit et le programme de travail ?",
+          "options": [
+            "La stratégie fixe l'étendue, le calendrier et l'orientation de l'audit ; le programme détaille la nature, le calendrier et l'étendue des procédures",
+            "Le programme est établi avant la stratégie",
+            "Il n'y a pas de différence, ce sont deux noms du même document",
+            "La stratégie est rédigée par le client, le programme par l'auditeur"
+          ],
+          "answer": 0,
+          "explanation": "Par. 7–8 (stratégie) et par. 9 (programme de travail, qui en découle).\n📍 ISA-CH 300, par. 7 (p. 378 de la NA-CH)",
+          "na": [
+            "isa300",
+            "7"
+          ],
+          "id": "na_isa300_q1"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Parmi les activités préliminaires de la mission, l'auditeur doit notamment",
+          "options": [
+            "évaluer le respect des règles d'éthique, dont l'indépendance, et s'assurer que les termes de la mission sont compris",
+            "fixer le seuil des composants",
+            "rédiger le rapport détaillé",
+            "envoyer les confirmations bancaires"
+          ],
+          "answer": 0,
+          "explanation": "Par. 6 : procédures d'ISA-CH 220 (acceptation, éthique, indépendance) et d'ISA-CH 210 (termes de la mission).\n📍 ISA-CH 300, par. 6 (p. 378 de la NA-CH)",
+          "na": [
+            "isa300",
+            "6"
+          ],
+          "id": "na_isa300_q2"
+        },
+        {
+          "type": "vrai_faux",
+          "difficulty": "easy",
+          "question": "La planification est un processus continu : la stratégie et le programme sont mis à jour pendant tout l'audit si nécessaire.",
+          "options": null,
+          "answer": true,
+          "explanation": "Par. 10 : l'auditeur actualise et modifie la stratégie et le programme en cours d'audit.\n📍 ISA-CH 300, par. 10 (p. 379 de la NA-CH)",
+          "na": [
+            "isa300",
+            "10"
+          ],
+          "id": "na_isa300_q3"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "Lors d'une mission initiale, quelle activité supplémentaire la planification doit-elle prévoir ?",
+          "options": [
+            "Une double revue qualité obligatoire",
+            "La confirmation de tous les soldes d'ouverture par des tiers",
+            "Les échanges avec l'auditeur précédent, dans le respect des règles de secret",
+            "Un audit complet des trois exercices précédents"
+          ],
+          "answer": 2,
+          "explanation": "Par. 13 : prise de contact avec l'auditeur précédent, points discutés avec la direction lors de la nomination, procédures sur les soldes d'ouverture (ISA-CH 510)…\n📍 ISA-CH 300, par. 13 (p. 379 de la NA-CH)",
+          "na": [
+            "isa300",
+            "13"
+          ],
+          "id": "na_isa300_q4"
+        }
+      ]
+    },
+    {
+      "key": "isa315",
+      "module": "M5",
+      "norm_code": "ISA-CH 315",
+      "norm_title": "Identification et évaluation des risques d’anomalies significatives",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Lesquelles sont les cinq composantes du système de contrôle interne selon ISA-CH 315 (révisée 2019) ?",
+          "options": [
+            "Gouvernance, éthique, ressources, information, suivi",
+            "Planification, exécution, revue, rapport, archivage",
+            "Contrôles préventifs, détectifs, correctifs, manuels et automatisés",
+            "Environnement de contrôle, processus d'évaluation des risques de l'entité, processus de suivi du SCI, système d'information et communication, mesures de contrôle"
+          ],
+          "answer": 3,
+          "explanation": "Par. 21–26 : les cinq composantes (la NA-CH parle de « mesures de contrôle ») ; la troisième proposition ressemble à des composantes d'ISQM-CH 1, pas du SCI de l'entité.\n📍 ISA-CH 315, par. 21 (p. 397 de la NA-CH)",
+          "na": [
+            "isa315",
+            "21"
+          ],
+          "id": "na_isa315_q1"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "Lequel n'est PAS un facteur de risque inhérent cité par ISA-CH 315 ?",
+          "options": [
+            "La complexité",
+            "La subjectivité",
+            "La taille du cabinet d'audit",
+            "La susceptibilité à un parti pris de la direction ou à la fraude"
+          ],
+          "answer": 2,
+          "explanation": "Facteurs de risque inhérent : complexité, subjectivité, changement, incertitude, susceptibilité au parti pris de la direction ou à la fraude.\n📍 ISA-CH 315, par. 31 (p. 402 de la NA-CH)",
+          "na": [
+            "isa315",
+            "31"
+          ],
+          "id": "na_isa315_q2"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Un risque important (significant risk) est un risque d'anomalies significatives\n(Identifiez la réponse correcte)",
+          "options": [
+            "qui concerne un compte supérieur au seuil de signification",
+            "que la direction juge prioritaire",
+            "dont le risque inhérent se situe près de la limite supérieure du spectre du risque inhérent",
+            "pour lequel aucun contrôle n'existe"
+          ],
+          "answer": 2,
+          "explanation": "Par. 32 et définition : position sur le spectre du risque inhérent (ou risque désigné comme tel par d'autres normes, p. ex. ISA-CH 240).\n📍 ISA-CH 315, par. 32 (p. 402 de la NA-CH)",
+          "na": [
+            "isa315",
+            "32"
+          ],
+          "id": "na_isa315_q3"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "L'auditeur ne prévoit pas de tester l'efficacité des contrôles. Comment évalue-t-il le risque lié au contrôle ?",
+          "options": [
+            "Il n'a pas à évaluer le risque d'anomalies significatives",
+            "Il le fixe à 50 % par défaut",
+            "Au minimum, puisque les contrôles ne sont pas testés",
+            "Au maximum : le risque d'anomalies significatives correspond alors au risque inhérent"
+          ],
+          "answer": 3,
+          "explanation": "Par. 34 : sans intention de tester les contrôles, le risque lié au contrôle est évalué de telle sorte que le RAS égale le risque inhérent.\n📍 ISA-CH 315, par. 34 (p. 402 de la NA-CH)",
+          "na": [
+            "isa315",
+            "34"
+          ],
+          "id": "na_isa315_q4"
+        },
+        {
+          "type": "vrai_faux",
+          "difficulty": "easy",
+          "question": "L'associé responsable et les membres clés doivent discuter de l'application du référentiel et de la vulnérabilité des états financiers aux anomalies significatives.",
+          "options": null,
+          "answer": true,
+          "explanation": "Par. 17 : discussion de l'équipe de mission.\n📍 ISA-CH 315, par. 17 (p. 395 de la NA-CH)",
+          "na": [
+            "isa315",
+            "17"
+          ],
+          "id": "na_isa315_q5"
+        }
+      ]
+    },
+    {
+      "key": "isa320",
+      "module": "M5",
+      "norm_code": "ISA-CH 320",
+      "norm_title": "Caractère significatif lors de la planification et de la réalisation d’un audit",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Pour une entreprise industrielle à but lucratif, quel pourcentage ISA-CH 320 cite-t-il en exemple pour le seuil global ?\n(Identifiez la réponse correcte)",
+          "options": [
+            "5 % du résultat courant avant impôt",
+            "1 % du résultat net",
+            "0,5 % du capital-actions",
+            "10 % du total du bilan"
+          ],
+          "answer": 0,
+          "explanation": "A8 : 5 % du résultat avant impôt (entité orientée profit) ; 1 % des produits ou charges (entité à but non lucratif). Ce sont des exemples, le jugement prime.\n📍 ISA-CH 320, par. A8 (p. 510 de la NA-CH)",
+          "na": [
+            "isa320",
+            "A8"
+          ],
+          "id": "na_isa320_q1"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Résultat avant impôt d'une PME industrielle : CHF 4'000'000. En appliquant l'exemple d'ISA-CH 320, le seuil de signification global serait d'environ",
+          "options": [
+            "CHF 40'000",
+            "CHF 400'000",
+            "CHF 200'000",
+            "CHF 20'000"
+          ],
+          "answer": 2,
+          "explanation": "5 % × 4'000'000 = 200'000 (exemple de la norme ; d'autres bases ou pourcentages peuvent être justifiés).\n📍 ISA-CH 320, par. A8 (p. 510 de la NA-CH)",
+          "na": [
+            "isa320",
+            "A8"
+          ],
+          "id": "na_isa320_q2"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "Pourquoi fixe-t-on un seuil de planification (performance materiality) inférieur au seuil global ?",
+          "options": [
+            "Parce que la loi l'impose en contrôle ordinaire",
+            "Pour réduire à un niveau faible la probabilité que le cumul des anomalies non corrigées et non détectées dépasse le seuil global",
+            "Pour pouvoir ignorer les anomalies inférieures au seuil global",
+            "Pour fixer le montant des honoraires"
+          ],
+          "answer": 1,
+          "explanation": "Par. 11 et définition : c'est la réponse au risque d'agrégation.\n📍 ISA-CH 320, par. 11 (p. 507 de la NA-CH)",
+          "na": [
+            "isa320",
+            "11"
+          ],
+          "id": "na_isa320_q3"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "Dans une PME dont le propriétaire-dirigeant prélève l'essentiel du résultat sous forme de salaire, le résultat avant impôt est constamment marginal. Quelle base ISA-CH 320 suggère-t-elle ?",
+          "options": [
+            "Le résultat avant rémunération du propriétaire et avant impôt",
+            "Le capital-actions",
+            "Aucune : on renonce au seuil",
+            "Le résultat net de l'exercice"
+          ],
+          "answer": 0,
+          "explanation": "A9 : une base plus pertinente peut être le résultat avant rémunération et avant impôt.\n📍 ISA-CH 320, par. A9 (p. 511 de la NA-CH)",
+          "na": [
+            "isa320",
+            "A9"
+          ],
+          "id": "na_isa320_q4"
+        },
+        {
+          "type": "vrai_faux",
+          "difficulty": "medium",
+          "question": "Si l'auditeur apprend en cours d'audit une information qui l'aurait conduit à fixer un autre seuil, il doit réviser le seuil de signification.",
+          "options": null,
+          "answer": true,
+          "explanation": "Par. 12–13 : révision du seuil ; s'il baisse, revoir aussi le seuil de planification et les procédures complémentaires.\n📍 ISA-CH 320, par. 12 (p. 507 de la NA-CH)",
+          "na": [
+            "isa320",
+            "12"
+          ],
+          "id": "na_isa320_q5"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "easy",
+          "question": "Que doit contenir la documentation d'audit concernant le caractère significatif ?",
+          "options": [
+            "La liste des anomalies manifestement insignifiantes",
+            "Rien, le seuil n'est pas documenté",
+            "Les montants des seuils (global, spécifiques, de planification), les facteurs pris en compte et leurs révisions",
+            "Seulement le seuil global"
+          ],
+          "answer": 2,
+          "explanation": "Par. 14.\n📍 ISA-CH 320, par. 14 (p. 508 de la NA-CH)",
+          "na": [
+            "isa320",
+            "14"
+          ],
+          "id": "na_isa320_q6"
+        }
+      ]
+    },
+    {
+      "key": "isa330",
+      "module": "M5",
+      "norm_code": "ISA-CH 330",
+      "norm_title": "Réponses de l’auditeur aux risques évalués",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "L'auditeur s'appuie sur des contrôles déjà testés lors d'audits précédents, sans changement depuis. À quelle fréquence doit-il les tester à nouveau ?",
+          "options": [
+            "Au moins une fois tous les trois audits, en testant certains contrôles à chaque audit",
+            "Tous les cinq ans",
+            "Une seule fois, au premier audit",
+            "Chaque année, sans exception"
+          ],
+          "answer": 0,
+          "explanation": "Par. 14 : rotation possible, mais au moins une fois tous les trois audits et jamais tous les contrôles sur une seule période.\n📍 ISA-CH 330, par. 14 (p. 516 de la NA-CH)",
+          "na": [
+            "isa330",
+            "14"
+          ],
+          "id": "na_isa330_q1"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "L'auditeur veut s'appuyer sur des contrôles relatifs à un risque important. Il\n(Identifiez la réponse correcte)",
+          "options": [
+            "peut appliquer la rotation sur trois ans",
+            "doit tester ces contrôles au cours de la période en cours",
+            "peut reprendre les tests de l'an dernier",
+            "n'a pas à les tester s'ils sont automatisés"
+          ],
+          "answer": 1,
+          "explanation": "Par. 15 : pas de rotation pour les contrôles couvrant un risque important.\n📍 ISA-CH 330, par. 15 (p. 517 de la NA-CH)",
+          "na": [
+            "isa330",
+            "15"
+          ],
+          "id": "na_isa330_q2"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Indépendamment du risque évalué, l'auditeur doit réaliser des contrôles de substance",
+          "options": [
+            "uniquement sur les risques importants",
+            "uniquement si les contrôles sont inefficaces",
+            "uniquement sur les comptes de résultat",
+            "pour chaque flux d'opérations, solde de compte et information significatif"
+          ],
+          "answer": 3,
+          "explanation": "Par. 18 : contrôles de substance obligatoires pour tout élément significatif (le risque n'est jamais nul).\n📍 ISA-CH 330, par. 18 (p. 517 de la NA-CH)",
+          "na": [
+            "isa330",
+            "18"
+          ],
+          "id": "na_isa330_q3"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "Pour un risque important, si l'auditeur n'utilise que des contrôles de substance, ceux-ci doivent",
+          "options": [
+            "comprendre des tests de détail",
+            "se limiter à des procédures analytiques",
+            "être réalisés après la date du rapport",
+            "être confiés à un expert"
+          ],
+          "answer": 0,
+          "explanation": "Par. 21 : des procédures spécifiquement adaptées ; sans tests de procédures, au moins des tests de détail.\n📍 ISA-CH 330, par. 21 (p. 518 de la NA-CH)",
+          "na": [
+            "isa330",
+            "21"
+          ],
+          "id": "na_isa330_q4"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Quelles procédures sur le processus de clôture ISA-CH 330 rend-il obligatoires ?",
+          "options": [
+            "Confirmer tous les soldes fournisseurs",
+            "Tester la paie mensuelle",
+            "Rapprocher les états financiers des livres comptables et examiner les écritures de journal et ajustements significatifs",
+            "Recompter la caisse le jour de l'AG"
+          ],
+          "answer": 2,
+          "explanation": "Par. 20.\n📍 ISA-CH 330, par. 20 (p. 517 de la NA-CH)",
+          "na": [
+            "isa330",
+            "20"
+          ],
+          "id": "na_isa330_q5"
+        }
+      ]
+    },
+    {
+      "key": "isa402",
+      "module": "M5",
+      "norm_code": "ISA-CH 402",
+      "norm_title": "Facteurs à considérer pour l’audit d’une entité faisant appel à une société de services",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "En Suisse, le recours d'une filiale au Shared Service Center intragroupe est-il une externalisation au sens d'ISA-CH 402 ?\n(Identifiez la réponse correcte)",
+          "options": [
+            "Oui, si le SSC est à l'étranger",
+            "Oui, toujours",
+            "Seulement si le SSC a un rapport de type 2",
+            "Non : l'utilisation d'un SSC intragroupe n'est pas considérée comme une externalisation (on applique ISA-CH 600)"
+          ],
+          "answer": 3,
+          "explanation": "Ajout suisse 5-1 et 8-1 (définition du SSC).\n📍 ISA-CH 402, par. 5-1 (p. 539 de la NA-CH)",
+          "na": [
+            "isa402",
+            "5-1"
+          ],
+          "id": "na_isa402_q1"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "Pour s'appuyer sur l'efficacité des contrôles d'une société de services, l'auditeur de l'entité utilisatrice a besoin",
+          "options": [
+            "d'aucun élément : la société de services est responsable",
+            "d'un rapport de type 2 (conception et efficacité de fonctionnement sur une période)",
+            "d'une simple déclaration de la société de services",
+            "d'un rapport de type 1 (description à une date)"
+          ],
+          "answer": 1,
+          "explanation": "Un rapport de type 1 ne couvre pas l'efficacité de fonctionnement ; pour réduire les contrôles de substance il faut un type 2 (par. 16–17).\n📍 ISA-CH 402, par. 16 (p. 543 de la NA-CH)",
+          "na": [
+            "isa402",
+            "16"
+          ],
+          "id": "na_isa402_q2"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Dans un rapport contenant une opinion NON modifiée, l'auditeur de l'entité utilisatrice peut-il mentionner les travaux de l'auditeur de la société de services ?",
+          "options": [
+            "Oui, pour partager la responsabilité",
+            "Oui, dans un paragraphe d'observation",
+            "Oui, toujours",
+            "Non, sauf si la loi l'exige"
+          ],
+          "answer": 3,
+          "explanation": "Par. 21–22 : pas de mention dans une opinion non modifiée ; si mention (opinion modifiée), préciser qu'elle ne réduit pas sa responsabilité.\n📍 ISA-CH 402, par. 21 (p. 544 de la NA-CH)",
+          "na": [
+            "isa402",
+            "21"
+          ],
+          "id": "na_isa402_q3"
+        },
+        {
+          "type": "vrai_faux",
+          "difficulty": "hard",
+          "question": "En Suisse, l'auditeur de l'entité utilisatrice communique en règle générale avec l'auditeur de la société de services par l'intermédiaire de l'entité, en raison du secret de révision.",
+          "options": null,
+          "answer": true,
+          "explanation": "Ajout suisse A9-1 (art. 730b al. 2 CO).\n📍 ISA-CH 402, par. A9-1 (p. 547 de la NA-CH)",
+          "na": [
+            "isa402",
+            "A9-1"
+          ],
+          "id": "na_isa402_q4"
+        }
+      ]
+    },
+    {
+      "key": "isa450",
+      "module": "M5",
+      "norm_code": "ISA-CH 450",
+      "norm_title": "Évaluation des anomalies relevées lors de l’audit",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "easy",
+          "question": "Quelles anomalies l'auditeur doit-il récapituler ?",
+          "options": [
+            "Seulement celles que la direction refuse de corriger",
+            "Seulement celles supérieures au seuil global",
+            "Seulement les fraudes",
+            "Toutes, sauf celles qui sont manifestement insignifiantes"
+          ],
+          "answer": 3,
+          "explanation": "Par. 5.\n📍 ISA-CH 450, par. 5 (p. 560 de la NA-CH)",
+          "na": [
+            "isa450",
+            "5"
+          ],
+          "id": "na_isa450_q1"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Concernant les anomalies non corrigées, l'auditeur doit obtenir",
+          "options": [
+            "un avis juridique",
+            "une déclaration écrite de la direction estimant leurs effets non significatifs, avec le récapitulatif joint",
+            "une confirmation de l'auditeur précédent",
+            "l'accord de l'AG"
+          ],
+          "answer": 1,
+          "explanation": "Par. 14.\n📍 ISA-CH 450, par. 14 (p. 561 de la NA-CH)",
+          "na": [
+            "isa450",
+            "14"
+          ],
+          "id": "na_isa450_q2"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "Comment l'auditeur évalue-t-il si les anomalies non corrigées sont significatives ?",
+          "options": [
+            "Uniquement individuellement",
+            "Uniquement en cumul, par rapport au seuil de planification",
+            "Individuellement et en cumul, en tenant compte de leur montant, de leur nature et des circonstances",
+            "En fonction de l'avis de la direction"
+          ],
+          "answer": 2,
+          "explanation": "Par. 11 (après avoir réévalué le seuil, par. 10). Une anomalie qualitative peut être significative même sous le seuil.\n📍 ISA-CH 450, par. 11 (p. 560 de la NA-CH)",
+          "na": [
+            "isa450",
+            "11"
+          ],
+          "id": "na_isa450_q3"
+        },
+        {
+          "type": "vrai_faux",
+          "difficulty": "easy",
+          "question": "L'auditeur doit demander à la direction de corriger les anomalies relevées.",
+          "options": null,
+          "answer": true,
+          "explanation": "Par. 8.\n📍 ISA-CH 450, par. 8 (p. 560 de la NA-CH)",
+          "na": [
+            "isa450",
+            "8"
+          ],
+          "id": "na_isa450_q4"
+        }
+      ]
+    },
+    {
+      "key": "isa500",
+      "module": "M5",
+      "norm_code": "ISA-CH 500",
+      "norm_title": "Éléments probants",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Lequel de ces éléments probants est en principe le plus fiable ?",
+          "options": [
+            "Un tableau Excel préparé par la comptabilité",
+            "Une confirmation reçue directement par l'auditeur d'un tiers indépendant",
+            "Une copie scannée d'une facture fournie par le client",
+            "Une explication orale du directeur financier"
+          ],
+          "answer": 1,
+          "explanation": "A31 ss : source externe indépendante, obtenue directement, sous forme documentaire et originale → plus fiable.\n📍 ISA-CH 500, par. 7 (p. 573 de la NA-CH)",
+          "na": [
+            "isa500",
+            "7"
+          ],
+          "id": "na_isa500_q1"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "easy",
+          "question": "Les éléments probants doivent être\n(Identifiez la réponse correcte)",
+          "options": [
+            "exhaustifs et certifiés",
+            "obtenus uniquement auprès de tiers",
+            "suffisants (quantité) et appropriés (qualité : pertinence et fiabilité)",
+            "approuvés par la direction"
+          ],
+          "answer": 2,
+          "explanation": "Par. 6.\n📍 ISA-CH 500, par. 6 (p. 573 de la NA-CH)",
+          "na": [
+            "isa500",
+            "6"
+          ],
+          "id": "na_isa500_q2"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "Lorsque l'auditeur utilise un rapport produit par le système de l'entité (p. ex. liste des créances par antériorité), il doit",
+          "options": [
+            "le faire signer par le CA",
+            "obtenir des éléments probants sur l'exactitude et l'exhaustivité de cette information",
+            "l'accepter tel quel s'il est imprimé du logiciel",
+            "le refaire entièrement lui-même"
+          ],
+          "answer": 1,
+          "explanation": "Par. 9 : information produite par l'entité (IPE).\n📍 ISA-CH 500, par. 9 (p. 573 de la NA-CH)",
+          "na": [
+            "isa500",
+            "9"
+          ],
+          "id": "na_isa500_q3"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Avant d'utiliser les travaux d'un expert de la direction (p. ex. un actuaire), l'auditeur doit notamment",
+          "options": [
+            "lui faire signer la lettre de mission d'audit",
+            "le désigner lui-même",
+            "refaire tous ses calculs",
+            "évaluer sa compétence, ses capacités et son objectivité"
+          ],
+          "answer": 3,
+          "explanation": "Par. 8 (ISA-CH 620 traite de l'expert désigné par l'auditeur).\n📍 ISA-CH 500, par. 8 (p. 573 de la NA-CH)",
+          "na": [
+            "isa500",
+            "8"
+          ],
+          "id": "na_isa500_q4"
+        },
+        {
+          "type": "vrai_faux",
+          "difficulty": "medium",
+          "question": "La demande d'informations (entretiens) fournit à elle seule généralement des éléments probants suffisants sur l'absence d'anomalie au niveau des assertions.",
+          "options": null,
+          "answer": false,
+          "explanation": "Les entretiens seuls sont rarement suffisants ; ils doivent être corroborés par d'autres procédures.\n📍 ISA-CH 500, par. A6 (p. 576 de la NA-CH)",
+          "na": [
+            "isa500",
+            "A6"
+          ],
+          "id": "na_isa500_q5"
+        }
+      ]
+    },
+    {
+      "key": "isa501",
+      "module": "M5",
+      "norm_code": "ISA-CH 501",
+      "norm_title": "Éléments probants – considérations supplémentaires sur des aspects spécifiques",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Les stocks sont significatifs. Que doit faire l'auditeur, sauf si ce n'est pas faisable en pratique ?",
+          "options": [
+            "Obtenir une déclaration écrite sur les quantités",
+            "Confirmer les stocks auprès des fournisseurs",
+            "Se limiter à une analyse de la marge",
+            "Assister à la prise d'inventaire physique (évaluer les instructions, observer, inspecter, faire des comptages tests)"
+          ],
+          "answer": 3,
+          "explanation": "Par. 4.\n📍 ISA-CH 501, par. 4 (p. 592 de la NA-CH)",
+          "na": [
+            "isa501",
+            "4"
+          ],
+          "id": "na_isa501_q1"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Quand l'auditeur a identifié un risque d'anomalies lié à des litiges, il doit en principe",
+          "options": [
+            "se contenter de la liste des litiges établie par la direction",
+            "provisionner lui-même le litige",
+            "chercher à communiquer directement avec le conseiller juridique externe de l'entité",
+            "consulter le tribunal compétent"
+          ],
+          "answer": 2,
+          "explanation": "Par. 10 : lettre à l'avocat, préparée par la direction et envoyée par l'auditeur.\n📍 ISA-CH 501, par. 10 (p. 593 de la NA-CH)",
+          "na": [
+            "isa501",
+            "10"
+          ],
+          "id": "na_isa501_q2"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "La direction refuse que l'auditeur communique avec ses avocats et il n'obtient pas d'éléments probants par d'autres moyens. Conséquence ?",
+          "options": [
+            "Modifier l'opinion selon ISA-CH 705",
+            "Ajouter un paragraphe d'observation",
+            "Aucune, si le litige est mentionné dans l'annexe",
+            "Démissionner immédiatement"
+          ],
+          "answer": 0,
+          "explanation": "Par. 12.\n📍 ISA-CH 501, par. 12 (p. 594 de la NA-CH)",
+          "na": [
+            "isa501",
+            "12"
+          ],
+          "id": "na_isa501_q3"
+        },
+        {
+          "type": "vrai_faux",
+          "difficulty": "medium",
+          "question": "Si l'inventaire physique a lieu à une autre date que la clôture, l'auditeur doit aussi obtenir des éléments probants sur les mouvements entre cette date et la clôture.",
+          "options": null,
+          "answer": true,
+          "explanation": "Par. 5.\n📍 ISA-CH 501, par. 5 (p. 592 de la NA-CH)",
+          "na": [
+            "isa501",
+            "5"
+          ],
+          "id": "na_isa501_q4"
+        }
+      ]
+    },
+    {
+      "key": "isa505",
+      "module": "M5",
+      "norm_code": "ISA-CH 505",
+      "norm_title": "Confirmations externes",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "easy",
+          "question": "Lors d'une procédure de confirmation externe, l'auditeur doit",
+          "options": [
+            "laisser l'entité envoyer et recevoir les réponses",
+            "confier l'envoi à la direction pour gagner du temps",
+            "garder le contrôle des demandes (sélection, préparation, envoi et réception)",
+            "accepter les réponses transmises par l'entité"
+          ],
+          "answer": 2,
+          "explanation": "Par. 7.\n📍 ISA-CH 505, par. 7 (p. 603 de la NA-CH)",
+          "na": [
+            "isa505",
+            "7"
+          ],
+          "id": "na_isa505_q1"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "Des confirmations NÉGATIVES ne peuvent constituer le seul contrôle de substance que si, notamment,\n(Identifiez la réponse correcte)",
+          "options": [
+            "la direction le demande",
+            "le risque est évalué faible, la population comprend de nombreux petits soldes homogènes et un taux d'exception très faible est attendu",
+            "les soldes sont élevés et peu nombreux",
+            "l'entité a un audit interne"
+          ],
+          "answer": 1,
+          "explanation": "Par. 15 : toutes les conditions doivent être réunies (y compris aucune raison de penser que les destinataires ignoreront la demande).\n📍 ISA-CH 505, par. 15 (p. 604 de la NA-CH)",
+          "na": [
+            "isa505",
+            "15"
+          ],
+          "id": "na_isa505_q2"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "La direction refuse que l'auditeur envoie une demande de confirmation. Il doit d'abord",
+          "options": [
+            "envoyer la demande quand même",
+            "s'enquérir des motifs, évaluer leur bien-fondé et mettre en œuvre des procédures alternatives",
+            "abandonner la procédure sans autre",
+            "émettre une opinion défavorable"
+          ],
+          "answer": 1,
+          "explanation": "Par. 8–9 : si le refus n'est pas raisonnable, communication au gouvernement d'entreprise et incidences sur le rapport.\n📍 ISA-CH 505, par. 8 (p. 603 de la NA-CH)",
+          "na": [
+            "isa505",
+            "8"
+          ],
+          "id": "na_isa505_q3"
+        },
+        {
+          "type": "vrai_faux",
+          "difficulty": "easy",
+          "question": "En cas de non-réponse à une demande de confirmation positive, l'auditeur met en œuvre des procédures alternatives.",
+          "options": null,
+          "answer": true,
+          "explanation": "Par. 12 (sauf si une réponse est indispensable, par. 13).\n📍 ISA-CH 505, par. 12 (p. 604 de la NA-CH)",
+          "na": [
+            "isa505",
+            "12"
+          ],
+          "id": "na_isa505_q4"
+        }
+      ]
+    },
+    {
+      "key": "isa510",
+      "module": "M5",
+      "norm_code": "ISA-CH 510",
+      "norm_title": "Missions d’audit initiales – Soldes d’ouverture",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "Selon l'ajout suisse d'ISA-CH 510, une mission est aussi « initiale » lorsque\n(Identifiez la réponse correcte)",
+          "options": [
+            "le CA a été renouvelé",
+            "l'associé responsable a changé",
+            "les comptes de l'exercice précédent étaient soumis à un contrôle restreint",
+            "l'entité change de logiciel comptable"
+          ],
+          "answer": 2,
+          "explanation": "4-1 : comptes précédents au contrôle restreint (ou contrôlés par un autre auditeur au contrôle restreint).\n📍 ISA-CH 510, par. 4-1 (p. 613 de la NA-CH)",
+          "na": [
+            "isa510",
+            "4-1"
+          ],
+          "id": "na_isa510_q1"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "En contrôle ordinaire, l'auditeur peut-il émettre une réserve sur le seul compte de résultat (soldes d'ouverture non vérifiables) tout en gardant une opinion non modifiée sur le bilan ?",
+          "options": [
+            "Non : l'opinion porte sur les comptes annuels dans leur ensemble",
+            "Oui, si le bilan d'ouverture est audité l'année suivante",
+            "Oui, avec l'accord de l'AG",
+            "Oui, c'est la solution prévue par ISA-CH 510"
+          ],
+          "answer": 0,
+          "explanation": "Ajout suisse A8-1 : la possibilité de A8(b) n'est pas applicable au contrôle ordinaire.\n📍 ISA-CH 510, par. A8-1 (p. 617 de la NA-CH)",
+          "na": [
+            "isa510",
+            "A8-1"
+          ],
+          "id": "na_isa510_q2"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Pour les soldes d'ouverture, l'auditeur doit obtenir des éléments probants montrant",
+          "options": [
+            "qu'ils ne contiennent pas d'anomalies affectant significativement la période en cours et que les méthodes ont été appliquées de façon permanente",
+            "que l'auditeur précédent n'a pas émis de réserve",
+            "qu'ils ont été approuvés par l'AG",
+            "qu'ils sont identiques à la déclaration fiscale"
+          ],
+          "answer": 0,
+          "explanation": "Par. 6.\n📍 ISA-CH 510, par. 6 (p. 613 de la NA-CH)",
+          "na": [
+            "isa510",
+            "6"
+          ],
+          "id": "na_isa510_q3"
+        },
+        {
+          "type": "vrai_faux",
+          "difficulty": "medium",
+          "question": "Lors d'un changement d'auditeur, l'auditeur précédent peut échanger avec le nouveau auditeur sans autre, le secret de révision ne s'appliquant pas entre réviseurs.",
+          "options": null,
+          "answer": false,
+          "explanation": "Ajout suisse A5-1 : le secret de révision (art. 730b al. 2 CO) s'applique ; il faut l'accord de l'entité.\n📍 ISA-CH 510, par. A5-1 (p. 616 de la NA-CH)",
+          "na": [
+            "isa510",
+            "A5-1"
+          ],
+          "id": "na_isa510_q4"
+        }
+      ]
+    },
+    {
+      "key": "isa520",
+      "module": "M5",
+      "norm_code": "ISA-CH 520",
+      "norm_title": "Procédures analytiques",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "easy",
+          "question": "Les procédures analytiques sont obligatoires",
+          "options": [
+            "uniquement comme contrôles de substance",
+            "jamais : elles sont toujours facultatives",
+            "lors de l'évaluation des risques et vers la fin de l'audit (conclusion générale)",
+            "uniquement pour les entités cotées"
+          ],
+          "answer": 2,
+          "explanation": "ISA-CH 315 (évaluation des risques) et ISA-CH 520 par. 6 (fin d'audit). Comme contrôles de substance, elles sont un choix.\n📍 ISA-CH 520, par. 6 (p. 620 de la NA-CH)",
+          "na": [
+            "isa520",
+            "6"
+          ],
+          "id": "na_isa520_q1"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Pour une procédure analytique de substance, l'auditeur doit notamment",
+          "options": [
+            "limiter l'analyse aux comptes de bilan",
+            "développer une attente suffisamment précise et déterminer l'écart acceptable sans investigation",
+            "comparer avec le budget du CA",
+            "utiliser exclusivement des données externes"
+          ],
+          "answer": 1,
+          "explanation": "Par. 5.\n📍 ISA-CH 520, par. 5 (p. 619 de la NA-CH)",
+          "na": [
+            "isa520",
+            "5"
+          ],
+          "id": "na_isa520_q2"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Une procédure analytique révèle un écart important non attendu. L'auditeur",
+          "options": [
+            "accepte l'explication de la direction",
+            "corrige lui-même les comptes",
+            "ignore l'écart s'il est inférieur au seuil global",
+            "interroge la direction et corrobore ses réponses par d'autres éléments probants"
+          ],
+          "answer": 3,
+          "explanation": "Par. 7.\n📍 ISA-CH 520, par. 7 (p. 620 de la NA-CH)",
+          "na": [
+            "isa520",
+            "7"
+          ],
+          "id": "na_isa520_q3"
+        }
+      ]
+    },
+    {
+      "key": "isa530",
+      "module": "M5",
+      "norm_code": "ISA-CH 530",
+      "norm_title": "Sondages en audit",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "Quand une anomalie relevée dans un échantillon peut-elle être traitée comme « anomalie isolée » (non extrapolée) ?",
+          "options": [
+            "Chaque fois qu'elle est inférieure au seuil de planification",
+            "Si elle concerne un client étranger",
+            "Si la direction l'a corrigée",
+            "Dans des circonstances extrêmement rares, avec un degré élevé de certitude qu'elle n'est pas représentative de la population"
+          ],
+          "answer": 3,
+          "explanation": "Par. 13.\n📍 ISA-CH 530, par. 13 (p. 628 de la NA-CH)",
+          "na": [
+            "isa530",
+            "13"
+          ],
+          "id": "na_isa530_q1"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Dans un test de détail par sondage, que fait l'auditeur des anomalies relevées ?",
+          "options": [
+            "Il agrandit automatiquement l'échantillon de 50 %",
+            "Il les extrapole à la population",
+            "Il les corrige et n'en tient plus compte",
+            "Il les compare au seuil global sans extrapolation"
+          ],
+          "answer": 1,
+          "explanation": "Par. 14.\n📍 ISA-CH 530, par. 14 (p. 628 de la NA-CH)",
+          "na": [
+            "isa530",
+            "14"
+          ],
+          "id": "na_isa530_q2"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Le risque d'échantillonnage est le risque\n(Identifiez la réponse correcte)",
+          "options": [
+            "que l'entité perde des pièces justificatives",
+            "que la conclusion tirée de l'échantillon diffère de celle obtenue en testant toute la population",
+            "de mal choisir les procédures d'audit",
+            "que l'échantillon soit trop grand"
+          ],
+          "answer": 1,
+          "explanation": "Définitions (par. 5) : risque d'échantillonnage vs risque non lié à l'échantillonnage (procédure inadaptée, erreur d'interprétation…).\n📍 ISA-CH 530, par. 5 (p. 626 de la NA-CH)",
+          "na": [
+            "isa530",
+            "5"
+          ],
+          "id": "na_isa530_q3"
+        }
+      ]
+    },
+    {
+      "key": "isa540",
+      "module": "M5",
+      "norm_code": "ISA-CH 540",
+      "norm_title": "Audit des estimations comptables et des informations y afférentes",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Quels facteurs de risque inhérent ISA-CH 540 met-il en avant pour les estimations comptables ?",
+          "options": [
+            "Le montant, la fréquence et l'ancienneté",
+            "L'incertitude d'estimation, la complexité et la subjectivité",
+            "Le nombre de collaborateurs comptables",
+            "La taille de l'entité et son secteur"
+          ],
+          "answer": 1,
+          "explanation": "Par. 16 (évaluation séparée du risque inhérent et du risque lié au contrôle).\n📍 ISA-CH 540, par. 16 (p. 644 de la NA-CH)",
+          "na": [
+            "isa540",
+            "16"
+          ],
+          "id": "na_isa540_q1"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "Laquelle n'est PAS une approche prévue par ISA-CH 540 pour répondre aux risques sur une estimation ?",
+          "options": [
+            "Accepter l'estimation dès qu'elle est approuvée par le CA",
+            "Recueillir des éléments sur les événements survenus jusqu'à la date du rapport",
+            "Développer sa propre estimation ponctuelle ou un intervalle",
+            "Tester comment la direction a fait son estimation"
+          ],
+          "answer": 0,
+          "explanation": "Par. 18 : les trois approches (seules ou combinées).\n📍 ISA-CH 540, par. 18 (p. 644 de la NA-CH)",
+          "na": [
+            "isa540",
+            "18"
+          ],
+          "id": "na_isa540_q2"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Des indices de parti pris de la direction dans les estimations",
+          "options": [
+            "sont toujours des fraudes",
+            "n'intéressent pas l'auditeur",
+            "ne sont pas en eux-mêmes des anomalies, mais doivent être évalués (incidence sur l'audit)",
+            "doivent être corrigés par l'auditeur"
+          ],
+          "answer": 2,
+          "explanation": "Par. 32.\n📍 ISA-CH 540, par. 32 (p. 648 de la NA-CH)",
+          "na": [
+            "isa540",
+            "32"
+          ],
+          "id": "na_isa540_q3"
+        }
+      ]
+    },
+    {
+      "key": "isa550",
+      "module": "M5",
+      "norm_code": "ISA-CH 550",
+      "norm_title": "Parties liées",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Les opérations importantes avec des parties liées en dehors du cours normal des affaires sont traitées comme\n(Identifiez la réponse correcte)",
+          "options": [
+            "des risques importants",
+            "des événements postérieurs",
+            "des opérations sans risque",
+            "des points manifestement insignifiants"
+          ],
+          "answer": 0,
+          "explanation": "Par. 18.\n📍 ISA-CH 550, par. 18 (p. 706 de la NA-CH)",
+          "na": [
+            "isa550",
+            "18"
+          ],
+          "id": "na_isa550_q1"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Quelle disposition du CO l'ajout suisse d'ISA-CH 550 cite-t-il pour la présentation des relations avec les parties liées ?",
+          "options": [
+            "Art. 728c CO",
+            "Art. 959a al. 4 CO",
+            "Art. 725b CO",
+            "Art. 663b bis CO"
+          ],
+          "answer": 1,
+          "explanation": "Ajout suisse 4-1 : créances et dettes envers les détenteurs de participations, les organes et les entreprises liées présentées séparément ; des lois spéciales peuvent ajouter des exigences.\n📍 ISA-CH 550, par. 4-1 (p. 703 de la NA-CH)",
+          "na": [
+            "isa550",
+            "4-1"
+          ],
+          "id": "na_isa550_q2"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "L'auditeur découvre une partie liée que la direction ne lui avait pas signalée. Il doit notamment",
+          "options": [
+            "émettre immédiatement une opinion défavorable",
+            "communiquer l'information à l'équipe, identifier les opérations avec cette partie et réévaluer le risque d'autres omissions",
+            "démissionner",
+            "l'ignorer si l'opération est conclue aux conditions du marché"
+          ],
+          "answer": 1,
+          "explanation": "Par. 22.\n📍 ISA-CH 550, par. 22 (p. 707 de la NA-CH)",
+          "na": [
+            "isa550",
+            "22"
+          ],
+          "id": "na_isa550_q3"
+        },
+        {
+          "type": "vrai_faux",
+          "difficulty": "hard",
+          "question": "Si la direction affirme dans l'annexe qu'une opération avec une partie liée a été conclue aux conditions de concurrence normale, l'auditeur doit obtenir des éléments probants sur cette affirmation.",
+          "options": null,
+          "answer": true,
+          "explanation": "Par. 24.\n📍 ISA-CH 550, par. 24 (p. 708 de la NA-CH)",
+          "na": [
+            "isa550",
+            "24"
+          ],
+          "id": "na_isa550_q4"
+        }
+      ]
+    },
+    {
+      "key": "isa560",
+      "module": "M10",
+      "norm_code": "ISA-CH 560",
+      "norm_title": "Événements postérieurs à la clôture",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "easy",
+          "question": "Les procédures sur les événements postérieurs doivent couvrir la période",
+          "options": [
+            "de l'exercice suivant entier",
+            "des trois mois suivant la clôture",
+            "entre la date des états financiers et la date du rapport d'audit (ou une date aussi proche que possible)",
+            "entre la date du rapport et l'assemblée générale"
+          ],
+          "answer": 2,
+          "explanation": "Par. 6–7 : procédures actives jusqu'à la date du rapport.\n📍 ISA-CH 560, par. 7 (p. 727 de la NA-CH)",
+          "na": [
+            "isa560",
+            "7"
+          ],
+          "id": "na_isa560_q1"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Après la date du rapport mais avant la publication des états financiers, l'auditeur",
+          "options": [
+            "doit poursuivre ses procédures actives jusqu'à la publication",
+            "n'est pas tenu de faire des procédures, mais s'il apprend un fait qui l'aurait conduit à amender son rapport, il en discute avec la direction et détermine si les EF doivent être modifiés",
+            "ne peut plus rien faire",
+            "doit retirer son rapport"
+          ],
+          "answer": 1,
+          "explanation": "Par. 10–13.\n📍 ISA-CH 560, par. 10 (p. 728 de la NA-CH)",
+          "na": [
+            "isa560",
+            "10"
+          ],
+          "id": "na_isa560_q2"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "Un fait important est connu de l'organe de révision après l'achèvement de l'audit mais avant l'AG, et les comptes ne peuvent plus être modifiés. Selon l'ajout suisse, il doit\n(Identifiez la réponse correcte)",
+          "options": [
+            "émettre un nouveau rapport avec opinion défavorable",
+            "veiller à ce que le CA commente ce fait de façon appropriée dans le rapport annuel et/ou lors de l'AG",
+            "informer directement les actionnaires par lettre",
+            "ne rien faire"
+          ],
+          "answer": 1,
+          "explanation": "Ajout suisse 17-1.\n📍 ISA-CH 560, par. 17-1 (p. 730 de la NA-CH)",
+          "na": [
+            "isa560",
+            "17-1"
+          ],
+          "id": "na_isa560_q3"
+        }
+      ]
+    },
+    {
+      "key": "isa570",
+      "module": "M10",
+      "norm_code": "ISA-CH 570",
+      "norm_title": "Continuité d’exploitation",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "easy",
+          "question": "Sur quelle période minimale l'évaluation de la continuité d'exploitation porte-t-elle ?\n(Identifiez la réponse correcte)",
+          "options": [
+            "6 mois à compter de la date du rapport",
+            "Au moins 12 mois à compter de la date des états financiers",
+            "3 ans",
+            "Jusqu'à l'AG"
+          ],
+          "answer": 1,
+          "explanation": "Par. 13 (période retenue par la direction, au moins 12 mois après la date des EF selon le référentiel).\n📍 ISA-CH 570, par. 13 (p. 739 de la NA-CH)",
+          "na": [
+            "isa570",
+            "13"
+          ],
+          "id": "na_isa570_q1"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Il existe une incertitude significative sur la continuité, correctement présentée dans l'annexe. L'opinion est",
+          "options": [
+            "avec réserve",
+            "non modifiée, avec une section distincte « Incertitude significative relative à la continuité d'exploitation »",
+            "défavorable",
+            "une impossibilité d'exprimer une opinion"
+          ],
+          "answer": 1,
+          "explanation": "Par. 22 ; si l'information est inadéquate → réserve ou opinion défavorable (par. 23).\n📍 ISA-CH 570, par. 22 (p. 742 de la NA-CH)",
+          "na": [
+            "isa570",
+            "22"
+          ],
+          "id": "na_isa570_q2"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "Les comptes sont établis sur la base de la continuité alors que l'auditeur juge ce principe inapproprié. Il exprime",
+          "options": [
+            "une opinion non modifiée avec paragraphe d'observation",
+            "une opinion avec réserve",
+            "une opinion défavorable",
+            "une impossibilité d'exprimer une opinion"
+          ],
+          "answer": 2,
+          "explanation": "Par. 21.\n📍 ISA-CH 570, par. 21 (p. 741 de la NA-CH)",
+          "na": [
+            "isa570",
+            "21"
+          ],
+          "id": "na_isa570_q3"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "Selon le CO, si la cessation de l'activité est envisagée ou inévitable dans les douze mois qui suivent la date du bilan, les comptes sont établis\n(Identifiez la réponse correcte)",
+          "options": [
+            "selon les IFRS",
+            "sur la base des valeurs de liquidation pour les parties concernées (art. 958a al. 2 CO)",
+            "selon les valeurs d'exploitation, avec mention dans l'annexe",
+            "sans changement, le CO ne prévoit rien"
+          ],
+          "answer": 1,
+          "explanation": "Ajout suisse A27-1.\n📍 ISA-CH 570, par. A27-1 (p. 750 de la NA-CH)",
+          "na": [
+            "isa570",
+            "A27-1"
+          ],
+          "id": "na_isa570_q4"
+        },
+        {
+          "type": "vrai_faux",
+          "difficulty": "medium",
+          "question": "En Suisse, ISA-CH 570 renvoie à NAS-CH 290 pour les obligations liées à la perte de capital et au surendettement (art. 725 ss CO).",
+          "options": null,
+          "answer": true,
+          "explanation": "Ajout suisse 6-1.\n📍 ISA-CH 570, par. 6-1 (p. 738 de la NA-CH)",
+          "na": [
+            "isa570",
+            "6-1"
+          ],
+          "id": "na_isa570_q5"
+        }
+      ]
+    },
+    {
+      "key": "isa580",
+      "module": "M10",
+      "norm_code": "ISA-CH 580",
+      "norm_title": "Déclarations écrites",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "La date des déclarations écrites doit être\n(Identifiez la réponse correcte)",
+          "options": [
+            "la date de clôture de l'exercice",
+            "aussi proche que possible de la date du rapport, mais pas postérieure",
+            "la date de l'assemblée générale",
+            "au plus tard 60 jours après le rapport"
+          ],
+          "answer": 1,
+          "explanation": "Par. 14.\n📍 ISA-CH 580, par. 14 (p. 756 de la NA-CH)",
+          "na": [
+            "isa580",
+            "14"
+          ],
+          "id": "na_isa580_q1"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "La direction refuse de fournir les déclarations écrites sur ses responsabilités (par. 10–11). Conséquence ?",
+          "options": [
+            "Paragraphe d'observation",
+            "Opinion avec réserve",
+            "Impossibilité d'exprimer une opinion",
+            "Aucune si les autres éléments probants sont suffisants"
+          ],
+          "answer": 2,
+          "explanation": "Par. 20 : même conséquence si l'auditeur doute à ce point de l'intégrité de la direction que ces déclarations ne sont pas fiables.\n📍 ISA-CH 580, par. 20 (p. 757 de la NA-CH)",
+          "na": [
+            "isa580",
+            "20"
+          ],
+          "id": "na_isa580_q2"
+        },
+        {
+          "type": "vrai_faux",
+          "difficulty": "easy",
+          "question": "Des déclarations écrites fiables suffisent à elles seules à couvrir les points dont elles traitent.",
+          "options": null,
+          "answer": false,
+          "explanation": "Par. 4 : elles sont nécessaires mais ne constituent pas en elles-mêmes des éléments probants suffisants et appropriés.\n📍 ISA-CH 580, par. 4 (p. 754 de la NA-CH)",
+          "na": [
+            "isa580",
+            "4"
+          ],
+          "id": "na_isa580_q3"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Sur quelle base légale suisse repose l'obligation de la direction de fournir à l'organe de révision tous les documents et renseignements ?",
+          "options": [
+            "Art. 725b CO",
+            "Art. 958 al. 3 CO",
+            "Art. 963 CO",
+            "Art. 730b al. 1 CO"
+          ],
+          "answer": 3,
+          "explanation": "Ajout suisse 11-1 ; voir aussi 8-1 (art. 716a CO, responsabilités du CA) et 9-1 (signature du rapport de gestion).\n📍 ISA-CH 580, par. 11-1 (p. 756 de la NA-CH)",
+          "na": [
+            "isa580",
+            "11-1"
+          ],
+          "id": "na_isa580_q4"
+        }
+      ]
+    },
+    {
+      "key": "isa600",
+      "module": "M5",
+      "norm_code": "ISA-CH 600",
+      "norm_title": "Audits des états financiers de groupe (y compris l’utilisation des travaux des auditeurs des composantes) – Considérations particulières",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "Selon ISA-CH 600 (révisée), l'auditeur du groupe détermine notamment",
+          "options": [
+            "un seuil global identique pour chaque composant",
+            "un seuil de planification au niveau du composant, inférieur au seuil de planification du groupe",
+            "le seuil de chaque filiale selon le CO",
+            "aucun seuil : chaque auditeur de composant fixe le sien"
+          ],
+          "answer": 1,
+          "explanation": "Par. 35 : seuil de planification du composant et seuil au-delà duquel les anomalies doivent lui être communiquées.\n📍 ISA-CH 600, par. 35 (p. 777 de la NA-CH)",
+          "na": [
+            "isa600",
+            "35"
+          ],
+          "id": "na_isa600_q1"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Le rapport sur les comptes consolidés peut-il faire référence aux auditeurs des composants ?\n(Identifiez la réponse correcte)",
+          "options": [
+            "Non, sauf si la loi l'exige ; dans ce cas, préciser que cela ne réduit pas la responsabilité de l'auditeur du groupe",
+            "Oui, pour partager la responsabilité",
+            "Oui, toujours pour les filiales étrangères",
+            "Oui, dans la section « Fondement de l'opinion »"
+          ],
+          "answer": 0,
+          "explanation": "Par. 53.\n📍 ISA-CH 600, par. 53 (p. 780 de la NA-CH)",
+          "na": [
+            "isa600",
+            "53"
+          ],
+          "id": "na_isa600_q2"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Dans l'approche d'ISA-CH 600 (révisée), qui est responsable de la direction, de la supervision et de la revue de l'audit du groupe ?",
+          "options": [
+            "L'associé responsable de l'audit du groupe",
+            "L'audit interne du groupe",
+            "Chaque auditeur de composant pour son périmètre",
+            "Le CA de la société mère"
+          ],
+          "answer": 0,
+          "explanation": "L'associé du groupe garde la responsabilité globale et détermine son implication dans les travaux des auditeurs de composants.\n📍 ISA-CH 600, par. 11 (p. 770 de la NA-CH)",
+          "na": [
+            "isa600",
+            "11"
+          ],
+          "id": "na_isa600_q3"
+        }
+      ]
+    },
+    {
+      "key": "isa610",
+      "module": "M5",
+      "norm_code": "ISA-CH 610",
+      "norm_title": "Utilisation des travaux des auditeurs internes",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "Pour quelle procédure l'auditeur externe ne doit-il PAS recourir à l'assistance directe des auditeurs internes ?",
+          "options": [
+            "Une procédure impliquant des jugements importants",
+            "Le recomptage d'un échantillon de factures",
+            "Le pointage de pièces justificatives simples",
+            "La préparation de confirmations sous sa supervision"
+          ],
+          "answer": 0,
+          "explanation": "Par. 30 : interdits notamment les jugements importants, les situations à risque élevé avec large part de jugement, les travaux auxquels l'auditeur interne a participé.\n📍 ISA-CH 610, par. 30 (p. 839 de la NA-CH)",
+          "na": [
+            "isa610",
+            "30"
+          ],
+          "id": "na_isa610_q1"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Pour utiliser les travaux de la fonction d'audit interne, l'auditeur externe évalue",
+          "options": [
+            "uniquement le nombre d'auditeurs internes",
+            "son objectivité, sa compétence et son approche systématique et rigoureuse",
+            "l'avis du CA sur l'audit interne",
+            "le salaire des auditeurs internes"
+          ],
+          "answer": 1,
+          "explanation": "Par. 15.\n📍 ISA-CH 610, par. 15 (p. 836 de la NA-CH)",
+          "na": [
+            "isa610",
+            "15"
+          ],
+          "id": "na_isa610_q2"
+        },
+        {
+          "type": "vrai_faux",
+          "difficulty": "easy",
+          "question": "L'utilisation des travaux de l'audit interne réduit la responsabilité de l'auditeur externe.",
+          "options": null,
+          "answer": false,
+          "explanation": "L'auditeur externe garde l'entière responsabilité de son opinion.\n📍 ISA-CH 610, par. 11 (p. 835 de la NA-CH)",
+          "na": [
+            "isa610",
+            "11"
+          ],
+          "id": "na_isa610_q3"
+        }
+      ]
+    },
+    {
+      "key": "isa620",
+      "module": "M5",
+      "norm_code": "ISA-CH 620",
+      "norm_title": "Utilisation des travaux d’un expert désigné par l’auditeur",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Avant d'utiliser les travaux d'un expert qu'il a désigné, l'auditeur évalue",
+          "options": [
+            "le prix de l'expertise",
+            "si la direction approuve l'expert",
+            "la nationalité de l'expert",
+            "la compétence, les capacités et l'objectivité de l'expert"
+          ],
+          "answer": 3,
+          "explanation": "Par. 9.\n📍 ISA-CH 620, par. 9 (p. 856 de la NA-CH)",
+          "na": [
+            "isa620",
+            "9"
+          ],
+          "id": "na_isa620_q1"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Dans un rapport avec opinion NON modifiée, l'auditeur peut-il mentionner les travaux de son expert ?\n(Identifiez la réponse correcte)",
+          "options": [
+            "Oui, dans un paragraphe d'observation",
+            "Oui, pour les évaluations immobilières",
+            "Oui, toujours",
+            "Non, sauf obligation légale (et alors préciser que sa responsabilité n'est pas réduite)"
+          ],
+          "answer": 3,
+          "explanation": "Par. 14–15.\n📍 ISA-CH 620, par. 14 (p. 857 de la NA-CH)",
+          "na": [
+            "isa620",
+            "14"
+          ],
+          "id": "na_isa620_q2"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "easy",
+          "question": "Quels points l'accord avec l'expert de l'auditeur doit-il régler ?",
+          "options": [
+            "Uniquement les honoraires",
+            "Le seuil de signification",
+            "Le droit de signer le rapport",
+            "Nature, étendue et objectifs des travaux, rôles respectifs, communication et confidentialité"
+          ],
+          "answer": 3,
+          "explanation": "Par. 11 (accord écrit lorsque c'est approprié).\n📍 ISA-CH 620, par. 11 (p. 856 de la NA-CH)",
+          "na": [
+            "isa620",
+            "11"
+          ],
+          "id": "na_isa620_q3"
+        }
+      ]
+    },
+    {
+      "key": "isa700",
+      "module": "M10",
+      "norm_code": "ISA-CH 700",
+      "norm_title": "Fondement de l’opinion et rapport d’audit sur des états financiers",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "easy",
+          "question": "Quelle norme régit le rapport de l'auditeur dans un contrôle ordinaire suisse ?\n(Identifiez la réponse correcte)",
+          "options": [
+            "ISA-CH 700",
+            "NAS-CH 700",
+            "ISA-CH 800",
+            "NAS-CH 890"
+          ],
+          "answer": 1,
+          "explanation": "Ajout suisse 1-1 : ISA-CH 700 s'applique aux audits qui ne sont pas des contrôles ordinaires (p. ex. audits volontaires).\n📍 ISA-CH 700, par. 1-1 (p. 872 de la NA-CH)",
+          "na": [
+            "isa700",
+            "1-1"
+          ],
+          "id": "na_isa700_q1"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "easy",
+          "question": "Quelle est la première section du rapport de l'auditeur ?",
+          "options": [
+            "« Opinion d'audit »",
+            "« Responsabilités de la direction »",
+            "« Fondement de l'opinion »",
+            "« Éléments clés de l'audit »"
+          ],
+          "answer": 0,
+          "explanation": "Par. 23 : l'opinion vient en premier, suivie du fondement de l'opinion.\n📍 ISA-CH 700, par. 23 (p. 876 de la NA-CH)",
+          "na": [
+            "isa700",
+            "23"
+          ],
+          "id": "na_isa700_q2"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Pour un audit volontaire d'états financiers (mandat), la communication des éléments clés de l'audit (ISA-CH 701) est",
+          "options": [
+            "en général non obligatoire",
+            "interdite",
+            "toujours obligatoire",
+            "obligatoire si les comptes sont en RPC"
+          ],
+          "answer": 0,
+          "explanation": "Ajout suisse 1-1 ; elle est obligatoire pour les entités cotées (par. 30).\n📍 ISA-CH 700, par. 1-1 (p. 872 de la NA-CH)",
+          "na": [
+            "isa700",
+            "1-1"
+          ],
+          "id": "na_isa700_q3"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "Dans quel cas peut-il être judicieux que le rapport se réfère aussi aux ISA (et pas seulement aux NA-CH) ?",
+          "options": [
+            "Comptes établis selon le CO pour une PME familiale",
+            "Comptes intermédiaires pour un dividende",
+            "Comptes établis selon les IFRS pour un cercle d'utilisateurs internationaux",
+            "Contrôle restreint"
+          ],
+          "answer": 2,
+          "explanation": "Ajouts suisses 51-1 à 51-3 (idem pour US GAAP).\n📍 ISA-CH 700, par. 51-2 (p. 885 de la NA-CH)",
+          "na": [
+            "isa700",
+            "51-2"
+          ],
+          "id": "na_isa700_q4"
+        }
+      ]
+    },
+    {
+      "key": "nas700",
+      "module": "M10",
+      "norm_code": "NAS-CH 700",
+      "norm_title": "Contrôle ordinaire: fondement de l’opinion et rapport d’audit sur des états financiers",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Lequel de ces éléments ne figure PAS dans le rapport succinct du contrôle ordinaire selon l'art. 728b al. 2 CO ?",
+          "options": [
+            "Une opinion sur la conformité de la proposition d'emploi du bénéfice",
+            "Une recommandation d'approuver ou de refuser les comptes",
+            "Une opinion sur l'efficacité du système de contrôle interne",
+            "Des indications sur la personne qui a dirigé la révision et ses qualifications"
+          ],
+          "answer": 2,
+          "explanation": "Par. 45-1 : le rapport se prononce sur l'EXISTENCE du SCI, pas sur son efficacité ; plus les informations sur l'indépendance (28-1 ss).\n📍 NAS-CH 700, par. 45-1 (p. 917 de la NA-CH)",
+          "na": [
+            "nas700",
+            "45-1"
+          ],
+          "id": "na_nas700_q1"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "L'organe de révision exprime une opinion AVEC RÉSERVE sur les comptes annuels. Que recommande-t-il en général à l'AG ?\n(Identifiez la réponse correcte)",
+          "options": [
+            "Il recommande le renvoi au CA",
+            "Il ne fait aucune recommandation",
+            "Il peut tout de même recommander l'approbation, en la justifiant",
+            "Il doit recommander le refus"
+          ],
+          "answer": 2,
+          "explanation": "Par. 45-7 et A61-4 : réserve → approbation possible avec justification ; opinion défavorable → refus (sauf exception) ; impossibilité → en général refus.\n📍 NAS-CH 700, par. 45-7 (p. 918 de la NA-CH)",
+          "na": [
+            "nas700",
+            "45-7"
+          ],
+          "id": "na_nas700_q2"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "En cas d'opinion défavorable sur les comptes annuels, l'organe de révision recommande en principe",
+          "options": [
+            "le refus des comptes, pour qu'ils soient corrigés par le CA",
+            "leur approbation avec réserve",
+            "leur approbation sous condition",
+            "la dissolution de la société"
+          ],
+          "answer": 0,
+          "explanation": "Par. 45-7.\n📍 NAS-CH 700, par. 45-7 (p. 918 de la NA-CH)",
+          "na": [
+            "nas700",
+            "45-7"
+          ],
+          "id": "na_nas700_q3"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "Une recommandation d'approbation sous condition est-elle possible ?",
+          "options": [
+            "Oui, dans des cas exceptionnels, avec une condition simple et clairement décrite ; si elle n'est pas remplie, le refus doit être recommandé",
+            "Non, jamais",
+            "Oui, chaque fois qu'il y a une réserve",
+            "Oui, si le CA le demande"
+          ],
+          "answer": 0,
+          "explanation": "Par. 45-8 (exemple : demande de prolongation d'une concession déposée avant l'AG).\n📍 NAS-CH 700, par. 45-8 (p. 918 de la NA-CH)",
+          "na": [
+            "nas700",
+            "45-8"
+          ],
+          "id": "na_nas700_q4"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "Comptes conformes à la loi suisse et aux statuts, sans prétendre à l'image fidèle : comment l'opinion est-elle formulée ?\n(Identifiez la réponse correcte)",
+          "options": [
+            "« …donnent une image fidèle du patrimoine, de la situation financière et des résultats »",
+            "« …ne contiennent pas d'anomalies significatives »",
+            "« Selon notre appréciation, [les états financiers] sont conformes à la loi suisse et aux statuts »",
+            "« …sont conformes aux Swiss GAAP RPC »"
+          ],
+          "answer": 2,
+          "explanation": "Ajout suisse 24-2.\n📍 NAS-CH 700, par. 24-2 (p. 910 de la NA-CH)",
+          "na": [
+            "nas700",
+            "24-2"
+          ],
+          "id": "na_nas700_q5"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Comment l'organe de révision rapporte-t-il les violations de la loi, des statuts ou du règlement d'organisation (art. 728c CO) ?",
+          "options": [
+            "Directement à l'AG dans tous les cas",
+            "En deux étapes : avertissement écrit au CA, puis information de l'AG si elles sont graves ou si le CA ne prend pas de mesures adéquates",
+            "Au registre du commerce",
+            "Uniquement oralement au président du CA"
+          ],
+          "answer": 1,
+          "explanation": "Par. 45-9 et 45-10 (art. 728c al. 1 et 2 CO).\n📍 NAS-CH 700, par. 45-9 (p. 918 de la NA-CH)",
+          "na": [
+            "nas700",
+            "45-9"
+          ],
+          "id": "na_nas700_q6"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "L'auditeur a violé une exigence d'indépendance pendant l'exercice (violation non manifestement insignifiante), puis l'a corrigée. Que doit-il faire dans le rapport à l'AG ?",
+          "options": [
+            "Rien, puisque la situation est rétablie",
+            "En informer uniquement le CA",
+            "Renoncer à signer le rapport",
+            "Présenter la violation et les mesures prises pour rétablir l'indépendance"
+          ],
+          "answer": 3,
+          "explanation": "Ajout suisse 28-3.\n📍 NAS-CH 700, par. 28-3 (p. 912 de la NA-CH)",
+          "na": [
+            "nas700",
+            "28-3"
+          ],
+          "id": "na_nas700_q7"
+        },
+        {
+          "type": "vrai_faux",
+          "difficulty": "medium",
+          "question": "Un rapport de révision sans constatation de violation de la loi prouve que la gestion du CA est conforme à la loi.",
+          "options": null,
+          "answer": false,
+          "explanation": "Par. 45-11 et 45-12 : l'audit porte sur les comptes ; on ne peut pas en déduire la légalité de toute la gestion.\n📍 NAS-CH 700, par. 45-12 (p. 919 de la NA-CH)",
+          "na": [
+            "nas700",
+            "45-12"
+          ],
+          "id": "na_nas700_q8"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Quelle disposition impose des exigences d'indépendance supplémentaires pour l'audit des sociétés d'intérêt public ?",
+          "options": [
+            "Art. 728 CO",
+            "Art. 11 LSR",
+            "Art. 727a CO",
+            "Art. 959c CO"
+          ],
+          "answer": 1,
+          "explanation": "Ajout suisse A34-2.\n📍 NAS-CH 700, par. A34-2 (p. 929 de la NA-CH)",
+          "na": [
+            "nas700",
+            "A34-2"
+          ],
+          "id": "na_nas700_q9"
+        }
+      ]
+    },
+    {
+      "key": "isa701",
+      "module": "M10",
+      "norm_code": "ISA-CH 701",
+      "norm_title": "Communication des éléments clés de l’audit dans le rapport de l’auditeur indépendant",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Comment l'auditeur sélectionne-t-il les éléments clés de l'audit (KAM) ?",
+          "options": [
+            "Selon la liste fixée par l'ASR",
+            "Parmi les points choisis par la direction",
+            "Parmi les comptes les plus élevés du bilan",
+            "Parmi les points communiqués au gouvernement d'entreprise, ceux qui ont nécessité une attention importante, puis les plus importants d'entre eux"
+          ],
+          "answer": 3,
+          "explanation": "Par. 9–10 : le raisonnement en entonnoir.\n📍 ISA-CH 701, par. 10 (p. 942 de la NA-CH)",
+          "na": [
+            "isa701",
+            "10"
+          ],
+          "id": "na_isa701_q1"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "Une incertitude significative sur la continuité d'exploitation est-elle décrite dans la section des KAM ?\n(Identifiez la réponse correcte)",
+          "options": [
+            "Non, elle n'est jamais mentionnée",
+            "Oui, à la place de la section dédiée",
+            "Non : c'est par nature un KAM, mais elle est présentée dans sa section propre (ISA-CH 570), avec un renvoi",
+            "Oui, en plus d'une opinion avec réserve"
+          ],
+          "answer": 2,
+          "explanation": "Par. 15 : même règle pour un point donnant lieu à une opinion modifiée.\n📍 ISA-CH 701, par. 15 (p. 943 de la NA-CH)",
+          "na": [
+            "isa701",
+            "15"
+          ],
+          "id": "na_isa701_q2"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "Dans quel cas l'auditeur peut-il ne pas décrire un KAM dans son rapport ?",
+          "options": [
+            "Si le KAM concerne un litige",
+            "Si le KAM a déjà été décrit l'an dernier",
+            "Si la loi l'interdit, ou, très rarement, si les conséquences négatives de la communication dépassent l'intérêt public",
+            "Si la direction le demande"
+          ],
+          "answer": 2,
+          "explanation": "Par. 14.\n📍 ISA-CH 701, par. 14 (p. 943 de la NA-CH)",
+          "na": [
+            "isa701",
+            "14"
+          ],
+          "id": "na_isa701_q3"
+        }
+      ]
+    },
+    {
+      "key": "isa705",
+      "module": "M10",
+      "norm_code": "ISA-CH 705",
+      "norm_title": "Modifications apportées à l’opinion formulée dans le rapport de l’auditeur indépendant",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Anomalies significatives NON généralisées dans les états financiers : quelle opinion ?",
+          "options": [
+            "Défavorable",
+            "Avec réserve",
+            "Non modifiée avec paragraphe d'observation",
+            "Impossibilité d'exprimer une opinion"
+          ],
+          "answer": 1,
+          "explanation": "Par. 7 ; si les anomalies sont significatives ET généralisées → opinion défavorable (par. 8).\n📍 ISA-CH 705, par. 7 (p. 963 de la NA-CH)",
+          "na": [
+            "isa705",
+            "7"
+          ],
+          "id": "na_isa705_q1"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Impossibilité de recueillir des éléments probants suffisants, avec des incidences possibles significatives ET généralisées : quelle opinion ?\n(Identifiez la réponse correcte)",
+          "options": [
+            "Avec réserve",
+            "Impossibilité d'exprimer une opinion",
+            "Non modifiée",
+            "Défavorable"
+          ],
+          "answer": 1,
+          "explanation": "Par. 9 ; si les incidences possibles ne sont pas généralisées → réserve.\n📍 ISA-CH 705, par. 9 (p. 964 de la NA-CH)",
+          "na": [
+            "isa705",
+            "9"
+          ],
+          "id": "na_isa705_q2"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Dans un audit prescrit par la loi, l'organe de révision qui démissionne doit",
+          "options": [
+            "informer l'ASR dans tous les cas",
+            "obtenir l'accord de l'AG",
+            "publier ses motifs dans la FOSC",
+            "indiquer les motifs de sa démission au conseil d'administration (art. 730a al. 3 CO)"
+          ],
+          "answer": 3,
+          "explanation": "Ajout suisse A15-1 ; le CA en informe la prochaine AG.\n📍 ISA-CH 705, par. A15-1 (p. 971 de la NA-CH)",
+          "na": [
+            "isa705",
+            "A15-1"
+          ],
+          "id": "na_isa705_q3"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "Après acceptation, la direction impose une limitation dont les incidences possibles sont significatives et généralisées. Si l'auditeur ne peut pas démissionner (audit légal en cours), il",
+          "options": [
+            "ajoute un paragraphe d'observation",
+            "émet une opinion avec réserve",
+            "émet une opinion défavorable",
+            "formule une impossibilité d'exprimer une opinion"
+          ],
+          "answer": 3,
+          "explanation": "Par. 11–13 : demander la levée de la limitation, informer le gouvernement d'entreprise, puis démissionner si c'est possible ou formuler une impossibilité d'opinion.\n📍 ISA-CH 705, par. 13 (p. 964 de la NA-CH)",
+          "na": [
+            "isa705",
+            "13"
+          ],
+          "id": "na_isa705_q4"
+        },
+        {
+          "type": "vrai_faux",
+          "difficulty": "easy",
+          "question": "En Suisse, une opinion modifiée peut avoir des conséquences sur la recommandation d'approuver les comptes.",
+          "options": null,
+          "answer": true,
+          "explanation": "Ajout suisse 15-1 (voir NAS-CH 700 par. 45-6 à 45-8).\n📍 ISA-CH 705, par. 15-1 (p. 965 de la NA-CH)",
+          "na": [
+            "isa705",
+            "15-1"
+          ],
+          "id": "na_isa705_q5"
+        }
+      ]
+    },
+    {
+      "key": "isa706",
+      "module": "M10",
+      "norm_code": "ISA-CH 706",
+      "norm_title": "Paragraphes d’observation et paragraphes relatifs à d’autres points dans le rapport de l’auditeur indépendant",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Un paragraphe d'observation porte sur\n(Identifiez la réponse correcte)",
+          "options": [
+            "un point présenté dans les états financiers, essentiel à leur compréhension",
+            "une limitation de l'étendue des travaux",
+            "un point non présenté dans les états financiers",
+            "une anomalie non corrigée"
+          ],
+          "answer": 0,
+          "explanation": "Par. 8 ; un point hors des EF relève du paragraphe relatif à d'autres points (par. 10). Ni l'un ni l'autre ne modifie l'opinion.\n📍 ISA-CH 706, par. 8 (p. 977 de la NA-CH)",
+          "na": [
+            "isa706",
+            "8"
+          ],
+          "id": "na_isa706_q1"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "En contrôle ordinaire, où mentionne-t-on l'existence d'une perte de capital ou d'un surendettement (art. 725a/725b CO) ?",
+          "options": [
+            "Dans la section « Rapport sur les autres obligations légales et réglementaires »",
+            "Nulle part si l'annexe en parle",
+            "Dans la section « Éléments clés de l'audit » obligatoirement",
+            "Dans la lettre de mission"
+          ],
+          "answer": 0,
+          "explanation": "Ajout suisse A16-1 (voir aussi NAS-CH 290).\n📍 ISA-CH 706, par. A16-1 (p. 982 de la NA-CH)",
+          "na": [
+            "isa706",
+            "A16-1"
+          ],
+          "id": "na_isa706_q2"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "L'auditeur veut signaler que l'audit de l'exercice précédent a été réalisé par un autre auditeur. Il utilise",
+          "options": [
+            "un paragraphe relatif à d'autres points",
+            "un élément clé de l'audit",
+            "une réserve",
+            "un paragraphe d'observation"
+          ],
+          "answer": 0,
+          "explanation": "Par. 10 et ISA-CH 710 par. 13.\n📍 ISA-CH 706, par. 10 (p. 978 de la NA-CH)",
+          "na": [
+            "isa706",
+            "10"
+          ],
+          "id": "na_isa706_q3"
+        }
+      ]
+    },
+    {
+      "key": "isa710",
+      "module": "M10",
+      "norm_code": "ISA-CH 710",
+      "norm_title": "Données comparatives – chiffres correspondants et états financiers comparatifs",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "easy",
+          "question": "Les comptes annuels selon le CO contiennent les chiffres de l'exercice précédent (art. 958d al. 2 CO). Cela correspond à quelle approche d'ISA-CH 710 ?\n(Identifiez la réponse correcte)",
+          "options": [
+            "Les chiffres correspondants",
+            "Les états financiers comparatifs",
+            "Les deux à la fois",
+            "Aucune des deux"
+          ],
+          "answer": 0,
+          "explanation": "Ajout suisse 2-1 (2-2 : aussi en RPC et IFRS).\n📍 ISA-CH 710, par. 2-1 (p. 987 de la NA-CH)",
+          "na": [
+            "isa710",
+            "2-1"
+          ],
+          "id": "na_isa710_q1"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Avec l'approche des chiffres correspondants, l'opinion de l'auditeur",
+          "options": [
+            "doit contenir une réserve sur les chiffres précédents",
+            "porte sur les deux exercices",
+            "ne se réfère pas aux chiffres correspondants, sauf cas particuliers (problème non résolu, anomalie, période non auditée…)",
+            "porte uniquement sur l'exercice précédent"
+          ],
+          "answer": 2,
+          "explanation": "Par. 10 (exceptions aux par. 11, 12 et 14).\n📍 ISA-CH 710, par. 10 (p. 989 de la NA-CH)",
+          "na": [
+            "isa710",
+            "10"
+          ],
+          "id": "na_isa710_q2"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Les états financiers de l'exercice précédent n'ont pas été audités. L'auditeur",
+          "options": [
+            "ne dit rien",
+            "émet une réserve",
+            "l'indique dans un paragraphe relatif à d'autres points, sans être dispensé de vérifier les soldes d'ouverture",
+            "refuse la mission"
+          ],
+          "answer": 2,
+          "explanation": "Par. 14.\n📍 ISA-CH 710, par. 14 (p. 990 de la NA-CH)",
+          "na": [
+            "isa710",
+            "14"
+          ],
+          "id": "na_isa710_q3"
+        }
+      ]
+    },
+    {
+      "key": "isa720",
+      "module": "M10",
+      "norm_code": "ISA-CH 720",
+      "norm_title": "Les responsabilités de l’auditeur au regard des autres informations",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "easy",
+          "question": "En Suisse, à quoi correspondent les « autres informations » d'ISA-CH 720 ?\n(Identifiez la réponse correcte)",
+          "options": [
+            "À la lettre de mission",
+            "Au rapport détaillé au CA",
+            "Au rapport annuel (art. 961 CO), partie du rapport de gestion",
+            "À l'annexe aux comptes annuels"
+          ],
+          "answer": 2,
+          "explanation": "Ajout suisse 1-1.\n📍 ISA-CH 720, par. 1-1 (p. 996 de la NA-CH)",
+          "na": [
+            "isa720",
+            "1-1"
+          ],
+          "id": "na_isa720_q1"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "En lisant les autres informations, l'auditeur doit notamment apprécier",
+          "options": [
+            "si le rapport annuel est bien rédigé",
+            "l'efficacité du contrôle interne",
+            "s'il existe une incohérence significative avec les états financiers ou avec la connaissance acquise lors de l'audit",
+            "si les objectifs stratégiques sont réalistes"
+          ],
+          "answer": 2,
+          "explanation": "Par. 14–15.\n📍 ISA-CH 720, par. 14 (p. 998 de la NA-CH)",
+          "na": [
+            "isa720",
+            "14"
+          ],
+          "id": "na_isa720_q2"
+        },
+        {
+          "type": "vrai_faux",
+          "difficulty": "hard",
+          "question": "En décrivant dans son rapport une anomalie significative non corrigée des autres informations, l'auditeur doit respecter le secret de révision et le secret des affaires.",
+          "options": null,
+          "answer": true,
+          "explanation": "Ajout suisse 22-2 (art. 730b al. 2 CO, art. 321 et 162 CP).\n📍 ISA-CH 720, par. 22-2 (p. 1001 de la NA-CH)",
+          "na": [
+            "isa720",
+            "22-2"
+          ],
+          "id": "na_isa720_q3"
+        }
+      ]
+    },
+    {
+      "key": "isa800",
+      "module": "M10",
+      "norm_code": "ISA-CH 800",
+      "norm_title": "Aspects particuliers – audits des états financiers établis conformément à des référentiels à caractère spécifique",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Le rapport sur des états financiers établis selon un référentiel à caractère spécifique (p. ex. bases fiscales) doit comprendre\n(Identifiez la réponse correcte)",
+          "options": [
+            "une opinion avec réserve",
+            "une recommandation d'approbation",
+            "un paragraphe d'observation sur le référentiel et le fait que les EF peuvent ne pas convenir à d'autres fins",
+            "une section KAM"
+          ],
+          "answer": 2,
+          "explanation": "Par. 14.\n📍 ISA-CH 800, par. 14 (p. 1022 de la NA-CH)",
+          "na": [
+            "isa800",
+            "14"
+          ],
+          "id": "na_isa800_q1"
+        },
+        {
+          "type": "vrai_faux",
+          "difficulty": "medium",
+          "question": "Avant d'accepter un audit selon ISA-CH 800, l'auditeur doit déterminer si le référentiel appliqué est acceptable.",
+          "options": null,
+          "answer": true,
+          "explanation": "Par. 8.\n📍 ISA-CH 800, par. 8 (p. 1021 de la NA-CH)",
+          "na": [
+            "isa800",
+            "8"
+          ],
+          "id": "na_isa800_q2"
+        }
+      ]
+    },
+    {
+      "key": "isa805",
+      "module": "M10",
+      "norm_code": "ISA-CH 805",
+      "norm_title": "Aspects particuliers – audits des états financiers pris isolément et d’éléments, de comptes ou de rubriques spécifiques d’un état financier",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "L'auditeur exprime une opinion défavorable sur le jeu complet d'états financiers. Peut-il inclure, dans le même rapport, une opinion non modifiée sur un élément spécifique (ISA-CH 805) ?",
+          "options": [
+            "Oui, toujours",
+            "Non, ISA-CH 705 ne le permet pas dans un même rapport",
+            "Oui, avec un paragraphe d'observation",
+            "Oui, si l'élément n'est pas concerné par l'anomalie"
+          ],
+          "answer": 1,
+          "explanation": "Par. 15–16 (une opinion séparée n'est possible que dans des conditions strictes).\n📍 ISA-CH 805, par. 15 (p. 1032 de la NA-CH)",
+          "na": [
+            "isa805",
+            "15"
+          ],
+          "id": "na_isa805_q1"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "ISA-CH 805 s'applique à l'audit",
+          "options": [
+            "des comptes consolidés",
+            "des comptes intermédiaires",
+            "des états financiers résumés",
+            "d'un seul état financier ou d'un élément, compte ou rubrique d'un état financier"
+          ],
+          "answer": 3,
+          "explanation": "Toutes les NA-CH pertinentes restent applicables, adaptées aux circonstances (par. 7).\n📍 ISA-CH 805, par. 7 (p. 1030 de la NA-CH)",
+          "na": [
+            "isa805",
+            "7"
+          ],
+          "id": "na_isa805_q2"
+        }
+      ]
+    },
+    {
+      "key": "isa810",
+      "module": "M10",
+      "norm_code": "ISA-CH 810",
+      "norm_title": "Missions ayant pour but d’émettre un rapport sur des états financiers résumés",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "L'auditeur peut accepter une mission de rapport sur des états financiers résumés\n(Identifiez la réponse correcte)",
+          "options": [
+            "dans tous les cas",
+            "seulement s'il a été nommé pour auditer les états financiers dont ils sont extraits",
+            "seulement pour des entités cotées",
+            "s'il a fait une review des EF complets"
+          ],
+          "answer": 1,
+          "explanation": "Par. 5.\n📍 ISA-CH 810, par. 5 (p. 1044 de la NA-CH)",
+          "na": [
+            "isa810",
+            "5"
+          ],
+          "id": "na_isa810_q1"
+        }
+      ]
+    },
+    {
+      "key": "nas890",
+      "module": "M5",
+      "norm_code": "NAS-CH 890",
+      "norm_title": "Vérification de l’existence du système de contrôle interne dans le rapport financier",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Selon NAS-CH 890, à quelle fréquence l'auditeur vérifie-t-il l'existence des contrôles au niveau de l'entité (y compris les contrôles IT généraux) ?\n(Identifiez la réponse correcte)",
+          "options": [
+            "Uniquement lors de la première année du mandat",
+            "Chaque année",
+            "Tous les trois ans",
+            "Seulement en cas de changement de direction"
+          ],
+          "answer": 1,
+          "explanation": "Par. 33 ; pour les contrôles au niveau des processus, un roulement est possible (par. 34–35).\n📍 NAS-CH 890, par. 33 (p. 1070 de la NA-CH)",
+          "na": [
+            "nas890",
+            "33"
+          ],
+          "id": "na_nas890_q1"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "En confirmant l'existence du SCI à l'assemblée générale, l'organe de révision",
+          "options": [
+            "certifie que le SCI est efficace",
+            "atteste que le SCI est idéal",
+            "garantit l'absence de fraude",
+            "ne confirme pas son efficacité ; l'existence peut être confirmée malgré certaines faiblesses"
+          ],
+          "answer": 3,
+          "explanation": "Par. 46.\n📍 NAS-CH 890, par. 46 (p. 1072 de la NA-CH)",
+          "na": [
+            "nas890",
+            "46"
+          ],
+          "id": "na_nas890_q2"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "L'auditeur constate des erreurs de mise en place et des contrôles clés pas toujours appliqués. En règle générale,",
+          "options": [
+            "cela ne conduit pas à une opinion négative à l'AG : ces constats vont dans le rapport détaillé au CA",
+            "l'opinion sur le SCI devient négative",
+            "il doit aviser le juge",
+            "il doit émettre une réserve sur les comptes"
+          ],
+          "answer": 0,
+          "explanation": "Par. 48.\n📍 NAS-CH 890, par. 48 (p. 1072 de la NA-CH)",
+          "na": [
+            "nas890",
+            "48"
+          ],
+          "id": "na_nas890_q3"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Dans quel cas l'organe de révision peut-il émettre une opinion négative sur l'existence du SCI ?",
+          "options": [
+            "Absence de documentation écrite du SCI dans des domaines essentiels",
+            "Un SCI non certifié ISO",
+            "Une seule faiblesse mineure dans la paie",
+            "Un audit interne en sous-effectif"
+          ],
+          "answer": 0,
+          "explanation": "Par. 47 (et modèle NAS-CH 700 A61-2) ; une restriction est envisagée si des secteurs importants n'ont pas de SCI (par. 49).\n📍 NAS-CH 890, par. 47 (p. 1072 de la NA-CH)",
+          "na": [
+            "nas890",
+            "47"
+          ],
+          "id": "na_nas890_q4"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Quels sont les trois types d'opinion possibles sur l'existence du SCI ?",
+          "options": [
+            "Conforme, non conforme, non applicable",
+            "Efficace, partiellement efficace, inefficace",
+            "Existence confirmée, existence confirmée avec restriction, existence non confirmée (opinion négative)",
+            "Réserve, observation, autre point"
+          ],
+          "answer": 2,
+          "explanation": "Par. 44 et 49.\n📍 NAS-CH 890, par. 44 (p. 1071 de la NA-CH)",
+          "na": [
+            "nas890",
+            "44"
+          ],
+          "id": "na_nas890_q5"
+        },
+        {
+          "type": "vrai_faux",
+          "difficulty": "medium",
+          "question": "Tous les contrôles clés au niveau des processus doivent être vérifiés chaque année dans tous les domaines.",
+          "options": null,
+          "answer": false,
+          "explanation": "Par. 35 : un roulement est possible selon le jugement de l'auditeur ; seuls les contrôles au niveau de l'entité sont vérifiés chaque année (par. 33).\n📍 NAS-CH 890, par. 35 (p. 1070 de la NA-CH)",
+          "na": [
+            "nas890",
+            "35"
+          ],
+          "id": "na_nas890_q6"
+        }
+      ]
+    },
+    {
+      "key": "msa1",
+      "module": "M2",
+      "norm_code": "MSA I",
+      "norm_title": "Bases du contrôle ordinaire",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "À quelles conditions une société peut-elle renoncer au contrôle restreint (opting-out) ?\n(Identifiez la réponse correcte)",
+          "options": [
+            "Son bilan est inférieur à 20 millions",
+            "Elle n'a jamais distribué de dividende",
+            "Elle a moins de 50 collaborateurs et l'accord du CA",
+            "Elle n'est soumise qu'au contrôle restreint, a au plus 10 emplois à plein temps en moyenne annuelle et a le consentement de tous les actionnaires"
+          ],
+          "answer": 3,
+          "explanation": "Art. 727a al. 2 CO.\n📍 MSA I.2.5.3 « Opting-out » (p. 29)",
+          "na": [
+            "msa",
+            "I.2.5.3"
+          ],
+          "id": "na_msa1_q1"
+        },
+        {
+          "type": "vrai_faux",
+          "difficulty": "hard",
+          "question": "Une société ayant fait un opting-out n'a plus besoin d'un réviseur pour une réduction de capital.",
+          "options": null,
+          "answer": false,
+          "explanation": "L'opting-out ne vise que le contrôle des comptes annuels et de l'emploi du bénéfice ; les contrôles spéciaux légaux (augmentation ou réduction de capital, fusion…) restent obligatoires.\n📍 MSA I.2.5.3 « Opting-out » (p. 29)",
+          "na": [
+            "msa",
+            "I.2.5.3"
+          ],
+          "id": "na_msa1_q2"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Une SA doit se soumettre au contrôle ordinaire si, notamment, deux des trois valeurs suivantes sont dépassées au cours de deux exercices consécutifs :\n(Identifiez la réponse correcte)",
+          "options": [
+            "total du bilan 10 millions, chiffre d'affaires 20 millions, 50 emplois",
+            "capital 1 million, chiffre d'affaires 10 millions, 100 emplois",
+            "total du bilan 40 millions, chiffre d'affaires 80 millions, 500 emplois",
+            "total du bilan 20 millions, chiffre d'affaires 40 millions, 250 emplois à plein temps"
+          ],
+          "answer": 3,
+          "explanation": "Art. 727 al. 1 ch. 2 CO (s'y ajoutent les sociétés ouvertes au public et celles qui doivent consolider).\n📍 MSA I.2.5.1 « Concept de l’obligation de révision légale » (p. 27)",
+          "na": [
+            "msa",
+            "I.2.5.1"
+          ],
+          "id": "na_msa1_q3"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "easy",
+          "question": "Pour quelle durée l'organe de révision est-il élu ?",
+          "options": [
+            "Un à trois exercices ; son mandat prend fin avec l'approbation des derniers comptes annuels",
+            "Indéfiniment",
+            "Cinq ans",
+            "Un exercice, renouvelable deux fois"
+          ],
+          "answer": 0,
+          "explanation": "Art. 730a al. 1 CO ; le mandat peut être reconduit sans limite, mais le réviseur responsable change au plus tard après 7 ans.\n📍 MSA I.2.10.1 « Durée de fonction » (p. 46)",
+          "na": [
+            "msa",
+            "I.2.10.1"
+          ],
+          "id": "na_msa1_q4"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "De combien de manières le mandat de l'organe de révision peut-il prendre fin ?",
+          "options": [
+            "Quatre : fin de la durée de fonction, démission, révocation par l'AG, révocation par le juge",
+            "Trois : démission, faillite, décès",
+            "Une seule : décision de l'AG",
+            "Deux : fin de la durée ou démission"
+          ],
+          "answer": 0,
+          "explanation": "MSA I.2.10.2 (art. 730a al. 1, 3 et 4 CO ; art. 731b al. 3 CO).\n📍 MSA I.2.10.2 « Raisons de la fin du mandat » (p. 46)",
+          "na": [
+            "msa",
+            "I.2.10.2"
+          ],
+          "id": "na_msa1_q5"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "easy",
+          "question": "Qui peut effectuer un contrôle ordinaire d'une société non ouverte au public ?\n(Identifiez la réponse correcte)",
+          "options": [
+            "Tout expert-comptable",
+            "Un expert-réviseur agréé",
+            "Un réviseur agréé",
+            "Une fiduciaire inscrite au registre du commerce"
+          ],
+          "answer": 1,
+          "explanation": "Art. 727b al. 2 CO ; les sociétés ouvertes au public exigent une entreprise de révision soumise à la surveillance de l'État (al. 1).\n📍 MSA I.2.13.3 « Experts-réviseurs agréés » (p. 60)",
+          "na": [
+            "msa",
+            "I.2.13.3"
+          ],
+          "id": "na_msa1_q6"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "L'AG révoque l'organe de révision pour de justes motifs. Où ces motifs doivent-ils être publiés ?",
+          "options": [
+            "Nulle part",
+            "Dans la FOSC",
+            "Dans l'annexe aux états financiers (art. 959c al. 2 ch. 14 CO)",
+            "Dans le rapport détaillé"
+          ],
+          "answer": 2,
+          "explanation": "MSA I.2.10.5.\n📍 MSA I.2.10.5 « Révocation par l’assemblée générale » (p. 47)",
+          "na": [
+            "msa",
+            "I.2.10.5"
+          ],
+          "id": "na_msa1_q7"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "Une association doit soumettre sa comptabilité au contrôle ordinaire si, au cours de deux exercices successifs, deux des valeurs suivantes sont dépassées :\n(Identifiez la réponse correcte)",
+          "options": [
+            "5 millions, 10 millions, 25 emplois",
+            "total du bilan 10 millions, chiffre d'affaires 20 millions, 50 emplois à plein temps",
+            "20 millions, 40 millions, 250 emplois (comme la SA)",
+            "aucune : une association n'est jamais révisée"
+          ],
+          "answer": 1,
+          "explanation": "Art. 69b al. 2 CC ; ces seuils n'ont pas été alignés sur ceux de l'art. 727 CO (MSA I.2.7.6).\n📍 MSA I.2.7.6 « Association » (p. 36)",
+          "na": [
+            "msa",
+            "I.2.7.6"
+          ],
+          "id": "na_msa1_q8"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Sur quelle base l'organe de révision répond-il civilement du dommage causé par une violation de ses devoirs ?",
+          "options": [
+            "La responsabilité des organes du droit de la société anonyme (art. 755 CO)",
+            "La responsabilité pour le fait d'autrui (art. 55 CO)",
+            "La LP uniquement",
+            "Il n'a aucune responsabilité civile"
+          ],
+          "answer": 0,
+          "explanation": "MSA I.2.11.2 (conditions de la responsabilité en I.2.11.3).\n📍 MSA I.2.11 « Responsabilité » (p. 49)",
+          "na": [
+            "msa",
+            "I.2.11"
+          ],
+          "id": "na_msa1_q9"
+        }
+      ]
+    },
+    {
+      "key": "msa2",
+      "module": "M2",
+      "norm_code": "MSA II",
+      "norm_title": "Règles d’éthique professionnelle, cadre conceptuel et publications professionnelles",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Quelle prestation est en principe incompatible avec un contrôle ordinaire, mais admissible (avec des mesures) dans un contrôle restreint ?\n(Identifiez la réponse correcte)",
+          "options": [
+            "La collaboration à la tenue de la comptabilité",
+            "La vérification de l'existence du SCI",
+            "La présence à l'assemblée générale",
+            "La remise d'un rapport détaillé"
+          ],
+          "answer": 0,
+          "explanation": "Art. 728 al. 2 ch. 4 CO vs art. 729 al. 2 CO ; tableau comparatif du MSA II.2.3.4.\n📍 MSA II.2.3.4 « Comparaison de l’indépendance entre le contrôle ordinaire et le contrô » (p. 81)",
+          "na": [
+            "msa",
+            "II.2.3.4"
+          ],
+          "id": "na_msa2_q1"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "Pour l'audit d'une société d'intérêt public, la période de viduité usuelle du réviseur responsable selon les directives d'EXPERTsuisse est de",
+          "options": [
+            "deux ans",
+            "un an",
+            "cinq ans",
+            "trois ans"
+          ],
+          "answer": 2,
+          "explanation": "MSA II.2.3.5 : rotation après 7 ans pour tous les auditeurs clés des sociétés d'intérêt public ; viduité en général de 5 ans pour le réviseur responsable (3 ans pour le réviseur qualité).\n📍 MSA II.2.3.5 « Indépendance et rotation » (p. 82)",
+          "na": [
+            "msa",
+            "II.2.3.5"
+          ],
+          "id": "na_msa2_q2"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Lequel de ces faits porte atteinte à l'indépendance de l'organe de révision (art. 728 al. 2 CO) ?",
+          "options": [
+            "Détenir une participation importante, directe ou indirecte, dans la société auditée",
+            "Avoir audité la société l'année précédente",
+            "Assister à l'assemblée générale",
+            "Facturer ses honoraires selon le temps passé"
+          ],
+          "answer": 0,
+          "explanation": "Autres cas : être membre du CA ou employé, relation étroite, autocontrôle, dépendance économique, contrat hors conditions du marché, cadeaux de valeur.\n📍 MSA II.2.3.2 « Indépendance lors du contrôle ordinaire » (p. 73)",
+          "na": [
+            "msa",
+            "II.2.3.2"
+          ],
+          "id": "na_msa2_q3"
+        }
+      ]
+    },
+    {
+      "key": "msa3",
+      "module": "M10",
+      "norm_code": "MSA III",
+      "norm_title": "Processus d’audit dans le cadre du contrôle ordinaire",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "Un dividende intermédiaire (art. 675a CO) peut être distribué\n(Identifiez la réponse correcte)",
+          "options": [
+            "sur simple décision du CA",
+            "uniquement par une société cotée",
+            "à partir des réserves libres sans comptes intermédiaires",
+            "sur la base de comptes intermédiaires, à partir du bénéfice de l'exercice en cours (après déduction d'une perte reportée)"
+          ],
+          "answer": 3,
+          "explanation": "MSA III.7.4 ; les comptes intermédiaires sont établis selon l'art. 960f CO et audités (sauf opting-out).\n📍 MSA III.7.4 « Examen de la proposition de versement d’un dividende intermédiaire » (p. 447)",
+          "na": [
+            "msa",
+            "III.7.4"
+          ],
+          "id": "na_msa3_q1"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "En auditant des comptes intermédiaires établis pour décider d'un dividende intermédiaire, l'organe de révision",
+          "options": [
+            "émet une opinion sur l'existence du SCI",
+            "ne recommande pas d'approuver les comptes intermédiaires",
+            "recommande leur approbation comme pour les comptes annuels",
+            "émet un rapport détaillé obligatoire"
+          ],
+          "answer": 1,
+          "explanation": "Remarque du MSA à la fin de III.7.2.3.\n📍 MSA III.7.2.3 « Rapport succinct » (p. 444)",
+          "na": [
+            "msa",
+            "III.7.2.3"
+          ],
+          "id": "na_msa3_q2"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Le rapport de rémunération (art. 734 ss CO) est soumis au contrôle de l'organe de révision",
+          "options": [
+            "seulement si l'AG le demande",
+            "jamais : c'est une autre information",
+            "dans toutes les SA au contrôle ordinaire",
+            "dans les sociétés dont les actions sont cotées en bourse (art. 728a al. 1 ch. 4 CO)"
+          ],
+          "answer": 3,
+          "explanation": "MSA III.9.1.\n📍 MSA III.9.1 « Exigences de conformité avec la loi du rapport de rémunération » (p. 518)",
+          "na": [
+            "msa",
+            "III.9.1"
+          ],
+          "id": "na_msa3_q3"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "hard",
+          "question": "Dans une société au contrôle ordinaire, l'organe de révision doit-il être présent à l'assemblée générale ?",
+          "options": [
+            "Non, jamais",
+            "Oui, sans exception",
+            "Seulement si le rapport contient une réserve",
+            "Oui, sauf si l'AG y renonce par une décision unanime (art. 731 al. 2 CO)"
+          ],
+          "answer": 3,
+          "explanation": "MSA III.8.2.12.\n📍 MSA III.8.2.12 « Dépôt du rapport de l’auditeur » (p. 498)",
+          "na": [
+            "msa",
+            "III.8.2.12"
+          ],
+          "id": "na_msa3_q4"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Le contrôle de l'existence du SCI dans le rapport financier est traité dans quel chapitre du MSA (partie III) ?",
+          "options": [
+            "III.8",
+            "III.2",
+            "III.6",
+            "III.4"
+          ],
+          "answer": 2,
+          "explanation": "III.6 « Vérification de l'existence du système de contrôle interne dans le rapport financier » (renvoi à NAS-CH 890).\n📍 MSA III.6 « Vérification de l’existence du système de contrôle interne dans le rap » (p. 422)",
+          "na": [
+            "msa",
+            "III.6"
+          ],
+          "id": "na_msa3_q5"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Dans le MSA, où trouves-tu l'examen de la proposition d'emploi du bénéfice (dividende ordinaire, extraordinaire, intermédiaire, distributions dissimulées) ?\n(Identifiez la réponse correcte)",
+          "options": [
+            "Partie V",
+            "Partie III, chapitre III.7",
+            "Partie IV, chapitre IV.6",
+            "Partie I, chapitre I.2"
+          ],
+          "answer": 1,
+          "explanation": "III.7.1 à III.7.8.\n📍 MSA III.7 « Vérification de la proposition du conseil d’administration concernant  » (p. 433)",
+          "na": [
+            "msa",
+            "III.7"
+          ],
+          "id": "na_msa3_q6"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Le rapport détaillé au conseil d'administration est traité dans le MSA en",
+          "options": [
+            "IV.8",
+            "II.3",
+            "III.5.3",
+            "III.8.3"
+          ],
+          "answer": 3,
+          "explanation": "III.8.3 (contenu, rapport à la maison mère, destinataires) ; le rapport succinct à l'AG est en III.8.2.\n📍 MSA III.8.3 « Rapport détaillé au conseil d’administration » (p. 504)",
+          "na": [
+            "msa",
+            "III.8.3"
+          ],
+          "id": "na_msa3_q7"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Les événements postérieurs à la clôture sont traités dans le MSA en",
+          "options": [
+            "III.8.4",
+            "III.3.4 (planification)",
+            "I.2.11",
+            "III.5.4 (achèvement de l'audit)"
+          ],
+          "answer": 3,
+          "explanation": "III.5 regroupe l'achèvement : analytique finale, anomalies, événements postérieurs, autres informations, déclarations de la direction.\n📍 MSA III.5.4 « Événements postérieurs à la clôture » (p. 399)",
+          "na": [
+            "msa",
+            "III.5.4"
+          ],
+          "id": "na_msa3_q8"
+        }
+      ]
+    },
+    {
+      "key": "msa4",
+      "module": "M5",
+      "norm_code": "MSA IV",
+      "norm_title": "Aspects particuliers de l’audit de groupe",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "medium",
+          "question": "Une société mère est libérée de l'obligation de consolider (art. 963a CO) notamment si, avec ses filiales,\n(Identifiez la réponse correcte)",
+          "options": [
+            "elle a moins de trois filiales",
+            "elle établit ses comptes selon les RPC",
+            "toutes ses filiales sont à l'étranger",
+            "elle ne dépasse pas deux des trois seuils (20 / 40 millions / 250 emplois) au cours de deux exercices consécutifs"
+          ],
+          "answer": 3,
+          "explanation": "MSA IV.1.1.\n📍 MSA IV.1.1 « Obligation de dresser des comptes consolidés » (p. 544)",
+          "na": [
+            "msa",
+            "IV.1.1"
+          ],
+          "id": "na_msa4_q1"
+        },
+        {
+          "type": "mcq",
+          "difficulty": "easy",
+          "question": "Quelle norme encadre l'audit de groupe dont traite la partie IV du MSA ?",
+          "options": [
+            "ISA-CH 600 (révisée)",
+            "ISA-CH 810",
+            "ISA-CH 402",
+            "NAS-CH 890"
+          ],
+          "answer": 0,
+          "explanation": "MSA IV.1.3.\n📍 MSA IV.1.3 « Applicabilité de la norme ISA 600 (revised) » (p. 549)",
+          "na": [
+            "msa",
+            "IV.1.3"
+          ],
+          "id": "na_msa4_q2"
+        }
+      ]
+    },
+    {
+      "key": "msa5",
+      "module": "M10",
+      "norm_code": "MSA V",
+      "norm_title": "Aspects particuliers de l’audit des comptes intermédiaires",
+      "questions": [
+        {
+          "type": "mcq",
+          "difficulty": "easy",
+          "question": "Quelle partie du MSA traite de l'audit des comptes intermédiaires ?",
+          "options": [
+            "La partie IV",
+            "La partie I",
+            "La partie V",
+            "La partie III, chapitre III.5"
+          ],
+          "answer": 2,
+          "explanation": "Partie V « Aspects particuliers de l'audit des comptes intermédiaires ».\n📍 MSA V.I « Audit des comptes intermédiaires » (p. 616)",
+          "na": [
+            "msa",
+            "V.I"
+          ],
+          "id": "na_msa5_q1"
+        }
+      ]
+    }
+  ]
+}

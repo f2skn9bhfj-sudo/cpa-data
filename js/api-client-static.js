@@ -825,6 +825,31 @@
                 }
             } catch (e) { /* audit.json absent → on ignore */ }
 
+            // 5) NA-CH & MSA : data/qcm_normes.json (groupes par norme, rattachés à M2 / M5 / M10).
+            //    `na` = [idNorme, paragraphe] ou ['msa', section] → bouton « 📍 Voir dans le PDF ».
+            try {
+                const nq = await _loadJson('qcm_normes.json');
+                const modName = {};
+                for (const m of unified.modules || []) modName[m.code] = m.name || '';
+                for (const g of (nq && nq.groups) || []) {
+                    for (const q of g.questions || []) {
+                        if (!q.id || seenIds.has(q.id) || isDupText(q.question)) continue;
+                        seenIds.add(q.id);
+                        items.push({
+                            id: q.id, module: g.module, module_name: modName[g.module] || '',
+                            norm_code: g.norm_code, norm_title: g.norm_title,
+                            lesson_id: 'na_' + g.key, lesson_title: g.norm_code + ' — ' + g.norm_title,
+                            section_id: null,
+                            type: q.type, question: q.question || '',
+                            options: q.options || null, answer: q.answer,
+                            explanation: q.explanation || '', difficulty: q.difficulty || 'medium',
+                            na: q.na || null,
+                        });
+                        addSummary(g.module, q.type, q.difficulty || 'medium', modName[g.module] || '');
+                    }
+                }
+            } catch (e) { /* qcm_normes.json absent → on ignore */ }
+
             items.sort((a, b) => {
                 if (a.module !== b.module) return a.module.localeCompare(b.module);
                 if ((a.norm_code || '') !== (b.norm_code || '')) return (a.norm_code || '').localeCompare(b.norm_code || '');

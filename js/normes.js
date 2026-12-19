@@ -304,7 +304,8 @@ function _naNormHtml(n) {
       <div class="na-actions">
         <button class="na-btn primary" onclick="naOpenPdf('nach',${n.p},0)">📖 Ouvrir dans le PDF</button>
         ${course}
-        <button class="na-btn" onclick="${_naOn('naTrainNorm', n.id)}">🎯 M'entraîner sur cette norme</button>
+        <button class="na-btn" onclick="${_naOn('naTrainNorm', n.id)}">🎯 Où trouves-tu… ? (cette norme)</button>
+        <button class="na-btn" onclick="${_naOn('naQcm', n.id)}">❓ QCM d'examen sur cette norme</button>
       </div>
       ${n.ess ? `<section class="na-sec-card"><h3>L'essentiel</h3><p class="na-ess">${_naMd(n.ess)}</p>${n.mn ? `<div class="na-mn">🧠 <b>Pour retenir :</b> ${_naMd(n.mn)}</div>` : ''}</section>` : ''}
       ${keys ? `<section class="na-sec-card"><h3>Paragraphes à connaître</h3><ul class="na-refs">${keys}</ul></section>` : ''}
@@ -672,6 +673,7 @@ function _naTrainHtml() {
       <label>Nombre de questions <select onchange="naCfg('n',this.value)">${[10, 20, 40].map(n => `<option ${+cfg.n === n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
       <label>Bloc <select onchange="naCfg('bloc',this.value)"><option value="">Tous les blocs</option>${d.blocs.slice(0, 9).map((b, i) => `<option value="${i}" ${String(cfg.bloc) === String(i) ? 'selected' : ''}>${_naEsc(b.t)}</option>`).join('')}</select></label>
     </div>
+    <button class="na-qcm-cta" onclick="naQcm()"><span class="na-mode-ic">🎓</span><span><b>QCM d'examen NA-CH &amp; MSA</b><br><span class="na-mode-d">Plus de 200 questions de fond (seuils, rapport du contrôle ordinaire, art. 725 ss, SCI, emploi du bénéfice…), chacune avec le renvoi au paragraphe et le bouton 📍 vers ton PDF. Suivi dans le tableau de maîtrise de l'onglet QCM.</span></span><span class="na-qcm-go">▶ 20 questions</span></button>
     <div class="na-modes">${NA_MODES.map(m => {
         const st = _naModeStats(m);
         const pct = st.tot ? Math.round(st.known * 100 / st.tot) : 0;
@@ -685,6 +687,13 @@ function _naTrainHtml() {
     }).join('')}</div>`;
 }
 function naCfg(k, v) { NA.trainCfg[k] = k === 'n' ? +v : v; _naSavePrefs(); }
+// QCM d'examen (data/qcm_normes.json, intégrés au catalogue de l'onglet QCM) : une norme, ou toute
+// la banque NA-CH & MSA (20 questions : à revoir → ratées → nouvelles, 3 par norme au plus).
+function naQcm(id) {
+    if (typeof qcmFocusStart !== 'function') return;
+    if (id) qcmFocusStart({ lessonId: 'na_' + id, n: 20 });
+    else qcmFocusStart({ prefix: 'na_', n: 20 });
+}
 function naTrainNorm(id) {
     NA.view = 'train';
     document.querySelectorAll('#naRoot .na-tab').forEach(b => { const on = b.id === 'naTab_train'; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
@@ -1785,6 +1794,12 @@ body.light-mode .na, body.light-mode .na-vw, body.light-mode .na-modal { --na-ca
 .na-file-a { display:flex; flex-wrap:wrap; gap:6px; }
 .na-prog { height:6px; border-radius:6px; background:var(--na-card2); overflow:hidden; margin-top:4px; }
 .na-prog i { display:block; height:100%; background:var(--na-acc); transition:width .3s; }
+.na-qcm-cta { display:flex; align-items:center; gap:12px; width:100%; text-align:left; margin:0 0 12px; padding:14px 16px; border-radius:16px; cursor:pointer; font:inherit; color:var(--na-tx);
+  border:1px solid color-mix(in srgb, var(--na-acc) 45%, var(--na-bd)); background:linear-gradient(135deg, color-mix(in srgb, var(--na-acc) 14%, var(--na-card)), var(--na-card)); }
+.na-qcm-cta:hover { border-color:var(--na-acc); }
+.na-qcm-cta b { font-size:15px; }
+.na-qcm-go { margin-left:auto; white-space:nowrap; font-weight:800; color:var(--na-acc); font-size:13px; }
+@media (max-width:640px) { .na-qcm-cta { flex-wrap:wrap; } .na-qcm-go { margin-left:0; } }
 /* lecteur */
 html.na-noscroll, html.na-noscroll body { overflow:hidden; }
 .na-vw { position:fixed; inset:0; z-index:4000; display:none; flex-direction:column; background:#525659; color:#e2e8f0; }
