@@ -18,7 +18,7 @@ const NA_DOCS = {
     msa: { label: 'MSA', ic: '📗', pages: 677, long: 'Manuel suisse d’audit — contrôle ordinaire (2024)' },
 };
 const NA_VIEWS = [
-    ['carte', '🧭', 'Carte NA-CH'], ['msa', '📗', 'MSA'], ['chercher', '🔎', 'Chercher'],
+    ['cours', '📖', 'Cours'], ['carte', '🧭', 'Carte NA-CH'], ['msa', '📗', 'MSA'], ['chercher', '🔎', 'Chercher'],
     ['train', '🎯', "S'entraîner"], ['coeur', '🃏', 'Par cœur'], ['onglets', '📑', 'Onglets'], ['pdf', '📂', 'Mes PDF'],
 ];
 const NA = {
@@ -164,6 +164,7 @@ async function renderNormes(container) {
 function naSetView(v) {
     if (NA.train && NA.train.timer) { clearInterval(NA.train.timer); NA.train.timer = null; }
     if (v !== 'carte' || NA.view === 'carte') NA.norm = null;
+    if (v === 'cours' && NA.view === 'cours' && typeof NAC !== 'undefined') NAC.cur = null;
     NA.view = v;
     _naSavePrefs();
     document.querySelectorAll('#naRoot .na-tab').forEach(b => {
@@ -185,6 +186,7 @@ function _naRenderBody() {
     const b = document.getElementById('naBody');
     if (!b) return;
     switch (NA.view) {
+        case 'cours': if (typeof naCoursRender === 'function') naCoursRender(b); else b.innerHTML = '<div class="na-loading">Cours indisponibles.</div>'; break;
         case 'msa': b.innerHTML = _naMsaHtml(); break;
         case 'chercher': {
             b.innerHTML = _naSearchViewHtml(); _naRunSearch();
@@ -288,7 +290,7 @@ function _naNormHtml(n) {
     const msa = n.num ? d.msa.sec.filter(s => s[7].includes(n.code)) : [];
     const msaHtml = msa.slice(0, 18).map(s => `<li><button class="na-ref msa" onclick="${_naOn('naOpenSec', s[0])}"><b>${_naEsc(s[0])}</b><span>${_naPageTxt('msa', s[3])}</span></button><span class="na-ref-l">${_naEsc(s[2])}</span></li>`).join('');
     const scen = d.scen.map((s, i) => [s, i]).filter(([s]) => s[1] === n.id);
-    const course = n.c ? `<button class="na-btn" onclick="${_naOn('naOpenCourse', n.c)}">🎓 Cours dans le module Audit</button>` : '';
+    const course = `<button class="na-btn primary" onclick="${_naOn('naCoursOpenNorm', n.id)}">📖 Cours complet</button>`;
     return `
     <div class="na-norm" style="--c:${c}">
       <button class="na-back" onclick="naBackToMap()">← Toutes les normes</button>
@@ -302,7 +304,7 @@ function _naNormHtml(n) {
         </div>
       </header>
       <div class="na-actions">
-        <button class="na-btn primary" onclick="naOpenPdf('nach',${n.p},0)">📖 Ouvrir dans le PDF</button>
+        <button class="na-btn" onclick="naOpenPdf('nach',${n.p},0)">📍 Ouvrir dans le PDF</button>
         ${course}
         <button class="na-btn" onclick="${_naOn('naTrainNorm', n.id)}">🎯 Où trouves-tu… ? (cette norme)</button>
         <button class="na-btn" onclick="${_naOn('naQcm', n.id)}">❓ QCM d'examen sur cette norme</button>
@@ -407,7 +409,7 @@ function _naMsaChapHtml() {
         ${d.chapters.filter(s => s[0].split('.')[0] === pt.n).map(ch => `
           <details class="na-chap">
             <summary><span class="na-chap-num">${_naEsc(ch[0])}</span><span class="na-chap-t"><b>${_naEsc(ch[2])}</b>${d.msa.chap[ch[0]] ? `<small>${_naEsc(d.msa.chap[ch[0]])}</small>` : ''}</span><span class="na-chap-p">${_naPageTxt('msa', ch[3])}${ch[5] != null ? ` · Nm ${ch[5]}` : ''}</span></summary>
-            <div class="na-chap-b"><button class="na-btn sm" onclick="${_naOn('naOpenSec', ch[0])}">📖 Ouvrir le chapitre</button>${tree(ch[0])}</div>
+            <div class="na-chap-b"><div class="na-actions"><button class="na-btn sm primary" onclick="${_naOn('naCoursOpenMsa', ch[0])}">📖 Cours de ce chapitre</button><button class="na-btn sm" onclick="${_naOn('naOpenSec', ch[0])}">📍 Ouvrir dans le PDF</button></div>${tree(ch[0])}</div>
           </details>`).join('')}
       </section>`).join('') + `
       <section class="na-part"><div class="na-part-h"><span class="na-part-n">+</span><div><h2>Autres parties du manuel</h2><p>Avant-propos, abréviations, liste des tableaux, bibliographie, index.</p></div></div>
