@@ -201,7 +201,8 @@ function _nalNormHtml(id) {
         plan = [];
     };
     const line = (h, k) => `<div class="nal-line l${h[0]}" id="nal-a-${k}"><span>${_naEsc(h[1])}</span>${rg[k] ? `<small>§ ${_naEsc(rg[k])}</small>` : ''}${_nalPBtn('nach', h[2], h[3], n.code)}</div>`;
-    const sw = k => ((R.w || {})[k] || []).map(si => { const s = n.sw[si]; return s ? `<div class="nac-co key nal-sw"><span class="nac-co-i" aria-hidden="true">🇨🇭</span><div><button class="nac-par" onclick="${_naOn('naOpenPar', id, s[0])}">§ ${_naEsc(s[0])}</button> ${_naEsc(s[1])}${s[2] ? ` <small>(${_naEsc(s[2])})</small>` : ''}</div></div>` : ''; }).join('');
+    const cited = (k, par) => new RegExp('§\\s?' + par.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\d-])').test(R.m[k] || '');
+    const sw = k => ((R.w || {})[k] || []).map(si => { const s = n.sw[si]; return s && !cited(k, s[0]) ? `<div class="nac-co key nal-sw"><span class="nac-co-i" aria-hidden="true">🇨🇭</span><div><button class="nac-par" onclick="${_naOn('naOpenPar', id, s[0])}">§ ${_naEsc(s[0])}</button> ${_naEsc(s[1])}${s[2] ? ` <small>(${_naEsc(s[2])})</small>` : ''}</div></div>` : ''; }).join('');
     n.h.forEach((h, k) => {
         const md = R.m[k];
         if (h[0] === 1) {
@@ -213,7 +214,7 @@ function _nalNormHtml(id) {
             html += sw(k);
             return;
         }
-        if (md || ((R.w || {})[k] || []).length) {
+        if (md || ((R.w || {})[k] || []).some(si => n.sw[si] && !cited(k, n.sw[si][0]))) {
             flush();
             html += `<div class="nal-sec l${h[0]}" id="nal-a-${k}"><h4><span>${_naEsc(h[1])}</span>${rg[k] ? `<small>§ ${_naEsc(rg[k])}</small>` : ''}${_nalPBtn('nach', h[2], h[3], n.code)}</h4>${md ? `<div class="nal-md">${_nacMd(md, ctx)}</div>` : ''}${sw(k)}</div>`;
             return;
