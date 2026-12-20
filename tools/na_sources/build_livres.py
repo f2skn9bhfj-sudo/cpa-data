@@ -61,7 +61,7 @@ for nid, items in livre_lib.N.items():
     if nid not in NORM: err.append('norme inconnue ' + nid); continue
     n = NORM[nid]; H = n['h']; R = ranges(n)
     m, k = {}, 0
-    for pre, md in items:
+    for pre, md in list(items) + livre_lib.AP.get(nid, []):
         t = norm_txt(pre)
         idx = next((i for i in range(k, len(H)) if norm_txt(H[i][1]).startswith(t)), None)
         if idx is None:

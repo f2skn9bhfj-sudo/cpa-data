@@ -36,3 +36,10 @@ def exam(id, retenir=(), pieges=(), chiffres=(), quiz=()):
 def msax(ch, retenir=(), pieges=(), chiffres=(), quiz=()):
     assert ch not in MX, 'doublon examen MSA ' + ch
     MX[ch] = _ex(retenir, pieges, chiffres, quiz)
+
+# Résumés complémentaires des modalités d'application (titres de niveau 2 après « Modalités… »).
+AP = {}
+
+
+def app(id, *items):
+    AP.setdefault(id, []).extend((p, textwrap.dedent(md).strip('\n')) for p, md in items)
