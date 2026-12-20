@@ -61,13 +61,22 @@ for nid, items in livre_lib.N.items():
     if nid not in NORM: err.append('norme inconnue ' + nid); continue
     n = NORM[nid]; H = n['h']; R = ranges(n)
     m, k = {}, 0
-    for pre, md in list(items) + livre_lib.AP.get(nid, []):
+    for pre, md in items:
         t = norm_txt(pre)
         idx = next((i for i in range(k, len(H)) if norm_txt(H[i][1]).startswith(t)), None)
         if idx is None:
             err.append(f'{nid}: titre introuvable après [{k}] « {pre} »'); continue
         m[str(idx)] = md; k = idx + 1
         chk(md, f'{nid} / {pre[:30]}', nid)
+    # modalités approfondies : premier titre non résumé de la partie « Modalités » qui commence par le préfixe
+    base = next((i for i, h in enumerate(H) if h[0] == 1 and h[1].startswith('Modalit')), 0)
+    for pre, md in livre_lib.AP.get(nid, []):
+        t = norm_txt(pre)
+        idx = next((i for i in range(base + 1, len(H)) if H[i][0] == 2 and str(i) not in m and norm_txt(H[i][1]).startswith(t)), None)
+        if idx is None:
+            err.append(f'{nid}: modalités, titre introuvable « {pre} »'); continue
+        m[str(idx)] = md
+        chk(md, f'{nid} / modalités {pre[:30]}', nid)
     # couverture : rubriques principales + chaque rubrique des diligences requises
     L1 = [i for i, h in enumerate(H) if h[0] == 1]
     req = [i for i in L1 if re.match(r'(Diligences|Exigences)', H[i][1])]

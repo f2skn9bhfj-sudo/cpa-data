@@ -223,6 +223,13 @@ function _nalNormHtml(id) {
         else html += line(h, k);
     });
     flush();
+    if (n.ann && n.ann.length) {
+        html += `<h3 class="nal-l1 k-ann" id="nal-a-ann"><span>Annexes</span><small>${n.ann.length} annexe${n.ann.length > 1 ? 's' : ''}</small>${_nalPBtn('nach', n.ann[0][2], n.ann[0][3], n.code)}</h3>`;
+        n.ann.forEach(([k, t, p, y]) => {
+            const md = (R.a || {})[String(k)];
+            html += `<div class="nal-sec l2" id="nal-a-ann${k}"><h4><span>Annexe ${_naEsc(String(k))} — ${_naEsc(t)}</span>${_nalPBtn('nach', p, y, n.code)}</h4>${md ? `<div class="nal-md">${_nacMd(md, ctx)}</div>` : ''}</div>`;
+        });
+    }
     const pars = n.par.length;
     return `<div class="nal nal-read">${_nalTop('📘 NA-CH', i, L)}
       <header class="nal-h" style="--c:${bl.c || 'var(--na-acc)'}"><div class="nal-kick">📘 NA-CH · ${_naEsc(bl.t || '')}</div>
@@ -373,16 +380,16 @@ function _nalMsaHtml(num) {
 .nal-meta { font-size:12.5px; color:var(--na-mut); margin-bottom:8px; }
 .nal-ess { margin:0 0 6px; font-size:14.5px; line-height:1.55; color:var(--na-tx); } .nal-mn { margin:0 0 8px; font-size:13.5px; color:var(--na-soft); }
 .nal-body { display:flex; flex-direction:column; gap:8px; }
-.nal-l1 { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:14px 0 2px; padding:10px 12px; border-radius:14px; background:color-mix(in srgb, var(--na-acc) 9%, var(--na-card)); color:var(--na-tx); font-size:16.5px; scroll-margin-top:70px; }
+.nal-l1 { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:14px 0 2px; padding:10px 12px; border-radius:14px; background:color-mix(in srgb, var(--na-acc) 9%, var(--na-card)); color:var(--na-tx); font-size:16.5px; scroll-margin-top:140px; }
 .nal-read .nal-h.msa ~ .nal-body .nal-l1 { background:color-mix(in srgb, var(--na-msa) 9%, var(--na-card)); }
 .nal-l1 > span { flex:1; min-width:0; } .nal-l1 small, .nal-sec h4 small, .nal-line small { color:var(--na-mut); font-weight:600; font-size:12px; white-space:nowrap; }
 .nal-l1.k-req { background:color-mix(in srgb, var(--na-ok) 12%, var(--na-card)); }
 .nal-l1.k-app, .nal-l1.k-ann { background:var(--na-card2); }
-.nal-sec { padding:10px 12px; border-radius:14px; border:1px solid var(--na-bd); background:var(--na-card); scroll-margin-top:70px; }
+.nal-sec { padding:10px 12px; border-radius:14px; border:1px solid var(--na-bd); background:var(--na-card); scroll-margin-top:140px; }
 .nal-sec.l3, .nal-sec.l4, .nal-sec.l5 { margin-left:14px; }
 .nal-sec h4 { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:0 0 4px; font-size:15px; color:var(--na-tx); } .nal-sec h4 > span { flex:1; min-width:0; }
 .nal-md { font-size:14.5px; line-height:1.6; color:var(--na-tx); } .nal-md p { margin:6px 0; } .nal-md .nac-l { margin:6px 0; padding-left:20px; } .nal-md li { margin:3px 0; }
-.nal-line { display:flex; align-items:center; gap:10px; padding:4px 10px; font-size:13.5px; color:var(--na-soft); border-left:2px solid var(--na-bd); scroll-margin-top:70px; }
+.nal-line { display:flex; align-items:center; gap:10px; padding:4px 10px; font-size:13.5px; color:var(--na-soft); border-left:2px solid var(--na-bd); scroll-margin-top:140px; }
 .nal-line > span { flex:1; min-width:0; } .nal-line.l3 { margin-left:14px; } .nal-line.l4 { margin-left:28px; font-size:13px; } .nal-line.l5, .nal-line.l6 { margin-left:42px; font-size:12.5px; }
 .nal-plan { border-radius:14px; border:1px dashed var(--na-bd); background:var(--na-card); }
 .nal-plan summary { padding:9px 12px; cursor:pointer; font-weight:700; font-size:13.5px; color:var(--na-soft); } .nal-plan summary small { color:var(--na-mut); font-weight:500; }
