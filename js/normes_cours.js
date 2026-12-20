@@ -148,7 +148,10 @@ function naCoursToggleRead(id) {
     if (b) { const on = !!st.r[id]; b.classList.toggle('on', on); b.innerHTML = on ? '✓ Lu' : '○ Marquer comme lu'; }
     if (st.r[id] && typeof _naToast === 'function') _naToast('Bien joué ! Cours marqué comme lu.');
 }
-function naCoursQuiz(el) { el.classList.toggle('on'); }
+function naCoursQuiz(el, ev) {
+    if (ev && ev.target && ev.target !== el && ev.target.closest && ev.target.closest('button')) return; // lien § / renvoi dans la réponse
+    el.classList.toggle('on'); el.setAttribute('aria-expanded', el.classList.contains('on'));
+}
 
 // ── Accueil des cours ────────────────────────────────────────────────
 function _nacHomeHtml() {
@@ -202,7 +205,7 @@ function _nacList(title, cls, arr, ctx) {
     return arr && arr.length ? `<section class="nac-box ${cls}"><h3>${title}</h3><ul class="nac-l">${arr.map(x => `<li>${_nacIn(x, ctx)}</li>`).join('')}</ul></section>` : '';
 }
 function _nacQuiz(qz, ctx) {
-    return qz && qz.length ? `<section class="nac-box quiz"><h3>🧠 Teste-toi <small>touche une question pour voir la réponse</small></h3>${qz.map(([q, a]) => `<button class="nac-q" onclick="naCoursQuiz(this)"><span class="nac-qq">${_nacIn(q, ctx)}</span><span class="nac-qa">${_nacIn(a, ctx)}</span></button>`).join('')}</section>` : '';
+    return qz && qz.length ? `<section class="nac-box quiz"><h3>🧠 Teste-toi <small>touche une question pour voir la réponse</small></h3>${qz.map(([q, a]) => `<div class="nac-q" role="button" tabindex="0" aria-expanded="false" onclick="naCoursQuiz(this, event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();naCoursQuiz(this, event);}"><span class="nac-qq">${_nacIn(q, ctx)}</span><span class="nac-qa">${_nacIn(a, ctx)}</span></div>`).join('')}</section>` : '';
 }
 function _nacLessonHtml(l, ctx) {
     const d = NA.data, isN = !!ctx.norm;
@@ -371,7 +374,7 @@ async function naCoursPdf(id) {
 .nac-box.num { border-color:color-mix(in srgb, #f59e0b 45%, var(--na-bd)); }
 .nac-box.ch { border-color:color-mix(in srgb, var(--na-ch) 40%, var(--na-bd)); }
 .nac-box.msa { border-color:color-mix(in srgb, var(--na-msa) 40%, var(--na-bd)); }
-.nac-q { display:block; width:100%; text-align:left; margin:6px 0; padding:10px 12px; border-radius:12px; border:1px dashed var(--na-bd); background:var(--na-card2); color:var(--na-tx); font:inherit; font-size:14.5px; line-height:1.5; cursor:pointer; }
+.nac-q { display:block; box-sizing:border-box; width:100%; text-align:left; margin:6px 0; padding:10px 12px; border-radius:12px; border:1px dashed var(--na-bd); background:var(--na-card2); color:var(--na-tx); font:inherit; font-size:14.5px; line-height:1.5; cursor:pointer; }
 .nac-qq { display:block; font-weight:700; }
 .nac-qq::before { content:'❓ '; }
 .nac-qa { display:none; margin-top:6px; color:var(--na-soft); }

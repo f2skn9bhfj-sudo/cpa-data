@@ -190,7 +190,7 @@ function _nalFoot(L, i, name) {
 function _nalNormHtml(id) {
     const A = NA.data, n = A.byId[id], L = NAL.data.nachList, i = L.indexOf(id);
     if (!n) { NAL.cur = null; return _nalHomeHtml(); }
-    const R = NAL.data.nach[id] || { r: [], m: {}, w: {} }, bl = _nalBloc(id) || {};
+    const R = NAL.data.nach[id] || { r: [], m: {}, w: {} }, bl = _nalBloc(id) || {}, X = R.x || {};
     const ctx = { norm: id };
     const nq = typeof NAQ !== 'undefined' && NAQ.byGroup && NAQ.byGroup[id] ? NAQ.byGroup[id].length : null;
     const rg = R.r || [];
@@ -232,11 +232,56 @@ function _nalNormHtml(id) {
         <div class="na-actions">${_nalPBtn('nach', n.bp || n.p, 0, n.code).replace('class="nal-p"', 'class="na-btn primary"').replace('📍 p.', '📍 Ouvrir à la p.')}
           <button class="na-btn" onclick="${_naOn('naCoursOpenNorm', id)}">📖 Cours</button>
           ${nq ? `<button class="na-btn" onclick="${_naOn('naqStartGroup', id)}">❓ ${nq} QCM</button>` : `<button class="na-btn" onclick="${_naOn('naQcm', id)}">❓ QCM</button>`}
-          <button class="na-btn" onclick="${_naOn('naShowNorm', id)}">🧭 Fiche</button></div></header>
+          <button class="na-btn" onclick="${_naOn('naShowNorm', id)}">🧭 Fiche</button>
+          <button class="na-btn" onclick="naLivresPdf()">📄 PDF</button></div></header>
       ${Object.keys(R.m).length ? '' : '<div class="na-empty">Le résumé de cette norme arrive ; voici déjà son plan complet avec les pages.</div>'}
+      ${X.retenir ? _nacList('📌 L’essentiel à retenir', 'key', X.retenir, ctx) : ''}
       <div class="nal-body">${html}</div>
+      ${_nalExamHtml(X, ctx)}
+      ${_nalMsaLinks(n)}
       ${_nalFoot(L, i, x => { const m = A.byId[x]; return m ? (m.code || _naShort(m)) + ' — ' + m.t : x; })}
     </div>`;
+}
+
+// ── Couche examen et liens croisés ───────────────────────────────────
+function _nalExamHtml(X, ctx) {
+    if (!X) return '';
+    return (X.pieges && X.pieges.length ? _nacList('⚠️ Pièges d’examen', 'warn', X.pieges, ctx) : '')
+        + (X.chiffres && X.chiffres.length ? _nacList('🔢 Chiffres, seuils et délais', 'num', X.chiffres, ctx) : '')
+        + (!ctx.norm && X.retenir && X.retenir.length ? _nacList('📌 À retenir', 'key', X.retenir, ctx) : '')
+        + (X.quiz && X.quiz.length ? _nacQuiz(X.quiz, ctx) : '');
+}
+function _nalMsaLinks(n) {
+    if (!n.num) return '';
+    const S = NA.data.msa.sec.filter(s => s[0] && s[1] >= 3 && (s[7] || []).includes(n.code));
+    if (!S.length) return '';
+    const row = s => { const ch = s[0].split('.').slice(0, 2).join('.'); return `<div class="nal-hit"><button class="nal-hit-m" onclick="${_naOn('naLivresOpen', 'msa', ch, 's' + s[0])}"><span class="nal-code msa">${_naEsc(s[0])}</span><span class="nal-t">${_naEsc(s[2])}</span></button>${_nalPBtn('msa', s[3], s[4], 'MSA ' + s[0])}</div>`; };
+    return `<section class="nac-box nal-links"><h3>📗 Où le MSA en parle <small>${S.length} section${S.length > 1 ? 's' : ''}</small></h3><div class="nal-hits">${S.slice(0, 10).map(row).join('')}</div>${S.length > 10 ? `<details class="nal-plan"><summary>Voir les ${S.length - 10} autres</summary><div class="nal-hits">${S.slice(10).map(row).join('')}</div></details>` : ''}</section>`;
+}
+function _nalNormLinks(num) {
+    const A = NA.data, codes = new Set();
+    A.msa.sec.forEach(s => { if (s[0] && (s[0] === num || s[0].startsWith(num + '.'))) (s[7] || []).forEach(c => codes.add(c)); });
+    const ns = [...codes].map(c => A.byCode[c]).filter(Boolean).sort((a, b) => a.p - b.p);
+    if (!ns.length) return '';
+    return `<section class="nac-box nal-links"><h3>📘 Normes citées dans ce chapitre <small>touche pour lire leur résumé</small></h3><div class="nal-chips">${ns.map(n => `<button class="nal-chip" onclick="${_naOn('naLivresOpen', 'nach', n.id)}">${_naEsc(n.code)}</button>`).join('')}</div></section>`;
+}
+async function naLivresPdf() {
+    const root = document.querySelector('#naBody .nal-read');
+    if (!root) return;
+    const clone = root.cloneNode(true);
+    clone.querySelectorAll('.nal-top, .na-actions, .nal-foot, .nal-les, .nal-links').forEach(e => e.remove());
+    clone.querySelectorAll('details').forEach(dt => dt.setAttribute('open', ''));
+    clone.querySelectorAll('button.nal-p').forEach(b => { const s = document.createElement('small'); s.textContent = ' (' + b.textContent.replace('📍', '').trim() + ')'; b.replaceWith(s); });
+    clone.querySelectorAll('button').forEach(b => { const s = document.createElement('span'); s.innerHTML = b.innerHTML; b.replaceWith(s); });
+    clone.querySelectorAll('.nac-q').forEach(q => q.classList.add('on'));
+    const title = ((clone.querySelector('h2') || {}).textContent || 'Livre résumé').replace(/\s+/g, ' ').trim();
+    const html = clone.innerHTML;
+    if (window.swisscpaPdf && window.swisscpaPdf.make) {
+        try { await window.swisscpaPdf.make({ title, html, filename: 'resume-' + NAL.book + '-' + String(NAL.cur).replace(/[^\w.-]/g, '') }); return; }
+        catch (e) { console.warn('PDF', e); }
+    }
+    const w = window.open('', '_blank');
+    if (w) { w.document.write('<meta charset="utf-8"><title>' + _naEsc(title) + '</title>' + html); w.document.close(); w.print(); }
 }
 
 // ── Lecture : un chapitre du MSA ─────────────────────────────────────
@@ -261,6 +306,12 @@ function _nalMsaHtml(num) {
         else html += `<div class="nal-line l${s[1]}" id="nal-a-s${s[0]}"><span><b>${_naEsc(s[0])}</b> ${_naEsc(s[2])}</span>${nm(s)}${_nalPBtn('msa', s[3], s[4], 'MSA ' + s[0])}</div>`;
     }
     const pe = end && _naPP(end), ps = _naPP(ch[3]);
+    // leçons du chapitre : l'essentiel en tête, chiffres / pièges / à retenir / quiz à la fin
+    const lessons = (NAC.data ? NAC.data.msa : []).filter(l => l.secs.some(x => x === num || x.startsWith(num + '.')));
+    const uniq = arr => [...new Set(arr)];
+    const MX = { retenir: uniq(lessons.flatMap(l => l.retenir || [])), pieges: uniq(lessons.flatMap(l => l.pieges || [])), chiffres: uniq(lessons.flatMap(l => l.chiffres || [])), quiz: lessons.flatMap(l => l.quiz || []) };
+    if (d.msaX && d.msaX[num]) { const e = d.msaX[num]; ['retenir', 'pieges', 'chiffres'].forEach(k => { MX[k] = uniq(MX[k].concat(e[k] || [])); }); MX.quiz = MX.quiz.concat(e.quiz || []); }
+    const ess = lessons.length ? `<section class="nac-box key nal-ess-box"><h3>🎯 L'essentiel du chapitre</h3>${lessons.map(l => `<div class="nal-ess-l"><b>${_naEsc(l.t)}</b><div class="nal-md">${_nacMd(l.tldr)}</div><button class="nal-les" onclick="${_naOn('naCoursOpen', l.id)}">📖 leçon complète · ⏱ ${l.min} min</button></div>`).join('')}</section>` : '';
     return `<div class="nal nal-read">${_nalTop('📗 MSA', i, L)}
       <header class="nal-h msa"><div class="nal-kick">📗 MSA · Partie ${_naEsc(partN)} — ${_naEsc(part.t || '')}</div>
         <h2>${_naEsc(num)} <span>${_naEsc(ch[2])}</span></h2>
@@ -268,8 +319,12 @@ function _nalMsaHtml(num) {
         ${A.msa.chap[num] ? `<p class="nal-ess">${_naEsc(A.msa.chap[num])}</p>` : ''}
         <div class="na-actions">${_nalPBtn('msa', ch[3], ch[4], 'MSA ' + num).replace('class="nal-p"', 'class="na-btn primary"').replace('📍 p.', '📍 Ouvrir à la p.')}
           <button class="na-btn" onclick="${_naOn('naCoursOpenMsa', num)}">📖 Cours</button>
-          <button class="na-btn" onclick="${_naOn('naQcm', 'msa' + ({ I: 1, II: 2, III: 3, IV: 4, V: 5 }[partN] || ''))}">❓ QCM de la partie</button></div></header>
+          <button class="na-btn" onclick="${_naOn('naQcm', 'msa' + ({ I: 1, II: 2, III: 3, IV: 4, V: 5 }[partN] || ''))}">❓ QCM de la partie</button>
+          <button class="na-btn" onclick="naLivresPdf()">📄 PDF</button></div></header>
+      ${ess}
       <div class="nal-body">${html}</div>
+      ${_nalExamHtml(MX, {})}
+      ${_nalNormLinks(num)}
       ${_nalFoot(L, i, x => 'MSA ' + x + ' — ' + ((A.secBy[x] || [])[2] || ''))}
     </div>`;
 }
@@ -338,6 +393,12 @@ function _nalMsaHtml(num) {
 .nal-blk h5 { margin:0 0 4px; font-size:14.5px; color:var(--na-tx); display:flex; gap:8px; align-items:center; justify-content:space-between; }
 .nal-les { flex:none; padding:2px 8px; border-radius:999px; border:1px solid var(--na-bd); background:var(--na-card2); color:var(--na-soft); font:inherit; font-size:11.5px; cursor:pointer; }
 .nal-tab { align-self:flex-start; padding:6px 10px; border-radius:10px; border:1px solid var(--na-bd); background:var(--na-card2); color:var(--na-tx); font:inherit; font-size:13px; cursor:pointer; text-align:left; } .nal-tab small { color:var(--na-mut); }
+.nal-ess-box .nal-ess-l { padding:8px 0; border-top:1px dashed var(--na-bd); } .nal-ess-box .nal-ess-l:first-of-type { border-top:0; }
+.nal-ess-box .nal-les { margin-top:4px; }
+.nal-links { margin-top:10px; } .nal-links h3 small { font-weight:500; color:var(--na-mut); font-size:12px; }
+.nal-chips { display:flex; flex-wrap:wrap; gap:6px; }
+.nal-chip { padding:5px 10px; border-radius:999px; border:1px solid var(--na-bd); background:var(--na-card2); color:var(--na-acc); font:inherit; font-size:12.5px; font-weight:700; cursor:pointer; }
+.nal-read > .nac-box { margin:12px 0; }
 .nal-flash { outline:3px solid color-mix(in srgb, #f59e0b 70%, transparent); outline-offset:2px; }
 .nal-foot { margin:18px 0 8px; display:flex; flex-direction:column; gap:10px; align-items:stretch; }
 .nal-pn { display:grid; grid-template-columns:1fr 1fr; gap:10px; }

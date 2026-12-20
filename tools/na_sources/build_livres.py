@@ -90,6 +90,14 @@ for nid, items in livre_lib.N.items():
         if cands: w.setdefault(str(max(cands, key=lambda i: H[i][0])), []).append(si)
         else: warn.append(f'{nid}: ajout suisse {s[0]} sans rubrique')
     nach[nid] = {'r': [fmt(ps) for ps in R], 'm': m, 'w': w}
+    x = livre_lib.X.get(nid)
+    if x:
+        for k in ('retenir', 'pieges', 'chiffres'):
+            for t in x[k]: chk(t, f'{nid} / examen {k}', nid)
+        for q, a in x['quiz']: chk(q + '\n' + a, f'{nid} / quiz', nid)
+        nach[nid]['x'] = {k: v for k, v in x.items() if v}
+    else:
+        warn.append(f'{nid}: pas de couche examen')
 missing = [n['id'] for n in D['norms'] if n['id'] not in nach]
 
 # MSA : chaque section de niveau 3 (et chapitre sans sous-section) doit avoir un résumé (leçon ou M)
@@ -103,15 +111,22 @@ for i, s in enumerate(secs):
     if s[1] == 2 and any(x[0].startswith(s[0] + '.') and x[1] == 3 for x in secs): continue
     ok = s[0] in livre_lib.M or any(b == s[0] or b.startswith(s[0] + '.') for b in blocks)
     if not ok: (err if missing == [] else warn).append(f'MSA {s[0]} sans résumé : {s[2][:60]}')
+for ch, x in livre_lib.MX.items():
+    if ch not in SEC or SEC[ch][1] != 2: err.append('chapitre MSA inconnu ' + ch)
+    for k in ('retenir', 'pieges', 'chiffres'):
+        for t in x[k]: chk(t, f'MSA {ch} / examen {k}')
+    for q, a in x['quiz']: chk(q + '\n' + a, f'MSA {ch} / quiz')
 if warn: print('\n'.join('⚠ ' + x for x in warn[:60]))
 if err:
     print('\n'.join(err[:200])); print(len(err), 'erreur(s)'); sys.exit(1)
 out = {'_note': "Résumés « livre » rédigés pour l'app (mots propres) en suivant le sommaire de la NA-CH 09-2026 et du MSA contrôle ordinaire 2024 ; "
                 "aucun extrait des ouvrages. r = paragraphes couverts par chaque titre de n.h, m = résumé par titre, w = ajouts suisses (index de n.sw) par titre ; "
                 "msa = résumés des sections que les leçons de normes_cours.json ne couvrent pas.",
-       'nach': nach, 'msa': livre_lib.M}
+       'nach': nach, 'msa': livre_lib.M, 'msaX': {ch: {k: v for k, v in x.items() if v} for ch, x in livre_lib.MX.items()}}
 json.dump(out, open(sys.argv[3], 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 open(sys.argv[3], 'a').write('\n')
 words = sum(len(re.findall(r'\w+', md)) for v in nach.values() for md in v['m'].values()) + sum(len(re.findall(r'\w+', md)) for md in livre_lib.M.values())
+nx = sum(len(v.get('x', {}).get('quiz', [])) for v in nach.values()); np_ = sum(len(v.get('x', {}).get('pieges', [])) for v in nach.values())
+print(f"Examen : {sum(1 for v in nach.values() if 'x' in v)} normes, {np_} pièges, {nx} questions flash ; MSA : {len(livre_lib.MX)} chapitres complétés")
 print(f"NA-CH : {len(nach)}/{len(D['norms'])} normes ({sum(len(v['m']) for v in nach.values())} résumés) ; MSA : {len(livre_lib.M)} sections ; {words} mots ; {os.path.getsize(sys.argv[3]) // 1024} Ko")
 if missing: print('Normes sans résumé :', ' '.join(missing))

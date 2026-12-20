@@ -18,3 +18,21 @@ def norm(id, *items):
 def msa(sec, md):
     assert sec not in M, 'doublon ' + sec
     M[sec] = textwrap.dedent(md).strip('\n')
+
+# Couche « examen » affichée autour du résumé : à retenir, pièges, chiffres, quiz flash.
+X = {}    # norme NA-CH
+MX = {}   # chapitre du MSA (complète les leçons)
+
+
+def _ex(retenir, pieges, chiffres, quiz):
+    return {'retenir': list(retenir), 'pieges': list(pieges), 'chiffres': list(chiffres), 'quiz': [list(q) for q in quiz]}
+
+
+def exam(id, retenir=(), pieges=(), chiffres=(), quiz=()):
+    assert id not in X, 'doublon examen ' + id
+    X[id] = _ex(retenir, pieges, chiffres, quiz)
+
+
+def msax(ch, retenir=(), pieges=(), chiffres=(), quiz=()):
+    assert ch not in MX, 'doublon examen MSA ' + ch
+    MX[ch] = _ex(retenir, pieges, chiffres, quiz)
