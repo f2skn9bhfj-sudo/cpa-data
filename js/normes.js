@@ -18,7 +18,7 @@ const NA_DOCS = {
     msa: { label: 'MSA', ic: '📗', pages: 677, long: 'Manuel suisse d’audit — contrôle ordinaire (2024)' },
 };
 const NA_VIEWS = [
-    ['reperes', '📍', 'Repères papier'], ['atelier', '📊', 'Tableaux & outils'], ['livres', '📕', 'Livres résumés'], ['cours', '📖', 'Cours'], ['qcm', '❓', 'QCM'], ['carte', '🧭', 'Carte NA-CH'], ['msa', '📗', 'MSA'], ['chercher', '🔎', 'Chercher'],
+    ['reperes', '📍', 'Repères papier'], ['atelier', '📊', 'Tableaux & outils'], ['livres', '📕', 'Livres résumés'], ['complements', '📚', 'Approfondissements'], ['cours', '📖', 'Cours'], ['qcm', '❓', 'QCM'], ['carte', '🧭', 'Carte NA-CH'], ['msa', '📗', 'MSA'], ['chercher', '🔎', 'Chercher'],
     ['train', '🎯', "S'entraîner"], ['coeur', '🃏', 'Par cœur'], ['onglets', '📑', 'Onglets'], ['pdf', '📂', 'Mes PDF'],
 ];
 const NA = {
@@ -172,6 +172,7 @@ function naSetView(v) {
     if (v !== 'carte' || NA.view === 'carte') NA.norm = null;
     if (v === 'cours' && NA.view === 'cours' && typeof NAC !== 'undefined') NAC.cur = null;
     if (v === 'livres' && NA.view === 'livres' && typeof NAL !== 'undefined') NAL.cur = null;
+    if (v !== 'complements' && v !== 'livres') NALire.forget();
     NA.view = v;
     _naSavePrefs();
     document.querySelectorAll('#naRoot .na-tab').forEach(b => {
@@ -206,6 +207,7 @@ function _naRenderBody() {
         case 'atelier': NAAtelier.render(b); break;
         case 'qcm': if (typeof naQcmRender === 'function') naQcmRender(b); else b.innerHTML = '<div class="na-loading">QCM indisponibles.</div>'; break;
         case 'cours': if (typeof naCoursRender === 'function') naCoursRender(b); else b.innerHTML = '<div class="na-loading">Cours indisponibles.</div>'; break;
+        case 'complements': NALire.render(b); break;
         case 'livres': if (typeof naLivresRender === 'function') naLivresRender(b); else b.innerHTML = '<div class="na-loading">Résumés indisponibles.</div>'; break;
         case 'msa': b.innerHTML = _naMsaHtml(); break;
         case 'chercher': {
@@ -474,6 +476,7 @@ function _naSearchViewHtml() {
     return `
     <label class="na-search big"><span aria-hidden="true">🔎</span><input id="naQ" type="search" placeholder="Ex. : 320 A8 · nas 700 45-1 · nm 1195 · surendettement · materiality" value="${_naEsc(NA.q)}" oninput="naSearch(this.value)" autocomplete="off"></label>
     <div class="na-hint">Un <b>numéro</b> (« 570 », « 240.27 », « ISQM 1 A63-1 »), un <b>Nm du MSA</b> (« nm 1195 », « III 1195 »), une <b>page</b> (« p 507 ») ou des <b>mots</b> en français, anglais ou allemand : titres, définitions, glossaire, ajouts suisses, sections et index du MSA.${anyText ? ' Le <b>texte intégral</b> de tes PDF indexés est aussi fouillé.' : ' Pour fouiller aussi le texte intégral, indexe tes PDF dans « Mes PDF ».'}</div>
+    <button class="na-btn sm" onclick="NALire.find(NA.q)">Dans les approfondissements</button>
     <button class="na-btn sm" onclick="NARep.fromSearch(NA.q)">Chercher aussi dans les résumés et les cas →</button>
     <div id="naRes" class="na-res"></div>`;
 }

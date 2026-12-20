@@ -130,6 +130,11 @@ const NARep = (() => {
         a.norms.forEach(n => {
             const r = l.nach[n.id];
             add('nach', n.id, null, _naShort(n), n.p, 0, n.t, [n.ess, ...(r.x?.retenir || [])].join(' '));
+            const x = l.extra.nach[n.id];
+            if (x) {
+                const [,p,y] = n.pm[x.par];
+                add('nach', n.id, 'lecture', _naShort(n) + ' § ' + x.par, p, y, x.title, x.text);
+            }
             n.h.forEach((h, i) => {
                 const ref = _naShort(n) + (r.r[i] ? ' § ' + r.r[i] : '');
                 const sw = (r.w?.[i] || []).map(j => n.sw[j]?.join(' ')).join(' ');
@@ -413,7 +418,7 @@ const NARep = (() => {
             clock();
         }
     }
-    return { render, annotate, search, select, example, toggle, star, start, rate, reveal, open, back,
+    return { render, annotate, anchor, search, select, example, toggle, star, start, rate, reveal, open, back,
         clear: () => example(''), review: () => example('', 'review'), more: () => { limit += 8; results(); },
         draft: value => { if (run) run.draft = value; }, leave: () => { run = null; show(); },
         retry: () => start(run.log.filter(a => !a.ok).map(a => a.id)),

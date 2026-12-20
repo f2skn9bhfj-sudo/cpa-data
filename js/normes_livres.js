@@ -4,6 +4,7 @@
 // marginaux et un bouton 📍 qui ouvre le PDF de l'utilisateur à la page.
 // Données : data/normes_livres.json (résumés NA-CH par titre du sommaire,
 // sections MSA non couvertes) + leçons MSA de data/normes_cours.json.
+// data/normes_complements.json : rubriques détaillées et lectures croisées.
 // ════════════════════════════════════════════════════════════════════
 const NAL = { data: null, loading: null, book: null, cur: null, q: '', anchor: null };
 
@@ -13,13 +14,20 @@ function _nalSave(s) { try { localStorage.setItem('swisscpa_na_livres', JSON.str
 async function _nalLoad() {
     if (NAL.data) return NAL.data;
     if (!NAL.loading) NAL.loading = (async () => {
-        const [r, c] = await Promise.all([fetch('data/normes_livres.json' + (NA_VER ? '?v=' + NA_VER : '')), _nacLoad()]);
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        const d = await r.json();
+        const get = async name => {
+            const r = await fetch('data/normes_' + name + '.json' + (NA_VER ? '?v=' + NA_VER : ''));
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json();
+        };
+        const [d, c, extra] = await Promise.all([get('livres'), _nacLoad(), get('complements')]);
+        d.extra = extra;
         // blocs des leçons MSA, rangés par section
         d.bySec = {};
         c.msa.forEach(l => l.blocks.forEach(b => { if (b.sec) (d.bySec[b.sec] = d.bySec[b.sec] || []).push({ h: b.h, md: b.md, l: l.id }); }));
         const A = NA.data;
+        for (const [sec, x] of Object.entries(extra.msa)) {
+            if (!d.msa[sec] && !d.bySec[sec]) d.msa[sec] = x.text;
+        }
         d.nachList = A.blocs.flatMap(b => b.n);
         d.msaList = A.msa.sec.filter(s => s[0] && s[1] === 2).map(s => s[0]);
         d.msaTab = {};
@@ -97,13 +105,14 @@ function naLivreJump(id) {
     });
 }
 function naLivresOpen(book, key, anchor) {
+    if (NA.view === 'complements' && key) NALire.remember();
     NAL.book = book; NAL.cur = key; NAL.anchor = anchor == null ? null : anchor;
     const st = _nalState(); st.book = book; if (key) st.last[book] = key; _nalSave(st);
     if (!NA.data || !document.getElementById('naRoot')) { NA.pending = { view: 'livres' }; navigate('normes'); return; }
     if (NA.view !== 'livres') { naSetView('livres'); return; }
     _naRenderBody(); if (anchor == null) _naScrollTop();
 }
-function naLivresHome() { NAL.cur = null; _naRenderBody(); _naScrollTop(); }
+function naLivresHome() { NALire.forget(); NAL.cur = null; _naRenderBody(); _naScrollTop(); }
 function naLivresBook(b) { NAL.book = b; NAL.cur = null; const st = _nalState(); st.book = b; _nalSave(st); _naRenderBody(); }
 function naLivresSearch(q) {
     NAL.q = q;
@@ -136,7 +145,8 @@ function _nalHomeHtml() {
       </div>
       ${last && lastLbl ? `<button class="nal-resume" onclick="${_naOn('naLivresOpen', NAL.book, last)}">▶ Reprendre : <b>${_naEsc(lastLbl)}</b></button>` : ''}
       <div class="nal-search"><input type="search" placeholder="${NAL.book === 'msa' ? 'Chercher un titre du MSA (ex. dividende, rotation, groupe)…' : 'Chercher un titre de la NA-CH (ex. seuil, confirmation, continuité)…'}" value="${_naEsc(NAL.q)}" oninput="naLivresSearch(this.value)" aria-label="Chercher dans le sommaire"></div>
-      <div class="na-actions"><button class="na-btn sm" onclick="NARep.fromSearch(NAL.q)">Chercher dans le texte des deux résumés et les cas →</button></div>
+      <div class="na-actions"><button class="na-btn sm primary" onclick="NALire.find(NAL.q)">Approfondissements · ${Object.keys(d.extra.msa).length} fiches MSA et ${Object.keys(d.extra.nach).length} lectures croisées</button>
+        <button class="na-btn sm" onclick="NARep.fromSearch(NAL.q)">Chercher dans les deux livres →</button></div>
       <div id="nalToc">${_nalTocHtml()}</div>
     </div>`;
 }
@@ -206,7 +216,7 @@ function _nalSearchHtml(q) {
 
 // ── Lecture : une norme de la NA-CH ──────────────────────────────────
 function _nalTop(label, i, L) {
-    return `<div class="nal-top"><button class="na-btn sm" onclick="naLivresHome()">← Sommaire</button>${typeof NAAtelier !== 'undefined' && NAAtelier.returning() ? '<button class="na-btn sm primary" onclick="NAAtelier.resume()">← Outils</button>' : NARep.returning() ? '<button class="na-btn sm primary" onclick="NARep.back()">← Repères</button>' : '<span class="nal-top-t">' + label + '</span>'}
+    return `<div class="nal-top"><button class="na-btn sm" onclick="naLivresHome()">← Sommaire</button>${NALire.returning() ? '<button class="na-btn sm primary" onclick="naSetView(&quot;complements&quot;)">← Fiches</button>' : typeof NAAtelier !== 'undefined' && NAAtelier.returning() ? '<button class="na-btn sm primary" onclick="NAAtelier.resume()">← Outils</button>' : NARep.returning() ? '<button class="na-btn sm primary" onclick="NARep.back()">← Repères</button>' : '<span class="nal-top-t">' + label + '</span>'}
       <select class="nr-jump" aria-label="Aller à une rubrique du chapitre" onchange="naLivreJump(this.value);this.selectedIndex=0"><option value="">Aller à une rubrique…</option></select>
       <span class="nal-top-n"><button class="na-btn sm" ${i <= 0 ? 'disabled' : ''} onclick="naLivresStep(-1)" aria-label="Chapitre précédent">‹</button><small>${i + 1}/${L.length}</small><button class="na-btn sm" ${i >= L.length - 1 ? 'disabled' : ''} onclick="naLivresStep(1)" aria-label="Chapitre suivant">›</button></span></div>`;
 }
@@ -272,6 +282,7 @@ function _nalNormHtml(id) {
           <button class="na-btn" onclick="${_naOn('naShowNorm', id)}">🧭 Fiche</button>
           <button class="na-btn" onclick="naLivresPdf()">📄 PDF</button></div></header>
       ${Object.keys(R.m).length ? '' : '<div class="na-empty">Le résumé de cette norme arrive ; voici déjà son plan complet avec les pages.</div>'}
+      ${NALire.note(id)}
       ${X.retenir ? _nacList('📌 L’essentiel à retenir', 'key', X.retenir, ctx) : ''}
       <div class="nal-body">${html}</div>
       ${_nalExamHtml(X, ctx)}
@@ -306,7 +317,7 @@ async function naLivresPdf() {
     const root = document.querySelector('#naBody .nal-read');
     if (!root) return;
     const clone = root.cloneNode(true);
-    clone.querySelectorAll('.nal-top, .na-actions, .nal-foot, .nal-les, .nal-links, .nr-related button').forEach(e => e.remove());
+    clone.querySelectorAll('.nal-top, .na-actions, .nal-foot, .nal-les, .nal-links, .nr-related button, .nal-source').forEach(e => e.remove());
     clone.querySelectorAll('details').forEach(dt => dt.setAttribute('open', ''));
     clone.querySelectorAll('button.nal-p').forEach(b => { const s = document.createElement('small'); s.textContent = ' (' + b.textContent.replace('📍', '').trim() + ')'; b.replaceWith(s); });
     clone.querySelectorAll('button').forEach(b => { const s = document.createElement('span'); s.innerHTML = b.innerHTML; b.replaceWith(s); });
@@ -330,7 +341,7 @@ function _nalMsaHtml(num) {
     const end = _nalMsaEnd(num);
     const nm = (s) => s[5] != null ? `<small>Nm ${s[5]}${s[6] != null && s[6] !== s[5] ? '–' + s[6] : ''}</small>` : '';
     const blocks = (sec) => (d.bySec[sec] || []).map(b => `<div class="nal-blk"><h5>${_naEsc(b.h)} <button class="nal-les" onclick="${_naOn('naCoursOpen', b.l)}" title="Ouvrir la leçon complète">📖 leçon</button></h5><div class="nal-md">${_nacMd(b.md)}</div></div>`).join('')
-        + (d.msa[sec] ? `<div class="nal-blk"><div class="nal-md">${_nacMd(d.msa[sec])}</div></div>` : '')
+        + (d.msa[sec] ? `<div class="nal-blk"><div class="nal-md">${_nacMd(d.msa[sec])}</div>${NALire.related(sec)}</div>` : '')
         + (d.msaTab[sec] || []).map(t => `<button class="nal-tab" onclick="${_naOn('NAAtelier.openTable', t[0])}">📊 Tableau ${t[0]} — ${_naEsc(t[1])} <small>p. ${t[2]}</small></button>`).join('');
     let html = blocks(num);
     const idx = S.findIndex(s => s[0] === num);
@@ -368,11 +379,192 @@ function _nalMsaHtml(num) {
 }
 
 // ── Styles ───────────────────────────────────────────────────────────
+// Compléments de lecture. Les renvois sont résolus depuis l'index des deux livres,
+// sans recopier de pages ou de numéros marginaux dans le fichier rédactionnel.
+const NALire = (() => {
+    'use strict';
+    const esc = _naEsc, byId = id => document.getElementById(id);
+    const clean = s => _naN(s).replace(/œ/g,'oe').replace(/[^a-z0-9]+/g,' ').trim();
+    const batch = 12;
+    let q = '', group = '', limit = batch, origin = null, index;
+    function chapter(sec) { return _naSecChap(sec); }
+    function msaLabel(s) {
+        const nm = s[5] == null ? '' : ' · Nm ' + s[5] + (s[6] && s[6] !== s[5] ? '–' + s[6] : '');
+        return 'MSA ' + s[0] + ' · ' + _naPageTxt('msa',s[3]) + nm;
+    }
+    function normLabel(id, par) {
+        const n = NA.data.byId[id];
+        return _naShort(n) + ' § ' + par + ' · PDF p. ' + n.pm[par][1];
+    }
+    function links(sec, id, par, cross = false) {
+        const n = NA.data.byId[id];
+        const at = cross || !n ? 'lecture' : NARep.anchor(n,n.pm[par]) ?? 'lecture';
+        const s = NA.data.secBy[sec];
+        const msa = `<span><button class="nal-target msa" onclick="${_naOn('naLivresOpen','msa',chapter(sec),'s'+sec)}" title="Lire le passage du manuel">${esc(msaLabel(s))} →</button>
+            <button class="nal-source" aria-label="Ouvrir mon PDF du MSA à cette page" onclick="${_naOn('naOpenSec',sec)}">PDF</button></span>`;
+        const na = !id ? '' : `<span><button class="nal-target" onclick="${_naOn('naLivresOpen','nach',id,at)}" title="Lire la norme résumée">${esc(normLabel(id,par))} →</button>
+            <button class="nal-source" aria-label="Ouvrir mon PDF des NA-CH à ce paragraphe" onclick="${_naOn('naOpenPar',id,par)}">PDF</button></span>`;
+        return { msa, na };
+    }
+    function note(id) {
+        const x = NAL.data.extra.nach[id];
+        if (!x) return '';
+        const ref = links(x.sec,id,x.par);
+        return `<section class="nal-note" id="nal-a-lecture"><small>Lecture croisée · ${esc(NA.data.secBy[x.sec][2])}</small>
+            <h3>${esc(x.title)}</h3><p>${_naMd(x.text)}</p><div class="nal-sources">${ref.msa}
+            <button class="nal-target" onclick="${_naOn('naOpenPar',id,x.par)}">${esc(normLabel(id,x.par))}</button></div></section>`;
+    }
+    function related(sec) {
+        const x = NAL.data.extra.msa[sec];
+        if (!x || !x.norm) return '';
+        return `<div class="nal-sources">${links(sec,x.norm,x.par).na}</div>`;
+    }
+    function rows() {
+        if (index) return index;
+        const data = NAL.data.extra;
+        const build = (key, x, nach) => {
+            const sec = nach ? x.sec : key, id = nach ? key : x.norm;
+            const s = NA.data.secBy[sec], n = NA.data.byId[id];
+            const title = nach ? x.title : s[2];
+            const parent = NA.data.secBy[sec.slice(0,sec.lastIndexOf('.'))];
+            const topic = nach ? _naShort(n) : parent[2];
+            const code = nach ? 'NA-CH' : 'MSA ' + sec;
+            const head = clean([code,title,topic,n && _naShort(n),x.par].join(' '));
+            const full = clean([head,x.text,sec,s[2],n?.t,msaLabel(s),n && normLabel(id,x.par)].join(' '));
+            return { key, id, par:x.par, sec, title, topic, text:x.text, nach, head, full, page:_naPP(s[3]) };
+        };
+        index = Object.entries(data.nach).map(([k,x]) => build(k,x,true))
+            .concat(Object.entries(data.msa).map(([k,x]) => build(k,x,false)));
+        return index;
+    }
+    function matches() {
+        const phrase = clean(q);
+        const page = /^(?:msa\s*)?(?:p(?:age)?\.?\s*)(\d+)$/i.exec(q.trim());
+        const nm = /^(?:msa\s*)?(?:([ivx]+)\s+)?nm\.?\s*(\d+)$/i.exec(q.trim());
+        const ref = /^(?:msa\s*)?([ivx]+(?:\.\d+)+)$/i.exec(q.trim());
+        const norm = /^(isa|nas|isqm)(?:[ -]?ch)?\s*(\d{1,3})(?:(?:\s*[§.]\s*|\s+)(a?\d+(?:-\d+)?))?$/i.exec(q.trim());
+        const parts = phrase.split(' ').filter(t => t && !/^(le|la|les|du|de|des|un|une|d|l|et|sur|au|en)$/.test(t));
+        const found = rows().filter(r => {
+            if (group && group !== (r.nach ? 'nach' : 'msa') && (r.nach || chapter(r.sec) !== group)) return false;
+            if (norm) return r.id === norm[1].toLowerCase() + norm[2] && (!norm[3] || r.par === norm[3].toUpperCase());
+            if (nm) {
+                const s = NA.data.secBy[r.sec], value = Number(nm[2]);
+                return (!nm[1] || r.sec.startsWith(nm[1].toUpperCase()+'.')) && s[5] != null && s[5] <= value && (s[6] ?? s[5]) >= value;
+            }
+            if (page) return r.page === Number(page[1]);
+            if (ref) return r.sec === ref[1].toUpperCase() || r.sec.startsWith(ref[1].toUpperCase()+'.');
+            return parts.every(t => r.full.includes(t) || (t.length > 4 && t.endsWith('s') && r.full.includes(t.slice(0,-1))));
+        });
+        if (nm) return found.sort((a,b) => b.sec.split('.').length - a.sec.split('.').length);
+        if (phrase) {
+            const rank = r => (norm && r.nach ? 16 : 0) + (clean(r.title).includes(phrase) ? 8 : 0) + (r.head.includes(phrase) ? 4 : 0)
+                + (r.full.includes(phrase) ? 2 : 0) + parts.filter(t => r.head.includes(t)).length;
+            found.sort((a,b) => rank(b)-rank(a));
+        }
+        return found;
+    }
+    function card(x) {
+        const ref = links(x.sec,x.id,x.par,x.nach);
+        return `<article class="nal-note${x.nach ? '' : ' ms'}"><small>${x.nach ? 'NA-CH' : 'MSA'} · ${esc(x.topic)}</small>
+            <h3>${esc(x.title)}</h3><p>${_naMd(x.text)}</p>
+            <div class="nal-sources">${x.nach ? ref.na + ref.msa : ref.msa + ref.na}</div></article>`;
+    }
+    function list() {
+        const found = matches(), count = found.length;
+        const more = count > limit ? `<button class="na-btn" onclick="NALire.more()">Afficher la suite · ${count-limit} autre${count-limit===1?'':'s'}</button>` : '';
+        return `<p class="nal-meta" role="status">${count} fiche${count===1?'':'s'} · ${found.filter(r=>r.nach).length} NA-CH · ${found.filter(r=>!r.nach).length} MSA</p>
+            ${count ? found.slice(0,limit).map(card).join('') : '<p class="na-tip">Aucune fiche pour ces critères. Essaie un mot plus court ou sélectionne les deux livres.</p>'}${more}`;
+    }
+    function update() {
+        const box = byId('nal-more-results');
+        if (box) box.innerHTML = list();
+    }
+    function filter(text, book) {
+        q = text; group = book; limit = batch;
+        byId('nal-more-query').value = q;
+        byId('nal-more-filter').value = group;
+        update();
+    }
+    function layout() {
+        const chapters = new Set(rows().filter(r=>!r.nach).map(r=>chapter(r.sec)));
+        const options = [['','Les deux livres'],['nach','NA-CH · lectures croisées'],['msa','MSA · toutes les fiches'],
+            ...Array.from(chapters, key => [key, key + ' · ' + NA.data.secBy[key][2]])];
+        const keys = ['Postposition','Contrôle interne','Stocks','Dividende','Opinion','Audit de groupe'];
+        return `<div class="nal nal-more"><header class="nal-hero"><h2>Approfondissements</h2>
+            <p>Lis une notion, puis touche sa référence pour la retrouver dans le résumé. Les pages du <b>MSA</b> suivent le livre imprimé. Pour les <b>NA-CH</b>, repère la norme et le paragraphe. Les boutons PDF ouvrent tes exemplaires personnels.</p>
+            <div class="nal-tools nal-search">
+              <input type="search" id="nal-more-query" placeholder="Thème, ISA 315, p. 389, III Nm 1256…" aria-label="Chercher dans les approfondissements" value="${esc(q)}" oninput="NALire.search(this.value)">
+              <select aria-label="Filtrer par livre ou chapitre" id="nal-more-filter" onchange="NALire.group(this.value)">${options.map(([k,t])=>`<option value="${esc(k)}"${k===group?' selected':''}>${esc(t)}</option>`).join('')}</select>
+              <button class="na-btn sm" onclick="NALire.filter('','')">Tout afficher</button>
+            </div>
+            <div class="na-actions">${keys.map(t=>`<button class="na-btn sm" onclick="${_naOn('NALire.filter',t,'')}">${esc(t)}</button>`).join('')}</div>
+          </header><div id="nal-more-results">${list()}</div></div>`;
+    }
+    async function render(b) {
+        if (!NAL.data) {
+            b.innerHTML = '<div class="na-loading">Chargement des approfondissements…</div>';
+            try { await _nalLoad(); }
+            catch (_) {
+                if (NA.view === 'complements') b.innerHTML = '<p class="na-tip">Lecture indisponible. <button class="na-btn sm" onclick="naSetView(\'complements\')">Réessayer</button></p>';
+                return;
+            }
+        }
+        if (NA.view !== 'complements' || !b.isConnected) return;
+        b.innerHTML = layout();
+        if (origin != null) {
+            const y = origin; origin = null;
+            requestAnimationFrame(() => { if (NA.view === 'complements' && b.isConnected) window.scrollTo(0,y); });
+        }
+    }
+    function route(hash) {
+        if (hash === '#livres') { origin = null; NAL.book = 'nach'; NAL.q = ''; NAL.cur = NAL.anchor = null; normesOpenView('livres'); return true; }
+        const m = /^#approfondissements(?:\/([^/]+))?$/.exec(hash);
+        if (!m) return false;
+        try { q = decodeURIComponent(m[1] || '').slice(0,160); } catch (_) { q = ''; }
+        group = ''; limit = batch; origin = null;
+        normesOpenView('complements');
+        return true;
+    }
+    return { render, route, filter, related, note,
+        find(text) { q = text; group = ''; limit = batch; origin = null; naSetView('complements'); },
+        search(text) { q = text; limit = batch; update(); },
+        group(book) { group = book; limit = batch; update(); },
+        more() { limit += batch; update(); },
+        remember() { origin = window.scrollY; },
+        returning: () => origin != null,
+        forget() { origin = null; }
+    };
+})();
+
 (function _nalStyles() {
     if (document.getElementById('nalStyles')) return;
     const s = document.createElement('style');
     s.id = 'nalStyles';
     s.textContent = `
+.nal-more, .nal-note { min-width:0; overflow-wrap:anywhere; }
+.nal-more .na-actions { margin:10px 0 0; gap:6px; }
+.nal .nal-tools { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto; margin-top:14px; gap:8px; }
+.nal .nal-tools input,.nal-tools select { margin:0; width:100%; min-width:0; padding:10px 12px; font:inherit; font-size:15px; color:var(--na-tx); border:1px solid var(--na-bd); border-radius:10px; background:var(--na-card); }
+.nal-note { --nal-tint:var(--na-acc); padding:16px 18px; border-radius:14px; background:var(--na-card); margin:0 0 12px; border:1px solid var(--na-bd); border-left:4px solid var(--nal-tint); scroll-margin-top:calc(var(--tabbar-h,52px) + 152px); }
+.nal-note.ms { --nal-tint:var(--na-msa); }
+.nal-note small { font-size:12px; font-weight:700; color:var(--nal-tint); }
+.nal-note h3 { font-size:17px; line-height:1.35; margin:5px 0; color:var(--na-tx); }
+.nal-note p { font-size:15px; line-height:1.6; color:var(--na-soft); margin:6px 0; max-width:86ch; }
+.nal-sources { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.nal-sources span { display:flex; min-width:0; flex-wrap:nowrap; max-width:100%; }
+.nal-target,.nal-source { font:inherit; font-size:12.5px; font-weight:700; padding:7px 9px; border-radius:9px; background:var(--na-card2); color:var(--na-acc); border:1px solid var(--na-bd); cursor:pointer; text-align:left; }
+.nal-target.msa { color:var(--na-msa); }
+span > .nal-target { border-radius:9px 0 0 9px; min-width:0; }
+.nal-source { border-radius:0 9px 9px 0; color:var(--na-soft); margin-left:-1px; background:var(--na-card); }
+.nal-sources button:hover { text-decoration:underline; }
+@media(max-width:640px) {
+  .nal .nal-tools { grid-template-columns:minmax(0,1fr) auto; }
+  .nal .nal-tools input { grid-column:1/-1; font-size:16px; }
+  .nal-note { padding:12px; }
+  .nal-sources span { width:100%; }
+  .nal-sources span > .nal-target { flex:1; }
+  .nal-target,.nal-source { min-height:38px; }
+}
 .nal { max-width:980px; margin:0 auto; }
 .nal-hero { padding:16px 18px; border-radius:18px; border:1px solid var(--na-bd); background:linear-gradient(135deg, color-mix(in srgb, var(--na-acc) 10%, var(--na-card)), var(--na-card)); margin-bottom:12px; }
 .nal-hero h2 { margin:0 0 6px; font-size:20px; color:var(--na-tx); } .nal-hero p { margin:0; color:var(--na-soft); font-size:14px; line-height:1.55; }

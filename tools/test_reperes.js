@@ -17,7 +17,7 @@ const ctx = vm.createContext({
     window:{addEventListener:noop,scrollY:0,scrollTo:noop},
     fetch:async path => ({ok:true, json:async () => json(path.split('?')[0])}),
     localStorage:{getItem:k => store.get(k), setItem:(k,v) => store.set(k,v)},
-    setInterval:noop,clearInterval:noop, requestAnimationFrame:noop, console
+    navigate:noop,setInterval:noop,clearInterval:noop, requestAnimationFrame:noop, console
 });
 const evaluate = src => vm.runInContext(src,ctx);
 for (const mod of ['normes','normes_cours','normes_livres','normes_reperes']) evaluate(read('js/'+mod+'.js'));
@@ -129,6 +129,83 @@ async function test() {
     rep.leave();
     rep.review();
     assert.equal((results().match(/class="nr-row"/g)||[]).length,2);
+    // Chaque fiche doit déboucher sur le bon passage, même sans PDF chargé.
+    const books = await evaluate('_nalLoad()'), extra = books.extra;
+    const directory = evaluate('NALire'), distinct = new Set();
+    assert.equal(Object.keys(extra.msa).length,276);
+    assert.equal(Object.keys(extra.nach).length,44);
+    const listed = a.msa.sec.filter(s => s[0] && s[1] >= 3);
+    assert.equal(listed.length,659);
+    for (const [sec] of listed) {
+        assert(books.msa[sec]?.trim() || books.bySec[sec]?.some(b=>b.md.trim()), sec);
+    }
+    function checkBody(x, html) {
+        assert(x.text.length > 120 && !distinct.has(x.text));
+        distinct.add(x.text);
+        assert(html.includes(evaluate('_naMd')(x.text)),x.text.slice(0,50));
+    }
+    for (const [id,x] of Object.entries(extra.nach)) {
+        const html = pages.get(id);
+        checkBody(x,html);
+        assert(html.includes('id="nal-a-lecture"'));
+        assert(html.includes('PDF p. '+a.byId[id].pm[x.par][1]));
+        assert(html.includes('MSA '+x.sec+' · p. '+(a.secBy[x.sec][3]-37)));
+        assert(pages.get(x.sec.split('.').slice(0,2).join('.')).includes('id="nal-a-s'+x.sec+'"'));
+    }
+    const previous = json('data/normes_livres.json');
+    for (const [sec,x] of Object.entries(extra.msa)) {
+        assert(!previous.msa[sec] && !books.bySec[sec],sec);
+        const html = pages.get(sec.split('.').slice(0,2).join('.'));
+        checkBody(x,html);
+        if (!x.norm) continue;
+        const n = a.byId[x.norm], hit = n.pm[x.par];
+        assert(hit && hit[1] >= n.p && hit[1] <= n.e,sec);
+        const at = rep.anchor(n,hit) ?? 'lecture';
+        assert(pages.get(x.norm).includes('id="nal-a-'+at+'"'),sec);
+        const ref = directory.related(sec).replace(/&#39;/g,"'");
+        assert(ref.includes("naOpenPar('"+x.norm+"','"+x.par+"')"));
+        assert(ref.includes("naLivresOpen('nach','"+x.norm+"',"+(typeof at === 'number'?at:"'lecture'")+")"));
+    }
+    for (const term of ['risque résiduel subsiste','réserve de réévaluation']) {
+        rep.search(term);
+        assert(results().includes('Dans les deux livres résumés'),term);
+    }
+    for (const id of ['nal-more-results','nal-more-query','nal-more-filter']) nodes[id] = {};
+    const visible = () => nodes['nal-more-results'].innerHTML;
+    evaluate("NA.view='complements'");
+    assert(!directory.route('#reperes'));
+    assert(directory.route('#approfondissements'));
+    assert.equal(evaluate('NA.pending.view'),'complements');
+    await directory.render(nodes.naBody);
+    assert(stage().includes('320 fiches · 44 NA-CH · 276 MSA'));
+    assert(!stage().includes('undefined') && !stage().includes('QCM'));
+    for (const term of ['Stocks','Dividende','Contrôle interne','Postposition','Audit de groupe','Opinion']) {
+        directory.filter(term,'');
+        assert(visible().includes('<article'),term);
+    }
+    directory.filter('','nach');
+    assert(visible().includes('44 fiches · 44 NA-CH · 0 MSA'));
+    directory.filter('postposition','III.4');
+    assert(visible().includes('MSA III.4.14.5.4 · p. 389'));
+    directory.filter('p. 389','msa');
+    assert(visible().includes('Montant de la postposition') && !visible().includes('· p. 390'));
+    directory.filter('III Nm 1256','msa');
+    assert(visible().includes('Montant de la postposition') && !visible().includes('Effet de la postposition'));
+    directory.filter('NAS-CH 700 § 45-7','');
+    assert(visible().includes('Opinion et recommandation') && !visible().includes('ISA-CH 700 §'));
+    directory.filter('ISA 315','');
+    assert(visible().includes('ISA-CH 315 § 34'));
+    directory.filter('III.4.11.6.3','msa');
+    assert(visible().includes('1 fiche · 0 NA-CH · 1 MSA'));
+    directory.filter('','');
+    for (let i=0; i<26; i++) directory.more();
+    assert.equal((visible().match(/<article/g)||[]).length,320);
+    directory.search('<svg onload=1>');
+    assert(!visible().includes('<svg'));
+    assert(directory.route('#approfondissements/continuit%C3%A9'));
+    await directory.render(nodes.naBody);
+    assert(stage().includes('value="continuité"') && stage().includes('ISA-CH 570'));
+    console.log('OK · 659 rubriques du MSA, 320 compléments, liens de lecture, filtres et pages');
     console.log('OK · 48 cas, 96 liens, 67 résumés, 82 tableaux, 2 592 Nm, recherche, défi et reprise');
 }
 test().catch(e => { console.error(e); process.exitCode = 1; });
