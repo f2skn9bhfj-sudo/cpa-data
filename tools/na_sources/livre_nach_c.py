@@ -130,7 +130,7 @@ norm('isa330',
 - Contrôle **modifié** → le tester **cette année** ; contrôle **inchangé** → le retester **au moins une fois tous les trois audits**, et en tester une partie chaque année (§ 14).
 """),
 ('Contrôles sur les risques', "Contrôles sur un **risque important** sur lesquels on veut s'appuyer : les tester **pendant la période en cours** (§ 15)."),
-('Évaluation de l’efficacité', "Évaluer si les **déviations** (et les anomalies détectées par des contrôles de substance) remettent en cause le fonctionnement des contrôles ; enquêter sur leur cause et leurs conséquences (§ 16–17)."),
+('Évaluation de l’efficacité', "Évaluer si les **déviations** (et les anomalies détectées par des contrôles de substance) remettent en cause le fonctionnement des contrôles ; enquêter sur leur cause et leurs conséquences (§ 16–17). L'**absence** d'anomalies dans les contrôles de substance ne prouve **pas** que les contrôles fonctionnent (§ 16)."),
 ('Contrôles de substance', """
 - **Quel que soit** le risque évalué : contrôles de substance pour chaque **flux, solde et information significatif** (§ 18).
 - Envisager des **confirmations externes** ([[nach:isa505]]) (§ 19).
@@ -157,7 +157,7 @@ norm('isa402',
 ('Introduction', """
 - Audit d'une **entité utilisatrice** qui confie des activités à une **société de services** (salaires, informatique en nuage, gestion de fortune, comptabilité…) (§ 1–2).
 - Les prestations sont pertinentes pour l'audit quand elles font partie du **système d'information** de l'entité (§ 3) ; l'étendue des travaux dépend de leur nature et de leur importance (§ 4).
-- Ne vise pas les simples opérations de **banques** pour des comptes ouverts chez elles (§ 5). 🇨🇭 Un **Shared Service Center** intragroupe n'est **pas** une société de services au sens de la norme (§ 5-1).
+- Ne vise pas les simples opérations de **banques** pour des comptes ouverts chez elles (§ 5). 🇨🇭 Pour l'audit des comptes **de groupe** (équipe du groupe, auditeur de composant), recourir à un **Shared Service Center** intragroupe n'est **pas** une externalisation au sens de cette norme → [[nach:isa600]] (§ 5-1) ; pour l'audit des comptes **statutaires** d'une société du groupe, la norme s'applique en revanche (§ A0-2).
 """),
 ('Objectifs', "Comprendre la nature et l'importance des prestations et leur effet sur le contrôle interne pour **identifier et évaluer les risques** ; concevoir des **réponses** à ces risques (§ 7)."),
 ('Définitions', "**Rapport de type 1** : description du système + **conception** des contrôles à une date. **Rapport de type 2** : idem + **efficacité du fonctionnement** sur une période. **Contrôles complémentaires** de l'entité utilisatrice ; **sous-traitant** de la société de services (méthode *carve-out* ou *inclusive*) (§ 8). 🇨🇭 Définition du Shared Service Center (§ 8-1)."),
@@ -181,7 +181,7 @@ norm('isa402',
 """),
 ('Modalités', """
 - Sources d'information : manuels, contrats, rapports de type 1 / 2, auditeur interne, échanges antérieurs (§ A1–A2).
-- Petites entités : souvent des services standardisés (salaires) dont l'entité contrôle bien les entrées et sorties → tests à l'entité suffisants (§ A5).
+- Petites entités : elles externalisent souvent la tenue des comptes, voire l'établissement des états financiers ; cela ne **décharge pas** la direction (ni le gouvernement d'entreprise) de sa **responsabilité** sur les comptes (§ A5).
 - Un rapport de type 2 sur une **période qui ne recouvre pas** l'exercice exige des procédures complémentaires (§ A31–A38).
 📌 Dans le MSA : [[msa:III.3.10]] et [[msa:III.4.10.4]].
 """),
@@ -207,7 +207,7 @@ norm('isa450',
 ('Modalités', """
 - Distinguer anomalies **avérées**, **de jugement** (estimations) et **extrapolées** (sondages) (§ A6).
 - Une anomalie sous le seuil peut être **significative par sa nature** : effet sur une tendance, un covenant, une rémunération, un passage du bénéfice à la perte, une partie liée, une **fraude** (§ A21–A23).
-- On ne peut pas compenser une anomalie significative d'un poste par une autre en sens inverse sans prudence ; les reclassements peuvent être non significatifs (§ A17–A19).
+- Une anomalie **significative à elle seule** ne se compense guère par d'autres (produits et charges surévalués du même montant : les comptes restent faux) ; compensation possible dans un même solde ou flux, en pensant aux anomalies non détectées ; un **reclassement** peut rester non significatif même au-delà du seuil s'il ne touche ni le résultat ni les ratios clés (§ A19–A20).
 📌 Tableau des étapes dans le MSA : [[msa:III.5.2]].
 """),
 )

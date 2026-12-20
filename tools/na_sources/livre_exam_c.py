@@ -12,7 +12,7 @@ pieges=[
     "Un écart entre estimation et dénouement **n'est pas forcément** une erreur (§ A55–A60).",
     "La fourchette de l'auditeur ne contient que des montants **étayés et raisonnables** (§ 29).",
     "Chercher des **indices de biais** même si chaque estimation paraît raisonnable (§ 32).",
-    "Hypothèse **importante** : une variation raisonnable change significativement l'estimation (§ A102–A105).",
+    "Hypothèse **importante** : une variation raisonnable change significativement l'estimation (§ A42).",
 ],
 quiz=[
     ("La revue rétrospective sert-elle à juger après coup la direction ?", "Non : elle aide à **évaluer les risques** et à détecter un biais (§ 14, § A55–A60)."),
@@ -29,7 +29,7 @@ retenir=[
 pieges=[
     "« Conditions de marché » affirmées par la direction → éléments probants **suffisants** exigés (§ 24).",
     "Rester attentif en lisant **confirmations bancaires, juridiques et procès-verbaux** (§ 15).",
-    "Indices de parties liées cachées : garanties gratuites, prêts sans intérêt, ventes sous la valeur (§ A23–A27).",
+    "Indices de parties liées cachées : cautionnements, locaux ou services fournis sans contrepartie, accords circulaires, opérations avec des sociétés offshore (§ A23, § A25).",
 ],
 quiz=[
     ("Que demander à la direction sur les parties liées ?", "Leur **identité**, la **nature** des relations, les **transactions** de l'exercice (§ 13)."),
@@ -79,7 +79,7 @@ retenir=[
     "Déclarations obligatoires non fournies ou non fiables → **impossibilité d'exprimer une opinion** (§ 20).",
 ],
 pieges=[
-    "Une déclaration ne **remplace jamais** une procédure possible (§ A1).",
+    "Une déclaration ne **remplace jamais** une procédure possible : elle ne suffit jamais seule (§ 4).",
     "Doute sur l'**intégrité** de la direction → réévaluer la fiabilité de **toutes** ses déclarations (§ 16).",
     "🇨🇭 Le CA est responsable des comptes (art. 716a CO) ; obligation de renseigner (art. 730b CO) (§ 8-1, § 11-1).",
 ],

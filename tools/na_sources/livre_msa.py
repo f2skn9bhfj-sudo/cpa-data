@@ -8,7 +8,7 @@ msa('I.1.3', "En plus de la loi, l'auditeur applique les **règles de la profess
 msa('II.1.1', """
 - Les **règles d'organisation et d'éthique professionnelle** d'EXPERTsuisse exigent d'exercer avec **diligence**, de **bonne foi**, et de renoncer à toute activité incompatible avec la réputation de la profession.
 - Elles sont complétées par des directives : **formation continue**, **indépendance** (DI) et gestion de la qualité.
-- Une **commission d'éthique** sanctionne les violations ; quiconque se réclame des normes d'EXPERTsuisse doit les appliquer entièrement.
+- Une **commission d'éthique** sanctionne les violations ; quiconque applique les normes d'EXPERTsuisse ou s'y réfère (même **non-membre**) doit respecter les règles d'éthique pertinentes.
 """)
 msa('II.1.2', "Le **cadre conceptuel** reprend l'*International Framework for Assurance Engagements* de l'IAASB avec des adaptations suisses : définition et objectifs d'une mission d'assurance ou d'une review, conditions d'acceptation, composantes (voir [[nach:cadre]]).")
 msa('II.1.3', """

@@ -1,8 +1,8 @@
 # MSA, parties II et III.3 : résumés des sous-sections (niveau 4) non traitées à part par les leçons. Mots propres.
 from livre_lib import msa
 
-msa('II.2.3.4', "Les **faits incompatibles** avec l'indépendance sont en principe les mêmes en contrôle ordinaire et restreint ; mais en **contrôle restreint**, l'organe de révision peut **collaborer à la comptabilité** et fournir d'autres prestations, à condition de supprimer le risque d'**autorévision** par des mesures internes (personnes différentes).")
-msa('II.3.2.2', "Les entreprises qui appliquent les NA-CH respectent la norme de gestion (contrôle) de la qualité du cabinet et [[nach:isa220]] au niveau de la mission ; pour les entreprises sous surveillance de l'État, l'ASR l'impose (art. 5 OSur-ASR). Voir [[nach:isqm1]].")
+msa('II.2.3.4', "Les **faits incompatibles** avec l'indépendance sont en principe les mêmes en contrôle ordinaire et restreint ; mais en **contrôle restreint**, l'organe de révision peut **collaborer à la comptabilité** et fournir d'autres prestations, à condition de supprimer le risque d'**autorévision** par des mesures internes d'organisation et de personnel (personnes différentes) ; par transparence, le **rapport de révision** le mentionne.")
+msa('II.3.2.2', "Les entreprises qui appliquent les NA-CH respectent la norme de gestion (contrôle) de la qualité du cabinet et [[nach:isa220]] au niveau de la mission — obligatoire pour **toutes** les entreprises qui font des **contrôles ordinaires** ; celles qui appliquent les normes de l'IAASB respectent en plus **ISQM 1 et 2** ; pour les entreprises sous surveillance de l'État, l'ASR l'impose (art. 5 OSur-ASR). Voir [[nach:isqm1]].")
 
 # III.3.6 Stratégie générale
 msa('III.3.6.1', "La **stratégie générale** est le cœur de la planification (ISA-CH 300, 315, 330) : une approche **planifiée et axée sur les risques** permet d'identifier et d'évaluer les risques d'anomalies significatives et d'y répondre.")

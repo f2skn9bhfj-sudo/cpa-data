@@ -14,7 +14,7 @@ norm('isa500',
 ('Sélection', "Pour les tests de procédures et de détail, choisir des moyens de **sélection** efficaces : **tous les éléments**, des **éléments spécifiques** ou un **sondage** ([[nach:isa530]]) (§ 10)."),
 ('Incohérence', "Éléments probants **incohérents** ou **doutes sur leur fiabilité** → modifier ou ajouter des procédures et évaluer l'effet sur le reste de l'audit (§ 11)."),
 ('Modalités', """
-- **Sept procédures** pour recueillir des éléments probants : **inspection**, **observation**, **confirmation externe**, **contrôle arithmétique**, **réexécution**, **procédures analytiques**, **demande d'informations** — une demande d'informations seule ne suffit **jamais** (§ A14–A29).
+- **Sept procédures** pour recueillir des éléments probants : **inspection**, **observation**, **confirmation externe**, **contrôle arithmétique**, **réexécution**, **procédures analytiques**, **demande d'informations** (§ A14–A29) — une demande d'informations ne suffit **généralement pas à elle seule** à prouver l'absence d'anomalie significative ou l'efficacité d'un contrôle (§ A6) ; pour tester un contrôle, toujours la combiner à d'autres procédures ([[nach:isa330:10]]).
 - Hiérarchie de fiabilité : source **externe indépendante** > interne ; contrôles **efficaces** > faibles ; obtenu **directement** par l'auditeur > indirectement ; **écrit** > oral ; **original** > copie (§ A35–A38).
 - Sources externes (agences de données, cours de bourse…) : juger leur fiabilité (§ A39–A44).
 - Sélection : tous les éléments (populations petites ou risque élevé), éléments spécifiques (gros montants, éléments clés — **ne permet pas d'extrapoler**), sondage (§ A63–A67).
@@ -39,8 +39,8 @@ norm('isa501',
 ('Informations sectorielles', "Comprendre les **méthodes** de la direction pour établir l'information sectorielle, faire des **procédures analytiques** ou d'autres procédures adaptées (§ 13)."),
 ('Modalités', """
 - Présence à l'inventaire : évaluer les instructions (contrôle des mouvements, **cut-off**, stocks lents ou obsolètes, stocks de tiers), **compter dans les deux sens** (fiche → stock et stock → fiche) (§ A1–A8).
-- Impossibilité d'y assister à cause de la **distance** ou du **coût** n'est **pas** une raison valable (§ A12–A14).
-- Communication avec l'avocat : rencontres en principe **en présence de la direction**, avec son accord (§ A21–A25).
+- Présence impraticable seulement pour des raisons tenant à la **nature** ou au **lieu** des stocks (ex. site dangereux) ; un simple inconvénient, la difficulté, le temps ou le **coût** ne suffisent **pas** (§ A12–A14).
+- Communication avec l'avocat : lettre **générale** (l'avocat recense les litiges et estime leur issue et leur coût) ou **spécifique** (liste et évaluation de la direction à faire confirmer) ; **rencontre** utile si risque important, question complexe ou désaccord direction–avocat (§ A21–A24) ; informations à jour jusqu'à la date du rapport (§ A25).
 📌 Dans le MSA : [[msa:III.4.11.1]] (stocks), [[msa:III.4.11.2]] (litiges), [[msa:III.4.11.3]] (sectoriel).
 """),
 )
@@ -48,7 +48,7 @@ norm('isa501',
 norm('isa505',
 ('Introduction', """
 - Procédures de **confirmation externe** pour recueillir des éléments probants (§ 1).
-- Plus fiables car issus d'une **source indépendante** et obtenus **directement** par l'auditeur (§ 2) ; d'autres normes les exigent ou les citent (soldes bancaires, créances, litiges) (§ 3).
+- Plus fiables car issus d'une **source indépendante** et obtenus **directement** par l'auditeur (§ 2) ; d'autres normes en soulignent l'intérêt : contrôles de substance et risques élevés ([[nach:isa330]]), réponse au risque de fraude ([[nach:isa240]]) (§ 3). Les demandes aux avocats sur les **litiges** relèvent d'[[nach:isa501]], pas de cette norme (§ 1).
 """),
 ('Objectif', "Concevoir et réaliser des confirmations pour obtenir des éléments probants **pertinents et fiables** (§ 5)."),
 ('Définitions', "**Confirmation externe** (réponse **écrite directe** d'un tiers), **demande positive** (réponse dans tous les cas) / **négative** (réponse seulement en cas de désaccord), **non-réponse**, **divergence** (§ 6)."),
@@ -76,7 +76,7 @@ norm('isa510',
 ('Objectif', "Obtenir des éléments probants suffisants et appropriés que les soldes d'ouverture **ne contiennent pas d'anomalies** ayant un effet significatif sur l'exercice, et que les **méthodes comptables** ont été appliquées de manière **permanente** ou que les changements sont correctement traités (§ 3)."),
 ('Définitions', """
 **Mission d'audit initiale** et **soldes d'ouverture** (soldes existant au début de la période, y compris les engagements et passifs éventuels à présenter) (§ 4).
-🇨🇭 Autres cas suisses : l'exercice précédent a fait l'objet d'un **contrôle restreint** ou n'a **pas été audité** (opting-out) (§ 4-1).
+🇨🇭 Cas suisses en plus : l'exercice précédent n'a fait l'objet que d'un **contrôle restreint** (passage au contrôle ordinaire), effectué par le même réviseur ou par un autre (§ 4-1). Un exercice précédent **non audité** (opting-out) relève déjà de la définition générale (§ 4).
 """),
 ('Procédures d', "Procédures sur les soldes d'ouverture, la permanence des méthodes et le rapport précédent (§ 5–9)."),
 ('Soldes d’ouverture', """
@@ -87,7 +87,7 @@ norm('isa510',
 ('Permanence dans', "Vérifier que les **méthodes comptables** de l'ouverture sont appliquées de façon **permanente**, ou que les changements sont comptabilisés et présentés correctement (§ 8)."),
 ('Information pertinente', "Rapport de l'auditeur précédent **modifié** : évaluer l'effet du motif sur l'exercice en cours (§ 9)."),
 ('Conclusions', """
-- Pas d'éléments probants suffisants sur l'ouverture → **réserve** ou **impossibilité** (sauf interdiction légale) (§ 10).
+- Pas d'éléments probants suffisants sur l'ouverture → **réserve** ou **impossibilité** d'exprimer une opinion (§ 10). 🇨🇭 L'opinion « scindée » admise par l'ISA (résultat et flux modifiés, situation financière non modifiée) **n'existe pas** en contrôle ordinaire : l'opinion vise les comptes **dans leur ensemble** (§ A8-1).
 - Anomalie dans l'ouverture mal traitée → **réserve** ou **opinion défavorable** (§ 11).
 - Méthodes non permanentes ou changement mal traité → réserve ou défavorable (§ 12).
 - Motif de modification de l'auditeur précédent **toujours pertinent** → modifier l'opinion de l'exercice (§ 13).
@@ -158,7 +158,7 @@ norm('isa540',
 """),
 ('Identification et évaluation', "Évaluer **séparément** risque inhérent et risque lié au contrôle ; pour le risque inhérent, tenir compte de l'**incertitude d'évaluation**, de la **complexité**, de la **subjectivité** et des autres facteurs (§ 16) ; déterminer s'il y a des **risques importants** (§ 17)."),
 ('Réponses', """
-- Procédures complémentaires qui répondent aux **raisons** de l'évaluation des risques (§ 18) ; tester les **contrôles** si l'on veut s'y appuyer ou si la substance ne suffit pas (§ 19) ; **risque important** → tests de contrôles sur la période (§ 20).
+- Procédures complémentaires qui répondent aux **raisons** de l'évaluation des risques (§ 18) ; tester les **contrôles** si l'on veut s'y appuyer ou si la substance ne suffit pas (§ 19) ; **risque important** : si l'on s'appuie sur les contrôles, les tester **sur la période en cours** ; si l'approche n'est que de substance, elle doit comporter des **tests de détail** (§ 20).
 - Trois approches (seules ou combinées) : (1) événements **jusqu'à la date du rapport**, (2) **tester le processus** de la direction, (3) établir une **estimation ou fourchette de l'auditeur**.
 """),
 ('Obtention d’éléments probants à partir', "Événements postérieurs : vérifier qu'ils fournissent des éléments **suffisants et appropriés** et tenir compte des changements de circonstances (§ 21)."),
@@ -169,7 +169,7 @@ norm('isa540',
 ('Choix, par la direction', "La direction a-t-elle **compris** l'incertitude et en a-t-elle tenu compte pour choisir son estimation ponctuelle et ses informations (§ 26) ? Sinon → demander des travaux supplémentaires ou établir une estimation / fourchette propre (§ 27)."),
 ('Établissement d’une estimation', "Estimation ou **fourchette de l'auditeur** : évaluer ses propres méthodes, hypothèses et données ; la fourchette ne contient que des montants **étayés** et **raisonnables** (§ 28–29)."),
 ('Autres aspects', "Sources externes, **expert de la direction** ([[nach:isa500]]), **société de services** ([[nach:isa402]]) (§ 30)."),
-('Informations y afférentes', "Procédures sur les **informations fournies**, en particulier l'**incertitude d'évaluation** (§ 31)."),
+('Informations y afférentes', "Procédures complémentaires sur les **autres** informations fournies au sujet des estimations — celles qui décrivent l'**incertitude d'évaluation** relèvent déjà des § 26 et § 29 (§ 31)."),
 ('Indices', "Évaluer si les jugements de la direction révèlent des **indices de biais**, même si chaque estimation paraît raisonnable ; biais **intentionnel** → fraude possible ([[nach:isa240]]) (§ 32)."),
 ('Évaluation générale', """
 - Réévaluer les risques ; vérifier la cohérence des éléments probants, **corroborants ou contradictoires** (§ 33–34).
@@ -179,10 +179,10 @@ norm('isa540',
 ('Communication', "Communiquer au gouvernement d'entreprise les questions **qualitatives** sur les estimations ([[nach:isa260]]) et les déficiences ([[nach:isa265]]) (§ 38)."),
 ('Documentation', "Documenter la compréhension, le lien entre procédures et **raisons** de l'évaluation des risques, les jugements importants, les **indices de biais** et la conclusion (§ 39)."),
 ('Modalités', """
-- Le « **caractère raisonnable** » ne se juge pas à l'aune d'un dénouement ultérieur : il dépend des informations **disponibles** au moment de l'établissement des comptes (§ A12–A13).
+- Le « **caractère raisonnable** » ne se juge pas à l'aune d'un dénouement ultérieur : il dépend des informations **disponibles** au moment de l'établissement des comptes (§ 14, § A60).
 - Revue rétrospective : un écart entre estimation et dénouement **n'est pas** forcément une erreur (§ A55–A60).
-- Hypothèses importantes : celles dont une **variation raisonnable** change significativement l'estimation (§ A102–A105).
-- **Annexe 1** : informations sur l'incertitude et leurs liens avec la juste valeur ; **annexe 2** : communication au gouvernement d'entreprise.
+- Hypothèses importantes : celles dont une **variation raisonnable** change significativement l'estimation (§ A42).
+- **Annexe 1** : les **facteurs de risque inhérent** (incertitude d'évaluation, complexité, subjectivité…) ; **annexe 2** : communication au gouvernement d'entreprise.
 📌 Dans le MSA : [[msa:III.4.11.4]] ; voir aussi le cours **Impairment** de l'app.
 """),
 )
@@ -220,7 +220,7 @@ norm('isa550',
 ('Documentation', "Documenter le **nom** des parties liées identifiées et la **nature** des relations (§ 28)."),
 ('Modalités', """
 - Influence **dominante** : actionnaire ou dirigeant qui impose ses décisions, ou dirigeants nommés par lui — risque accru de fraude (§ A6, § A29–A30).
-- Indices de parties liées cachées : **garanties** gratuites, prêts sans intérêt, ventes immobilières au-dessous de la valeur, opérations circulaires (§ A23–A27).
+- Indices de parties liées cachées : accords révélateurs (**cautionnements / garanties**, associations de fait, services fournis hors des conditions normales) (§ A23) ; opérations importantes hors du cours normal : restructurations ou acquisitions complexes, sociétés **offshore**, locaux ou services fournis **sans contrepartie**, rabais ou retours inhabituels, accords **circulaires** (vente avec engagement de rachat), contrats modifiés avant terme (§ A25).
 - PME : souvent pas de contrôles formels ; l'auditeur s'appuie sur ses entretiens et sur les documents (§ A20).
 📌 Dans le MSA : [[msa:III.4.11.5]].
 """),
@@ -247,7 +247,7 @@ norm('isa560',
 """),
 ('Faits portés à la connaissance de l’auditeur après la publication', "🇨🇭 Fait important connu **après l'audit mais avant l'assemblée générale** : l'organe de révision veille à ce que le **CA** le commente aux actionnaires (rapport annuel et/ou AG) ; sinon, il le **signale lui-même à l'AG** (§ 17-1)."),
 ('Modalités', """
-- En Suisse, les comptes sont « établis » quand l'**organe compétent** (CA) les a approuvés ; le rapport ne peut pas être daté avant (§ A2–A3).
+- Date d'établissement : **première** date à laquelle l'organe compétent (en Suisse, le **CA**) confirme que tous les états, annexe comprise, sont établis et en assume la responsabilité ; l'approbation par l'**AG n'est pas** un préalable ; le rapport ne peut pas être daté avant (§ A2–A3).
 - Procédures typiques jusqu'à la date du rapport : dernières **situations intermédiaires**, budgets, **lettres d'avocats**, procès-verbaux des séances postérieures (§ A6–A10).
 - **Double datation** : la date du rapport reste, avec une seconde date limitée à la modification (§ A13).
 📌 Dans le MSA : [[msa:III.5.4]].
@@ -306,7 +306,7 @@ norm('isa580',
 **Déclaration écrite** : affirmation écrite de la direction pour confirmer certains points ou appuyer d'autres éléments probants ; ce ne sont **pas** les états financiers ni les livres (§ 7–8).
 🇨🇭 Le **conseil d'administration** est responsable des comptes (art. 716a CO) (§ 8-1).
 """),
-('Dirigeants', "Les demander aux dirigeants **responsables** des états financiers et qui **connaissent** les points concernés (§ 9). 🇨🇭 Le rapport de gestion est signé par le président du CA et la personne responsable de l'établissement des comptes (art. 958, al. 3, CO) (§ 9-1)."),
+('Dirigeants', "Les demander aux dirigeants **responsables** des états financiers et qui **connaissent** les points concernés (§ 9). 🇨🇭 Le rapport de gestion est signé par le président du CA et la personne responsable de l'établissement des comptes (art. 958, al. 3, CO) ; en règle générale, ce sont **les mêmes personnes qui signent la lettre d'affirmation** (§ 9-1)."),
 ('Déclarations écrites relatives aux responsabilités', "Deux déclarations **obligatoires** sur les responsabilités de la direction (§ 10–12)."),
 ('Etablissement', "La direction a rempli sa responsabilité d'établir les états financiers **conformément au référentiel** (§ 10)."),
 ('Informations fournies', "Elle a fourni **toutes les informations** et l'**accès** convenus, et **toutes les transactions** sont enregistrées (§ 11). 🇨🇭 Obligation de renseigner (art. 730b, al. 1, CO) (§ 11-1)."),
@@ -322,9 +322,10 @@ norm('isa580',
 ('Déclarations écrites demandées', "Déclaration demandée **non fournie** → en discuter, réévaluer l'intégrité de la direction, mesures dont l'effet sur l'opinion (§ 19)."),
 ('Déclarations écrites portant', "Les déclarations **obligatoires** (§ 10–11) ne sont pas fournies ou pas fiables → **impossibilité d'exprimer une opinion** (§ 20)."),
 ('Modalités', """
-- Une déclaration ne remplace **jamais** une procédure possible (ex. inventaire) (§ A1).
+- Les déclarations ne suffisent **jamais seules** et n'allègent pas les autres éléments probants : elles ne remplacent pas une procédure possible (ex. inventaire) (§ 4) ; une déclaration refusée ou modifiée est un signal d'alerte (§ A1).
 - L'auditeur peut fixer un **seuil** au-dessous duquel les points n'ont pas à être déclarés (§ A14).
-- Annexe 2 : **modèle** de lettre d'affirmation.
+- Le rapport ne peut pas être **daté avant** la date des déclarations écrites (§ A15).
+- L'ISA-CH 580 n'a qu'**une annexe** (liste des normes exigeant des déclarations) ; les exemples de lettre d'affirmation sont dans le **recueil de modèles NA-CH** (§ A21).
 📌 Dans le MSA : [[msa:III.5.7]].
 """),
 )

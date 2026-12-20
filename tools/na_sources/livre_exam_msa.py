@@ -7,7 +7,7 @@ quiz=[("Quelle différence entre assurance raisonnable et assurance limitée ?",
 
 msax('II.3',
 retenir=["Les **NA-CH** et ISQM-CH 1 / 2 sont obligatoires ; les **RA** orientent ; la **NCR** régit le contrôle restreint ([[msa:II.3.1]])."],
-quiz=[("Quelles normes de gestion de la qualité un cabinet doit-il appliquer ?", "**ISQM-CH 1** (système du cabinet) et **ISQM-CH 2** (revue de la qualité des missions) ([[msa:II.3.2]]).")])
+quiz=[("Quelles normes de gestion de la qualité un cabinet doit-il appliquer ?", "**ISQM-CH 1** (système du cabinet) et **ISQM-CH 2** (revue de la qualité des missions) ([[nach:pp:6]]) ; le MSA 2024 cite encore l'ancienne **ISQC-CH 1**, avec **ISA-CH 220** au niveau de la mission ([[msa:II.3.2]]).")])
 
 msax('III.2',
 retenir=["En audit légal, l'organe de révision est **élu par l'AG** ; une confirmation écrite de mission précise les responsabilités ([[msa:III.2.2]], [[nach:isa210]])."],

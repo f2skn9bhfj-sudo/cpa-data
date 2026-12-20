@@ -83,8 +83,8 @@ retenir=[
 pieges=[
     "Un rapport de type 1 **ne prouve pas** le fonctionnement des contrôles (§ 8, § 16).",
     "Ne **pas mentionner** l'auditeur de la société de services dans une opinion non modifiée (§ 21).",
-    "🇨🇭 Un **Shared Service Center** intragroupe n'est pas une société de services au sens de la norme (§ 5-1).",
-    "Distance ou coût ne justifient pas un manque d'éléments probants → opinion modifiée (§ 20).",
+    "🇨🇭 Audit **de groupe** : un Shared Service Center intragroupe n'est pas une externalisation au sens de la norme (§ 5-1) ; mais pour les comptes **statutaires** de la société du groupe, la norme s'applique (§ A0-2).",
+    "Exceptions ou opinion modifiée dans un rapport de **type 2** : il n'est **pas automatiquement** inutilisable, on les apprécie (§ A38) ; éléments insuffisants sur les prestations → **limitation** : réserve ou impossibilité selon l'effet (§ 20, § A42).",
 ],
 quiz=[
     ("Que vérifier dans un rapport de type 2 ?", "La **période** couverte, les contrôles complémentaires, la pertinence des tests et leurs **résultats** (§ 17)."),
@@ -115,7 +115,7 @@ retenir=[
 ],
 pieges=[
     "La sélection d'**éléments spécifiques** ne permet **pas d'extrapoler** à la population (§ A65–A66).",
-    "Une **demande d'informations** seule ne suffit jamais (§ A26–A29).",
+    "Une **demande d'informations** ne suffit généralement pas **à elle seule** à prouver l'absence d'anomalie significative ou l'efficacité des contrôles (§ A6).",
     "Expert de la direction : évaluer compétence, capacités et **objectivité** (§ 8).",
 ],
 quiz=[
@@ -177,7 +177,7 @@ retenir=[
     "Écart → **corroborer** les explications de la direction (§ 7).",
 ],
 pieges=[
-    "Plus le risque est élevé, plus l'attente doit être **précise** (§ A12–A16).",
+    "Plus le risque évalué est élevé, plus l'**écart acceptable** sans investigation doit être **faible** (et les données fiables) (§ A12–A16).",
     "L'analytique de fin d'audit peut révéler un **risque non identifié** (§ A17–A19).",
 ],
 quiz=[

@@ -46,7 +46,7 @@ app('isa450',
 )
 
 app('isa500',
-('Source', "Les éléments probants viennent des procédures de l'audit, mais aussi de l'acceptation, des audits précédents, des contrôles qualité du cabinet, de sources internes et externes (§ A1–A4)."),
+('Source', "**Sources d'informations externes** : services de cotation, organismes publics, banques centrales, bourses reconnues (prix, données macroéconomiques, historiques de crédit, tables de mortalité) ; l'information doit être destinée à un **large public d'utilisateurs** ; pour une même information, un tiers ne peut être à la fois source externe et expert de la direction, société de services ou expert de l'auditeur (§ A1–A4)."),
 ('Éléments probants suffisants', "Quantité et qualité liées ; sources des éléments probants ; les **sept procédures** (inspection, observation, confirmation, recalcul, réexécution, analytiques, demandes) (§ A5–A29)."),
 ('Informations à utiliser', "**Pertinence** (lien avec l'assertion) et **fiabilité** (source, nature, circonstances) ; sources externes ; travaux d'un **expert de la direction** (compétence, objectivité, compréhension, caractère approprié) ; informations produites par l'entité (exactitude, exhaustivité) (§ A30–A62)."),
 ('Sélection', "Tous les éléments, éléments spécifiques (gros montants, clés, inhabituels — pas d'extrapolation) ou sondage (§ A63–A67)."),
@@ -66,7 +66,7 @@ app('isa505',
 
 app('isa510',
 ('Procédures', "Secteur public ; soldes d'ouverture : revue des dossiers du prédécesseur, procédures de l'exercice qui renseignent sur l'ouverture (encaissements, inventaires), 🇨🇭 contact avec le prédécesseur et secret de révision (§ A1–A7)."),
-('Conclusions', "Limitation sur l'ouverture → réserve ou impossibilité sur le résultat et les flux ; 🇨🇭 opinion sur les comptes dans leur ensemble ; motif de modification précédent (§ A8–A9)."),
+('Conclusions', "Limitation sur l'ouverture → réserve ou impossibilité ; l'ISA admet aussi une opinion modifiée sur le seul résultat et les flux avec opinion non modifiée sur la situation financière, mais 🇨🇭 **pas en contrôle ordinaire** (opinion sur les comptes dans leur ensemble) ; un motif de modification précédent résolu dans l'exercice peut ne plus être pertinent (§ A8–A9)."),
 )
 
 app('isa520',
@@ -86,7 +86,7 @@ app('isa540',
 ('Évaluation générale', "Les estimations sont-elles **raisonnables** ou erronées ? Anomalie = écart avec l'estimation ou le bord le plus proche de la fourchette de l'auditeur ; informations sur l'incertitude adéquates (§ A137–A144)."),
 ('Déclarations écrites', "Déclarations sur les méthodes, hypothèses, données et informations relatives aux estimations (§ A145)."),
 ('Communication', "Points qualitatifs sur les estimations et les risques importants au gouvernement d'entreprise (annexe 2) (§ A146–A148)."),
-('Documentation', "Documenter les jugements importants, le traitement des biais et les éléments corroborants ou contradictoires ; annexe 1 : incertitude et juste valeur (§ A149 et annexe 1)."),
+('Documentation', "Documenter les jugements importants, le traitement des biais et les éléments corroborants ou contradictoires (§ A149–A152) ; l'annexe 1 décrit les **facteurs de risque inhérent** des estimations."),
 )
 
 app('isa550',
@@ -121,7 +121,7 @@ app('isa580',
 ('Autres déclarations', "Déclarations complémentaires sur les comptes (méthodes, passifs éventuels), sur les informations fournies (faiblesses), sur des **assertions spécifiques** (intention, capacité) (§ A10–A13)."),
 ('Communication d', "Un **seuil** peut limiter les points à déclarer (pas pour les déclarations sur l'intégrité) (§ A14)."),
 ('Date', "Date proche du rapport, couvrant toutes les périodes ; une mise à jour peut être demandée ; nouveaux dirigeants (§ A15–A18)."),
-('Forme', "Lettre d'**affirmation** ; un procès-verbal ou un rapport public ne suffit pas (§ A19–A21)."),
+('Forme', "Lettre d'**affirmation** adressée à l'auditeur ; une déclaration **publique** écrite imposée par la loi peut couvrir tout ou partie des déclarations des § 10–11, mais une simple mention de conformité à la loi ou d'approbation des comptes ne suffit pas ; exemples de lettre dans le recueil de modèles NA-CH (§ A19–A21)."),
 ('Communication avec', "Informer le gouvernement d'entreprise des déclarations demandées (§ A22)."),
 ('Doute', "Doutes sur la fiabilité (compétence, intégrité), incohérences ; déclarations obligatoires non fournies → impossibilité d'exprimer une opinion (§ A23–A27)."),
 )

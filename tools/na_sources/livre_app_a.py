@@ -92,7 +92,7 @@ app('isa570',
 ('Appréciation de l', "PME : l'évaluation de la direction peut être informelle ; le **soutien du propriétaire** doit être **documenté** par écrit (§ A8–A13)."),
 ('Procédures d’audit supplémentaires', "Analyser les **prévisions de trésorerie**, les financements et leurs conditions (covenants), les plans de cession, les procès-verbaux, les engagements de soutien (§ A16–A20)."),
 ('Conclusions', "Incertitude significative : ampleur de l'effet potentiel × **probabilité** de survenance telles qu'une information est nécessaire (§ A21–A25)."),
-('Incidences', "Exemples de rapports : opinion non modifiée avec section « Incertitude significative », réserve ou défavorable si l'information est inadéquate, cas d'**impossibilité** (incertitudes multiples) (§ A26–A35, annexe)."),
+('Incidences', "Principe inapproprié → opinion **défavorable**, même si les comptes le signalent (§ A26) ; comptes établis sur une autre base acceptable (ex. valeurs de liquidation) → opinion non modifiée possible, avec paragraphe d'observation (§ A27). Exemples de rapports dans le **recueil de modèles NA-CH** (non modifiée avec section « Incertitude significative », réserve, défavorable) (§ A29–A32) ; **impossibilité** d'exprimer une opinion seulement dans des cas extrêmement rares d'incertitudes multiples (§ A33) ; refus de la direction d'évaluer → réserve ou impossibilité possibles (§ A35)."),
 )
 
 app('isa600',

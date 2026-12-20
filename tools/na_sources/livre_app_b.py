@@ -8,7 +8,7 @@ app('isa530',
 - Taille de l'échantillon selon le risque, l'anomalie tolérable et les anomalies attendues (§ A10–A11, annexes 2 et 3).
 - Sélection : **aléatoire**, **systématique**, **unités monétaires**, **au hasard** ; par **blocs** rarement (§ A12–A13, annexe 4).
 """),
-('Mise en œuvre', "Élément annulé ou sans pièce → le remplacer s'il n'est pas pertinent, sinon le traiter comme une anomalie (§ A14–A16)."),
+('Mise en œuvre', "Chèque **annulé à juste titre** (pas une déviation) → tester un élément de remplacement (§ A14) ; pièce **perdue** sans procédure alternative → **déviation / anomalie** (§ A15) ; alternative possible pour une confirmation sans réponse : encaissements ultérieurs (§ A16)."),
 ('Extrapolation', "Extrapoler pour estimer l'anomalie de la **population** ; une anomalie isolée confirmée peut être exclue de l'extrapolation (§ A18–A20)."),
 )
 
