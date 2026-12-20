@@ -62,11 +62,39 @@ async function naLivresRender(b) {
     }
     if (!NAL.book) NAL.book = _nalState().book || 'nach';
     b.innerHTML = NAL.cur ? (NAL.book === 'msa' ? _nalMsaHtml(NAL.cur) : _nalNormHtml(NAL.cur)) : _nalHomeHtml();
+    if (NAL.cur) {
+        NARep.annotate(b.querySelector('.nal-body'), NAL.book, NAL.cur);
+        const jump = b.querySelector('.nr-jump');
+        const entries = b.querySelectorAll('.nal-body .nal-l1, .nal-body .nal-sec, .nal-body .nal-line');
+        if (jump) {
+            for (const node of entries) {
+                const title = node.querySelector('span')?.textContent;
+                if (!title) continue;
+                const ref = node.querySelector('small')?.textContent || '';
+                const page = node.querySelector('.nal-p')?.textContent.replace('📍', '').trim() || '';
+                const option = new Option([page,ref,title].filter(Boolean).join(' · '),node.id);
+                jump.add(option);
+            }
+            if (!jump.options[1]) jump.hidden = true;
+        }
+    }
     if (NAL.anchor != null) {
         const el = document.getElementById('nal-a-' + NAL.anchor);
         NAL.anchor = null;
-        if (el) setTimeout(() => { el.scrollIntoView({ block: 'start' }); el.classList.add('nal-flash'); setTimeout(() => el.classList.remove('nal-flash'), 1800); }, 30);
+        if (el) naLivreJump(el.id);
     }
+}
+function naLivreJump(id) {
+    const node = document.getElementById(id);
+    if (!node) return;
+    const plan = node.closest('details');
+    if (plan) plan.open = true;
+    requestAnimationFrame(() => {
+        if (!node.isConnected) return;
+        node.scrollIntoView({ block: 'start' });
+        node.classList.add('nal-flash');
+        setTimeout(() => node.classList.remove('nal-flash'), 1800);
+    });
 }
 function naLivresOpen(book, key, anchor) {
     NAL.book = book; NAL.cur = key; NAL.anchor = anchor == null ? null : anchor;
@@ -108,6 +136,7 @@ function _nalHomeHtml() {
       </div>
       ${last && lastLbl ? `<button class="nal-resume" onclick="${_naOn('naLivresOpen', NAL.book, last)}">▶ Reprendre : <b>${_naEsc(lastLbl)}</b></button>` : ''}
       <div class="nal-search"><input type="search" placeholder="${NAL.book === 'msa' ? 'Chercher un titre du MSA (ex. dividende, rotation, groupe)…' : 'Chercher un titre de la NA-CH (ex. seuil, confirmation, continuité)…'}" value="${_naEsc(NAL.q)}" oninput="naLivresSearch(this.value)" aria-label="Chercher dans le sommaire"></div>
+      <div class="na-actions"><button class="na-btn sm" onclick="NARep.fromSearch(NAL.q)">Chercher dans le texte des deux résumés et les cas →</button></div>
       <div id="nalToc">${_nalTocHtml()}</div>
     </div>`;
 }
@@ -126,7 +155,7 @@ function _nalNachToc() {
             const n = A.byId[id], ok = !!(d.nach[id] && Object.keys(d.nach[id].m).length);
             return `<button class="nal-row ${st.r['nach:' + id] ? 'read' : ''}" onclick="${_naOn('naLivresOpen', 'nach', id)}">
               <span class="nal-code">${_naEsc(_naShort(n))}</span><span class="nal-t">${_naEsc(n.t)}${ok ? '' : ' <em>(plan seul)</em>'}</span>
-              <span class="nal-pp">p. ${n.p}–${n.e}</span><span class="nal-ck">${st.r['nach:' + id] ? '✓' : ''}</span></button>`;
+              <span class="nal-pp">PDF p. ${n.p}–${n.e}</span><span class="nal-ck">${st.r['nach:' + id] ? '✓' : ''}</span></button>`;
         }).join('')}</div></section>`;
     }).join('');
 }
@@ -177,7 +206,8 @@ function _nalSearchHtml(q) {
 
 // ── Lecture : une norme de la NA-CH ──────────────────────────────────
 function _nalTop(label, i, L) {
-    return `<div class="nal-top"><button class="na-btn sm" onclick="naLivresHome()">← Sommaire</button><span class="nal-top-t">${label}</span>
+    return `<div class="nal-top"><button class="na-btn sm" onclick="naLivresHome()">← Sommaire</button>${NARep.returning() ? '<button class="na-btn sm primary" onclick="NARep.back()">← Repères</button>' : '<span class="nal-top-t">' + label + '</span>'}
+      <select class="nr-jump" aria-label="Aller à une rubrique du chapitre" onchange="naLivreJump(this.value);this.selectedIndex=0"><option value="">Aller à une rubrique…</option></select>
       <span class="nal-top-n"><button class="na-btn sm" ${i <= 0 ? 'disabled' : ''} onclick="naLivresStep(-1)" aria-label="Chapitre précédent">‹</button><small>${i + 1}/${L.length}</small><button class="na-btn sm" ${i >= L.length - 1 ? 'disabled' : ''} onclick="naLivresStep(1)" aria-label="Chapitre suivant">›</button></span></div>`;
 }
 function _nalFoot(L, i, name) {
@@ -234,7 +264,7 @@ function _nalNormHtml(id) {
     return `<div class="nal nal-read">${_nalTop('📘 NA-CH', i, L)}
       <header class="nal-h" style="--c:${bl.c || 'var(--na-acc)'}"><div class="nal-kick">📘 NA-CH · ${_naEsc(bl.t || '')}</div>
         <h2>${_naEsc(n.code || _naShort(n))} <span>${_naEsc(n.t)}</span></h2>
-        <div class="nal-meta">p. ${n.p}–${n.e} · ${n.e - n.p + 1} pages · ${pars} paragraphes${n.sw && n.sw.length ? ` · 🇨🇭 ${n.sw.length} ajout${n.sw.length > 1 ? 's' : ''} suisse${n.sw.length > 1 ? 's' : ''}` : ''}</div>
+        <div class="nal-meta">PDF p. ${n.p}–${n.e} · ${n.e - n.p + 1} pages · ${pars} paragraphes${n.sw && n.sw.length ? ` · 🇨🇭 ${n.sw.length} ajout${n.sw.length > 1 ? 's' : ''} suisse${n.sw.length > 1 ? 's' : ''}` : ''}</div>
         ${n.ess ? `<p class="nal-ess">${_naEsc(n.ess)}</p>` : ''}${n.mn ? `<p class="nal-mn">🧠 ${_naEsc(n.mn)}</p>` : ''}
         <div class="na-actions">${_nalPBtn('nach', n.bp || n.p, 0, n.code).replace('class="nal-p"', 'class="na-btn primary"').replace('📍 p.', '📍 Ouvrir à la p.')}
           <button class="na-btn" onclick="${_naOn('naCoursOpenNorm', id)}">📖 Cours</button>
@@ -276,7 +306,7 @@ async function naLivresPdf() {
     const root = document.querySelector('#naBody .nal-read');
     if (!root) return;
     const clone = root.cloneNode(true);
-    clone.querySelectorAll('.nal-top, .na-actions, .nal-foot, .nal-les, .nal-links').forEach(e => e.remove());
+    clone.querySelectorAll('.nal-top, .na-actions, .nal-foot, .nal-les, .nal-links, .nr-related button').forEach(e => e.remove());
     clone.querySelectorAll('details').forEach(dt => dt.setAttribute('open', ''));
     clone.querySelectorAll('button.nal-p').forEach(b => { const s = document.createElement('small'); s.textContent = ' (' + b.textContent.replace('📍', '').trim() + ')'; b.replaceWith(s); });
     clone.querySelectorAll('button').forEach(b => { const s = document.createElement('span'); s.innerHTML = b.innerHTML; b.replaceWith(s); });
@@ -328,6 +358,7 @@ function _nalMsaHtml(num) {
           <button class="na-btn" onclick="${_naOn('naCoursOpenMsa', num)}">📖 Cours</button>
           <button class="na-btn" onclick="${_naOn('naQcm', 'msa' + ({ I: 1, II: 2, III: 3, IV: 4, V: 5 }[partN] || ''))}">❓ QCM de la partie</button>
           <button class="na-btn" onclick="naLivresPdf()">📄 PDF</button></div></header>
+      ${partN === 'IV' ? '<p class="na-tip"><b>Attention aux éditions.</b> Le MSA 2024 présente l’audit de groupe selon la NA-CH 2022 (IV.1.3, p. 549, Nm 17). Pour les diligences de la norme révisée, compare avec <button class="na-btn sm" onclick="naLivresOpen(&quot;nach&quot;,&quot;isa600&quot;)">ISA-CH 600 révisée</button>.</p>' : ''}
       ${ess}
       <div class="nal-body">${html}</div>
       ${_nalExamHtml(MX, {})}

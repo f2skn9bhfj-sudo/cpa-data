@@ -352,10 +352,16 @@ function appZoomTabReset() {
 
 document.addEventListener('DOMContentLoaded', async () => {
     await waitForApi();
-    navigate('dashboard');
+    const direct = location.hash === '#reperes';
+    if (direct) normesOpenView('reperes');
+    else navigate('dashboard');
+    window.addEventListener('hashchange', () => {
+        if (location.hash === '#reperes') normesOpenView('reperes');
+    });
 
     // "Reprends ici" banner — restore last context
     setTimeout(() => {
+        if (direct) return;
         const lastCtx = JSON.parse(localStorage.getItem('swisscpa_last_ctx') || 'null');
         if (lastCtx && lastCtx.tab && lastCtx.tab !== 'dashboard' && !HIDDEN_TABS.includes(lastCtx.tab)) {
             const banner = document.createElement('div');
