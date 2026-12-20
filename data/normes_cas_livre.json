@@ -1,0 +1,1204 @@
+{
+  "1": {
+    "topic": "Contrôle, surveillance ou révision",
+    "q": "La responsable des ventes vérifie les remises de son équipe avant de débloquer les commandes. Quelle fonction exerce-t-elle ici ?",
+    "choices": [
+      "Contrôle intégré au processus",
+      "Surveillance générale par la gouvernance",
+      "Révision indépendante de l’entité"
+    ],
+    "why": "Elle intervient dans le flux opérationnel et peut faire corriger les remises. C’est sa tâche concrète qui détermine la qualification.",
+    "ref": "MSA"
+  },
+  "2": {
+    "topic": "Niveau d’assurance et mission",
+    "q": "Une banque impose cinq rapprochements précis. Elle veut recevoir la liste des écarts et tirer elle-même sa conclusion. Quelle prestation répond à la demande ?",
+    "choices": [
+      "Procédures convenues",
+      "Examen limité",
+      "Compilation"
+    ],
+    "why": "Dans une mission de procédures convenues, le praticien communique les constats des travaux définis. Il ne formule aucune conclusion d’assurance.",
+    "ref": "MSA"
+  },
+  "3": {
+    "topic": "Opérations et contrôles spéciaux",
+    "q": "Une SA souhaite réévaluer un immeuble pour remédier à une perte de capital. Quelle piste légale faut-il approfondir pour l’attestation de la réévaluation ?",
+    "choices": [
+      "Art. 725c CO",
+      "Art. 725b CO",
+      "Art. 674 CO"
+    ],
+    "why": "L’art. 725c vise notamment la réévaluation d’immeubles ou de participations et l’attestation des conditions requises. Traiter aussi les autres obligations éventuelles.",
+    "ref": "CO 725c"
+  },
+  "4": {
+    "topic": "Contrôle ordinaire ou restreint",
+    "q": "Pour une SA soumise au contrôle ordinaire, quelle conclusion sur le SCI relève du mandat légal de l’organe de révision ?",
+    "choices": [
+      "Se prononcer sur son existence",
+      "Garantir l’efficacité de chaque contrôle toute l’année",
+      "Certifier l’absence de fraude dans les processus"
+    ],
+    "why": "L’objet légal porte sur l’existence du SCI. Tester son fonctionnement pour adapter les travaux sur les comptes poursuit un objectif distinct.",
+    "ref": "nas890:44"
+  },
+  "5": {
+    "topic": "Options de révision d’une SA",
+    "q": "Une SA soumise au contrôle restreint emploie 8 personnes en équivalents plein temps en moyenne. Un actionnaire sur 20 refuse la renonciation. Le CA peut-il décider l’opting-out ?",
+    "choices": [
+      "Non, l’accord de tous les actionnaires manque.",
+      "Oui, car moins de 10 postes suffisent.",
+      "Oui, si les autres détiennent plus de 90 % du capital."
+    ],
+    "why": "Le critère d’effectif et l’unanimité sont cumulatifs. Vérifier aussi la période visée et la démarche au registre du commerce.",
+    "ref": "CO 727a"
+  },
+  "6": {
+    "topic": "Règles du cabinet et de la mission",
+    "q": "Le cabinet définit le dispositif de suivi des déficiences de qualité pour l’ensemble de ses missions. Quel texte structure ce travail dans le recueil 09/2026 ?",
+    "choices": [
+      "ISQM-CH 1",
+      "ISA-CH 220",
+      "ISQM-CH 2"
+    ],
+    "why": "ISQM-CH 1 concerne le système du cabinet. ISA-CH 220 traite de la mission d’audit et ISQM-CH 2 de la revue de qualité d’une mission.",
+    "ref": "isqm1:19"
+  },
+  "7": {
+    "topic": "Indépendance et tenue des comptes",
+    "q": "Une SA en contrôle ordinaire demande à l’organe de révision de tenir sa comptabilité. Quel traitement convient ?",
+    "choices": [
+      "Refuser la tenue des comptes si le mandat de révision est conservé.",
+      "Accepter si le CA signe une décharge.",
+      "Accepter en séparant simplement deux équipes."
+    ],
+    "why": "En contrôle ordinaire, participer à la tenue des comptes est incompatible avec l’indépendance. La règle du contrôle restreint ne se transpose pas.",
+    "ref": "CO 728"
+  },
+  "8": {
+    "topic": "Du restreint à l’ordinaire",
+    "q": "Après trois exercices en contrôle restreint, la même responsable débute le contrôle ordinaire d’une SA hors PIE. Dans le cas du manuel, quelle année du compteur ordinaire commence ?",
+    "choices": [
+      "La première",
+      "La quatrième",
+      "La septième"
+    ],
+    "why": "Les années en contrôle restreint précédant le premier exercice ordinaire ne consomment pas le plafond de rotation ordinaire. La familiarité reste à apprécier.",
+    "ref": "MSA"
+  },
+  "9": {
+    "topic": "Retour au contrôle ordinaire",
+    "q": "Même responsable hors PIE pendant quatre exercices ordinaires, puis deux restreints, sans interruption de son intervention. Combien d’exercices ordinaires restent avant d’atteindre sept ?",
+    "choices": [
+      "Trois",
+      "Un",
+      "Sept"
+    ],
+    "why": "Le passage temporaire au restreint suspend le décompte du cas étudié. Les quatre exercices ordinaires restent acquis, donc 7 − 4 = 3.",
+    "ref": "MSA"
+  },
+  "10": {
+    "topic": "Indépendance et sociétés d’intérêt public",
+    "q": "Selon la grille du MSA 2024 pour une PIE, quelle durée usuelle de viduité correspond au responsable ayant atteint sept ans, sans cumul de fonctions ni exception ?",
+    "choices": [
+      "Cinq ans",
+      "Trois ans",
+      "Deux ans"
+    ],
+    "why": "Le rôle compte. La grille distingue notamment le responsable, le réviseur qualité et les autres réviseurs clés. Vérifier la directive applicable à la période de l’énoncé.",
+    "ref": "MSA"
+  },
+  "11": {
+    "topic": "Familles de publications suisses",
+    "q": "Le client souhaite une assurance sur une information extrafinancière selon des critères définis. Quelle famille consulter d’abord pour une mission d’assurance de ce type ?",
+    "choices": [
+      "ISAE-CH",
+      "ISRS-CH",
+      "ISRE-CH"
+    ],
+    "why": "Les ISAE couvrent les autres missions d’assurance. Vérifier ensuite si une norme spécifique s’applique à l’objet et à la période.",
+    "ref": "MSA"
+  },
+  "12": {
+    "topic": "Anciennes et nouvelles références",
+    "q": "Une ancienne fiche mentionne la NAS 920 pour des procédures convenues. Quelle référence correspondante chercher dans la table de transition ?",
+    "choices": [
+      "ISRS-CH 4400",
+      "ISRS-CH 4410",
+      "ISAE-CH 3400"
+    ],
+    "why": "Le numéro 4400 vise les procédures convenues, 4410 la compilation et 3400 les informations financières prévisionnelles.",
+    "ref": "MSA"
+  },
+  "13": {
+    "topic": "Architecture des normes internationales",
+    "q": "Une équipe cherche le cadre international d’un examen limité d’informations financières historiques. Quelle série vise cette prestation ?",
+    "choices": [
+      "ISRE",
+      "ISA",
+      "ISRS"
+    ],
+    "why": "Les ISRE encadrent les examens limités. Les ISA concernent l’audit et les ISRS les services connexes.",
+    "ref": "MSA"
+  },
+  "14": {
+    "topic": "De l’ISQC à la gestion de la qualité",
+    "q": "Un associé reprend l’ancienne liste des composantes ISQC. Quel travail faut-il rendre explicite pour passer à la logique ISQM-CH 1 ?",
+    "choices": [
+      "Définir des objectifs qualité, évaluer les risques et concevoir les réponses.",
+      "Remplacer tous les contrôles du cabinet par une revue de fin de mission.",
+      "Rattacher les risques qualité uniquement au volume d’honoraires."
+    ],
+    "why": "Le système est adapté aux circonstances du cabinet et de ses missions. Il faut aussi organiser l’information, le suivi et les mesures correctives.",
+    "ref": "isqm1:23"
+  },
+  "15": {
+    "topic": "Compétences et ressources humaines",
+    "q": "Un mandat comporte un dérivé complexe. Aucun membre disponible ne maîtrise sa valorisation. Quelle réponse traite directement le risque de qualité ?",
+    "choices": [
+      "Affecter une personne compétente ou obtenir l’appui d’un expert avec le temps nécessaire.",
+      "Doubler le nombre de dossiers relus par le stagiaire.",
+      "Augmenter le seuil de travail pour réduire les contrôles."
+    ],
+    "why": "Le besoin porte sur la compétence et la disponibilité. Le volume de travail à lui seul ne résout pas ce manque.",
+    "ref": "isqm1:32"
+  },
+  "16": {
+    "topic": "Risque commercial et anomalie comptable",
+    "q": "Un concurrent lance une technologie qui rend le stock existant difficile à vendre. Quel risque comptable découle le plus directement du fait décrit ?",
+    "choices": [
+      "Surévaluation des stocks",
+      "Absence de propriété des marchandises",
+      "Omission des factures de fournisseurs"
+    ],
+    "why": "La chute de la demande affecte la valeur recouvrable. Relier la menace commerciale au poste et à l’assertion d’évaluation.",
+    "ref": "isa315:28"
+  },
+  "17": {
+    "topic": "Modèle du risque d’audit",
+    "q": "Dans un modèle pédagogique, le risque inhérent est de 60 %, le risque de contrôle de 50 % et le risque d’audit cible de 3 %. Quel risque de non-détection maximal en résulte ?",
+    "choices": [
+      "10 %",
+      "5 %",
+      "30 %"
+    ],
+    "why": "Le risque d’anomalie significative vaut 0,60 × 0,50 = 0,30. Diviser 0,03 par 0,30 donne 0,10. Ces taux illustrent le modèle.",
+    "ref": "isa200:13"
+  },
+  "18": {
+    "topic": "Maintien du mandat",
+    "q": "Chez un client récurrent, un nouveau dirigeant refuse de donner accès à certaines pièces. Quel point réexaminer en premier avant la planification ?",
+    "choices": [
+      "Intégrité, conditions du mandat et possibilité de le maintenir",
+      "Seuil de non-intervention des anomalies",
+      "Taille de l’échantillon de paie"
+    ],
+    "why": "Le renouvellement ne dispense pas de réévaluer les conditions du mandat. Clarifier la limitation, ses conséquences et les obligations applicables.",
+    "ref": "isa300:6"
+  },
+  "19": {
+    "topic": "Hiérarchie des seuils",
+    "q": "L’équipe veut limiter le risque que le cumul d’erreurs non détectées et non corrigées dépasse le seuil global. Quelle grandeur utilise-t-elle pour planifier ses travaux ?",
+    "choices": [
+      "Le seuil de signification pour la réalisation des travaux",
+      "Le montant manifestement insignifiant",
+      "Le total des anomalies déjà relevées"
+    ],
+    "why": "Le seuil de travail est inférieur au seuil global ou spécifique pertinent. Le montant manifestement insignifiant concerne le cumul des écarts relevés.",
+    "ref": "isa320:11"
+  },
+  "20": {
+    "topic": "Base du seuil global",
+    "q": "Une association sans but lucratif dépense 8 millions de CHF par an. Les bailleurs suivent les dépenses. Pour le cas, le taux justifié est de 1,5 % des charges. Quel seuil obtient-on ?",
+    "choices": [
+      "120 000 CHF",
+      "12 000 CHF",
+      "1 200 000 CHF"
+    ],
+    "why": "8 000 000 × 0,015 = 120 000 CHF. Le taux est une hypothèse de l’exercice et la pertinence de la base doit être justifiée.",
+    "ref": "isa320:10"
+  },
+  "21": {
+    "topic": "Sensibilité du pourcentage",
+    "q": "Le respect d’un ratio bancaire dépend d’une très faible variation du résultat. Quelle conséquence envisager en fixant le seuil ?",
+    "choices": [
+      "Revoir la sensibilité des utilisateurs et envisager un taux plus bas.",
+      "Hausser le seuil dès lors que la banque surveille les chiffres.",
+      "Appliquer automatiquement le maximum du manuel."
+    ],
+    "why": "Un petit écart peut modifier la décision du prêteur. Vérifier aussi si une rubrique requiert un seuil spécifique ou une appréciation qualitative.",
+    "ref": "isa320:10"
+  },
+  "22": {
+    "topic": "Calcul des seuils de travail",
+    "q": "Résultat normalisé de 2 millions de CHF. Appliquer une réduction prudente de 10 %, un taux global de 5 %, puis un taux de travail de 70 %. Quel seuil de travail obtient-on ?",
+    "choices": [
+      "63 000 CHF",
+      "90 000 CHF",
+      "70 000 CHF"
+    ],
+    "why": "2 000 000 × 90 % = 1 800 000. Le seuil global vaut 90 000 et le seuil de travail 90 000 × 70 % = 63 000 CHF.",
+    "ref": "isa320:11"
+  },
+  "23": {
+    "topic": "Stratégie et programme d’audit",
+    "q": "Le dossier prévoit de tester 40 ventes de décembre à partir des bons signés, le 8 janvier. À quel document appartient ce niveau de détail ?",
+    "choices": [
+      "Au programme d’audit",
+      "À la lettre d’affirmation",
+      "À la seule définition du périmètre stratégique"
+    ],
+    "why": "La stratégie fixe l’orientation et les ressources. La nature, le calendrier et l’étendue précis des travaux relèvent du programme.",
+    "ref": "isa300:9"
+  },
+  "24": {
+    "topic": "Classement des risques",
+    "q": "Un flux de facturation automatisé ne laisse aucune piste permettant d’obtenir des preuves suffisantes par la substance seule. Que faut-il en déduire ?",
+    "choices": [
+      "Il faut identifier les contrôles pertinents et tester leur fonctionnement.",
+      "Le flux est automatiquement un risque important pour fraude.",
+      "Une analyse de marge suffit dès que le flux est automatisé."
+    ],
+    "why": "La nécessité de tester les contrôles découle ici de l’insuffisance de la substance seule. Le classement en risque important s’apprécie séparément.",
+    "ref": "isa330:8"
+  },
+  "25": {
+    "topic": "Réponses aux risques importants",
+    "q": "Pour un risque important, l’équipe choisit une approche exclusivement substantive. Quelle composante doit figurer dans la réponse spécifique ?",
+    "choices": [
+      "Des vérifications de détail",
+      "Uniquement une revue analytique finale",
+      "Une déclaration écrite comme seule preuve"
+    ],
+    "why": "ISA-CH 330 § 21 impose du détail lorsque la réponse à un risque important se limite aux contrôles de substance.",
+    "ref": "isa330:21"
+  },
+  "26": {
+    "topic": "Magasins déficitaires",
+    "q": "Un point de vente accumule des pertes. La fermeture est envisagée mais aucune obligation n’a encore été identifiée. Quelle démarche cible le risque ?",
+    "choices": [
+      "Analyser les engagements existants, les valeurs d’actifs et les démarques.",
+      "Provisionner d’office toutes les pertes budgétées des trois prochains exercices.",
+      "Attendre la fermeture pour examiner le stock."
+    ],
+    "why": "Identifier les obligations à la clôture et les indices de dépréciation selon le référentiel. Le budget déficitaire seul ne démontre pas une obligation actuelle.",
+    "ref": "isa540:18"
+  },
+  "27": {
+    "topic": "Composantes du COSO",
+    "q": "Le siège vérifie chaque trimestre si les anomalies de contrôle signalées ont été corrigées. Quelle composante du COSO domine cet exemple ?",
+    "choices": [
+      "Surveillance du système",
+      "Environnement de contrôle",
+      "Objectif de conformité"
+    ],
+    "why": "Le suivi de la résolution des déficiences est une activité de surveillance. Ne pas confondre une composante du SCI et une catégorie d’objectifs.",
+    "ref": "isa315:24"
+  },
+  "28": {
+    "topic": "Qualité du contrôle dans le temps",
+    "q": "Un contrôle est impeccable le 31 décembre. L’équipe veut s’y fier pour l’exercice entier. Quelle preuve manque encore ?",
+    "choices": [
+      "Des éléments sur son fonctionnement pendant la période visée",
+      "Une seconde copie du visa du 31 décembre",
+      "Le nom du responsable à la clôture"
+    ],
+    "why": "Une observation ponctuelle renseigne peu sur la fréquence des contrôles et les exceptions pendant l’année. Adapter les tests à la période d’appui.",
+    "ref": "isa330:11"
+  },
+  "29": {
+    "topic": "Erreur, fraude ou détournement",
+    "q": "Pour toucher une prime, la direction ordonne de comptabiliser des ventes fictives. Quelle qualification décrit le mieux les faits ?",
+    "choices": [
+      "Présentation frauduleuse des comptes",
+      "Erreur de saisie involontaire",
+      "Simple faiblesse de classement"
+    ],
+    "why": "L’intention de tromper sur les produits est explicite. Examiner les écritures, les incitations et le contournement possible des contrôles.",
+    "ref": "isa240:2"
+  },
+  "30": {
+    "topic": "Triangle de la fraude",
+    "q": "Une employée peut créer un fournisseur, approuver la facture et déclencher le paiement. Quel facteur du triangle est illustré ?",
+    "choices": [
+      "Occasion",
+      "Pression",
+      "Justification"
+    ],
+    "why": "Le cumul de fonctions incompatibles crée une possibilité d’agir. Il n’établit à lui seul ni une fraude ni la motivation de l’employée.",
+    "ref": "isa240:25"
+  },
+  "31": {
+    "topic": "Prestataire et rapports de type 1 ou 2",
+    "q": "La paie est externalisée. Le prestataire présente un rapport de type 1 à la clôture. L’équipe veut s’appuyer sur ses contrôles pour toute l’année. Que manque-t-il ?",
+    "choices": [
+      "Des preuves de fonctionnement sur la période utile",
+      "Une nouvelle signature sur le même rapport de type 1",
+      "Une confirmation du montant annuel par le seul service RH"
+    ],
+    "why": "Chercher un rapport de type 2 pertinent ou des tests équivalents. Analyser la période, les exceptions et les contrôles complémentaires chez le client.",
+    "ref": "isa402:17"
+  },
+  "32": {
+    "topic": "Couches de l’environnement informatique",
+    "q": "Le logiciel de vente calcule automatiquement le rabais selon une grille paramétrée. À quelle couche appartient directement cette règle de calcul ?",
+    "choices": [
+      "Application",
+      "Infrastructure physique",
+      "Surveillance du CA"
+    ],
+    "why": "La formule est exécutée dans l’application. Sa fiabilité peut aussi dépendre de contrôles généraux sur les changements et les accès.",
+    "ref": "isa315:25"
+  },
+  "33": {
+    "topic": "Étapes de l’audit applicatif",
+    "q": "Une vente a été suivie de la saisie jusqu’au grand livre. Quelle conclusion ce seul cheminement soutient-il le mieux ?",
+    "choices": [
+      "La compréhension et la mise en place du processus observé",
+      "L’efficacité de chaque contrôle durant douze mois",
+      "L’absence d’anomalies sur toutes les ventes"
+    ],
+    "why": "Le cheminement éclaire la conception et l’application observée. Pour s’appuyer sur un contrôle, réunir les preuves de fonctionnement nécessaires.",
+    "ref": "isa315:26"
+  },
+  "34": {
+    "topic": "Risques des interfaces",
+    "q": "La caisse compte 2 004 ventes, le grand livre 2 001. Quel test vise directement le risque de transfert incomplet ?",
+    "choices": [
+      "Rapprocher les lots source et cible et examiner les rejets.",
+      "Recalculer le tarif des trois ventes les plus élevées.",
+      "Confirmer la valeur des immobilisations de caisse."
+    ],
+    "why": "Le risque porte sur l’exhaustivité du transfert. Vérifier aussi les montants, les décalages de traitement et les éventuels doublons.",
+    "ref": "isa315:26"
+  },
+  "35": {
+    "topic": "Contrôles IT généraux",
+    "q": "Une personne quitte la société le 15 juin. Quelle pièce aide le mieux à tester le retrait de ses autorisations dans le délai fixé ?",
+    "choices": [
+      "Historique daté de désactivation rapproché de la sortie RH",
+      "Liste des seuls comptes actifs au 31 décembre",
+      "Copie de la politique annuelle d’accès"
+    ],
+    "why": "Une liste de clôture ne dit pas quand le retrait a eu lieu. Comparer la date effective à l’événement RH et au délai prévu.",
+    "ref": "isa315:26"
+  },
+  "36": {
+    "topic": "Robots du client et contrôles clés",
+    "q": "Un robot prépare la liste d’exceptions sur laquelle le chef comptable fonde sa revue des paiements. Faut-il l’inclure dans l’analyse ?",
+    "choices": [
+      "Oui, la fiabilité du contrôle dépend de la liste produite.",
+      "Non, car il ne comptabilise aucune écriture.",
+      "Seulement si le robot remplace aussi le chef comptable."
+    ],
+    "why": "Un contrôle associant une extraction automatisée et un jugement humain dépend des deux. Examiner la production de la liste et le traitement des exceptions.",
+    "ref": "isa500:9"
+  },
+  "37": {
+    "topic": "Ventes et créances clients",
+    "q": "Une facture est enregistrée le 29 décembre pour des biens transférés le 4 janvier selon le contrat. Quelle assertion liée à la date faut-il cibler ?",
+    "choices": [
+      "Séparation des périodes",
+      "Droits sur la marque",
+      "Classement des dettes à long terme"
+    ],
+    "why": "Vérifier les conditions de transfert et le bon de livraison. Une vente réelle peut être enregistrée dans le mauvais exercice.",
+    "ref": "isa315:28"
+  },
+  "38": {
+    "topic": "Sens du test sur les ventes",
+    "q": "Tu soupçonnes des livraisons non facturées. Dans quel sens tester l’exhaustivité des ventes ?",
+    "choices": [
+      "Des bons de livraison aux factures et au journal",
+      "Du journal aux bons de livraison uniquement",
+      "Des créances comptabilisées aux confirmations uniquement"
+    ],
+    "why": "Partir des pièces d’origine permet de repérer ce qui manque au journal. En sens inverse, le test cible surtout la réalité des ventes enregistrées.",
+    "ref": "isa500:6"
+  },
+  "39": {
+    "topic": "Contrôle ou substance",
+    "q": "Sur 30 paiements, l’auditeur vérifie que le second visa prévu a été donné avant chaque exécution. Quel est l’objectif direct ?",
+    "choices": [
+      "Tester le fonctionnement du contrôle",
+      "Évaluer la valeur recouvrable des créances",
+      "Construire une attente analytique sur les paiements"
+    ],
+    "why": "L’attribut observé est l’exécution du contrôle de double validation. Un test de détail sur le paiement viserait directement la régularité du montant ou de l’opération.",
+    "ref": "isa330:8"
+  },
+  "40": {
+    "topic": "Substance minimale",
+    "q": "Les contrôles sur les achats ont bien fonctionné. Le flux d’achats reste significatif. L’équipe peut-elle supprimer toute procédure de substance sur ce flux ?",
+    "choices": [
+      "Non, il faut conserver une réponse de substance adaptée.",
+      "Oui, aucun écart de contrôle n’a été constaté.",
+      "Oui, si le CA confirme les achats par écrit."
+    ],
+    "why": "ISA-CH 330 § 18 prévoit des contrôles de substance pour les catégories d’opérations, soldes et informations significatifs, même lorsque les contrôles fonctionnent.",
+    "ref": "isa330:18"
+  },
+  "41": {
+    "topic": "Choix des assertions",
+    "q": "Un équipement est présent dans l’entrepôt, mais un tiers affirme le détenir en consignation chez le client. Que reste-t-il principalement à prouver pour l’inscription à l’actif ?",
+    "choices": [
+      "Les droits de l’entité sur l’équipement",
+      "La seule existence physique",
+      "Le total arithmétique de la liste"
+    ],
+    "why": "La présence matérielle est établie. Examiner le contrat et les droits économiques au regard du référentiel avant de conclure sur la comptabilisation.",
+    "ref": "isa315:28"
+  },
+  "42": {
+    "topic": "Démarche analytique",
+    "q": "Une attente fiable donne 240 000 CHF et l’écart acceptable fixé à l’avance vaut 8 000 CHF. Les comptes indiquent 251 000 CHF. Quelle suite retenir ?",
+    "choices": [
+      "Investiguer 11 000 CHF d’écart et corroborer les explications.",
+      "Relever rétroactivement la tolérance à 12 000 CHF.",
+      "Comptabiliser automatiquement une correction de 11 000 CHF."
+    ],
+    "why": "L’écart dépasse la limite. La différence entre attente et montant comptabilisé appelle une investigation avant de conclure à une anomalie.",
+    "ref": "isa520:7"
+  },
+  "43": {
+    "topic": "Revenus d’intérêts",
+    "q": "Un solde moyen représentatif de 12 millions de CHF porte intérêt à 1,2 % sur une année entière. Les intérêts comptables valent 139 000 CHF. Quel est l’écart absolu ?",
+    "choices": [
+      "5 000 CHF",
+      "14 400 CHF",
+      "144 000 CHF"
+    ],
+    "why": "Produit attendu de 12 000 000 × 0,012 = 144 000 CHF. La différence absolue avec 139 000 CHF vaut 5 000 CHF. Comparer ensuite à la tolérance.",
+    "ref": "isa520:5"
+  },
+  "44": {
+    "topic": "Liens entre bilan, résultat et annexe",
+    "q": "La banque confirme une hypothèque. Quel rapprochement couvre aussi le résultat et l’annexe ?",
+    "choices": [
+      "Rapprocher la dette, recalculer les intérêts et examiner les biens gagés.",
+      "Pointer uniquement le solde du passif.",
+      "Rapprocher les ventes et les rabais accordés."
+    ],
+    "why": "Un financement touche les dettes au bilan, les intérêts au résultat et les sûretés indiquées en annexe. Exploiter la confirmation pour les trois contrôles.",
+    "ref": "isa520:5"
+  },
+  "45": {
+    "topic": "Sélection ciblée ou sondage",
+    "q": "L’équipe contrôle uniquement les dix plus grosses créances et ne trouve aucun écart. Peut-elle extrapoler ce résultat au reste de la population ?",
+    "choices": [
+      "Non, il faut traiter le reliquat selon ses risques.",
+      "Oui, dès que les dix soldes couvrent la moitié du montant.",
+      "Oui, dès que les dix soldes sont tous confirmés."
+    ],
+    "why": "Une sélection d’éléments spécifiques ne constitue pas un sondage représentatif du solde restant. La couverture monétaire ne suffit pas à justifier une projection.",
+    "ref": "isa500:10"
+  },
+  "46": {
+    "topic": "Stratification et projection",
+    "q": "Dans la strate A testée intégralement, les erreurs atteignent 2 000 CHF. Dans B, la projection propre à cette strate vaut 7 000 CHF. Quel cumul retenir avant l’analyse du risque de sondage ?",
+    "choices": [
+      "9 000 CHF",
+      "7 000 CHF",
+      "14 000 CHF"
+    ],
+    "why": "Additionner les erreurs connues de A et la projection de B. Le taux de B ne se réapplique pas à la strate A déjà contrôlée entièrement.",
+    "ref": "isa530:14"
+  },
+  "47": {
+    "topic": "Sondage en unités monétaires",
+    "q": "Une population de 36 000 CHF donne lieu à six tirages MUS. Le départ aléatoire est 850. Quelle est la troisième position monétaire ?",
+    "choices": [
+      "12 850",
+      "6 850",
+      "18 850"
+    ],
+    "why": "Le pas vaut 36 000 / 6 = 6 000. Le troisième tirage se situe à 850 + 2 × 6 000. Chercher le premier cumul atteignant cette valeur.",
+    "ref": "isa530:8"
+  },
+  "48": {
+    "topic": "Extrapolation des anomalies",
+    "q": "Sur 200 000 CHF testés, les écarts valent 12 000 CHF dont 2 000 démontrés isolés. La population vaut 800 000 CHF. Quel total donne la méthode proportionnelle du manuel, écart isolé compris ?",
+    "choices": [
+      "42 000 CHF",
+      "48 000 CHF",
+      "40 000 CHF"
+    ],
+    "why": "Projeter (12 000 − 2 000) / 200 000 × 800 000 = 40 000 CHF. Réintégrer une seule fois les 2 000 CHF isolés.",
+    "ref": "isa530:14"
+  },
+  "49": {
+    "topic": "Analyse informatisée des données",
+    "q": "Un fichier de factures est analysé intégralement. Avant de s’appuyer sur le résultat, quelle vérification cible sa complétude ?",
+    "choices": [
+      "Rapprocher effectifs et totaux de l’extraction aux données sources.",
+      "Rejouer deux fois l’analyse sur le même fichier.",
+      "Vérifier seulement la plus grosse facture exportée."
+    ],
+    "why": "Analyser toutes les lignes reçues ne détecte pas forcément des lignes omises à l’extraction. Valider période, filtres et rapprochement à la source.",
+    "ref": "isa500:9"
+  },
+  "50": {
+    "topic": "Automatisation des travaux d’audit",
+    "q": "Le robot de l’auditeur rapproche automatiquement factures et commandes. Certaines lignes sont rejetées. Comment sécuriser la conclusion ?",
+    "choices": [
+      "Valider les règles, réconcilier les volumes et examiner les rejets.",
+      "Considérer chaque rejet comme une anomalie certaine.",
+      "Exclure les rejets et conclure sur la population complète."
+    ],
+    "why": "Un rejet peut venir du format, d’une exception valide ou d’une erreur. L’équipe doit en établir la cause et documenter son jugement.",
+    "ref": "isa500:9"
+  },
+  "51": {
+    "topic": "Traçabilité du dossier",
+    "q": "Le dossier contient uniquement « contrôle effectué, OK ». Quelle information rendrait le travail réellement revérifiable ?",
+    "choices": [
+      "Objectif, sélection identifiable, procédures, résultats, intervenants, dates et conclusion",
+      "Une copie supplémentaire de la balance sans référence",
+      "La confirmation orale du responsable que le test a eu lieu"
+    ],
+    "why": "Un auditeur expérimenté étranger à la mission doit pouvoir comprendre les travaux, les preuves et les jugements à partir du dossier.",
+    "ref": "isa230:8"
+  },
+  "52": {
+    "topic": "Incertitude sur la continuité",
+    "q": "La base de continuité est justifiée. Une incertitude significative subsiste et l’annexe la décrit adéquatement. Quelles conséquences pour ce seul motif ?",
+    "choices": [
+      "Opinion non modifiée avec section spécifique sur l’incertitude",
+      "Opinion avec réserve sans section spécifique",
+      "Opinion défavorable malgré la base appropriée"
+    ],
+    "why": "ISA-CH 570 § 22 prévoit une section dédiée qui renvoie à la note pertinente. Un simple paragraphe d’observations ne la remplace pas.",
+    "ref": "isa570:22"
+  },
+  "53": {
+    "topic": "Expertise immobilière et découvert",
+    "q": "La SA présente un découvert aux valeurs de continuation. Le CA invoque une expertise immobilière favorable et veut écarter toute situation intermédiaire. Que répondre ?",
+    "choices": [
+      "La seule expertise ne dispense pas d’établir et de faire contrôler les comptes requis.",
+      "La valeur estimée de l’immeuble suffit à exclure le découvert.",
+      "L’expertise entraîne automatiquement une écriture de réévaluation."
+    ],
+    "why": "Une expertise isolée ne mesure pas toutes les valeurs de liquidation. Examiner les comptes actuels et les conditions d’une éventuelle réévaluation.",
+    "ref": "nas290:16"
+  },
+  "54": {
+    "topic": "Comptes annuels récents",
+    "q": "Quatre mois après la clôture, la perte d’un contrat crée des raisons sérieuses de craindre un surendettement. Les comptes annuels audités suffisent-ils du seul fait de leur ancienneté inférieure à six mois ?",
+    "choices": [
+      "Non, demander une situation actuelle et son contrôle.",
+      "Oui, toute clôture auditée protège pendant six mois.",
+      "Oui, si le bénéfice de l’exercice précédent était positif."
+    ],
+    "why": "Il n’existe pas de dispense générale de six mois. Les mesures et le besoin de couverture dépendent du découvert actuel.",
+    "ref": "nas290:16"
+  },
+  "55": {
+    "topic": "Couverture selon deux bases",
+    "q": "La poursuite est justifiée. Les comptes intermédiaires contrôlés révèlent un déficit en continuation et une couverture intégrale en liquidation. Faut-il une postposition pour éviter l’avis dans ce cas ?",
+    "choices": [
+      "Non, le découvert ne ressort pas des deux bases.",
+      "Oui, dès le premier déficit comptable.",
+      "Oui, même en présence d’un excédent aux deux bases."
+    ],
+    "why": "Dans ce cas précis, l’avis fondé sur un découvert aux deux bases n’est pas déclenché. Le CA reste tenu d’agir face aux difficultés.",
+    "ref": "nas290:20"
+  },
+  "56": {
+    "topic": "Postposition suffisante",
+    "q": "Une postposition valable couvre intégralement le découvert et les intérêts requis. Quel effet peut-elle avoir ?",
+    "choices": [
+      "Permettre de renoncer à l’avis tant que les conditions demeurent remplies.",
+      "Éteindre la dette et rétablir immédiatement les fonds propres.",
+      "Supprimer par principe le besoin de comptes intermédiaires."
+    ],
+    "why": "La créance reste une dette. Surveiller la couverture dans le temps et distinguer l’exception à l’avis des mesures d’assainissement.",
+    "ref": "nas290:21"
+  },
+  "57": {
+    "topic": "Événements après la clôture",
+    "q": "Le rapport est daté du 15 mars. Le 20 mars, avant publication, l’auditeur découvre un fait qui aurait pu modifier son rapport. Que faire en premier ?",
+    "choices": [
+      "En discuter avec la direction et apprécier si les comptes doivent changer.",
+      "Attendre la publication pour agir.",
+      "Recommencer automatiquement toutes les procédures de l’exercice."
+    ],
+    "why": "Après la date du rapport, l’obligation générale de recherche active a cessé. Il faut néanmoins réagir à ce fait et examiner la suite que la direction lui donne.",
+    "ref": "isa560:10"
+  },
+  "58": {
+    "topic": "Lecture des autres informations",
+    "q": "Le rapport de gestion annonce une forte hausse de la clientèle alors que l’audit a révélé la perte du principal client. Quel travail exige cette contradiction apparente ?",
+    "choices": [
+      "Confronter le récit aux connaissances acquises et clarifier avec la direction.",
+      "Limiter la lecture aux montants reproduits du bilan.",
+      "Émettre une opinion distincte sur chaque phrase du récit."
+    ],
+    "why": "La lecture critique porte aussi sur la cohérence avec les connaissances issues de l’audit. Des éléments complémentaires peuvent expliquer ou confirmer l’écart.",
+    "ref": "isa720:14"
+  },
+  "59": {
+    "topic": "Erreur dans le rapport de gestion",
+    "q": "Avant émission du rapport, une anomalie significative est établie uniquement dans les autres informations. La direction refuse de corriger. Quelle démarche convient ?",
+    "choices": [
+      "Saisir la gouvernance, demander la correction et examiner l’incidence sur le rapport.",
+      "Modifier automatiquement l’opinion sur les comptes réguliers.",
+      "Clore le point, car il concerne un document distinct des comptes."
+    ],
+    "why": "Localiser l’anomalie. Si elle subsiste malgré l’intervention de la gouvernance, traiter sa description dans le rapport et les autres actions nécessaires selon ISA-CH 720.",
+    "ref": "isa720:18"
+  },
+  "60": {
+    "topic": "Rubrique « Autres informations »",
+    "q": "Dans la rubrique consacrée aux autres informations, quelle description des responsabilités est appropriée ?",
+    "choices": [
+      "Les responsables préparent ces documents et l’auditeur les lit et les apprécie dans le cadre prévu.",
+      "L’auditeur prépare le rapport de gestion et en garantit le contenu.",
+      "La direction émet l’opinion et l’auditeur approuve la stratégie."
+    ],
+    "why": "La rubrique délimite les documents, les responsabilités, l’absence d’assurance au titre de cette lecture et les éventuelles anomalies à signaler.",
+    "ref": "isa720:22"
+  },
+  "61": {
+    "topic": "Documents attendus après le rapport",
+    "q": "Une entité cotée transmettra toutes les autres informations après la date du rapport. L’opinion est non modifiée. Comment appliquer ISA-CH 720 § 21 ?",
+    "choices": [
+      "Inclure la section en identifiant les informations attendues.",
+      "Omettre la section parce qu’aucun document n’est encore reçu.",
+      "Attester dès maintenant l’absence d’anomalies dans les documents futurs."
+    ],
+    "why": "Pour une entité cotée, tenir compte des documents que l’auditeur s’attend à obtenir. Préciser le travail à venir sans anticiper ses conclusions.",
+    "ref": "isa720:21"
+  },
+  "62": {
+    "topic": "Opinion modifiée et autres informations",
+    "q": "L’auditeur ne peut pas exprimer d’opinion sur les comptes. Aucune règle légale ou réglementaire n’impose une section « Autres informations ». Quel traitement retenir ?",
+    "choices": [
+      "Omettre en principe cette section.",
+      "Inclure une conclusion d’assurance raisonnable sur ces informations.",
+      "Reprendre systématiquement le texte standard sans adaptation."
+    ],
+    "why": "ISA-CH 705 § 29 traite le cas de la non-délivrance d’une opinion. Distinguer ce cas de la réserve ou de l’opinion défavorable.",
+    "ref": "isa705:29"
+  },
+  "63": {
+    "topic": "Preuves de l’existence du SCI",
+    "q": "Le CA décrit un rapprochement mensuel. Quel élément étaye le mieux sa mise en place effective ?",
+    "choices": [
+      "Un rapprochement réalisé, avec trace de revue et suivi d’un écart",
+      "Le modèle vierge de rapprochement",
+      "Une procédure à mettre en place l’année suivante"
+    ],
+    "why": "Une trace d’exécution complète renseigne sur la mise en place. Évaluer aussi l’ensemble du SCI et, si nécessaire, son fonctionnement sur la période.",
+    "ref": "nas890:33"
+  },
+  "64": {
+    "topic": "Ordre de compensation des pertes",
+    "q": "Une SA a une perte de 90, un bénéfice reporté de 25 et des réserves facultatives issues du bénéfice de 40, disponibles. Quel solde reste avant le choix portant sur les réserves légales ?",
+    "choices": [
+      "25",
+      "65",
+      "50"
+    ],
+    "why": "Imputer d’abord le bénéfice reporté, puis les réserves facultatives. Le reliquat vaut 90 − 25 − 40 = 25. Examiner ensuite les options prévues à l’art. 674 CO.",
+    "ref": "CO 674"
+  },
+  "65": {
+    "topic": "Décision de reporter une perte",
+    "q": "Après imputation du report bénéficiaire et des réserves facultatives, un solde négatif demeure. Le CA propose de le reporter au lieu de mobiliser les réserves légales. Qui tranche ?",
+    "choices": [
+      "L’assemblée générale sur proposition du CA",
+      "Le chef comptable à la date de clôture",
+      "L’auditeur à la place des actionnaires"
+    ],
+    "why": "Le choix entre compensation par les réserves légales et report du reliquat appartient à l’AG. L’organe de révision examine la proposition dans le cadre du mandat.",
+    "ref": "CO 674"
+  },
+  "66": {
+    "topic": "Reconstituer les capitaux propres",
+    "q": "Une SA affiche 120 de capital, 14 de réserve légale du capital, 9 de réserve légale du bénéfice dont 3 de réévaluation, et 22 de bénéfice au bilan. Quel est le total ?",
+    "choices": [
+      "165",
+      "168",
+      "162"
+    ],
+    "why": "120 + 14 + 9 + 22 = 165. Les 3 de réévaluation figurent déjà dans les 9. Le calcul du distribuable est une autre question.",
+    "ref": "CO 959a"
+  },
+  "67": {
+    "topic": "Affectation du bénéfice",
+    "q": "Report positif de 12 000 CHF, bénéfice annuel de 8 000 CHF, dividende de 6 000 CHF et dotation requise de 5 % du bénéfice annuel. Quel bénéfice reporter après affectation ?",
+    "choices": [
+      "13 600 CHF",
+      "13 000 CHF",
+      "14 000 CHF"
+    ],
+    "why": "La dotation vaut 8 000 × 5 % = 400. Le nouveau report vaut 12 000 + 8 000 − 400 − 6 000. Le report positif n’entre pas dans la base de dotation.",
+    "ref": "CO 672"
+  },
+  "68": {
+    "topic": "Perte de l’exercice et perte au bilan",
+    "q": "Une perte annuelle de 18 000 CHF suit un bénéfice reporté de 7 500 CHF. Avant toute compensation par des réserves, quel montant apparaît comme perte au bilan ?",
+    "choices": [
+      "10 500 CHF",
+      "18 000 CHF",
+      "25 500 CHF"
+    ],
+    "why": "Le cumul algébrique donne 7 500 − 18 000 = −10 500 CHF. Présenter séparément les réserves encore disponibles.",
+    "ref": "CO 959a"
+  },
+  "69": {
+    "topic": "Affectation d’une perte résiduelle",
+    "q": "Après les imputations obligatoires, une perte de 6 000 CHF reste à traiter. L’AG utilise 1 500 CHF de réserve légale du bénéfice et reporte le reliquat. Quelle perte est reportée ?",
+    "choices": [
+      "4 500 CHF",
+      "6 000 CHF",
+      "7 500 CHF"
+    ],
+    "why": "La compensation réduit la perte à 6 000 − 1 500 = 4 500 CHF. Rapprocher le mouvement de la décision de l’AG et de sa comptabilisation.",
+    "ref": "CO 674"
+  },
+  "70": {
+    "topic": "Avantage dissimulé à un actionnaire",
+    "q": "La SA a vendu un actif très en dessous du marché à un actionnaire. Le CA propose d’ignorer l’affaire puisque l’écart est comptabilisé. Quelle analyse manque ?",
+    "choices": [
+      "Restitution, protection du capital, égalité de traitement et suites dans le rapport",
+      "Uniquement le calcul des amortissements futurs chez l’acheteur",
+      "Uniquement la présence de deux signatures sur la vente"
+    ],
+    "why": "Même correctement saisie, une opération peut violer des règles légales. Chiffrer l’avantage, saisir le CA et dissocier signalement légal et opinion sur les comptes.",
+    "ref": "CO 678 et 680"
+  },
+  "71": {
+    "topic": "Fonds propres distribuables",
+    "q": "Fonds propres publiés de 450, capital entièrement libéré de 200, réserves bloquées de 100, dotation encore due de 10 et prêt hors marché bloquant 60 supplémentaires. Sans autre restriction, quel montant reste distribuable ?",
+    "choices": [
+      "80",
+      "140",
+      "150"
+    ],
+    "why": "450 − 200 − 100 − 10 − 60 = 80. La dernière déduction évite d’utiliser deux fois les ressources déjà mobilisées par le prêt.",
+    "ref": "CO 680"
+  },
+  "72": {
+    "topic": "Réserves latentes nettes",
+    "q": "Une société justifie 90 de réserves latentes brutes et 18 d’impôts différés associés. Quel montant net entre dans l’analyse de couverture du cas étudié ?",
+    "choices": [
+      "72",
+      "90",
+      "108"
+    ],
+    "why": "Déduire les impôts associés, soit 90 − 18 = 72. Cette marge doit être distinguée des réserves ouvertes disponibles pour distribuer.",
+    "ref": "CO 680"
+  },
+  "73": {
+    "topic": "Protection du capital et dividende",
+    "q": "Des prêts hors marché dépassent de 30 les réserves ouvertes et le bénéfice disponible réunis. Les réserves latentes nettes justifiées valent 50. Quel résultat donne le double test du manuel ?",
+    "choices": [
+      "Marge de couverture de 20 et dividende disponible nul",
+      "Dividende de 20 et couverture nulle",
+      "Défaut définitif de couverture de 30 malgré les réserves latentes"
+    ],
+    "why": "Pour le test de couverture, −30 + 50 = 20. Les ressources ouvertes restent absorbées. Les réserves latentes non dissoutes ne fournissent pas un dividende.",
+    "ref": "CO 680"
+  },
+  "74": {
+    "topic": "Prêt à un actionnaire et compensation",
+    "q": "Un dividende serait compensé avec une créance sur le même actionnaire. La couverture est suffisante et les conditions de compensation sont réunies. Quel point vérifier dans la proposition ?",
+    "choices": [
+      "La mention expresse de la compensation et le montant effectivement débloqué",
+      "La seule intention orale de compenser plus tard",
+      "L’ajout de l’intégralité du prêt aux réserves disponibles"
+    ],
+    "why": "La compensation ne libère que la part correspondante du blocage, si les conditions sont remplies. Refaire le calcul après l’opération et éviter le double emploi.",
+    "ref": "CO 120 et 680"
+  },
+  "75": {
+    "topic": "Choisir entre les deux normes 700",
+    "q": "Tu rédiges le rapport légal d’une SA suisse soumise au contrôle ordinaire. Quelle norme structure la recommandation à l’AG ?",
+    "choices": [
+      "NAS-CH 700",
+      "ISA-CH 700 seule",
+      "ISA-CH 810"
+    ],
+    "why": "NAS-CH 700 traite le contrôle ordinaire suisse, dont les autres obligations légales et la recommandation. Le mandat détermine le texte de départ.",
+    "ref": "nas700:45-6"
+  },
+  "76": {
+    "topic": "Structure du rapport de révision",
+    "q": "Dans le rapport de contrôle ordinaire d’une SA, où rechercher la prise de position sur l’existence du SCI ?",
+    "choices": [
+      "Dans le rapport sur les autres obligations légales",
+      "Dans le paragraphe des responsabilités de la direction uniquement",
+      "Dans la liste des points clés de l’audit uniquement"
+    ],
+    "why": "Le mandat légal suisse donne lieu à des mentions distinctes de l’opinion sur les comptes. Vérifier aussi la proposition d’emploi et la recommandation selon le cas.",
+    "ref": "nas700:45-1"
+  },
+  "77": {
+    "topic": "Nature et portée de la modification",
+    "q": "L’accès aux pièces de plusieurs cycles majeurs est refusé. Aucune procédure alternative ne suffit et les effets possibles sont significatifs et diffus. Quelle conclusion convient ?",
+    "choices": [
+      "Impossibilité d’exprimer une opinion",
+      "Opinion défavorable",
+      "Opinion avec réserve"
+    ],
+    "why": "La difficulté est l’absence de preuves. Si les effets possibles sont significatifs et diffus, appliquer ISA-CH 705 § 9. L’opinion défavorable suppose une anomalie établie.",
+    "ref": "isa705:9"
+  },
+  "78": {
+    "topic": "Sélection des points clés de l’audit",
+    "q": "L’équipe identifie neuf sujets communiqués à la gouvernance. Quatre ont requis une attention importante. Comment déterminer les KAM lorsque la norme s’applique ?",
+    "choices": [
+      "Retenir parmi les quatre les plus importants pour l’audit de la période.",
+      "Publier automatiquement les neuf sujets communiqués.",
+      "Retenir uniquement le poste de bilan le plus élevé."
+    ],
+    "why": "ISA-CH 701 §§ 9 et 10 impose une sélection successive. Examiner ensuite les rubriques spécifiques et les éventuelles exceptions de communication.",
+    "ref": "isa701:10"
+  },
+  "79": {
+    "topic": "Rapport de rémunération",
+    "q": "Le total payé directement par la société mère concorde avec le rapport de rémunération. Une filiale étrangère verse aussi des avantages à certains dirigeants. Quelle procédure cible le risque d’omission ?",
+    "choices": [
+      "Recenser et rapprocher les prestations indirectes versées dans le groupe.",
+      "Se limiter aux salaires soumis à la paie suisse.",
+      "Accepter le total de la mère dès qu’il est inférieur au montant voté."
+    ],
+    "why": "Le périmètre des bénéficiaires et celui des entités payeuses comptent. Croiser les confirmations des filiales avec les contrats, le grand livre et les informations publiées.",
+    "ref": "CO 734a"
+  },
+  "80": {
+    "topic": "Dispense de consolidation selon la taille",
+    "q": "Un groupe existant ne dépassait pas deux critères en N−1 mais les dépasse en N, sans situation exceptionnelle ni autre dispense. Selon le seul test de taille du MSA, bénéficie-t-il de la dispense en N ?",
+    "choices": [
+      "Non, le non-dépassement sur les deux exercices n’est pas établi.",
+      "Oui, il faut deux années de dépassement comme pour le contrôle ordinaire.",
+      "Oui, l’année N−1 suffit pour la dispense."
+    ],
+    "why": "Sous les hypothèses de l’exercice, la dispense de taille de l’art. 963a CO requiert le non-dépassement pertinent sur les deux exercices. Distinguer le test d’assujettissement au contrôle ordinaire.",
+    "ref": "CO 963a"
+  },
+  "81": {
+    "topic": "Travaux sur les composants d’un groupe",
+    "q": "L’auditeur d’une filiale envoie une synthèse sans expliquer une divergence importante. Qui doit apprécier les compléments nécessaires pour l’opinion de groupe ?",
+    "choices": [
+      "L’auditeur du groupe, en échangeant avec l’auditeur du composant",
+      "Le seul auditeur du composant, sans revue du groupe",
+      "Le responsable de la consolidation à la place de l’auditeur"
+    ],
+    "why": "L’équipe groupe doit évaluer les communications, les travaux réalisés et la suffisance des preuves. Elle garde la responsabilité de l’opinion de groupe.",
+    "ref": "isa600:46"
+  },
+  "82": {
+    "topic": "Audit de groupe selon la norme révisée",
+    "q": "Une petite filiale concentre une opération inhabituelle à risque élevé. Avec ISA-CH 600 révisée, suffit-il d’invoquer sa faible taille pour écarter tout travail complémentaire ?",
+    "choices": [
+      "Non, localiser le risque et définir les procédures nécessaires.",
+      "Oui, les petits composants reçoivent toujours une analyse globale seule.",
+      "Oui, si la filiale représente moins de 5 % des ventes."
+    ],
+    "why": "La grille historique du MSA 2024 est à relire avec l’approche par les risques du recueil 09/2026. La taille ne fixe pas seule la nature des travaux.",
+    "ref": "isa600:37"
+  },
+  "1.1": {
+    "topic": "Trésorerie et titres cotés",
+    "q": "Un virement entre deux comptes de la même société apparaît à l’arrivée le 31 décembre et au départ le 2 janvier. Quel test vise le double comptage possible ?",
+    "choices": [
+      "Rapprocher les deux relevés et les deux écritures autour de la clôture.",
+      "Recalculer uniquement les intérêts annuels du compte créditeur.",
+      "Compter les espèces en caisse."
+    ],
+    "why": "Suivre le transfert de bout en bout, y compris les suspens et les dates de comptabilisation. Une même somme ne doit pas être comptée deux fois.",
+    "ref": "isa505:7",
+    "end": 299
+  },
+  "1.2": {
+    "topic": "Créances clients",
+    "q": "Le client confirme devoir 85 000 CHF, mais il vient d’engager une procédure d’assainissement. Quelle assertion exige encore une attention particulière ?",
+    "choices": [
+      "Évaluation de la créance",
+      "Réalité de la signature des statuts",
+      "Exhaustivité des dettes bancaires"
+    ],
+    "why": "Le débiteur confirme le montant dû. Examiner sa solvabilité, les paiements ultérieurs et la correction de valeur nécessaire pour apprécier le montant recouvrable.",
+    "ref": "isa540:18",
+    "end": 300
+  },
+  "1.3": {
+    "topic": "Autres créances à court terme",
+    "q": "Un crédit de TVA ancien figure encore à l’actif. Quelle pièce externe aide le mieux à établir sa récupération et à exclure un remboursement déjà reçu ?",
+    "choices": [
+      "Le décompte de l’autorité rapproché des mouvements bancaires",
+      "La seule balance interne de l’exercice passé",
+      "Une liste des commandes en cours"
+    ],
+    "why": "Identifier la période fiscale, contrôler le droit au remboursement et rapprocher toute compensation ou entrée bancaire pour éviter un actif fictif.",
+    "ref": "isa500:6",
+    "end": 301
+  },
+  "1.4": {
+    "topic": "Stocks et travaux non facturés",
+    "q": "Pendant l’inventaire, l’auditeur repère des palettes au fond du dépôt qui semblent absentes du listing. Quel sens de test cible le risque ?",
+    "choices": [
+      "Partir des palettes physiques et retrouver leurs lignes dans le relevé final.",
+      "Partir des lignes du relevé et rechercher uniquement les palettes correspondantes.",
+      "Comparer le prix moyen de vente de chaque catégorie."
+    ],
+    "why": "Le trajet du sol au relevé vise l’exhaustivité. Le sens inverse vise surtout l’existence. Vérifier aussi à qui appartiennent les palettes.",
+    "ref": "isa501:4",
+    "end": 304
+  },
+  "1.5": {
+    "topic": "Actifs de régularisation",
+    "q": "Une prime annuelle de 24 000 CHF est payée et intégralement passée en charge le 1er octobre N. Elle couvre jusqu’au 30 septembre N+1. Quel actif transitoire au 31 décembre N, par mois entiers ?",
+    "choices": [
+      "18 000 CHF",
+      "6 000 CHF",
+      "24 000 CHF"
+    ],
+    "why": "Neuf des douze mois concernent N+1. Le montant à différer est de 24 000 × 9 / 12 = 18 000 CHF. La charge de N est de 6 000 CHF.",
+    "ref": "CO 958b",
+    "end": 304
+  },
+  "1.6": {
+    "topic": "Immobilisations financières",
+    "q": "Un prêt à cinq ans est confirmé par le débiteur, qui ne paie plus les intérêts. Quel complément de travail vise le montant recouvrable ?",
+    "choices": [
+      "Examiner sa capacité de remboursement, les sûretés et les flux ultérieurs.",
+      "Obtenir une seconde confirmation du même nominal uniquement.",
+      "Vérifier la seule date de signature du contrat."
+    ],
+    "why": "L’existence du droit et l’évaluation sont deux assertions distinctes. Les impayés justifient une analyse de la valeur et du classement.",
+    "ref": "isa540:18",
+    "end": 305
+  },
+  "1.7": {
+    "topic": "Participations",
+    "q": "La filiale affiche des pertes répétées. Sa valeur comptable repose sur une forte croissance future. Comment mettre cette hypothèse à l’épreuve ?",
+    "choices": [
+      "Comparer anciens budgets et réalisations, puis tester la sensibilité de la valeur.",
+      "Vérifier seulement le nombre d’actions détenues.",
+      "Reprendre le prix d’acquisition sans autre contrôle."
+    ],
+    "why": "Les droits de vote ne démontrent pas la valeur. Apprécier la fiabilité des prévisions, les hypothèses déterminantes et la nécessité d’une dépréciation.",
+    "ref": "isa540:22",
+    "end": 306
+  },
+  "1.8": {
+    "topic": "Immobilisations corporelles",
+    "q": "Le compte machines comprend une facture intitulée « révision annuelle ». Quel point examiner avant de recalculer l’amortissement ?",
+    "choices": [
+      "La nature des travaux et le respect des critères d’activation",
+      "Le seul taux d’amortissement fiscal maximal",
+      "La concordance de l’adresse du fournisseur"
+    ],
+    "why": "Consulter le détail des travaux et distinguer entretien courant et amélioration activable selon le référentiel. Corriger aussi les amortissements induits si nécessaire.",
+    "ref": "CO 959",
+    "end": 307
+  },
+  "1.9": {
+    "topic": "Biens incorporels",
+    "q": "Une licence est amortie sur huit ans alors que le droit expire dans trois ans sans renouvellement possible. Quel élément remettre en cause en priorité ?",
+    "choices": [
+      "La durée d’utilisation retenue et la valeur encore portée à l’actif",
+      "La quantité de matériel informatique en stock",
+      "Le mode de paiement de la facture initiale"
+    ],
+    "why": "Le droit d’exploitation limite les avantages attendus. Relire le contrat et revoir l’amortissement et les indices de dépréciation selon le référentiel.",
+    "ref": "isa540:18",
+    "end": 308
+  },
+  "1.10": {
+    "topic": "Capital non libéré",
+    "q": "Une SA a émis 200 000 CHF de capital nominal et les justificatifs établissent une libération de 150 000 CHF. Aucun autre mouvement n’a eu lieu. Quel solde non libéré faut-il rapprocher des souscriptions ?",
+    "choices": [
+      "50 000 CHF",
+      "150 000 CHF",
+      "200 000 CHF"
+    ],
+    "why": "Le montant non libéré correspond ici au nominal souscrit moins les apports effectifs. Vérifier les débiteurs concernés et la présentation séparée.",
+    "ref": "CO 959a",
+    "end": 308
+  },
+  "1.11": {
+    "topic": "Prêts aux actionnaires et proches",
+    "q": "Un prêt à l’actionnaire est sans intérêts, sans sûretés et sans échéance définie. Un dividende est proposé. Quelle analyse est indispensable ?",
+    "choices": [
+      "Tester la recouvrabilité, les conditions de marché et le blocage éventuel de fonds distribuables.",
+      "S’arrêter après confirmation du solde par l’actionnaire.",
+      "Traiter automatiquement le nominal du prêt comme un dividende autorisé."
+    ],
+    "why": "Évaluer séparément la créance et les règles de protection du capital. Une confirmation de solde ne démontre ni la pleine concurrence ni la disponibilité des réserves.",
+    "ref": "isa550:24",
+    "end": 309
+  },
+  "2.1": {
+    "topic": "Dettes fournisseurs",
+    "q": "Tu cherches des achats de décembre absents des dettes au bilan. Quel point de départ est le plus pertinent ?",
+    "choices": [
+      "Paiements et factures reçues en janvier, puis bons de réception",
+      "Liste des seules dettes déjà comptabilisées au 31 décembre",
+      "Relevés de ventes de janvier"
+    ],
+    "why": "Partir des décaissements et factures ultérieurs permet de repérer les obligations déjà nées à la clôture. Éviter de doubler les charges à payer.",
+    "ref": "isa500:6",
+    "end": 310
+  },
+  "2.2": {
+    "topic": "Dettes financières à court terme",
+    "q": "Un emprunt de 300 000 CHF est remboursable par une tranche de 80 000 CHF dans six mois et le solde dans trois ans. Cycle normal de douze mois, aucune autre clause pertinente. Quelle part classer à court terme ?",
+    "choices": [
+      "80 000 CHF",
+      "220 000 CHF",
+      "300 000 CHF"
+    ],
+    "why": "La tranche exigible à six mois est à court terme. Pointer le plan d’amortissement et vérifier séparément les intérêts courus.",
+    "ref": "CO 959",
+    "end": 310
+  },
+  "2.3": {
+    "topic": "Autres dettes à court terme",
+    "q": "Le compte des retenues salariales est presque nul alors que les paiements aux caisses sociales ont pris du retard. Quel rapprochement effectuer ?",
+    "choices": [
+      "Paie, retenues, décomptes des caisses et règlements ultérieurs",
+      "Achats de marchandises et quantités en stock",
+      "Capital-actions et nombre de titres"
+    ],
+    "why": "Reconstituer les montants dus, retrancher les versements effectués et expliquer les écarts. Examiner les conséquences éventuelles des retards.",
+    "ref": "isa500:6",
+    "end": 311
+  },
+  "2.4": {
+    "topic": "Passifs de régularisation",
+    "q": "Une société reçoit 36 000 CHF le 1er novembre pour douze mois de maintenance uniforme. Toute la somme est inscrite en produits. Quel montant doit encore être différé au 31 décembre ?",
+    "choices": [
+      "30 000 CHF",
+      "6 000 CHF",
+      "33 000 CHF"
+    ],
+    "why": "Deux mois ont été fournis en N, soit 6 000 CHF. Les dix mois restant à fournir représentent 30 000 CHF de produits reçus d’avance.",
+    "ref": "CO 958b",
+    "end": 311
+  },
+  "2.5": {
+    "topic": "Dettes financières à long terme",
+    "q": "Un covenant est enfreint au 31 décembre. La banque signe une renonciation le 12 février. Quelle démarche précède toute conclusion sur le classement ?",
+    "choices": [
+      "Examiner les droits à la clôture, les clauses, la date de renonciation et le référentiel.",
+      "Classer au long terme du seul fait de la lettre de février.",
+      "Conserver le classement de l’an passé si le nominal est inchangé."
+    ],
+    "why": "Le remboursement peut devenir exigible. Dater les droits et appliquer le référentiel, puis examiner les conséquences possibles sur les informations publiées et la continuité.",
+    "ref": "isa570:16",
+    "end": 312
+  },
+  "2.6": {
+    "topic": "Autres dettes à long terme",
+    "q": "Un bailleur a inscrit en produit un dépôt de garantie reçu, remboursable au locataire dans quatre ans. Quelle pièce faut-il vérifier pour qualifier le montant ?",
+    "choices": [
+      "Le bail et ses clauses de restitution rapprochés du paiement",
+      "Le budget de loyers des quatre exercices suivants",
+      "Le calcul de l’amortissement de l’immeuble"
+    ],
+    "why": "Une obligation de restituer le dépôt peut justifier une dette. Vérifier conditions de remboursement, échéance et présentation.",
+    "ref": "CO 959",
+    "end": 312
+  },
+  "2.7": {
+    "topic": "Provisions et litiges",
+    "q": "Des honoraires d’avocat importants apparaissent en décembre. La direction ne mentionne aucun litige. Quelle démarche vise le mieux une omission ?",
+    "choices": [
+      "Inspecter les factures et PV, interroger la direction et contacter le conseil externe lorsque requis.",
+      "Recalculer uniquement les provisions déjà dans la balance.",
+      "Accepter une déclaration générale de la direction comme preuve unique."
+    ],
+    "why": "Chercher les obligations non comptabilisées. Évaluer ensuite la probabilité, le montant et la présentation selon le référentiel applicable.",
+    "ref": "isa501:9",
+    "end": 313
+  },
+  "2.8": {
+    "topic": "Dettes envers les proches",
+    "q": "Un actionnaire a postposé 400 000 CHF. Le CA veut donc supprimer le prêt du passif sans abandon de créance. Quel traitement retenir ?",
+    "choices": [
+      "Maintenir la dette et vérifier séparément la portée de la postposition.",
+      "Virer automatiquement le prêt en réserve issue du capital.",
+      "Enregistrer un produit extraordinaire de 400 000 CHF."
+    ],
+    "why": "L’ajournement et le rang modifié n’éteignent pas l’obligation. Contrôler le texte signé, les intérêts couverts et le découvert actuel.",
+    "ref": "nas290:21",
+    "end": 314
+  },
+  "3.1": {
+    "topic": "Capital social",
+    "q": "Une augmentation ordinaire est votée fin décembre et inscrite au registre début janvier. Quel contrôle cible le rattachement au bon exercice ?",
+    "choices": [
+      "Dater la prise d’effet à partir des actes et du registre puis vérifier la comptabilisation.",
+      "Retenir la date de préparation du projet par le CA.",
+      "Retenir uniquement la date d’impression du nouveau papier à lettres."
+    ],
+    "why": "Le vote et la prise d’effet peuvent différer. Rapprocher aussi le nominal, les apports, les éventuels agios et les informations à fournir.",
+    "ref": "CO 652h",
+    "end": 314
+  },
+  "3.2": {
+    "topic": "Réserve légale issue du capital",
+    "q": "Mille actions de nominal 100 CHF sont émises à 125 CHF. En ignorant les frais et toute autre particularité, quel agio brut vérifier ?",
+    "choices": [
+      "25 000 CHF",
+      "100 000 CHF",
+      "125 000 CHF"
+    ],
+    "why": "L’agio est la différence entre prix d’émission et nominal. Ici, 1 000 × (125 − 100) = 25 000 CHF. Examiner séparément la qualification fiscale.",
+    "ref": "CO 671",
+    "end": 315
+  },
+  "3.3": {
+    "topic": "Réserve légale issue du bénéfice",
+    "q": "Le bénéfice annuel est de 80 000 CHF et le report de pertes de 20 000 CHF. La limite de dotation est encore loin et le taux requis est de 5 %. Quelle affectation calculer ?",
+    "choices": [
+      "3 000 CHF",
+      "4 000 CHF",
+      "5 000 CHF"
+    ],
+    "why": "Compenser d’abord le report de pertes. La base est de 60 000 CHF et 5 % donnent 3 000 CHF. Vérifier ensuite le plafond applicable.",
+    "ref": "CO 672",
+    "end": 315
+  },
+  "3.4": {
+    "topic": "Résultat reporté et réserves facultatives",
+    "q": "La balance d’ouverture présente un report différent de celui attendu après l’affectation de N−1. Quel document consulter pour savoir ce qui a effectivement été décidé ?",
+    "choices": [
+      "Le procès-verbal de l’AG ayant statué sur l’affectation",
+      "Le projet de proposition du CA non encore approuvé",
+      "La seule déclaration fiscale de N"
+    ],
+    "why": "Rapprocher les comptes approuvés et la décision de l’AG avec les écritures. Distinguer la proposition initiale de l’affectation finalement votée.",
+    "ref": "CO 698",
+    "end": 316
+  },
+  "3.5": {
+    "topic": "Actions propres",
+    "q": "Une SA conserve directement des actions propres acquises pour 45 000 CHF. Dans ses comptes individuels selon le CO, où rechercher leur coût d’acquisition ?",
+    "choices": [
+      "Dans un poste négatif distinct des capitaux propres",
+      "Parmi les titres de placement à l’actif",
+      "Dans une provision pour perte future"
+    ],
+    "why": "Pour la détention directe, contrôler le poste en diminution des capitaux propres. Examiner aussi les limites de rachat et les ressources disponibles.",
+    "ref": "CO 659a",
+    "end": 316
+  },
+  "3.6": {
+    "topic": "Réévaluation et réserves d’apports",
+    "q": "Une SA réévalue son immeuble selon l’art. 725c CO. Quel contrôle complète la vérification de l’expertise et du montant porté au bilan ?",
+    "choices": [
+      "Vérifier l’attestation requise, la réserve séparée et les mentions de l’annexe.",
+      "Reclasser la plus-value en bénéfice librement distribuable.",
+      "Imputer automatiquement la hausse aux réserves fiscales d’apports."
+    ],
+    "why": "La réévaluation obéit à des conditions et restrictions propres. Vérifier la contrepartie et sa présentation sans la confondre avec un apport des actionnaires.",
+    "ref": "CO 725c",
+    "end": 317
+  }
+}

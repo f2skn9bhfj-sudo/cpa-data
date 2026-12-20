@@ -138,6 +138,138 @@ async function test() {
             comparisons++;
         }
     }
+    const tasks=json('data/normes_cas_livre.json');
+    const journal=()=>JSON.parse(store.get('swisscpa_na_cas_livre')||'{}');
+    const manual=store.get('swisscpa_na_atelier');
+    assert.equal(Object.keys(tasks).length,107);
+    assert.equal(new Set(Object.values(tasks).map(t=>t.q)).size,107);
+    assert(!tool.route('#poste-3.7'));
+    assert(!tool.route('#poste-1.12'));
+    assert(!tool.route('#poste-2.9'));
+    nodes.natAlert={textContent:''};
+    const direct=async hash=>{
+        assert(tool.route(hash),hash);
+        run("NA.view='atelier'");
+        await tool.render(nodes.naBody);
+    };
+    const submit=(i,page='')=>{
+        tool.selectAnswer(i);
+        tool.guess(String(page));
+        tool.answer();
+    };
+    // Tester les 107 liens de l’index, les trois choix et toutes les pages admissibles.
+    let pageCount=0;
+    for (const item of [...data.tables,...data.balance]) {
+        const k=item.id, t=tasks[k], b=!!item.sec;
+        const start=b?app.secBy[item.sec][3]-app.meta.msa.offset:item.start;
+        const end=b?t.end:item.end;
+        assert(t.q && t.topic && t.why && t.ref);
+        assert(t.choices.length===3 && new Set(t.choices).size===3);
+        assert(start<=end && start>0);
+        if (t.ref.includes(':')) validateRefs({refs:[t.ref]});
+        await direct(b?'#poste-'+k:'#tableau-'+k);
+        assert(html().includes('Cas pratique'));
+        assert.equal(num(html(),'naOpenPdf('),end-start+1);
+        for (let page=start;page<=end;page++) {
+            tool.train('one');
+            assert.equal(num(html(),'name="natChoice"'),3);
+            assert(!html().includes('nat-feedback-box'));
+            assert(html().includes(run('_naEsc('+JSON.stringify(t.q)+')')));
+            submit(0,page);
+            assert(html().includes('Bonne réponse') && html().includes('Page trouvée'));
+            const log=journal()[k];
+            assert(log.ok && log.found);
+            tool.answer();
+            assert.equal(journal()[k].tries,log.tries);
+            tool.next();
+            assert(html().includes('Bilan de la série'));
+            tool.leaveTraining();
+            pageCount++;
+        }
+        for (const wrong of [1,2]) {
+            tool.train('one');
+            submit(wrong);
+            assert(html().includes('Réponse à revoir') && html().includes('Page non testée'));
+            assert.equal(journal()[k].ok,false);
+            assert.equal(journal()[k].found,true);
+            tool.leaveTraining();
+        }
+    }
+    await direct('#poste-1.4');
+    assert(html().includes('301–304'));
+    tool.train('one');
+    tool.answer();
+    assert(nodes.natAlert.textContent.includes('Choisis une réponse'));
+    submit(0,'-1');
+    assert(nodes.natAlert.textContent.includes('numéro de page'));
+    submit(0,338);
+    assert(html().includes('Retire 37') && html().includes('Bonne réponse'));
+    tool.next();
+    assert(html().includes('Rechercher les pages manquées (1)'));
+    assert(!html().includes('Reprendre les réponses fausses'));
+    tool.retryMisses('found');
+    submit(1,303);
+    assert(html().includes('Réponse à revoir') && html().includes('Page trouvée'));
+    tool.next();
+    tool.retryMisses('ok');
+    submit(0);
+    tool.next();
+    assert(html().includes('page non testée'));
+    tool.consult(0);
+    assert(html().includes('Fiche 1.4'));
+    tool.resumeTraining();
+    assert(html().includes('Bilan de la série'));
+    tool.leaveTraining();
+    // L’erreur de page survit à un essai sans livre, puis disparaît après correction.
+    tool.go('tableaux');
+    tool.filter('q','T79');
+    tool.train('list');
+    assert(html().includes('Cas 1 sur 1'));
+    submit(0,528);
+    tool.leaveTraining();
+    tool.train('list');
+    submit(0);
+    tool.leaveTraining();
+    assert.equal(journal()['79'].found,false);
+    tool.train('pages');
+    submit(0,540);
+    assert.equal(journal()['79'].found,true);
+    tool.leaveTraining();
+    tool.clear();
+    tool.train('list');
+    assert(html().includes('Cas 1 sur 5'));
+    tool.selectAnswer(2);
+    tool.guess('123');
+    tool.leaveTraining();
+    assert(html().includes('Reprendre ma série'));
+    tool.resumeTraining();
+    assert(html().includes('value="123"') && html().includes('checked'));
+    tool.leaveTraining();
+    tool.go('decision');
+    tool.start('opinion');
+    tool.choose(0); tool.choose(0); tool.choose(0);
+    assert(html().includes('Tester les 2 tableaux'));
+    tool.relatedRound(77,76);
+    assert(html().includes('Cas 1 sur 2'));
+    tool.leaveTraining();
+    assert(html().includes('Opinion défavorable'));
+    await direct('#cas-livre');
+    const seen=new Set();
+    let accounts=0;
+    for (let i=0;i<10;i++) {
+        assert(html().includes('Cas '+(i+1)+' sur 10'));
+        if (html().includes('· Poste du bilan')) accounts++;
+        seen.add(html().match(/<h2>(.*?)<\/h2>/)[1]);
+        submit(i%3);
+        tool.next();
+    }
+    assert.equal(seen.size,10);
+    assert.equal(accounts,4);
+    assert(html().includes('4 / 10') && html().includes('10 cas corrigés'));
+    assert.equal(manual,store.get('swisscpa_na_atelier'));
+    assert.equal(Object.keys(journal()).length,107);
+    assert(!store.get('swisscpa_na_cas_livre').includes('choices'));
+    console.log('OK · 107 cas, '+pageCount+' pages acceptées, liens directs, scores, pauses, reprises et filtres');
     const books=app.chapters.map(s=>run("_nalMsaHtml('"+s[0]+"')")).join('');
     assert.equal(num(books,'NAAtelier.openTable('),82);
     run("NA.view='reperes'");

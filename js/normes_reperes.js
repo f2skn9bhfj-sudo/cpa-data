@@ -290,7 +290,8 @@ const NARep = (() => {
             ${typeof NAAtelier !== 'undefined' ? NAAtelier.shortcuts() : ''}
             <section class="nr-toolbar">
               <div class="nr-head"><h2>Repères papier</h2>
-              <a href="data/reperes-audit.pdf?v=${NA_VER}" class="na-btn sm" target="_blank" rel="noopener">Fiche A4 · 2 pages ↗</a></div>
+              <div class="na-actions"><a href="data/reperes-audit.pdf?v=${NA_VER}" class="na-btn sm" target="_blank" rel="noopener">48 situations · A4 ↗</a>
+              <a href="data/guide-tableaux-bilan.pdf?v=${NA_VER}" class="na-btn sm" target="_blank" rel="noopener">Index tableaux et bilan · A4 ↗</a></div></div>
               <p>Repère la norme et le § dans la <b class="nr-na">NA-CH</b>. Dans le <b class="nr-ms">MSA</b>, suis la page imprimée et le numéro en marge (Nm). Les PDF sont facultatifs.</p>
               <div class="nr-inputs">
               <label class="nr-search"><span aria-hidden="true">⌕</span><input id="nrQuery" maxlength="150" type="search" value="${esc(query)}" placeholder="Cas, mot-clé, norme, Nm…" aria-label="Chercher dans les cas et les deux livres" oninput="NARep.search(this.value)" autocomplete="off"></label>

@@ -86,3 +86,45 @@
     .na .nat-grid { display:block; }
     .nat-paper,.nat-note { padding:10px; }
 }
+
+/* Cas pratiques et recherche dans le livre papier */
+.nat .nat-round,.nat .nat-feedback-box,.nat .nat-log {
+    border:1px solid var(--na-bd); background:var(--na-card); border-radius:14px;
+    padding:14px 18px; margin:12px 0;
+}
+.nat .nat-round { background:linear-gradient(110deg,color-mix(in srgb,var(--na-acc) 6%,var(--na-card)),var(--na-card)); }
+.nat-round .nat-flex+.nat-flex { margin:10px 0; }
+.nat .nat-round a.na-btn,.nat .nat-card a.na-btn { text-decoration:none; }
+.nat .nat-session { max-width:850px; margin:16px auto; }
+.nat .nat-session h2 { font-size:19px; line-height:1.5; }
+.nat-session progress { border:none; border-radius:10px; overflow:hidden; height:6px; width:100%; margin:14px 0; background:var(--na-card2); accent-color:var(--na-acc); }
+.nat-session progress::-webkit-progress-bar { background:var(--na-card2); }
+.nat-session progress::-webkit-progress-value { background:var(--na-acc); }
+.nat-session fieldset { border:0; padding:0; margin:16px 0; min-width:0; }
+.nat-session legend { font-weight:600; margin-bottom:7px; color:var(--na-soft); }
+.nat .nat-choice { display:flex; align-items:center; gap:10px; border:1px solid var(--na-bd); border-radius:11px;
+    padding:12px 14px; cursor:pointer; margin:7px 0; line-height:1.5; font-weight:500; color:var(--na-tx); }
+.nat .nat-choice:hover,.nat .nat-choice:has(input:checked) { border-color:var(--na-acc); background:color-mix(in srgb,var(--na-acc) 9%,var(--na-card)); }
+.nat .nat-choice b { color:color-mix(in srgb,var(--na-acc),var(--na-tx) 18%); }
+.nat .nat-choice input[type=radio] { appearance:auto; width:17px; height:17px; margin:0; padding:0; flex-shrink:0; accent-color:var(--na-acc); }
+.nat-locate { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:8px; background:var(--na-card2); padding:12px; border-radius:10px; }
+.nat-locate label { font-weight:700; flex:1 1 190px; }
+.nat .nat-locate input { max-width:100px; background:var(--na-card); }
+.nat-hint { margin:15px 0; color:var(--na-soft); }
+.nat-session [role=alert]:not(:empty) { color:var(--na-ko); margin:10px 0; }
+.nat .nat-feedback-box.right { border-left:4px solid var(--na-msa); }
+.nat .nat-feedback-box.miss { border-left:4px solid var(--na-ko); }
+.nat .nat-feedback-box>p:last-child { margin-bottom:0; }
+.nat .nat-log summary { font-weight:700; }
+.nat .nat-log small { margin:3px 0 0 14px; }
+.nat-totals { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:12px 0; }
+.nat-totals span { display:flex; flex-direction:column; padding:12px; background:var(--na-card2); border-radius:12px; color:var(--na-soft); }
+.nat-totals b { font-size:24px; color:var(--na-tx); }
+@media(max-width:600px) {
+    .nat .nat-round,.nat .nat-feedback-box,.nat .nat-log { padding:12px; }
+    .nat .nat-session h2 { font-size:17px; }
+    .nat .nat-choice { align-items:flex-start; gap:7px; padding:11px 9px; }
+    .nat .nat-choice input[type=radio] { margin-top:3px; }
+    .nat-session button[type=submit] { width:100%; justify-content:center; }
+    .nat-totals span { font-size:13px; }
+}
