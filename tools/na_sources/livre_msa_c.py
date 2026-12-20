@@ -17,8 +17,8 @@ msa('III.3.8.6', "**Monitoring** (surveillance) : évaluation régulière et sé
 # III.3.9 Fraude
 msa('III.3.9.4', """
 - Réponses générales : personnel **expérimenté** et supervisé, examen des **méthodes comptables** subjectives, élément d'**imprévisibilité** ([[nach:isa240:30]]).
-- Procédures ciblées par assertion (ex. produits : confirmations des conditions, analyses par mois et par produit, *cut-off*) ([[msa:III.3.9.4.2]]).
-- Contournement des contrôles par la direction : **tests d'écritures** (fin de période, week-ends et jours fériés, montants ronds, utilisateurs inhabituels), revue des **estimations**, opérations inhabituelles ([[msa:III.3.9.4.3]]).
+- Comptabilisation des **produits** (risque important présumé) : analytique détaillée par mois et par produit, **confirmation** des clauses et de l'absence d'accords parallèles, *cut-off* ([[msa:III.3.9.4.3]]).
+- Contournement des contrôles par la direction, procédures exigées **quelle que soit** l'évaluation du risque ([[nach:isa240:33]]) : **tests d'écritures** (fin de période, week-ends et jours fériés, montants ronds, utilisateurs inhabituels), revue des **estimations**, opérations inhabituelles ([[msa:III.3.9.4.2]]).
 """)
 msa('III.3.9.6', "La **déclaration d'intégralité** (signée par l'organe supérieur et le responsable des comptes) reconnaît la responsabilité pour le SCI antifraude et confirme que toutes les **fraudes** avérées ou soupçonnées et les allégations ont été communiquées ([[msa:III.5.7]]).")
 msa('III.3.9.7', "Fraude constatée : avertir **par écrit le CA** (art. 728c, al. 1, CO) ; informer l'**AG** si les violations sont graves ou si le CA ne réagit pas ; le **secret de révision** limite les annonces à des tiers.")

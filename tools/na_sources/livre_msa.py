@@ -63,6 +63,7 @@ msa('III.6.6', """
 - C'est l'**auditeur du groupe** qui vérifie l'existence du **SCI à l'échelle du groupe** : contrôles du groupe (ex. audit interne), contrôles du **processus de consolidation**, exigences de la direction du groupe.
 - Les contrôles dans les entités sont en général vérifiés par les **auditeurs des composants**, sur **instructions** précises de l'équipe du groupe.
 - Choix des composants : en tenant compte de l'évaluation des risques du **CA de la société mère**, des postes importants et des **risques spécifiques** (voir [[nach:nas890:65]]).
+- Un composant **nouvellement acquis** entre dans la sélection au plus tard l'**année suivant** son acquisition ; une attestation étrangère existante (ex. SOX 404) peut être utilisée.
 """)
 msa('III.7.4', """
 - **Dividende intermédiaire** (art. 675a CO) : distribution prélevée sur le **bénéfice de l'exercice en cours** (après imputation d'une perte reportée), décidée par l'AG sur la base de **comptes intermédiaires** établis selon l'art. 960f CO.

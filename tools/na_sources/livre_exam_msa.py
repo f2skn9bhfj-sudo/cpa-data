@@ -10,8 +10,8 @@ retenir=["Les **NA-CH** et ISQM-CH 1 / 2 sont obligatoires ; les **RA** orienten
 quiz=[("Quelles normes de gestion de la qualité un cabinet doit-il appliquer ?", "**ISQM-CH 1** (système du cabinet) et **ISQM-CH 2** (revue de la qualité des missions) ([[nach:pp:6]]) ; le MSA 2024 cite encore l'ancienne **ISQC-CH 1**, avec **ISA-CH 220** au niveau de la mission ([[msa:II.3.2]]).")])
 
 msax('III.2',
-retenir=["En audit légal, l'organe de révision est **élu par l'AG** ; une confirmation écrite de mission précise les responsabilités ([[msa:III.2.2]], [[nach:isa210]])."],
-quiz=[("La lettre de mission peut-elle limiter l'étendue d'un audit légal ?", "Non : l'étendue d'un audit légal est fixée par la loi et les normes ([[msa:III.2.1]]).")])
+retenir=["En audit légal, l'organe de révision est **élu par l'AG** (SA, art. 698 CO) et lui remet une **déclaration écrite d'acceptation** en vue de l'inscription au registre du commerce (inutile en cas de réélection) ; une confirmation écrite de mission précise les responsabilités ([[msa:III.2.2]], [[nach:isa210]])."],
+quiz=[("La lettre de mission peut-elle limiter l'étendue d'un audit légal ?", "Non : l'étendue d'un audit prescrit par la loi ne peut pas être **limitée** (une extension reste possible) ; des motifs peu clairs ou liés à des anomalies conduisent au refus ([[msa:III.2.2]]).")])
 
 msax('III.5',
 retenir=[
