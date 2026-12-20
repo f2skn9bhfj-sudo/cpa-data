@@ -75,8 +75,9 @@ const NARep = (() => {
     function msRef(s, nm, t) {
         const id = _naSecChap(s[0]);
         const ref = t ? 'Tableau ' + t[0] + ' · ' + s[0] : [s[0], nm ? 'Nm ' + nm[0] : nms(s)].filter(Boolean).join(' · ');
-        return reference('msa', id, id === s[0] ? null : 's' + s[0], ref,
+        const card = reference('msa', id, id === s[0] ? null : 's' + s[0], ref,
             t ? t[2] + _naOff() : nm ? nm[1] : s[3], t ? 0 : nm ? nm[2] : s[4], t ? t[1] : s[2]);
+        return t ? `<div>${card}<button class="na-btn sm primary" onclick="${_naOn('NAAtelier.openTable',t[0])}">Étudier le tableau ${t[0]}</button></div>` : card;
     }
     function direct(raw) {
         const d = NA.data, out = [];
@@ -228,7 +229,7 @@ const NARep = (() => {
         return `<div class="nr-pair">${naRef(a.byId[c.norm],c.par)}${msRef(a.secBy[c.sec])}</div>
           <div class="nr-solution"><h4>Démarche</h4><p>${esc(c.answer)}</p>
           <p class="nr-trap"><b>Piège</b> ${esc(c.trap)}</p></div>
-          <div class="na-actions">${t ? `<button class="na-btn sm" onclick="${_naOn('naOpenPdf','msa',t[2]+_naOff(),0,'Tableau '+t[0])}">Tableau ${t[0]} · MSA p. ${t[2]} ↗</button>` : ''}
+          <div class="na-actions">${t ? `<button class="na-btn sm" onclick="${_naOn('NAAtelier.openTable',t[0])}">Tableau ${t[0]} · MSA p. ${t[2]} ↗</button>` : ''}
           ${run ? '' : `<button class="na-btn sm" onclick="${_naOn('naQcm',c.norm)}">QCM · ${esc(a.byId[c.norm].code)}</button>`}</div>`;
     }
     function card(c) {
@@ -286,6 +287,7 @@ const NARep = (() => {
         const groups = [...new Set(cases.map(c => c.group))];
         const options = choices => choices.map(([v,t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join('');
         return `<div class="nr">
+            ${typeof NAAtelier !== 'undefined' ? NAAtelier.shortcuts() : ''}
             <section class="nr-toolbar">
               <div class="nr-head"><h2>Repères papier</h2>
               <a href="data/reperes-audit.pdf?v=${NA_VER}" class="na-btn sm" target="_blank" rel="noopener">Fiche A4 · 2 pages ↗</a></div>

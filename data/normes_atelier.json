@@ -1,0 +1,5414 @@
+{
+  "tables": [
+    {
+      "id": 1,
+      "start": 4,
+      "cols": [
+        "Fonction",
+        "Qui intervient ?",
+        "Comment agit-elle ?"
+      ],
+      "rows": [
+        [
+          "Contrôle",
+          "Responsable intégré au processus ou outil de contrôle",
+          "Compare la tâche à la consigne et fait corriger la saisie."
+        ],
+        [
+          "Surveillance",
+          "CA, comité d’audit ou autorité selon le mandat",
+          "Apprécie le respect du cadre et demande des mesures aux dirigeants."
+        ],
+        [
+          "Révision",
+          "Auditeur indépendant de l’activité contrôlée",
+          "Recueille des preuves, les confronte aux critères et communique sa conclusion."
+        ]
+      ],
+      "refs": [
+        "isa200:11"
+      ],
+      "tip": "Demande qui exécute le travail, qui peut donner des instructions et qui émet une conclusion indépendante.",
+      "end": 5
+    },
+    {
+      "id": 2,
+      "start": 5,
+      "cols": [
+        "Prestation",
+        "Assurance",
+        "Ce que lit le destinataire"
+      ],
+      "rows": [
+        [
+          "Audit complet",
+          "Raisonnable",
+          "Une opinion formulée positivement sur les comptes."
+        ],
+        [
+          "Contrôle restreint",
+          "Limitée",
+          "Une conclusion négative selon le droit suisse et la NCR."
+        ],
+        [
+          "Review",
+          "Limitée",
+          "Une conclusion négative sur l’information examinée, selon le mandat."
+        ],
+        [
+          "Procédures convenues",
+          "Aucune",
+          "Des constats factuels. Les utilisateurs tirent leurs conclusions."
+        ],
+        [
+          "Compilation",
+          "Aucune",
+          "Une information préparée à partir des données du client et un rapport de compilation."
+        ]
+      ],
+      "refs": [
+        "isa200:17"
+      ],
+      "tip": "Contrôle restreint et review se distinguent par leur cadre et leurs travaux malgré un niveau d’assurance comparable.",
+      "end": 5
+    },
+    {
+      "id": 3,
+      "start": 12,
+      "cols": [
+        "Opération et page",
+        "Piste légale du MSA",
+        "Objet à identifier dans le cas"
+      ],
+      "rows": [
+        [
+          "Fondation ou libération qualifiée · 12",
+          "635a CO et renvois",
+          "Rapport de fondation, apports et couverture."
+        ],
+        [
+          "Hausse ordinaire · 12",
+          "652f CO",
+          "Rapport d’augmentation et éventuelle dispense."
+        ],
+        [
+          "Capital conditionnel · 12",
+          "653f et 653i CO",
+          "Émissions effectuées ou suppression de la clause."
+        ],
+        [
+          "Baisse avec sortie de fonds · 12",
+          "653m CO",
+          "Couverture des créances après réduction."
+        ],
+        [
+          "Bilan déficitaire · 12",
+          "653p CO",
+          "Montant du déficit effectivement éliminé."
+        ],
+        [
+          "Réduction et hausse simultanées · 13",
+          "653q et 652f CO",
+          "Conditions et modalités de la nouvelle libération."
+        ],
+        [
+          "Marge de fluctuation · 13",
+          "653u CO",
+          "Identifier hausse ordinaire, conditionnelle ou baisse, puis remonter à la règle correspondante."
+        ],
+        [
+          "Liquidation · 13–14",
+          "743 CO",
+          "Distinguer ouverture, comptes en liquidation prolongée et clôture. Préciser le type de révision."
+        ],
+        [
+          "Distribution anticipée · 14",
+          "745 CO",
+          "Couverture des dettes et protection des créanciers."
+        ],
+        [
+          "Siège transféré · 14",
+          "162–163 LDIP et ORC",
+          "Sens du transfert, capital couvert à l’arrivée ou protection des créanciers au départ."
+        ],
+        [
+          "Perte de capital sans organe · 14",
+          "725a CO",
+          "Vérifier le contrôle restreint ponctuel et l’exception du sursis demandé."
+        ],
+        [
+          "Réévaluation · 15",
+          "725c CO",
+          "Valeur réelle des immeubles ou participations et attestation."
+        ],
+        [
+          "Surendettement · 15",
+          "725b CO",
+          "Comptes intermédiaires aux bases requises et contrôle."
+        ],
+        [
+          "Fusion · 15",
+          "6, 15 et 25 LFus",
+          "Distinguer projet, fusion d’assainissement et dispense d’appel aux créanciers."
+        ],
+        [
+          "Scission ou transformation · 16",
+          "40 et 62 LFus",
+          "Contrat ou projet, rapport et bilan, puis conditions d’une renonciation."
+        ],
+        [
+          "Fondations et prévoyance · 16",
+          "81, 85 et 92 LFus",
+          "Vérification de la fusion et protection des créanciers ou des assurés."
+        ],
+        [
+          "Droit public et comptes récents · 17",
+          "100, 11, 35 et 58 LFus",
+          "Qualifier l’opération et le besoin de comptes intermédiaires."
+        ],
+        [
+          "Offre publique · 17",
+          "128 LIMF et OOPA",
+          "Contrôle de l’offre par l’organe habilité."
+        ],
+        [
+          "Négoce et salaires · 17",
+          "15 LBA ou 13a ss LEg",
+          "Identifier l’assujettissement particulier et la vérification requise."
+        ]
+      ],
+      "refs": [
+        "nas290:16"
+      ],
+      "tip": "Précise pour chaque opération le document, l’agrément, le destinataire et la dispense éventuelle. Les six pages détaillent ces conditions.",
+      "end": 17
+    },
+    {
+      "id": 4,
+      "start": 25,
+      "cols": [
+        "Critère",
+        "Contrôle ordinaire",
+        "Contrôle restreint"
+      ],
+      "rows": [
+        [
+          "Déclenchement",
+          "Société ouverte au public, critères de taille, consolidation ou autre motif légal ou volontaire.",
+          "Régime résiduel de la SA sous réserve de dispense."
+        ],
+        [
+          "Agrément minimal",
+          "Expert-réviseur agréé. Entreprise sous surveillance étatique pour les sociétés ouvertes au public.",
+          "Réviseur agréé."
+        ],
+        [
+          "Rotation",
+          "Responsable soumis à rotation. Examiner les règles renforcées.",
+          "Pas de rotation légale analogue. Surveiller la familiarité."
+        ],
+        [
+          "Objet",
+          "Comptes, consolidation le cas échéant, emploi du bénéfice, existence du SCI et objets spéciaux applicables.",
+          "Comptes annuels et proposition d’emploi du bénéfice."
+        ],
+        [
+          "Travaux",
+          "Approche par les risques et éléments probants pour une assurance raisonnable.",
+          "Auditions, analyses et vérifications détaillées appropriées pour une assurance limitée."
+        ],
+        [
+          "Rapport",
+          "Rapport succinct avec recommandation à l’AG et rapport détaillé au CA.",
+          "Rapport succinct à l’AG avec conclusion négative."
+        ],
+        [
+          "AG",
+          "Présence en principe, sauf renonciation unanime. Répondre dans les limites du mandat.",
+          "Pas de devoir général de présence équivalent."
+        ],
+        [
+          "Alertes",
+          "Violations au CA, puis AG selon gravité ou inaction. Avis subsidiaire si conditions réunies.",
+          "Avis subsidiaire en cas de surendettement manifeste et carence du CA."
+        ],
+        [
+          "Obligations communes",
+          "Indépendance, documentation, secret et conservation.",
+          "Mêmes principes avec règles d’indépendance adaptées."
+        ]
+      ],
+      "refs": [
+        "isa200:A1-2"
+      ],
+      "tip": "Ne déduis jamais le type de contrôle du seul nombre de collaborateurs.",
+      "end": 27
+    },
+    {
+      "id": 5,
+      "start": 28,
+      "cols": [
+        "Choix",
+        "Point de départ",
+        "Effet pour une SA"
+      ],
+      "rows": [
+        [
+          "Opting-up",
+          "Un contrôle restreint suffirait.",
+          "Passage à l’ordinaire, notamment sur demande d’actionnaires représentant au moins 10 % du capital."
+        ],
+        [
+          "Opting-out",
+          "Au plus 10 emplois à plein temps en moyenne, unanimité et absence d’obligation d’ordinaire.",
+          "Renonciation au restreint. Depuis 2025, pour les exercices futurs, demander l’inscription avant le début de l’exercice concerné."
+        ],
+        [
+          "Opting-down",
+          "Renonciation valable au contrôle légal.",
+          "Définir contractuellement des travaux plus limités et leurs destinataires."
+        ],
+        [
+          "Opting-in",
+          "Une renonciation est en vigueur.",
+          "Un actionnaire peut exiger un contrôle restreint au plus tard dix jours avant l’AG."
+        ]
+      ],
+      "refs": [
+        "isa210:6"
+      ],
+      "tip": "Distinguer l’obligation légale de la demande contractuelle d’une banque. Vérifier la forme juridique.",
+      "end": 28
+    },
+    {
+      "id": 6,
+      "start": 66,
+      "cols": [
+        "Niveau",
+        "Question à poser",
+        "Référence à chercher"
+      ],
+      "rows": [
+        [
+          "Profession",
+          "Qui exerce et sous quelles conditions ?",
+          "Règles professionnelles, indépendance et formation continue."
+        ],
+        [
+          "Cabinet",
+          "Comment la qualité est-elle gérée ?",
+          "Dans la NA-CH 2026, ISQM-CH 1 et 2."
+        ],
+        [
+          "Mission",
+          "Quelle information et quelle assurance ?",
+          "Cadre conceptuel, puis famille audit, review ou autres assurances."
+        ],
+        [
+          "Hors assurance",
+          "Quels travaux le client a-t-il commandés ?",
+          "Services connexes et rapport correspondant."
+        ],
+        [
+          "Spécificité suisse",
+          "Le mandat est-il légal ?",
+          "CO, normes nationales et ajouts suisses, ou NCR pour le restreint."
+        ]
+      ],
+      "refs": [
+        "isa200:14"
+      ],
+      "tip": "Commencer par la nature du mandat avant de choisir un numéro.",
+      "end": 66
+    },
+    {
+      "id": 7,
+      "start": 82,
+      "cols": [
+        "Menace",
+        "Ordinaire",
+        "Restreint"
+      ],
+      "rows": [
+        [
+          "Fonction de décision ou emploi",
+          "Incompatible avec le rôle d’auditeur.",
+          "Même obstacle."
+        ],
+        [
+          "Intérêt financier ou relation étroite",
+          "Identifier participations, créances et proximité avec les décideurs.",
+          "Examiner aussi les intérêts et relations incompatibles selon la NCR."
+        ],
+        [
+          "Tenue des comptes",
+          "Incompatible en contrôle ordinaire.",
+          "Collaboration possible si les conditions de séparation et de transparence sont remplies."
+        ],
+        [
+          "Autres prestations",
+          "Écarter notamment le risque d’auditer son propre travail.",
+          "Examiner la séparation effective des personnes et des tâches."
+        ],
+        [
+          "Dépendance économique",
+          "Examiner le poids du client et les arrangements financiers.",
+          "Contrôler également la dépendance et les conditions inhabituelles."
+        ],
+        [
+          "Cadeaux ou avantages",
+          "Refuser les avantages importants.",
+          "Même vigilance."
+        ]
+      ],
+      "refs": [
+        "isa220:21-1"
+      ],
+      "tip": "Examiner l’objectivité réelle et ce qu’un tiers raisonnable percevrait.",
+      "end": 82
+    },
+    {
+      "id": 8,
+      "start": 83,
+      "cols": [
+        "Moment",
+        "Éléments du cas",
+        "Décompte du responsable"
+      ],
+      "rows": [
+        [
+          "Avant",
+          "Trois exercices en restreint.",
+          "Identifier la durée de la relation pour apprécier la familiarité."
+        ],
+        [
+          "Transition",
+          "Premier dépassement des seuils de taille.",
+          "Vérifier le second exercice et les autres motifs d’ordinaire."
+        ],
+        [
+          "Passage effectif",
+          "Premier exercice réellement en ordinaire.",
+          "Début du compteur de l’ordinaire."
+        ],
+        [
+          "Suite",
+          "Même personne, entreprise non-PIE, indépendance préservée.",
+          "Jusqu’à sept exercices ordinaires, sans retrancher les trois restreints."
+        ]
+      ],
+      "refs": [
+        "isa220:21-1"
+      ],
+      "tip": "Même avec un compteur disponible, l’apparence de dépendance peut exiger un changement.",
+      "end": 83
+    },
+    {
+      "id": 9,
+      "start": 84,
+      "cols": [
+        "Séquence illustrative",
+        "Régime",
+        "Années d’ordinaire cumulées"
+      ],
+      "rows": [
+        [
+          "Années 1 à 4",
+          "Même responsable en ordinaire.",
+          "4"
+        ],
+        [
+          "Années 5 et 6",
+          "Il poursuit en restreint.",
+          "4, le compteur est suspendu."
+        ],
+        [
+          "Années 7 à 9",
+          "Retour en ordinaire.",
+          "5, puis 6, puis 7."
+        ],
+        [
+          "Après la septième année ordinaire",
+          "Rotation du responsable non-PIE.",
+          "Prévoir la période de viduité applicable."
+        ]
+      ],
+      "refs": [
+        "isa220:21-1"
+      ],
+      "tip": "Un passage au restreint avec le même responsable ne remet pas le compteur à zéro. Distinguer une véritable interruption de son influence.",
+      "end": 84
+    },
+    {
+      "id": 10,
+      "start": 84,
+      "cols": [
+        "Thème du MSA 2024",
+        "Ordinaire hors PIE",
+        "Entité d’intérêt public (PIE)"
+      ],
+      "rows": [
+        [
+          "Poids des honoraires",
+          "Au-delà de 30 % selon le test sur cinq ans, prévoir des sauvegardes.",
+          "Vérifier le plafond annuel de 10 % et le périmètre du groupe."
+        ],
+        [
+          "Prestations additionnelles",
+          "Analyser la dépendance et informer le CA dans le rapport détaillé.",
+          "Informer le CA à temps. Examiner l’annonce à l’ASR si elles dépassent les honoraires de révision."
+        ],
+        [
+          "Du client au cabinet",
+          "Écarter de l’équipe un dirigeant impliqué sur la période auditée.",
+          "Analyser le délai de deux ans et son effet sur la personne ou le cabinet selon la fonction."
+        ],
+        [
+          "Du cabinet au client",
+          "Déclarer les négociations et prendre des mesures de protection.",
+          "Délai de deux ans pour les fonctions visées. Évaluer le futur poste des autres réviseurs clés."
+        ],
+        [
+          "Autres services",
+          "Vérifier les interdictions avant d’envisager les sauvegardes.",
+          "Accord préalable du CA sur la compatibilité. Écarter l’autorévision."
+        ],
+        [
+          "Durée maximale",
+          "Sept ans pour le responsable.",
+          "Sept ans pour les réviseurs clés visés."
+        ],
+        [
+          "Viduité usuelle",
+          "Trois ans pour le responsable.",
+          "Cinq ans responsable, trois ans revue qualité, deux ans autres réviseurs clés."
+        ]
+      ],
+      "refs": [
+        "isa220:21-1"
+      ],
+      "tip": "Les règles professionnelles peuvent évoluer. Identifier le rôle, la période, les cumuls de fonctions et les directives applicables à l’énoncé.",
+      "end": 87
+    },
+    {
+      "id": 11,
+      "start": 89,
+      "cols": [
+        "Mission",
+        "Famille suisse",
+        "Point d’entrée"
+      ],
+      "rows": [
+        [
+          "Audit historique",
+          "ISA-CH et NAS-CH",
+          "200 pour les principes, NAS-CH 700 en contrôle ordinaire."
+        ],
+        [
+          "Audit spécial",
+          "ISA-CH 800 à 810",
+          "Référentiel particulier, poste isolé ou comptes résumés."
+        ],
+        [
+          "Examen succinct",
+          "ISRE-CH",
+          "Déterminer si l’intervenant est déjà auditeur de l’entité."
+        ],
+        [
+          "Autre assurance",
+          "ISAE-CH et normes suisses spécifiques",
+          "Définir objet, critères et niveau d’assurance."
+        ],
+        [
+          "Services connexes",
+          "ISRS-CH",
+          "Distinguer compilation et procédures convenues."
+        ],
+        [
+          "Contrôle restreint suisse",
+          "NCR",
+          "Partir du mandat prévu par le CO."
+        ]
+      ],
+      "refs": [
+        "isa700:1-1"
+      ],
+      "tip": "Les recommandations d’audit apportent des indications pratiques. Vérifier le statut de chaque publication.",
+      "end": 89
+    },
+    {
+      "id": 12,
+      "start": 91,
+      "cols": [
+        "Objet",
+        "Ancienne référence",
+        "Correspondance présentée en 2024"
+      ],
+      "rows": [
+        [
+          "Référentiel particulier",
+          "NAS 800",
+          "ISA-CH 800"
+        ],
+        [
+          "État ou poste isolé",
+          "NAS 805",
+          "ISA-CH 805"
+        ],
+        [
+          "Comptes résumés",
+          "NAS 810",
+          "ISA-CH 810"
+        ],
+        [
+          "Progiciels et offres publiques",
+          "NAS 870 et 880",
+          "NAS-CH 870 et 880"
+        ],
+        [
+          "Examen succinct",
+          "NAS 910",
+          "ISRE-CH 2400 ou 2410"
+        ],
+        [
+          "Procédures convenues",
+          "NAS 920",
+          "ISRS-CH 4400"
+        ],
+        [
+          "Compilation",
+          "NAS 930",
+          "ISRS-CH 4410"
+        ],
+        [
+          "Prévisions",
+          "NAS 940",
+          "ISAE-CH 3400"
+        ],
+        [
+          "Autres assurances",
+          "NAS 950",
+          "ISAE-CH 3000"
+        ],
+        [
+          "Conformité",
+          "NAS 980",
+          "NAS-CH 980"
+        ],
+        [
+          "Prestataire, émissions, pro forma",
+          "Sans équivalent indiqué",
+          "ISAE-CH 3402, 3410 et 3420 respectivement"
+        ]
+      ],
+      "refs": [
+        "isa800:8"
+      ],
+      "tip": "Il s’agit de la nomenclature annoncée dans le manuel. Vérifier séparément la publication et la date d’effet.",
+      "end": 92
+    },
+    {
+      "id": 13,
+      "start": 94,
+      "cols": [
+        "Niveau international",
+        "Série",
+        "Fonction"
+      ],
+      "rows": [
+        [
+          "Déontologie",
+          "Code IESBA",
+          "Principes et indépendance."
+        ],
+        [
+          "Qualité",
+          "ISQM",
+          "Système du cabinet et revues de qualité."
+        ],
+        [
+          "Comptes historiques",
+          "ISA et ISRE",
+          "Audit ou examen limité."
+        ],
+        [
+          "Autres objets",
+          "ISAE",
+          "Mission d’assurance selon des critères appropriés."
+        ],
+        [
+          "Services connexes",
+          "ISRS",
+          "Constats ou compilation sans assurance."
+        ]
+      ],
+      "refs": [
+        "isqm1:19"
+      ],
+      "tip": "Revenir ensuite au cadre suisse avant de rédiger la réponse.",
+      "end": 94
+    },
+    {
+      "id": 14,
+      "start": 98,
+      "cols": [
+        "Élément historique ISQC",
+        "Trace à examiner",
+        "Lien de révision actuel"
+      ],
+      "rows": [
+        [
+          "Direction",
+          "Responsabilités, priorités et moyens",
+          "Gouvernance et culture."
+        ],
+        [
+          "Éthique",
+          "Déclarations et résolution des menaces",
+          "Exigences pertinentes d’éthique."
+        ],
+        [
+          "Client",
+          "Dossier d’acceptation et de maintien",
+          "Intégrité du client et ressources disponibles."
+        ],
+        [
+          "Personnel",
+          "Composition et compétences de l’équipe",
+          "Ressources humaines, techniques et intellectuelles."
+        ],
+        [
+          "Mission",
+          "Supervision, consultations et revue",
+          "Réalisation et, si requise, revue de qualité."
+        ],
+        [
+          "Suivi",
+          "Inspections, causes et corrections",
+          "Surveillance et remédiation."
+        ]
+      ],
+      "refs": [
+        "isqm1:23",
+        "isqm2:17"
+      ],
+      "tip": "Le tableau du manuel repose sur ISQC. Dans ISQM-CH 1, ajouter notamment évaluation des risques qualité et information-communication.",
+      "end": 98
+    },
+    {
+      "id": 15,
+      "start": 99,
+      "cols": [
+        "Décision RH",
+        "Risque",
+        "Preuve à rechercher"
+      ],
+      "rows": [
+        [
+          "Recrutement",
+          "Profil inadéquat",
+          "Critères d’entrée et vérification des qualifications."
+        ],
+        [
+          "Compétences",
+          "Connaissances obsolètes",
+          "Formation, expérience et évaluations."
+        ],
+        [
+          "Affectation",
+          "Équipe sans temps ou spécialisation",
+          "Budget d’heures, disponibilité et recours à un expert."
+        ],
+        [
+          "Manquements",
+          "Défaillance répétée",
+          "Mesure corrective et suivi."
+        ],
+        [
+          "Promotion",
+          "Incitation à privilégier les honoraires",
+          "Poids de la qualité dans l’évaluation et la rémunération."
+        ]
+      ],
+      "refs": [
+        "isqm1:32",
+        "isa220:25"
+      ],
+      "tip": "Rattacher le risque à la mission concrète et à la personne qui doit le traiter.",
+      "end": 99
+    },
+    {
+      "id": 16,
+      "start": 118,
+      "cols": [
+        "Risque",
+        "Question dans l’énoncé",
+        "Conséquence pour les comptes"
+      ],
+      "rows": [
+        [
+          "Entreprise",
+          "La clientèle part chez un concurrent.",
+          "Chercher une dépréciation des stocks ou une difficulté de financement."
+        ],
+        [
+          "Inhérent",
+          "Le prix de revente est difficile à estimer.",
+          "Rattacher l’incertitude à l’évaluation avant tout contrôle."
+        ],
+        [
+          "Contrôle",
+          "Qui valide les décotes ?",
+          "Une revue absente peut laisser passer une surévaluation."
+        ],
+        [
+          "Non-détection",
+          "Sur quoi repose mon test ?",
+          "Si je ne teste que les ventes courantes, les invendus m’échappent."
+        ],
+        [
+          "Audit",
+          "Que se passe-t-il si l’erreur subsiste et m’échappe ?",
+          "Je risque une opinion inappropriée sur des comptes significativement erronés."
+        ]
+      ],
+      "refs": [
+        "isa200:13",
+        "isa315:28"
+      ],
+      "tip": "Traduis chaque risque commercial en anomalie possible sur un poste ou une information.",
+      "end": 118
+    },
+    {
+      "id": 17,
+      "start": 121,
+      "cols": [
+        "Facteur",
+        "Levier",
+        "Exemple pédagogique"
+      ],
+      "rows": [
+        [
+          "RI · risque inhérent",
+          "Nature et complexité de l’opération",
+          "Estimation très incertaine. Supposons 80 %."
+        ],
+        [
+          "RC · risque lié au contrôle",
+          "Prévention, détection et correction par l’entité",
+          "Revue peu documentée. Hypothèse de 50 %."
+        ],
+        [
+          "RAS · anomalie significative",
+          "RI × RC au niveau de l’assertion",
+          "80 % × 50 % = 40 %."
+        ],
+        [
+          "RND · non-détection",
+          "Nature, calendrier et étendue des tests",
+          "Pour un risque d’audit cible fictif de 4 %, RND maximal de 4 / 40 = 10 %."
+        ],
+        [
+          "RA · risque d’audit",
+          "RAS × RND",
+          "40 % × 10 % = 4 %. Si le RAS monte, renforcer les travaux."
+        ]
+      ],
+      "refs": [
+        "isa200:17",
+        "isa315:31",
+        "isa330:6"
+      ],
+      "tip": "Modèle conceptuel. Aucun de ces taux fictifs n’est imposé par les normes.",
+      "end": 121
+    },
+    {
+      "id": 18,
+      "start": 121,
+      "cols": [
+        "Renouvellement",
+        "Question à poser",
+        "Pièce à conserver"
+      ],
+      "rows": [
+        [
+          "Éligibilité",
+          "Agrément, rotation et disponibilité restent-ils suffisants ?",
+          "Vérification actualisée du registre et du plan d’équipe."
+        ],
+        [
+          "Intégrité",
+          "Qu’est-ce qui a changé chez les dirigeants ?",
+          "Incidents de N−1, litiges et échanges avec la gouvernance."
+        ],
+        [
+          "Éthique",
+          "Une nouvelle prestation crée-t-elle un conflit ?",
+          "Analyse d’indépendance et résolution des menaces."
+        ],
+        [
+          "Conditions",
+          "Le mandat et le référentiel restent-ils compris des deux parties ?",
+          "Lettre mise à jour ou justification du maintien."
+        ]
+      ],
+      "refs": [
+        "isa300:6",
+        "isa210:13",
+        "isa220:22"
+      ],
+      "tip": "Tranche la question du maintien avant de construire le plan d’audit.",
+      "end": 121
+    },
+    {
+      "id": 19,
+      "start": 128,
+      "cols": [
+        "Grandeur",
+        "Utilité",
+        "Question réflexe"
+      ],
+      "rows": [
+        [
+          "Seuil global",
+          "Apprécier les comptes dans leur ensemble",
+          "Quelle erreur influerait sur une décision du lecteur ?"
+        ],
+        [
+          "Seuil spécifique",
+          "Protéger une rubrique sensible à un montant moindre",
+          "Une rémunération ou une transaction avec un proche mérite-t-elle un seuil distinct ?"
+        ],
+        [
+          "Seuil de travail global",
+          "Réduire le risque lié au cumul des anomalies non détectées et non corrigées",
+          "À quel niveau inférieur planifier mes tests ?"
+        ],
+        [
+          "Seuil de travail spécifique",
+          "Adapter les tests de la rubrique sensible",
+          "Ai-je tenu compte de son seuil plus bas ?"
+        ],
+        [
+          "Montant manifestement insignifiant",
+          "Trier les écarts à accumuler",
+          "Taille, nature et circonstances rendent-elles cet écart manifestement négligeable ?"
+        ]
+      ],
+      "refs": [
+        "isa320:10",
+        "isa320:11",
+        "isa450:5"
+      ],
+      "tip": "En cas de doute, cumule l’écart. Réévalue les seuils si la base finale change.",
+      "end": 128
+    },
+    {
+      "id": 20,
+      "start": 130,
+      "cols": [
+        "Profil",
+        "Base possible",
+        "Fourchette illustrative du manuel"
+      ],
+      "rows": [
+        [
+          "Résultats réguliers",
+          "Bénéfice avant impôts normalisé",
+          "3 à 10 %"
+        ],
+        [
+          "Pertes, substance encore pertinente",
+          "Capitaux propres",
+          "3 à 5 %"
+        ],
+        [
+          "Holding déficitaire",
+          "Total du bilan",
+          "1 à 3 %"
+        ],
+        [
+          "Résultats très fluctuants",
+          "Chiffre d’affaires",
+          "1 à 3 %"
+        ],
+        [
+          "Organisme sans but lucratif",
+          "Total des charges",
+          "1 à 3 %"
+        ],
+        [
+          "Jeune entreprise en démarrage",
+          "Charges d’exploitation",
+          "2 à 5 %"
+        ]
+      ],
+      "refs": [
+        "isa320:10",
+        "isa320:A3"
+      ],
+      "tip": "Justifie d’abord la base par les besoins des lecteurs. Ces intervalles sont des exemples du MSA.",
+      "end": 130
+    },
+    {
+      "id": 21,
+      "start": 131,
+      "cols": [
+        "Facteur",
+        "Indice de sensibilité",
+        "Motif pour envisager un taux plus bas"
+      ],
+      "rows": [
+        [
+          "Activités",
+          "Nouveau métier ou produits complexes",
+          "Une variation faible peut cacher une rupture dans les résultats."
+        ],
+        [
+          "Référentiel",
+          "Passage à des évaluations complexes",
+          "Les lecteurs dépendent d’hypothèses difficiles à apprécier."
+        ],
+        [
+          "Gouvernance",
+          "Renouvellement fréquent du CA",
+          "Moindre continuité dans la surveillance."
+        ],
+        [
+          "Financement",
+          "Marge réduite sur un covenant",
+          "Une petite erreur fait basculer un ratio."
+        ],
+        [
+          "Utilisateurs",
+          "Prime, dividende ou indicateur très suivi",
+          "Une variation limitée modifie la décision."
+        ],
+        [
+          "Conjoncture",
+          "Cours de change ou débouchés instables",
+          "La base de référence est fragile."
+        ],
+        [
+          "Réglementation",
+          "Publication exigeante et calendrier serré",
+          "Même une omission limitée peut être sensible."
+        ]
+      ],
+      "refs": [
+        "isa320:10",
+        "isa320:A4"
+      ],
+      "tip": "Explique le lien avec les utilisateurs. Documente séparément le risque d’audit et le choix du seuil de travail.",
+      "end": 132
+    },
+    {
+      "id": 22,
+      "start": 137,
+      "cols": [
+        "Cas en milliers de CHF",
+        "Calcul du manuel",
+        "Résultat à retenir"
+      ],
+      "rows": [
+        [
+          "Normalisation",
+          "Résultat 980 + ajustement 20",
+          "1 000"
+        ],
+        [
+          "Prudence sur la prévision",
+          "1 000 × 95 %",
+          "950"
+        ],
+        [
+          "Signification globale",
+          "950 × 7 %",
+          "66,5 soit environ 67"
+        ],
+        [
+          "Travaux",
+          "Environ 67 × 60 %",
+          "Environ 40"
+        ],
+        [
+          "Écarts manifestement insignifiants",
+          "Environ 67 × 5 %",
+          "Environ 3"
+        ]
+      ],
+      "refs": [
+        "isa320:11",
+        "isa450:5"
+      ],
+      "tip": "Les deux derniers calculs partent du seuil global. Indique tes arrondis et conserve les unités.",
+      "end": 137
+    },
+    {
+      "id": 23,
+      "start": 140,
+      "cols": [
+        "Phase",
+        "Travail",
+        "Décision au dossier"
+      ],
+      "rows": [
+        [
+          "Cadrer",
+          "Mandat, délais, équipe et seuils",
+          "Définir le périmètre et les ressources."
+        ],
+        [
+          "Comprendre",
+          "Modèle économique, environnement et indicateurs",
+          "Identifier les pressions et les postes exposés."
+        ],
+        [
+          "Parcourir le SCI",
+          "Suivre une opération et ses contrôles",
+          "Évaluer conception et mise en place."
+        ],
+        [
+          "Évaluer",
+          "Relier possibilité et ampleur de l’écart aux assertions",
+          "Distinguer risques globaux et risques ciblés."
+        ],
+        [
+          "Répondre",
+          "Choisir tests de contrôles et substance",
+          "Préciser qui fait quoi, quand et sur quel volume."
+        ],
+        [
+          "Réviser",
+          "Confronter la stratégie aux résultats obtenus",
+          "Adapter le programme et documenter les changements."
+        ]
+      ],
+      "refs": [
+        "isa300:7",
+        "isa315:19",
+        "isa330:5"
+      ],
+      "tip": "La stratégie donne les grandes orientations. Le plan décline les procédures.",
+      "end": 141
+    },
+    {
+      "id": 24,
+      "start": 148,
+      "cols": [
+        "Catégorie",
+        "Indice",
+        "Décision"
+      ],
+      "rows": [
+        [
+          "Risque important",
+          "Fraude présumée, jugement extrême ou opération complexe exceptionnelle",
+          "Évaluer la position sur l’échelle du risque inhérent et les exigences des autres normes."
+        ],
+        [
+          "Substance seule insuffisante",
+          "Flux automatisé sans piste indépendante disponible",
+          "Identifier les contrôles pertinents et en tester l’efficacité."
+        ],
+        [
+          "Autres risques évalués",
+          "Erreur possible sur un flux ordinaire",
+          "Dimensionner la réponse en fonction de la probabilité et de l’ampleur."
+        ]
+      ],
+      "refs": [
+        "isa315:31",
+        "isa315:32",
+        "isa315:33"
+      ],
+      "tip": "Les deux premières catégories peuvent se recouper. La version révisée d’ISA-CH 315 encadre le classement.",
+      "end": 148
+    },
+    {
+      "id": 25,
+      "start": 152,
+      "cols": [
+        "Si…",
+        "Orientation",
+        "Réponse concrète"
+      ],
+      "rows": [
+        [
+          "Risque au niveau global",
+          "Adapter l’approche",
+          "Renforcer la supervision et introduire de l’imprévisibilité."
+        ],
+        [
+          "Appui prévu sur le SCI",
+          "Tester le fonctionnement",
+          "Reprendre des contrôles sur la période couverte."
+        ],
+        [
+          "Substance seule insuffisante",
+          "Tests de procédures nécessaires",
+          "Vérifier les contrôles automatisés et leurs dépendances."
+        ],
+        [
+          "Rubrique significative",
+          "Prévoir de la substance dans tous les cas",
+          "Choisir analytique de substance, détail ou combinaison."
+        ],
+        [
+          "Risque important",
+          "Cibler spécifiquement le risque",
+          "Si la réponse est uniquement substantive, inclure du détail."
+        ]
+      ],
+      "refs": [
+        "isa330:8",
+        "isa330:18",
+        "isa330:21"
+      ],
+      "tip": "Une réponse « faire plus de tests » reste incomplète sans assertion, procédure et étendue.",
+      "end": 152
+    },
+    {
+      "id": 26,
+      "start": 154,
+      "cols": [
+        "Magasin déficitaire",
+        "Assertion et contrôle attendu",
+        "Test à proposer"
+      ],
+      "rows": [
+        [
+          "Marge anormalement basse",
+          "Exactitude des résultats mensuels revus au siège",
+          "Rapprocher les données au grand livre et consulter la suite donnée aux écarts."
+        ],
+        [
+          "Fermeture envisagée",
+          "Exhaustivité des obligations, analyse du CA",
+          "Lire le plan et les contrats, dater les engagements et vérifier les critères de provision."
+        ],
+        [
+          "Rayons invendus",
+          "Évaluation, revue des démarques",
+          "Comparer coûts, ventes après clôture et frais de sortie par article."
+        ],
+        [
+          "Actifs du site",
+          "Valeur des équipements, revue des perspectives",
+          "Mettre au défi les flux estimés et la valeur recouvrable."
+        ]
+      ],
+      "refs": [
+        "isa330:6",
+        "isa540:18"
+      ],
+      "tip": "Distingue les obligations déjà nées des pertes futures d’exploitation.",
+      "end": 154
+    },
+    {
+      "id": 27,
+      "start": 159,
+      "cols": [
+        "Axe du cube COSO",
+        "Éléments",
+        "Exemple à l’examen"
+      ],
+      "rows": [
+        [
+          "Objectifs",
+          "Opérations, information et conformité",
+          "Fiabiliser le chiffre d’affaires communiqué."
+        ],
+        [
+          "Composantes · pilotage",
+          "Environnement de contrôle et évaluation des risques",
+          "Le CA fixe les responsabilités et identifie le risque de ventes fictives."
+        ],
+        [
+          "Composantes · exécution",
+          "Activités de contrôle, information et communication",
+          "Bloquer une facture sans livraison et transmettre les exceptions."
+        ],
+        [
+          "Composantes · suivi",
+          "Surveillance du système",
+          "Vérifier la résolution des exceptions."
+        ],
+        [
+          "Périmètre",
+          "Entité, division, unité opérationnelle, fonction",
+          "Situer le contrôle entre la filiale et la finance du groupe."
+        ]
+      ],
+      "refs": [
+        "isa315:21",
+        "nas890:12"
+      ],
+      "tip": "Choisis un objectif, une composante et une unité pour construire un exemple concret.",
+      "end": 159
+    },
+    {
+      "id": 28,
+      "start": 173,
+      "cols": [
+        "Trajectoire",
+        "Ce qui arrive dans le temps",
+        "Preuve à rechercher"
+      ],
+      "rows": [
+        [
+          "Sans suivi",
+          "La pratique dérive peu à peu sous le niveau souhaité.",
+          "Dérogations anciennes toujours ouvertes."
+        ],
+        [
+          "Revue ponctuelle",
+          "Chaque intervention remonte la qualité puis l’effet s’estompe.",
+          "Dates des campagnes et retours d’incidents."
+        ],
+        [
+          "Suivi intégré",
+          "Les écarts sont détectés et traités au fil de l’eau.",
+          "Historique des alertes, responsables et preuves de correction."
+        ]
+      ],
+      "refs": [
+        "isa315:24",
+        "isa265:9"
+      ],
+      "tip": "Une bonne photographie au 31 décembre renseigne peu sur les onze mois précédents.",
+      "end": 173
+    },
+    {
+      "id": 29,
+      "start": 174,
+      "cols": [
+        "Anomalie",
+        "Indice distinctif",
+        "Exemple et réponse"
+      ],
+      "rows": [
+        [
+          "Erreur",
+          "Absence d’intention",
+          "Taux de change mal repris. Recalculer et délimiter la population."
+        ],
+        [
+          "Fraude sur les comptes",
+          "Information volontairement faussée",
+          "Facturation anticipée pour atteindre un bonus. Examiner les livraisons."
+        ],
+        [
+          "Détournement",
+          "Appropriation de biens ou de fonds",
+          "Paiement à un faux fournisseur. Remonter au bénéficiaire et à l’autorisation."
+        ]
+      ],
+      "refs": [
+        "isa240:2",
+        "isa240:32"
+      ],
+      "tip": "L’intention oriente la qualification. Réévalue aussi la fiabilité des déclarations de la direction.",
+      "end": 174
+    },
+    {
+      "id": 30,
+      "start": 180,
+      "cols": [
+        "Sommet du triangle",
+        "Signal dans le cas",
+        "Réponse possible"
+      ],
+      "rows": [
+        [
+          "Pression ou incitation",
+          "Bonus dépendant du résultat",
+          "Revoir les écritures proches du seuil de prime."
+        ],
+        [
+          "Occasion",
+          "Une seule personne valide et paie",
+          "Vérifier bénéficiaire, séparation des tâches et dérogations."
+        ],
+        [
+          "Justification",
+          "« On régularisera le mois prochain »",
+          "Chercher les extournes et contester les explications non étayées."
+        ]
+      ],
+      "refs": [
+        "isa240:16",
+        "isa240:27"
+      ],
+      "tip": "Un facteur constitue un indice. Cherche les faits et envisage le contournement des contrôles.",
+      "end": 180
+    },
+    {
+      "id": 31,
+      "start": 197,
+      "cols": [
+        "Décision",
+        "Si oui",
+        "Sinon"
+      ],
+      "rows": [
+        [
+          "Prestation pertinente pour les comptes ?",
+          "Comprendre flux, contrat et contrôles du client.",
+          "Documenter pourquoi elle sort du périmètre."
+        ],
+        [
+          "Compréhension suffisante chez le client ?",
+          "Évaluer les risques et concevoir les tests.",
+          "Obtenir un rapport adéquat ou des informations supplémentaires chez le prestataire."
+        ],
+        [
+          "Rapport adapté et auditeur du prestataire compétent et indépendant ?",
+          "Vérifier services, critères, période et sous-traitance.",
+          "Chercher une autre source de preuves."
+        ],
+        [
+          "Appui prévu sur les contrôles ?",
+          "Chercher un type 2 pertinent ou tester autrement le fonctionnement.",
+          "Envisager la substance si elle suffit."
+        ],
+        [
+          "Type 2 exploitable ?",
+          "Lire les exceptions et tester les contrôles complémentaires du client nécessaires.",
+          "Compléter les tests, puis évaluer toute limitation persistante."
+        ]
+      ],
+      "refs": [
+        "isa402:9",
+        "isa402:15",
+        "isa402:17"
+      ],
+      "tip": "Le type 1 décrit notamment la conception à une date. Le type 2 traite aussi du fonctionnement sur une période.",
+      "end": 197
+    },
+    {
+      "id": 32,
+      "start": 200,
+      "cols": [
+        "Couche",
+        "Question",
+        "Exemple de preuve"
+      ],
+      "rows": [
+        [
+          "Métier",
+          "Qui autorise la vente ?",
+          "Commande approuvée."
+        ],
+        [
+          "Application",
+          "Comment le prix est-il calculé ?",
+          "Barème paramétré et facture recalculée."
+        ],
+        [
+          "Systèmes de base",
+          "Qui peut modifier les données sous-jacentes ?",
+          "Revue des habilitations de la base."
+        ],
+        [
+          "Infrastructure",
+          "Comment la continuité du traitement est-elle assurée ?",
+          "Journal d’exploitation et essai de restauration."
+        ]
+      ],
+      "refs": [
+        "isa315:25",
+        "isa315:26"
+      ],
+      "tip": "Pars du poste comptable pour déterminer quelles couches influencent la preuve.",
+      "end": 200
+    },
+    {
+      "id": 33,
+      "start": 201,
+      "cols": [
+        "Étape",
+        "Travail sur la facturation",
+        "Livrable"
+      ],
+      "rows": [
+        [
+          "1 · Processus",
+          "Suivre commande, livraison et vente",
+          "Carte des flux."
+        ],
+        [
+          "2 · Applications",
+          "Localiser les transferts de données",
+          "Liste des systèmes et interfaces."
+        ],
+        [
+          "3 · Risques",
+          "Identifier omissions et doublons",
+          "Matrice des contrôles clés."
+        ],
+        [
+          "4 · Cheminement",
+          "Suivre un bon jusqu’au journal",
+          "Pièces et traces de passage."
+        ],
+        [
+          "5 · Conception",
+          "Vérifier que le blocage répond au risque",
+          "Conclusion sur son adéquation."
+        ],
+        [
+          "6 · Fonctionnement",
+          "Tester les exécutions et les exceptions",
+          "Résultats sur la période."
+        ],
+        [
+          "7 · Conclusion",
+          "Rapprocher les constats des assertions",
+          "Décision d’appui ou tests complémentaires."
+        ]
+      ],
+      "refs": [
+        "isa315:26",
+        "isa330:8"
+      ],
+      "tip": "Un cheminement isolé aide à établir la mise en place. L’efficacité sur la période exige des preuves adaptées.",
+      "end": 201
+    },
+    {
+      "id": 34,
+      "start": 204,
+      "cols": [
+        "Couche et risque",
+        "Contrôle envisagé",
+        "Test de l’auditeur"
+      ],
+      "rows": [
+        [
+          "Métier · vente injustifiée",
+          "Revue des commandes atypiques",
+          "Inspecter le visa et les actions qui en découlent."
+        ],
+        [
+          "Application · facture en double",
+          "Contrôle d’unicité",
+          "Reprendre la règle et examiner les rejets."
+        ],
+        [
+          "Interface · ventes perdues",
+          "Rapprochement des totaux source et cible",
+          "Recalculer les totaux et rapprocher les écarts."
+        ],
+        [
+          "Système · modification non autorisée",
+          "Revue des accès privilégiés",
+          "Rapprocher les droits des fonctions approuvées."
+        ],
+        [
+          "Infrastructure · traitement incomplet",
+          "Surveillance des traitements",
+          "Inspecter incidents et reprises."
+        ]
+      ],
+      "refs": [
+        "isa315:26",
+        "isa500:9"
+      ],
+      "tip": "Si une personne examine un rapport automatique, évalue le rapport ainsi que la qualité de sa revue.",
+      "end": 204
+    },
+    {
+      "id": 35,
+      "start": 211,
+      "cols": [
+        "Objectif et page",
+        "Risque couvert",
+        "Contrôle à corroborer"
+      ],
+      "rows": [
+        [
+          "1 · Demande · 211",
+          "Changement injustifié",
+          "Demande motivée et autorisation distincte du développement."
+        ],
+        [
+          "2 · Essai · 212",
+          "Erreur de calcul",
+          "Résultats de tests incluant les exceptions."
+        ],
+        [
+          "3 · Recette · 212",
+          "Fonction non conforme",
+          "Accord du métier avant mise en service."
+        ],
+        [
+          "4 · Déploiement · 213",
+          "Version différente de la version testée",
+          "Lien entre version approuvée et transfert en production."
+        ],
+        [
+          "5 · Identité · 213",
+          "Utilisateur non identifiable",
+          "Identification individuelle et politique d’authentification appliquée."
+        ],
+        [
+          "6 · Privilèges · 214",
+          "Pouvoirs excessifs",
+          "Liste restreinte et validée des administrateurs."
+        ],
+        [
+          "7 · Outils système · 214",
+          "Modification directe hors application",
+          "Accès aux utilitaires limité et supervisé."
+        ],
+        [
+          "8 · Mouvements · 215",
+          "Accès maintenu après départ",
+          "Rapprochement des départs et mutations RH avec les droits."
+        ],
+        [
+          "9 · Revue · 215",
+          "Accumulation de rôles incompatibles",
+          "Recertification des droits avec corrections suivies."
+        ],
+        [
+          "10 · Locaux · 216",
+          "Accès physique non autorisé",
+          "Autorisations et suivi des visiteurs."
+        ],
+        [
+          "11 · Sauvegarde · 216",
+          "Données irrécupérables",
+          "Preuve de restauration réussie."
+        ],
+        [
+          "12 · Lots · 216",
+          "Traitement omis ou répété",
+          "Plan des tâches et traitement des alertes."
+        ]
+      ],
+      "refs": [
+        "isa315:26",
+        "isa330:10"
+      ],
+      "tip": "Pour chaque contrôle général, indique quelle application financière en dépend et quelle preuve pourrait perdre sa fiabilité.",
+      "end": 216
+    },
+    {
+      "id": 36,
+      "start": 221,
+      "cols": [
+        "Automatisation RPA",
+        "Point à maîtriser",
+        "Preuve possible"
+      ],
+      "rows": [
+        [
+          "Gouvernance",
+          "Déterminer les robots touchant les comptes",
+          "Inventaire, propriétaire et rôle dans le processus."
+        ],
+        [
+          "Modifications",
+          "Faire approuver une nouvelle règle",
+          "Dossier de changement et tests de non-régression."
+        ],
+        [
+          "Exploitation",
+          "Détecter les lots en échec",
+          "Rapprochement des entrées, sorties et rejets."
+        ],
+        [
+          "Accès et données",
+          "Limiter les droits du robot et protéger les données",
+          "Revue des rôles et des restrictions."
+        ],
+        [
+          "Surveillance",
+          "Attribuer les exceptions et surveiller la plateforme",
+          "Tableau des incidents résolus et contrôles IT généraux associés."
+        ]
+      ],
+      "refs": [
+        "isa315:25",
+        "isa330:8"
+      ],
+      "tip": "Un robot qui prépare un rapport de contrôle peut être pertinent même s’il ne comptabilise rien.",
+      "end": 221
+    },
+    {
+      "id": 37,
+      "start": 232,
+      "cols": [
+        "Ventes et clients",
+        "Erreur possible",
+        "Objectif du programme"
+      ],
+      "rows": [
+        [
+          "Réalité",
+          "Factures sans commande ni envoi",
+          "Prouver une prestation à un client réel."
+        ],
+        [
+          "Exactitude",
+          "Tarif ou remise erronés",
+          "Recalculer le montant net acquis."
+        ],
+        [
+          "Séparation des périodes",
+          "Vente de janvier enregistrée en décembre",
+          "Rattacher la vente au transfert convenu."
+        ],
+        [
+          "Exhaustivité",
+          "Livraison jamais facturée",
+          "Suivre tous les envois jusqu’au grand livre."
+        ],
+        [
+          "Droits et valeur",
+          "Créance cédée ou irrécouvrable",
+          "Établir le titulaire et la valeur recouvrable."
+        ],
+        [
+          "Présentation",
+          "Solde avec une société sœur noyé dans les clients",
+          "Vérifier classement et informations en annexe."
+        ]
+      ],
+      "refs": [
+        "isa330:6",
+        "isa505:7"
+      ],
+      "tip": "Formule d’abord l’anomalie à exclure. Le tableau 38 donne les tests correspondants.",
+      "end": 232
+    },
+    {
+      "id": 38,
+      "start": 232,
+      "cols": [
+        "Test client",
+        "Chemin de contrôle",
+        "Assertion principale"
+      ],
+      "rows": [
+        [
+          "Bouclage",
+          "Journal des ventes → grand livre → comptes",
+          "Exactitude du report et exhaustivité du transfert."
+        ],
+        [
+          "Vente enregistrée",
+          "Facture → preuve de livraison datée",
+          "Réalité et séparation des périodes."
+        ],
+        [
+          "Livraison",
+          "Bon d’expédition → facture → journal",
+          "Exhaustivité."
+        ],
+        [
+          "Confirmation",
+          "Demande sous contrôle de l’auditeur ou procédures alternatives adaptées",
+          "Existence et montant du solde."
+        ],
+        [
+          "Contrat",
+          "Lire les clauses, cessions et échéances",
+          "Droits et obligations."
+        ],
+        [
+          "Balance âgée",
+          "Recalculer l’ancienneté, examiner litiges et encaissements",
+          "Évaluation."
+        ],
+        [
+          "Proches",
+          "Croiser la liste des parties liées avec les débiteurs",
+          "Classement et informations fournies."
+        ]
+      ],
+      "refs": [
+        "isa500:6",
+        "isa505:12"
+      ],
+      "tip": "Pour chaque test, consigne les pièces sélectionnées, le résultat, la référence, l’auteur et la date.",
+      "end": 233
+    },
+    {
+      "id": 39,
+      "start": 238,
+      "cols": [
+        "Approche",
+        "Question",
+        "Exemple"
+      ],
+      "rows": [
+        [
+          "Prise de connaissance",
+          "Le contrôle est-il pertinent et mis en place ?",
+          "Suivre une commande jusqu’au paiement."
+        ],
+        [
+          "Test de procédures",
+          "Le contrôle fonctionne-t-il pendant la période ?",
+          "Examiner les visas et refaire la revue sur un échantillon."
+        ],
+        [
+          "Substance analytique",
+          "Le montant cadre-t-il avec une attente précise ?",
+          "Estimer les loyers à partir des contrats et de l’occupation."
+        ],
+        [
+          "Substance de détail",
+          "La transaction ou le solde est-il justifié ?",
+          "Rapprocher les montants dus avec les confirmations externes."
+        ]
+      ],
+      "refs": [
+        "isa315:26",
+        "isa330:8",
+        "isa330:18"
+      ],
+      "tip": "Indique le but du test. Une même pièce peut étayer deux objectifs distincts.",
+      "end": 238
+    },
+    {
+      "id": 40,
+      "start": 239,
+      "cols": [
+        "Objet",
+        "Travail minimum à prévoir",
+        "Exemple"
+      ],
+      "rows": [
+        [
+          "Clôture",
+          "Rapprocher les comptes des données sous-jacentes",
+          "Pointer le bilan à la balance finale."
+        ],
+        [
+          "Écritures de clôture",
+          "Examiner les ajustements significatifs",
+          "Reprendre une écriture manuelle de consolidation."
+        ],
+        [
+          "Flux significatifs",
+          "Prévoir de la substance adaptée",
+          "Tester des ventes et des avoirs."
+        ],
+        [
+          "Soldes significatifs",
+          "Prévoir de la substance adaptée",
+          "Confirmer des avoirs bancaires."
+        ],
+        [
+          "Informations significatives",
+          "Vérifier les données de l’annexe",
+          "Rapprocher les gages aux contrats."
+        ],
+        [
+          "Risque important",
+          "Cibler ce risque par des tests de substance",
+          "Inclure du détail si l’approche repose uniquement sur la substance."
+        ]
+      ],
+      "refs": [
+        "isa330:18",
+        "isa330:20",
+        "isa330:21"
+      ],
+      "tip": "Un bon SCI peut modifier l’étendue de la substance sans supprimer ces exigences.",
+      "end": 239
+    },
+    {
+      "id": 41,
+      "start": 245,
+      "cols": [
+        "Objet selon le MSA",
+        "Assertions à envisager",
+        "Exemple de question"
+      ],
+      "rows": [
+        [
+          "Opérations",
+          "Réalité, exhaustivité, exactitude",
+          "Chaque vente est-elle réelle, unique et au bon prix ?"
+        ],
+        [
+          "Opérations · imputation",
+          "Séparation des périodes et classification",
+          "Dans quel mois et dans quel compte ?"
+        ],
+        [
+          "Soldes",
+          "Existence, droits et obligations",
+          "Le bien existe-t-il et l’entreprise en détient-elle les droits ?"
+        ],
+        [
+          "Soldes · mesure",
+          "Exhaustivité, évaluation et imputation",
+          "Tous les engagements sont-ils comptés et bien mesurés ?"
+        ],
+        [
+          "Présentation et annexe",
+          "Réalité, droits, exhaustivité, clarté, exactitude et évaluation",
+          "Les engagements sont-ils correctement chiffrés et compréhensibles ?"
+        ]
+      ],
+      "refs": [
+        "isa315:12",
+        "isa315:28"
+      ],
+      "tip": "La norme révisée intègre les informations connexes aux opérations et soldes. Adapte les assertions au cas.",
+      "end": 245
+    },
+    {
+      "id": 42,
+      "start": 250,
+      "cols": [
+        "Étape",
+        "À établir",
+        "Livrable"
+      ],
+      "rows": [
+        [
+          "1 · Attente",
+          "Relation prévisible et données fiables",
+          "Calcul indépendant assez précis."
+        ],
+        [
+          "2 · Tolérance",
+          "Différence acceptable au vu du risque",
+          "Montant fixé avant comparaison."
+        ],
+        [
+          "3 · Comparaison",
+          "Comptabilisé moins attendu",
+          "Écart en valeur et en pourcentage."
+        ],
+        [
+          "4 · Enquête",
+          "Explication corroborée par une autre source",
+          "Pièces et nouveaux tests si nécessaire."
+        ],
+        [
+          "5 · Conclusion",
+          "Suffisance de la preuve pour l’assertion",
+          "Conclusion motivée ou programme adapté."
+        ]
+      ],
+      "refs": [
+        "isa520:5",
+        "isa520:7"
+      ],
+      "tip": "Une explication plausible de la direction reste à corroborer.",
+      "end": 250
+    },
+    {
+      "id": 43,
+      "start": 250,
+      "cols": [
+        "Intérêts en CHF · calcul pp. 250–251",
+        "Données",
+        "Résultat"
+      ],
+      "rows": [
+        [
+          "Encours moyen simplifié",
+          "8 et 22 millions aux deux dates",
+          "15 millions."
+        ],
+        [
+          "Produit attendu",
+          "15 millions × 0,8 %",
+          "120 000."
+        ],
+        [
+          "Produit comptabilisé",
+          "117 000 comparés à l’attente",
+          "Écart absolu de 3 000."
+        ],
+        [
+          "Tolérance fixée",
+          "10 000",
+          "3 000 est inférieur à 10 000."
+        ],
+        [
+          "Conclusion",
+          "Solde moyen et taux représentatifs ?",
+          "Produit plausible sous ces hypothèses."
+        ]
+      ],
+      "refs": [
+        "isa520:5"
+      ],
+      "tip": "Si les soldes ont beaucoup varié, affine avec des moyennes mensuelles avant de conclure.",
+      "end": 251
+    },
+    {
+      "id": 44,
+      "start": 261,
+      "cols": [
+        "Bilan",
+        "Compte de résultat",
+        "Annexe ou test lié"
+      ],
+      "rows": [
+        [
+          "Clients",
+          "Ventes et réductions",
+          "Rechercher les cessions et rapprocher les avoirs."
+        ],
+        [
+          "Fournisseurs",
+          "Achats et charges",
+          "Analyser les factures tardives et les engagements."
+        ],
+        [
+          "Portefeuille",
+          "Intérêts, dividendes et variations de cours",
+          "Confirmer les titres gagés et recalculer les rendements."
+        ],
+        [
+          "Hypothèques",
+          "Intérêts débiteurs",
+          "Rapprocher garanties immobilières et contrats bancaires."
+        ]
+      ],
+      "refs": [
+        "isa300:9",
+        "isa520:5"
+      ],
+      "tip": "Avec une seule confirmation bancaire, recherche les soldes, les charges et les sûretés à mentionner.",
+      "end": 261
+    },
+    {
+      "id": 45,
+      "start": 267,
+      "cols": [
+        "Choix",
+        "Quand l’envisager ?",
+        "Portée de la conclusion"
+      ],
+      "rows": [
+        [
+          "Exhaustif",
+          "Population réduite ou recalcul complet possible",
+          "Tous les éléments testés, pour l’attribut examiné."
+        ],
+        [
+          "Éléments spécifiques",
+          "Montants élevés ou opérations atypiques",
+          "Résultat limité aux éléments retenus."
+        ],
+        [
+          "Sondage statistique",
+          "Sélection aléatoire et évaluation probabiliste",
+          "Projection avec mesure du risque d’échantillonnage."
+        ],
+        [
+          "Sondage non statistique",
+          "Sélection sans biais et jugement professionnel",
+          "Conclusion sur la population définie si sondage adéquat."
+        ],
+        [
+          "Méthode de tirage",
+          "Aléatoire, systématique avec départ aléatoire ou au jugé sans biais",
+          "Vérifier que chaque unité peut être sélectionnée et exclure toute périodicité gênante."
+        ]
+      ],
+      "refs": [
+        "isa500:10",
+        "isa530:6"
+      ],
+      "tip": "Une sélection des dix plus gros soldes laisse un reliquat dont il faut traiter le risque.",
+      "end": 267
+    },
+    {
+      "id": 46,
+      "start": 269,
+      "cols": [
+        "Exemple de strate",
+        "Méthode",
+        "Évaluation"
+      ],
+      "rows": [
+        [
+          "A · gros soldes",
+          "Contrôler chaque élément important",
+          "Additionner les erreurs réelles de A."
+        ],
+        [
+          "B · soldes courants",
+          "Sonder une population homogène",
+          "Projeter les erreurs de B uniquement sur B."
+        ],
+        [
+          "C · petits soldes anciens",
+          "Isoler les dossiers à risque d’impayé",
+          "Concevoir un test propre à C et évaluer son résultat."
+        ],
+        [
+          "Ensemble",
+          "Réconcilier A + B + C avec le grand livre",
+          "Cumuler les conclusions sans double comptage."
+        ]
+      ],
+      "refs": [
+        "isa530:6",
+        "isa530:14"
+      ],
+      "tip": "Les critères de stratification dépendent de l’assertion. Pour l’évaluation, l’ancienneté peut être plus utile que la taille.",
+      "end": 269
+    },
+    {
+      "id": 47,
+      "start": 274,
+      "cols": [
+        "MUS · unités monétaires",
+        "Position dans les 25 000 CHF",
+        "Article retenu et cumul"
+      ],
+      "rows": [
+        [
+          "Pas de sondage",
+          "25 000 / 4",
+          "6 250 CHF."
+        ],
+        [
+          "Départ aléatoire",
+          "15",
+          "01 · cumul 5 000."
+        ],
+        [
+          "Deuxième tirage",
+          "15 + 6 250 = 6 265",
+          "03 · cumul 9 600, après 6 150."
+        ],
+        [
+          "Troisième tirage",
+          "6 265 + 6 250 = 12 515",
+          "06 · cumul 12 840, après 10 340."
+        ],
+        [
+          "Quatrième tirage",
+          "12 515 + 6 250 = 18 765",
+          "07 · cumul 19 340, après 12 840."
+        ]
+      ],
+      "refs": [
+        "isa530:8"
+      ],
+      "tip": "Cherche le premier cumul qui atteint chaque position. Les valeurs nulles et négatives nécessitent une réflexion séparée.",
+      "end": 274
+    },
+    {
+      "id": 48,
+      "start": 276,
+      "cols": [
+        "Projection en CHF",
+        "Opération",
+        "Résultat"
+      ],
+      "rows": [
+        [
+          "Écarts de l’échantillon",
+          "35 000 dont 10 000 prouvés isolés",
+          "25 000 à extrapoler."
+        ],
+        [
+          "Taux représentatif",
+          "25 000 / 400 000",
+          "6,25 %."
+        ],
+        [
+          "Projection",
+          "1 000 000 × 6,25 %",
+          "62 500."
+        ],
+        [
+          "Réintégration",
+          "62 500 + 10 000 isolés",
+          "72 500 à considérer."
+        ],
+        [
+          "Évaluation",
+          "Comparer à l’anomalie tolérable et considérer le risque de sondage",
+          "Demander une investigation et adapter les tests."
+        ]
+      ],
+      "refs": [
+        "isa530:13",
+        "isa530:14",
+        "isa450:11"
+      ],
+      "tip": "Un écart exceptionnel doit être démontré. La projection ne dicte pas à elle seule l’écriture corrective.",
+      "end": 276
+    },
+    {
+      "id": 49,
+      "start": 279,
+      "cols": [
+        "Utilisation des données",
+        "Exemple",
+        "Contrôle du résultat"
+      ],
+      "rows": [
+        [
+          "Sélection",
+          "Extraire un échantillon de paiements",
+          "Boucler le fichier et conserver les critères."
+        ],
+        [
+          "Détail",
+          "Comparer factures et commandes",
+          "Examiner les lignes sans correspondance."
+        ],
+        [
+          "Réexécution",
+          "Recalculer les amortissements",
+          "Valider la règle et les paramètres de départ."
+        ],
+        [
+          "Irrégularités",
+          "Repérer les doubles paiements",
+          "Distinguer doublon réel et versements fractionnés."
+        ],
+        [
+          "Analyse",
+          "Ventiler la marge par mois et par produit",
+          "Expliquer les ruptures à l’aide de pièces."
+        ]
+      ],
+      "refs": [
+        "isa500:9",
+        "isa520:5"
+      ],
+      "tip": "Un traitement sur 100 % du fichier ne prouve ni l’intégralité du fichier ni la validité de sa source.",
+      "end": 280
+    },
+    {
+      "id": 50,
+      "start": 283,
+      "cols": [
+        "Robot utilisé par l’équipe d’audit",
+        "Gain recherché",
+        "Vérification humaine"
+      ],
+      "rows": [
+        [
+          "Collecte",
+          "Rassembler les justificatifs",
+          "Vérifier l’origine, la période et les pièces absentes."
+        ],
+        [
+          "Tirage",
+          "Appliquer une sélection reproductible",
+          "Valider la population et les paramètres du tirage."
+        ],
+        [
+          "Rapprochement",
+          "Comparer de nombreuses pièces",
+          "Inspecter écarts, rejets et faux rapprochements."
+        ],
+        [
+          "Documentation",
+          "Préparer les feuilles de travail",
+          "Contrôler les références et signer une conclusion personnelle."
+        ]
+      ],
+      "refs": [
+        "isa500:9",
+        "isa230:8"
+      ],
+      "tip": "Distingue l’outil de l’auditeur du robot exploité par le client au tableau 36.",
+      "end": 283
+    },
+    {
+      "id": 51,
+      "start": 285,
+      "cols": [
+        "Critère",
+        "Trace attendue",
+        "Question du réviseur"
+      ],
+      "rows": [
+        [
+          "Objectif",
+          "Risque et assertion visés",
+          "Pourquoi ce test ?"
+        ],
+        [
+          "Étendue",
+          "Population, sélection, période et méthode",
+          "Qu’a-t-on réellement testé ?"
+        ],
+        [
+          "Origine",
+          "Pièce, version et auteur de la donnée",
+          "Puis-je retrouver la source ?"
+        ],
+        [
+          "Exécution",
+          "Nom, date et résultats détaillés",
+          "Qui a fait le test et quand ?"
+        ],
+        [
+          "Revue",
+          "Responsable, date et étendue de la revue",
+          "Les points ouverts ont-ils été résolus ?"
+        ],
+        [
+          "Conclusion",
+          "Jugements, contradictions et suite donnée",
+          "Comment les preuves soutiennent-elles la conclusion ?"
+        ]
+      ],
+      "refs": [
+        "isa230:8",
+        "isa230:9"
+      ],
+      "tip": "Un auditeur expérimenté extérieur au dossier doit pouvoir suivre la démarche.",
+      "end": 285
+    },
+    {
+      "id": 52,
+      "start": 363,
+      "cols": [
+        "Continuité",
+        "Situation",
+        "Effet sur le rapport"
+      ],
+      "rows": [
+        [
+          "Base appropriée",
+          "Aucune incertitude significative après analyse",
+          "Pas de modification pour ce seul motif. Vérifier les informations requises."
+        ],
+        [
+          "Base appropriée",
+          "Incertitude significative correctement décrite",
+          "Opinion non modifiée sur ce point et section spécifique sur l’incertitude."
+        ],
+        [
+          "Base appropriée",
+          "Incertitude significative mal décrite",
+          "Réserve ou opinion défavorable selon le caractère diffus."
+        ],
+        [
+          "Base de continuité inappropriée",
+          "Comptes tout de même établis en continuation",
+          "Opinion défavorable."
+        ],
+        [
+          "Preuves insuffisantes",
+          "Refus de prolonger une analyse nécessaire, sans autre preuve suffisante",
+          "Évaluer une réserve ou une impossibilité d’exprimer une opinion."
+        ]
+      ],
+      "refs": [
+        "isa570:21",
+        "isa570:22",
+        "isa570:23"
+      ],
+      "tip": "Sépare la base comptable, l’incertitude, l’information publiée et la suffisance des preuves.",
+      "end": 363
+    },
+    {
+      "id": 53,
+      "start": 384,
+      "cols": [
+        "Cas 1 · immeuble",
+        "Fait déterminant",
+        "Réflexe"
+      ],
+      "rows": [
+        [
+          "Comptes annuels",
+          "Déficit aux valeurs de continuation",
+          "Le CA doit traiter les indices de surendettement."
+        ],
+        [
+          "Expertise immobilière",
+          "La vente de l’immeuble paraît couvrir le déficit",
+          "L’expertise seule ne dispense pas des comptes intermédiaires actuels et vérifiés."
+        ],
+        [
+          "Valeur retenue",
+          "Réserves latentes ou réévaluation envisagée",
+          "Contrôler les conditions et, pour l’art. 725c CO, l’attestation requise."
+        ],
+        [
+          "Rapport",
+          "L’écart demeure dans les comptes",
+          "Examiner l’annexe et les communications nécessaires."
+        ]
+      ],
+      "refs": [
+        "nas290:16",
+        "nas290:23"
+      ],
+      "tip": "Une valeur vénale favorable ne remplace pas le calcul complet aux bases requises.",
+      "end": 384
+    },
+    {
+      "id": 54,
+      "start": 385,
+      "cols": [
+        "Cas 2 · comptes récents",
+        "Argument du CA",
+        "Réponse"
+      ],
+      "rows": [
+        [
+          "Indices sérieux",
+          "La clôture remonte à moins de six mois.",
+          "Pas de délai de grâce automatique."
+        ],
+        [
+          "Dernier audit",
+          "Les comptes annuels ont déjà été contrôlés.",
+          "Demander une situation intermédiaire actuelle et son contrôle."
+        ],
+        [
+          "Montant et temps",
+          "Nous estimons pouvoir assainir.",
+          "Quantifier le découvert et vérifier la chronologie, les mesures et la protection des créanciers."
+        ]
+      ],
+      "refs": [
+        "nas290:16",
+        "nas290:23"
+      ],
+      "tip": "Le MSA évoque des situations claires à apprécier individuellement. N’en fais pas une dispense légale générale.",
+      "end": 385
+    },
+    {
+      "id": 55,
+      "start": 386,
+      "cols": [
+        "Cas 3 · deux bases",
+        "Constat",
+        "Conclusion"
+      ],
+      "rows": [
+        [
+          "Continuation justifiée",
+          "Comptes intermédiaires vérifiés déficitaires en continuation",
+          "Examiner aussi le bilan de liquidation."
+        ],
+        [
+          "Liquidation",
+          "Les créances y sont couvertes",
+          "Le découvert ne ressort pas des deux bases."
+        ],
+        [
+          "Avis au tribunal",
+          "Sous les hypothèses du cas",
+          "Aucune postposition nécessaire pour éviter cet avis."
+        ],
+        [
+          "Suite",
+          "La situation économique reste fragile",
+          "Le CA poursuit les mesures et l’auditeur apprécie la continuité."
+        ]
+      ],
+      "refs": [
+        "nas290:20",
+        "nas290:23",
+        "isa570:16"
+      ],
+      "tip": "La conclusion repose sur deux comptes intermédiaires vérifiés et une continuation justifiable.",
+      "end": 386
+    },
+    {
+      "id": 56,
+      "start": 390,
+      "cols": [
+        "Cas 4 · postposition",
+        "Question",
+        "Réponse"
+      ],
+      "rows": [
+        [
+          "Convention",
+          "Couvre-t-elle le découvert et les intérêts pendant toute la période ?",
+          "Examiner rang, ajournement, durée, montant et capacité du créancier."
+        ],
+        [
+          "Comptes intermédiaires",
+          "Peut-on s’en dispenser du seul fait de la convention ?",
+          "Non. Exiger en principe les comptes actuels et leur contrôle."
+        ],
+        [
+          "Avis",
+          "Les conditions de l’art. 725b al. 4 ch. 1 CO sont-elles remplies ?",
+          "L’avis peut être omis tant que la couverture demeure suffisante."
+        ],
+        [
+          "Suivi",
+          "La société est-elle assainie ?",
+          "La dette subsiste. Actualiser le découvert et suivre les mesures."
+        ]
+      ],
+      "refs": [
+        "nas290:21",
+        "nas290:22"
+      ],
+      "tip": "Le jugement exceptionnel évoqué p. 390 dépend notamment de la volatilité et de la marge de couverture.",
+      "end": 390
+    },
+    {
+      "id": 57,
+      "start": 401,
+      "cols": [
+        "Fenêtre",
+        "Obligation",
+        "Réponse"
+      ],
+      "rows": [
+        [
+          "Clôture → date du rapport",
+          "Recherche active d’événements",
+          "Lire procès-verbaux et situations récentes, interroger les responsables, vérifier ajustements et annexe."
+        ],
+        [
+          "Après rapport → publication",
+          "Réagir à un fait qui aurait pu modifier le rapport",
+          "Discuter, déterminer si une modification est nécessaire et examiner les mesures de la direction."
+        ],
+        [
+          "Après publication",
+          "Réagir si un fait déterminant est porté à connaissance",
+          "Vérifier les corrections et l’information des anciens destinataires. Agir si le rapport risque encore d’être utilisé à tort."
+        ]
+      ],
+      "refs": [
+        "isa560:6",
+        "isa560:10",
+        "isa560:14"
+      ],
+      "tip": "Distingue la date du fait, celle de sa découverte et la condition qui existait ou non à la clôture.",
+      "end": 401
+    },
+    {
+      "id": 58,
+      "start": 407,
+      "cols": [
+        "Autres informations",
+        "Lecture critique",
+        "Réflexe"
+      ],
+      "rows": [
+        [
+          "Délimiter",
+          "Repérer les documents constituant le rapport annuel",
+          "Convenir de leur réception et obtenir les versions définitives."
+        ],
+        [
+          "Comparer aux comptes",
+          "Chiffres et commentaires concordent-ils ?",
+          "Pointer les agrégats et les rapprochements."
+        ],
+        [
+          "Comparer aux connaissances",
+          "Le récit reflète-t-il les faits appris pendant l’audit ?",
+          "Confronter la description d’une reprise à la perte de clients observée."
+        ],
+        [
+          "Rester attentif",
+          "Autre affirmation apparemment erronée ?",
+          "Éclaircir l’écart avec la direction et investiguer."
+        ]
+      ],
+      "refs": [
+        "isa720:14",
+        "isa720:15",
+        "isa720:16"
+      ],
+      "tip": "La lecture critique n’apporte pas d’opinion d’audit sur ces autres informations.",
+      "end": 407
+    },
+    {
+      "id": 59,
+      "start": 409,
+      "cols": [
+        "Après investigation",
+        "Correction obtenue",
+        "Refus de corriger"
+      ],
+      "rows": [
+        [
+          "Anomalie dans les comptes",
+          "Auditer les changements et revoir la cohérence.",
+          "Appliquer les normes pertinentes, dont ISA-CH 705 si nécessaire."
+        ],
+        [
+          "Anomalie dans les autres informations avant le rapport",
+          "Relire la version modifiée.",
+          "Saisir la gouvernance, apprécier l’effet sur le rapport et les autres actions possibles."
+        ],
+        [
+          "Autres informations reçues après le rapport",
+          "Vérifier la rectification et sa diffusion.",
+          "Alerter la gouvernance et agir pour informer les utilisateurs selon les droits et obligations."
+        ],
+        [
+          "Compréhension initiale erronée",
+          "Actualiser l’évaluation des risques.",
+          "Revoir les tests qui reposaient sur l’hypothèse contestée."
+        ]
+      ],
+      "refs": [
+        "isa720:16",
+        "isa720:18",
+        "isa720:20"
+      ],
+      "tip": "Localise l’erreur avant de décider quelle partie du rapport modifier.",
+      "end": 409
+    },
+    {
+      "id": 60,
+      "start": 409,
+      "cols": [
+        "Section du rapport",
+        "Élément",
+        "Contenu à reconstruire"
+      ],
+      "rows": [
+        [
+          "Périmètre",
+          "Identifier les documents",
+          "Distinguer ceux déjà obtenus et, si applicable, ceux encore attendus."
+        ],
+        [
+          "Responsabilité",
+          "Attribuer la préparation",
+          "Désigner les responsables des autres informations."
+        ],
+        [
+          "Limite",
+          "Délimiter l’opinion",
+          "Préciser l’absence d’assurance sur ces documents au titre de cette lecture."
+        ],
+        [
+          "Travail",
+          "Décrire l’obligation de l’auditeur",
+          "Lecture critique et recherche d’incohérences ou d’anomalies significatives."
+        ],
+        [
+          "Résultat",
+          "Conclure sur les éléments reçus",
+          "Signaler une anomalie significative non corrigée ou l’absence de remarque."
+        ]
+      ],
+      "refs": [
+        "isa720:21",
+        "isa720:22"
+      ],
+      "tip": "Adapte la section à ce qui est effectivement disponible à la date du rapport.",
+      "end": 410
+    },
+    {
+      "id": 61,
+      "start": 413,
+      "cols": [
+        "Opinion non modifiée",
+        "Situation",
+        "Repère dans l’annexe 2 d’ISA-CH 720"
+      ],
+      "rows": [
+        [
+          "Dossier complet",
+          "Tout reçu, aucune anomalie à signaler",
+          "Exemple 1."
+        ],
+        [
+          "Dossier partiel",
+          "Une partie reçue, autre partie à venir",
+          "Exemples 2 et 3 selon le statut de l’entité."
+        ],
+        [
+          "Aucun document reçu",
+          "Entité cotée qui s’attend à en publier",
+          "Exemple 4. Identifier ce qui sera lu plus tard."
+        ],
+        [
+          "Aucun document reçu",
+          "Entité non cotée à la date du rapport",
+          "En principe pas de section au titre du § 21. Lire les documents ultérieurement reçus."
+        ],
+        [
+          "Erreur significative persistante",
+          "Elle concerne les autres informations",
+          "Exemple 5. Décrire l’anomalie."
+        ]
+      ],
+      "refs": [
+        "isa720:21",
+        "isa720:22"
+      ],
+      "tip": "Si les comptes eux-mêmes sont inexacts, réexamine d’abord l’opinion.",
+      "end": 413
+    },
+    {
+      "id": 62,
+      "start": 415,
+      "cols": [
+        "Opinion modifiée",
+        "Lien avec les autres informations",
+        "Traitement"
+      ],
+      "rows": [
+        [
+          "Réserve ou défavorable",
+          "Motif sans effet sur ces informations",
+          "Appliquer les distinctions de réception du tableau 61."
+        ],
+        [
+          "Réserve ou défavorable",
+          "Même anomalie dans le commentaire annuel",
+          "Décrire l’incidence et vérifier les exemples 6 et 7."
+        ],
+        [
+          "Limitation ayant conduit à une réserve",
+          "Impossible de trancher sur les informations liées",
+          "Expliquer l’incidence de la limitation sur la lecture."
+        ],
+        [
+          "Impossibilité d’exprimer une opinion",
+          "Absence de base suffisante",
+          "Omettre en principe la section, sauf obligation légale ou réglementaire."
+        ]
+      ],
+      "refs": [
+        "isa720:23",
+        "isa705:29"
+      ],
+      "tip": "Ne recopie pas la réserve. Décris son lien concret avec le reste du rapport annuel.",
+      "end": 415
+    },
+    {
+      "id": 63,
+      "start": 427,
+      "cols": [
+        "SCI · composante et page",
+        "Procédure possible",
+        "Preuve utile"
+      ],
+      "rows": [
+        [
+          "Environnement · 427",
+          "Interroger le CA sur la surveillance financière",
+          "PV où les comptes et les écarts sont discutés."
+        ],
+        [
+          "Organisation · 427",
+          "Comparer pouvoirs accordés et organigramme",
+          "Signatures autorisées et délégations à jour."
+        ],
+        [
+          "Risques · 428",
+          "Suivre la prise en compte d’un nouveau risque",
+          "Matrice actualisée, responsable et réponse."
+        ],
+        [
+          "Information · 428",
+          "Suivre la remontée d’un incident comptable",
+          "Rapport transmis aux décideurs et consignes."
+        ],
+        [
+          "Activités · 429",
+          "Parcourir le cycle achat, réception et paiement",
+          "Pièces rapprochées et preuve d’autorisation."
+        ],
+        [
+          "Séparation · 429",
+          "Comparer les tâches et habilitations",
+          "Accès incompatibles identifiés et compensation documentée."
+        ],
+        [
+          "Clôture · 430",
+          "Inspecter les rapprochements et la validation des ajustements",
+          "Liste de clôture et résolution des suspens."
+        ],
+        [
+          "Informatique · 430",
+          "Vérifier les dépendances des contrôles automatisés",
+          "Revue des droits et changements approuvés."
+        ],
+        [
+          "Suivi · 431",
+          "Choisir une déficience passée et suivre sa correction",
+          "Plan d’action, échéance et vérification du traitement."
+        ]
+      ],
+      "refs": [
+        "nas890:33",
+        "nas890:44",
+        "isa315:26"
+      ],
+      "tip": "Conclure sur l’existence du SCI au sens suisse est distinct de tester son efficacité pour réduire les travaux de substance.",
+      "end": 431
+    },
+    {
+      "id": 64,
+      "start": 435,
+      "cols": [
+        "Ordre selon l’art. 674 CO",
+        "Ressource",
+        "Calcul pédagogique · perte de 90"
+      ],
+      "rows": [
+        [
+          "1",
+          "Bénéfice reporté de 20",
+          "Reste 70."
+        ],
+        [
+          "2",
+          "Réserves facultatives issues du bénéfice de 30",
+          "Reste 40."
+        ],
+        [
+          "3",
+          "Réserve légale issue du bénéfice mobilisable de 15",
+          "Reste 25 si cette voie est choisie."
+        ],
+        [
+          "4",
+          "Réserve légale issue du capital mobilisable de 25",
+          "Solde nul si la compensation est poursuivie."
+        ],
+        [
+          "Variante après 2",
+          "Report au lieu de puiser dans les réserves légales",
+          "Soumettre le report de 40 à l’AG."
+        ]
+      ],
+      "refs": [
+        "nas700:45-1"
+      ],
+      "tip": "Vérifie les restrictions des réserves et distingue la date de clôture de la décision d’affectation.",
+      "end": 435
+    },
+    {
+      "id": 65,
+      "start": 435,
+      "cols": [
+        "Cas · pp. 435–436",
+        "Traitement de la perte",
+        "Enjeu pour l’organe de révision"
+      ],
+      "rows": [
+        [
+          "A",
+          "Le report bénéficiaire absorbe la perte.",
+          "Si aucune autre distribution n’est proposée, examiner si une prise de position est requise."
+        ],
+        [
+          "B",
+          "Les réserves facultatives complètent le report.",
+          "Compensation obligatoire. Même distinction en l’absence de distribution."
+        ],
+        [
+          "C",
+          "Le solde entame la réserve légale du bénéfice.",
+          "Vérifier la proposition du CA soumise à l’AG."
+        ],
+        [
+          "D",
+          "La réserve légale du capital doit aussi intervenir.",
+          "Contrôler l’ordre et la disponibilité des réserves."
+        ],
+        [
+          "E",
+          "Le reliquat est reporté au lieu d’utiliser les réserves légales.",
+          "Contrôler la proposition de report et sa concordance avec les comptes."
+        ]
+      ],
+      "refs": [
+        "nas700:45-1"
+      ],
+      "tip": "Pour A et B, le MSA écarte la prise de position sur l’emploi en présence d’une perte au bilan et sans distribution d’autres réserves.",
+      "end": 436
+    },
+    {
+      "id": 66,
+      "start": 438,
+      "cols": [
+        "Exemple 1 · CHF",
+        "Décomposition",
+        "Montant"
+      ],
+      "rows": [
+        [
+          "Capital-actions",
+          "Nominal",
+          "100 000"
+        ],
+        [
+          "Réserve légale du capital",
+          "Agios 5 000 + apports identifiés 2 000",
+          "7 000"
+        ],
+        [
+          "Réserve légale du bénéfice",
+          "Part ordinaire 1 500 + réévaluation 2 500",
+          "4 000"
+        ],
+        [
+          "Bénéfice au bilan",
+          "Report 32 000 + résultat 7 000",
+          "39 000"
+        ],
+        [
+          "Total",
+          "100 000 + 7 000 + 4 000 + 39 000",
+          "150 000"
+        ]
+      ],
+      "refs": [
+        "nas700:45-1"
+      ],
+      "tip": "Isole la réévaluation. Les fonds propres totaux ne mesurent pas le dividende possible.",
+      "end": 438
+    },
+    {
+      "id": 67,
+      "start": 438,
+      "cols": [
+        "Proposition 1 · CHF",
+        "Raisonnement",
+        "Solde"
+      ],
+      "rows": [
+        [
+          "Point de départ",
+          "32 000 + 7 000",
+          "39 000"
+        ],
+        [
+          "Dotation requise dans ce cas",
+          "5 % du bénéfice annuel de 7 000, soit 350",
+          "38 650"
+        ],
+        [
+          "Dividende",
+          "Déduire 17 000",
+          "21 650"
+        ],
+        [
+          "Contrôle inverse",
+          "350 + 17 000 + 21 650",
+          "39 000"
+        ]
+      ],
+      "refs": [
+        "nas700:45-1"
+      ],
+      "tip": "Le taux porte ici sur le résultat annuel. Vérifie le seuil de réserves, les statuts, la protection du capital et la liquidité.",
+      "end": 438
+    },
+    {
+      "id": 68,
+      "start": 439,
+      "cols": [
+        "Exemple 2 · CHF",
+        "Décomposition",
+        "Montant"
+      ],
+      "rows": [
+        [
+          "Capital-actions",
+          "Nominal",
+          "100 000"
+        ],
+        [
+          "Réserves légales",
+          "Capital 7 000 et bénéfice 500",
+          "7 500"
+        ],
+        [
+          "Perte au bilan",
+          "Report positif 1 500 moins perte annuelle de 4 000",
+          "−2 500"
+        ],
+        [
+          "Capitaux propres",
+          "100 000 + 7 500 − 2 500",
+          "105 000"
+        ]
+      ],
+      "refs": [
+        "nas700:45-1"
+      ],
+      "tip": "La présence de réserves légales ne suffit pas à déduire leur affectation au jour de clôture.",
+      "end": 439
+    },
+    {
+      "id": 69,
+      "start": 439,
+      "cols": [
+        "Proposition 2 · CHF",
+        "Décision étudiée",
+        "Solde"
+      ],
+      "rows": [
+        [
+          "Clôture",
+          "1 500 − 4 000",
+          "−2 500"
+        ],
+        [
+          "Première réserve légale",
+          "Utiliser les 500 issus du bénéfice",
+          "−2 000"
+        ],
+        [
+          "Option choisie",
+          "Conserver la réserve légale du capital",
+          "Perte reportée de 2 000."
+        ],
+        [
+          "Contrôle",
+          "Vérifier proposition, puis PV de l’AG",
+          "Suivre la comptabilisation dans l’exercice de la décision."
+        ]
+      ],
+      "refs": [
+        "nas700:45-1"
+      ],
+      "tip": "Explique pourquoi le solde négatif peut être reporté malgré les 7 000 de réserve légale du capital.",
+      "end": 439
+    },
+    {
+      "id": 70,
+      "start": 454,
+      "cols": [
+        "Distribution dissimulée",
+        "Point à trancher",
+        "Conséquence à examiner"
+      ],
+      "rows": [
+        [
+          "Indice manifeste et important",
+          "Qui a reçu quel avantage hors marché ?",
+          "Chiffrer, documenter et informer le CA par écrit."
+        ],
+        [
+          "Restitution",
+          "Le CA réclame-t-il le montant et le bénéficiaire peut-il payer ?",
+          "Contrôler le recouvrement et la correction des comptes."
+        ],
+        [
+          "Capital",
+          "Les fonds étaient-ils disponibles et distribuables ?",
+          "Examiner la restitution illicite, la réduction de capital et le signalement à l’AG."
+        ],
+        [
+          "Égalité",
+          "Des minoritaires sont-ils lésés ?",
+          "Apprécier la violation et sa communication distincte."
+        ],
+        [
+          "Comptes",
+          "Subsiste-t-il une anomalie significative ?",
+          "Évaluer séparément l’opinion et les autres obligations légales."
+        ]
+      ],
+      "refs": [
+        "isa550:23",
+        "isa250:19",
+        "nas700:45-1"
+      ],
+      "tip": "Traite les art. 678 et 680 CO séparément. Un signalement légal et une modification de l’opinion répondent à deux questions.",
+      "end": 454
+    },
+    {
+      "id": 71,
+      "start": 456,
+      "cols": [
+        "Calcul par étapes",
+        "Montant à retrancher",
+        "Ce qui reste à contrôler"
+      ],
+      "rows": [
+        [
+          "Fonds propres déclarés",
+          "Capital libéré",
+          "Base de départ pour la protection du capital selon l’art. 680 al. 2 CO."
+        ],
+        [
+          "Passage au distribuable",
+          "Part du capital non libérée",
+          "Le nominal entier est écarté."
+        ],
+        [
+          "Réserves indisponibles",
+          "Part protégée des réserves légales et réserves spéciales bloquées",
+          "Vérifier le seuil de 50 %, ou 20 % pour une holding, et les restrictions spécifiques."
+        ],
+        [
+          "Dotation",
+          "Affectation obligatoire encore nécessaire",
+          "Ressources ouvertes après affectation."
+        ],
+        [
+          "Prêts hors marché",
+          "Créances concernées envers actionnaires et groupe",
+          "Reste distribuable après blocage, sans double déduction."
+        ]
+      ],
+      "refs": [
+        "nas700:45-1",
+        "isa550:24"
+      ],
+      "tip": "Une réserve latente non dissoute ne finance pas le dividende proposé. Contrôle aussi les limites statutaires.",
+      "end": 456
+    },
+    {
+      "id": 72,
+      "start": 457,
+      "cols": [
+        "Prêts hors marché · CHF",
+        "Données",
+        "Base à reprendre au tableau 73"
+      ],
+      "rows": [
+        [
+          "Créance concernée",
+          "Actionnaire ou société du groupe",
+          "200 000"
+        ],
+        [
+          "Capital",
+          "Capital-actions",
+          "100 000"
+        ],
+        [
+          "Réserves ouvertes et bénéfice",
+          "60 000 + 100 000",
+          "160 000"
+        ],
+        [
+          "Fonds propres publiés",
+          "100 000 + 160 000",
+          "260 000"
+        ],
+        [
+          "Réserves latentes nettes",
+          "120 000 moins impôts différés de 20 000",
+          "100 000"
+        ]
+      ],
+      "refs": [
+        "isa550:24",
+        "nas700:45-1"
+      ],
+      "tip": "Prépare deux calculs distincts pour la distribution et la protection du capital.",
+      "end": 457
+    },
+    {
+      "id": 73,
+      "start": 457,
+      "cols": [
+        "Évaluation · CHF",
+        "Calcul",
+        "Conclusion"
+      ],
+      "rows": [
+        [
+          "Couverture ouverte",
+          "160 000 − 200 000",
+          "Manque 40 000 avant réserves latentes."
+        ],
+        [
+          "Distribution",
+          "Les créances absorbent plus que toute la base ouverte.",
+          "Aucun dividende dans cet exemple."
+        ],
+        [
+          "Test de restitution",
+          "−40 000 + 100 000 de réserves latentes nettes justifiées",
+          "Marge positive de 60 000."
+        ],
+        [
+          "Rapport",
+          "Art. 680 al. 2 CO selon le cas du manuel",
+          "Pas de violation à signaler à ce titre sous ces hypothèses."
+        ]
+      ],
+      "refs": [
+        "isa550:24",
+        "nas700:45-1"
+      ],
+      "tip": "Le résultat positif de 60 000 concerne la protection du capital. Le montant distribuable reste nul.",
+      "end": 457
+    },
+    {
+      "id": 74,
+      "start": 461,
+      "cols": [
+        "Proposition du CA",
+        "Prêt couvert par les fonds disponibles",
+        "Prêt hors marché non couvert"
+      ],
+      "rows": [
+        [
+          "Report intégral · 461",
+          "Proposition acceptable si régulière. Aucun signalement de restitution sur ce seul fait.",
+          "Distinguer le report acceptable de la violation existante à signaler."
+        ],
+        [
+          "Paiement en espèces · 462",
+          "Accepter dans la limite distribuable. Si dépassement, contester la proposition.",
+          "Contester la distribution et signaler aussi la violation déjà réalisée."
+        ],
+        [
+          "Compensation · 463",
+          "Vérifier créances réciproques, conditions de compensation et mention explicite. Recalculer le blocage libéré.",
+          "Si la violation persiste, la compensation proposée ne suffit pas. Contester et signaler."
+        ],
+        [
+          "Dividende en nature · 464",
+          "En cas de transfert explicite de la créance de groupe, vérifier le montant effectivement débloqué.",
+          "Si le défaut de couverture demeure, contester la proposition et traiter la violation."
+        ]
+      ],
+      "refs": [
+        "nas700:45-1",
+        "isa550:24"
+      ],
+      "tip": "Distingue toujours l’opinion sur la proposition du CA et la communication d’une violation existante de l’art. 680 CO.",
+      "end": 464
+    },
+    {
+      "id": 75,
+      "start": 467,
+      "cols": [
+        "Mandat",
+        "Norme de départ",
+        "Complément à envisager"
+      ],
+      "rows": [
+        [
+          "Contrôle ordinaire suisse",
+          "NAS-CH 700",
+          "SCI, affectation, recommandation et autres obligations légales."
+        ],
+        [
+          "Jeu complet à usage général hors contrôle ordinaire sous NA-CH",
+          "ISA-CH 700",
+          "Adapter les sections à la mission."
+        ],
+        [
+          "Mandat exclusivement ISA",
+          "ISA applicables au mandat",
+          "Vérifier l’édition et les obligations locales."
+        ],
+        [
+          "Référentiel particulier",
+          "ISA-CH 800",
+          "Préciser la finalité et les utilisateurs."
+        ],
+        [
+          "État isolé ou rubrique",
+          "ISA-CH 805",
+          "Délimiter l’objet et les liens avec le rapport complet."
+        ],
+        [
+          "États résumés",
+          "ISA-CH 810",
+          "Rapprocher les résumés des comptes audités."
+        ],
+        [
+          "Question transversale",
+          "ISA-CH 701, 705 ou 706",
+          "Points clés, opinion modifiée ou paragraphe supplémentaire selon le cas."
+        ]
+      ],
+      "refs": [
+        "nas700:16",
+        "isa700:1-1",
+        "isa705:7"
+      ],
+      "tip": "Commence par le type de mandat avant de choisir entre les deux normes 700.",
+      "end": 467
+    },
+    {
+      "id": 76,
+      "start": 472,
+      "cols": [
+        "Ordre de lecture",
+        "Section",
+        "À vérifier"
+      ],
+      "rows": [
+        [
+          "1 · Identification",
+          "Titre et destinataire",
+          "Nom de l’entité, organe compétent et périmètre."
+        ],
+        [
+          "2 · Opinion",
+          "États visés et conclusion",
+          "Période, référentiel et forme de l’opinion."
+        ],
+        [
+          "3 · Fondement",
+          "Normes, éthique, indépendance et preuves",
+          "Motiver une éventuelle modification."
+        ],
+        [
+          "4 · Selon les faits",
+          "Continuité et points clés",
+          "Réserver les rubriques spécifiques aux situations pertinentes."
+        ],
+        [
+          "5 · Autres informations",
+          "Périmètre et travaux de lecture",
+          "Adapter à ce qui a été reçu."
+        ],
+        [
+          "6 · Responsabilités",
+          "CA et auditeur",
+          "Séparer établissement des comptes et assurance raisonnable."
+        ],
+        [
+          "7 · Suisse",
+          "Autres obligations légales",
+          "SCI, emploi du bénéfice, autres communications et recommandation selon le mandat."
+        ],
+        [
+          "8 · Fin",
+          "Authentification",
+          "Signatures, agrément, lieu, date et annexes utiles."
+        ]
+      ],
+      "refs": [
+        "nas700:20",
+        "nas700:45-1",
+        "isa700:21"
+      ],
+      "tip": "Les pages 472 à 476 illustrent la rédaction. Ce plan sert à retrouver une rubrique dans le modèle.",
+      "end": 476
+    },
+    {
+      "id": 77,
+      "start": 479,
+      "cols": [
+        "Cause",
+        "Importance et portée",
+        "Opinion"
+      ],
+      "rows": [
+        [
+          "Anomalie établie",
+          "Significative et circonscrite",
+          "Avec réserve."
+        ],
+        [
+          "Anomalie établie",
+          "Significative et diffuse",
+          "Défavorable."
+        ],
+        [
+          "Preuve manquante",
+          "Effets possibles significatifs et circonscrits",
+          "Avec réserve."
+        ],
+        [
+          "Preuve manquante",
+          "Effets possibles significatifs et diffus",
+          "Impossibilité d’exprimer une opinion."
+        ],
+        [
+          "Effets non significatifs",
+          "Individuellement et cumulés, après analyse qualitative",
+          "Pas de modification sur ce motif."
+        ]
+      ],
+      "refs": [
+        "isa705:7",
+        "isa705:8",
+        "isa705:9"
+      ],
+      "tip": "Si les preuves manquent, parle des effets possibles. Diffus peut aussi viser un élément fondamental pour comprendre les comptes.",
+      "end": 479
+    },
+    {
+      "id": 78,
+      "start": 486,
+      "cols": [
+        "Filtre KAM",
+        "Question",
+        "Suite"
+      ],
+      "rows": [
+        [
+          "Population de départ",
+          "Quels points ont été communiqués à la gouvernance ?",
+          "Constituer la liste de départ."
+        ],
+        [
+          "Attention importante",
+          "Risques élevés, jugements complexes, opérations ou événements majeurs ?",
+          "Retenir les sujets qui ont fortement mobilisé l’auditeur."
+        ],
+        [
+          "Importance relative",
+          "Parmi eux, lesquels ont compté le plus pour l’audit de cette période ?",
+          "Sélectionner et justifier les points clés."
+        ],
+        [
+          "Rubrique spécifique",
+          "Le sujet motive-t-il une opinion modifiée ou une incertitude significative de continuité ?",
+          "Le traiter dans la rubrique prévue avec renvoi approprié."
+        ],
+        [
+          "Description",
+          "Pourquoi ce point et comment a-t-il été traité ?",
+          "Relier la description aux travaux et à la note pertinente."
+        ]
+      ],
+      "refs": [
+        "isa701:9",
+        "isa701:10",
+        "isa701:15"
+      ],
+      "tip": "Un risque important ne devient pas automatiquement un KAM. Vérifie le champ d’application et les exceptions de communication.",
+      "end": 486
+    },
+    {
+      "id": 79,
+      "start": 529,
+      "cols": [
+        "Rapport de rémunération · page",
+        "Risque ou critère",
+        "Contrôle à préparer"
+      ],
+      "rows": [
+        [
+          "Champ · 529",
+          "Société suisse concernée par l’art. 732 CO",
+          "Vérifier domicile, cotation des actions et existence du rapport."
+        ],
+        [
+          "Vote · 529",
+          "Dépassement des enveloppes par organe",
+          "Lire le PV de l’AG et distinguer vote prospectif et rétrospectif."
+        ],
+        [
+          "Forme · 530",
+          "Langue et chiffres comparatifs",
+          "Contrôler la langue admise et pointer N−1 au rapport antérieur."
+        ],
+        [
+          "Monnaie · 530",
+          "Comparaison faussée avec les montants votés",
+          "Vérifier devise admise et conversions."
+        ],
+        [
+          "Compléments · 531",
+          "Confusion entre contenu légal et volontaire",
+          "Délimiter les informations auditées et lire le reste selon ISA-CH 720."
+        ],
+        [
+          "Statuts · 532",
+          "Fonctions externes et conditions des contrats",
+          "Comparer limites statutaires, mandats déclarés et contrats."
+        ],
+        [
+          "Base statutaire · 533",
+          "Prêts, supplément ou prestations sans fondement",
+          "Pointer chaque catégorie aux clauses et autorisations."
+        ],
+        [
+          "Indemnités interdites · 533–534",
+          "Avantages de départ, anticipations, commissions ou paiements indirects",
+          "Lire contrats et décomptes de sortie, examiner la substance et les exceptions légales."
+        ],
+        [
+          "Groupe · 534",
+          "Paiement effectué par une entité contrôlée",
+          "Reconstituer les flux et contrôler interdictions, statuts et approbation."
+        ],
+        [
+          "Population · 535",
+          "Dirigeant ou ancien membre oublié",
+          "Croiser registre, PV, paie et confirmations des filiales."
+        ],
+        [
+          "Composantes · 536",
+          "Bonus, actions, options, prévoyance ou avantage en nature omis",
+          "Rapprocher paie, grand livre et plans. Recalculer la valeur et la période."
+        ],
+        [
+          "Présentation · 537",
+          "Mauvais regroupement par organe",
+          "Contrôler les totaux et les montants individuels requis, dont la rémunération la plus élevée de la direction."
+        ],
+        [
+          "Financement · 538",
+          "Prêt ou crédit en cours omis",
+          "Examiner soldes, conditions, bénéficiaires actuels et anciens."
+        ],
+        [
+          "Proches · 539",
+          "Prestation indirecte à des conditions inhabituelles",
+          "Identifier les liens, comparer au marché et vérifier la mention distincte requise."
+        ],
+        [
+          "Participations · 540",
+          "Actions ou options incomplètes",
+          "Rapprocher déclarations, registres et plans de participation."
+        ],
+        [
+          "Autres fonctions · 540",
+          "Cumul supérieur aux statuts",
+          "Recouper mandats publics et déclarations avec les limites. Évaluer l’effet sur le rapport."
+        ],
+        [
+          "Représentation · 541",
+          "Art. 734f CO si applicable, repères 30 % au CA et 20 % à la direction",
+          "Vérifier champ et transition, puis motifs et mesures à publier si le seuil applicable manque."
+        ]
+      ],
+      "refs": [
+        "isa250:14",
+        "isa550:18",
+        "isa720:14"
+      ],
+      "tip": "Pour la dernière ligne, le MSA distingue les exercices ouverts dès 2026 pour le CA et dès 2031 pour la direction. Consulte la page correspondant à chaque contrôle.",
+      "end": 541
+    },
+    {
+      "id": 80,
+      "start": 545,
+      "cols": [
+        "Dépassement en N−1",
+        "Dépassement en N",
+        "Consolidation en N selon le seul test de taille du MSA"
+      ],
+      "rows": [
+        [
+          "Non",
+          "Non",
+          "Dispense de taille possible."
+        ],
+        [
+          "Non",
+          "Oui",
+          "Oui, une année dépasse les critères."
+        ],
+        [
+          "Oui",
+          "Non",
+          "Oui, une année dépasse les critères."
+        ],
+        [
+          "Oui",
+          "Oui",
+          "Oui, dépassement les deux années."
+        ]
+      ],
+      "refs": [
+        "isa600:17"
+      ],
+      "tip": "Vérifie le contrôle et les autres conditions de l’art. 963a CO. Compte deux critères sur trois par année, sans imposer les mêmes. Distingue ce test de celui du contrôle ordinaire.",
+      "end": 545
+    },
+    {
+      "id": 81,
+      "start": 548,
+      "cols": [
+        "Étape",
+        "Direction et composants",
+        "Auditeur du groupe"
+      ],
+      "rows": [
+        [
+          "Planification",
+          "Définir référentiel, périmètre et calendrier",
+          "Évaluer les risques, les accès et les compétences nécessaires."
+        ],
+        [
+          "Instructions",
+          "Diffuser le manuel de consolidation",
+          "Préciser travaux, seuils et échanges attendus avec les auditeurs des composants."
+        ],
+        [
+          "Remontée",
+          "Transmettre les comptes harmonisés et formulaires",
+          "Diriger et revoir les travaux, apprécier les anomalies communiquées."
+        ],
+        [
+          "Consolidation",
+          "Éliminer les opérations internes et harmoniser les méthodes",
+          "Tester les ajustements, le périmètre et les éliminations."
+        ],
+        [
+          "Clôture",
+          "Établir les comptes de groupe",
+          "Conclure sur les preuves, communiquer au CA et émettre le rapport."
+        ]
+      ],
+      "refs": [
+        "isa600:22",
+        "isa600:35",
+        "isa600:45"
+      ],
+      "tip": "La responsabilité de l’opinion de groupe reste celle de l’auditeur du groupe.",
+      "end": 548
+    },
+    {
+      "id": 82,
+      "start": 561,
+      "cols": [
+        "MSA 2024 · ancienne grille",
+        "Travaux décrits par le manuel",
+        "Relecture avec ISA-CH 600 révisée"
+      ],
+      "rows": [
+        [
+          "Poids financier important",
+          "Audit des informations du composant",
+          "Localiser les risques et les postes pertinents, puis justifier l’étendue."
+        ],
+        [
+          "Risque particulier",
+          "Audit du composant, de certains postes ou procédures ciblées",
+          "Concevoir les réponses au niveau où les preuves seront les plus pertinentes."
+        ],
+        [
+          "Autres composants",
+          "Analyse au niveau groupe dans le schéma historique",
+          "Évaluer les risques restants et le cumul. Compléter si les preuves ne suffisent pas."
+        ],
+        [
+          "Couverture insuffisante",
+          "Étendre les travaux à d’autres composants",
+          "Revoir communication, travaux et documentation nécessaires avant de conclure."
+        ]
+      ],
+      "refs": [
+        "isa600:35",
+        "isa600:37",
+        "isa600:45"
+      ],
+      "tip": "Deux éditions coexistent. Dans le recueil 09/2026, pars des risques selon ISA-CH 600 révisée. La catégorie historique ne fixe pas à elle seule le travail.",
+      "end": 561
+    }
+  ],
+  "balance": [
+    {
+      "id": "1.1",
+      "sec": "III.4.9.1.1",
+      "title": "Trésorerie et titres cotés",
+      "risk": "Compte omis, virement compté deux fois ou titre gagé présenté comme libre.",
+      "assertions": "Existence, exhaustivité, droits, évaluation",
+      "rows": [
+        [
+          "Demander directement les relations bancaires, y compris celles clôturées.",
+          "Réponses bancaires contrôlées par l’auditeur et inventaire des comptes."
+        ],
+        [
+          "Refaire le rapprochement et suivre les virements des deux côtés de la clôture.",
+          "Relevés de décembre et janvier, suspens apurés."
+        ],
+        [
+          "Pointer quantités, cours et restrictions des titres.",
+          "Relevé de dépôt, cours indépendant et contrats de gage."
+        ]
+      ],
+      "tip": "Chiffrer les écarts non expliqués et vérifier si les restrictions doivent être présentées en annexe.",
+      "refs": [
+        "isa505:7",
+        "isa500:6"
+      ]
+    },
+    {
+      "id": "1.2",
+      "sec": "III.4.9.1.2",
+      "title": "Créances clients",
+      "risk": "Vente fictive ou créance ancienne maintenue au nominal.",
+      "assertions": "Existence, évaluation, séparation des périodes",
+      "rows": [
+        [
+          "Confirmer des soldes en gardant la maîtrise des demandes.",
+          "Réponses directes et analyse des divergences."
+        ],
+        [
+          "Pour les non-réponses, relier facture et expédition à l’encaissement ultérieur si cette alternative convient.",
+          "Bon signé, facture, banque et référence de paiement."
+        ],
+        [
+          "Recalculer la correction sur créances douteuses.",
+          "Balance âgée vérifiée, litiges, pertes historiques et encaissements."
+        ]
+      ],
+      "tip": "Séparer l’existence de la recouvrabilité. Une confirmation positive ne suffit pas à prouver la solvabilité.",
+      "refs": [
+        "isa505:12",
+        "isa540:18"
+      ]
+    },
+    {
+      "id": "1.3",
+      "sec": "III.4.9.1.3",
+      "title": "Autres créances à court terme",
+      "risk": "Solde fiscal déjà remboursé ou avance sans droit de restitution.",
+      "assertions": "Droits, évaluation, classement",
+      "rows": [
+        [
+          "Ventiler les soldes débiteurs inhabituels et contrôler le fondement de chaque droit.",
+          "Décomptes TVA, attestations fiscales ou conventions d’avances."
+        ],
+        [
+          "Vérifier la récupération ou la compensation après clôture.",
+          "Avis de crédit, décision de taxation et échéancier."
+        ]
+      ],
+      "tip": "Isoler les montants contestés, apprécier la correction de valeur et reclasser les échéances longues.",
+      "refs": [
+        "isa500:6",
+        "isa560:6"
+      ]
+    },
+    {
+      "id": "1.4",
+      "sec": "III.4.9.1.4",
+      "title": "Stocks et prestations non facturées",
+      "risk": "Stocks fictifs, obsolescence ou travaux non acquis facturables à tort.",
+      "assertions": "Existence, exhaustivité, évaluation, séparation des périodes",
+      "rows": [
+        [
+          "À l’inventaire, tester du listing au sol puis du sol au listing et rapprocher la liste définitive.",
+          "Feuilles de comptage, observations et mouvements proches de la clôture."
+        ],
+        [
+          "Comparer le coût vérifié au produit net réalisable, selon le référentiel.",
+          "Factures, calcul industriel, rotation et ventes ultérieures."
+        ],
+        [
+          "Rapprocher travaux non facturés, heures admissibles et avancement réel.",
+          "Contrat, relevés approuvés et facturation ultérieure."
+        ]
+      ],
+      "tip": "Quantifier les écarts et décotes. Si la présence était impossible, apprécier les preuves alternatives avant de conclure à une limitation.",
+      "refs": [
+        "isa501:4",
+        "isa500:9"
+      ]
+    },
+    {
+      "id": "1.5",
+      "sec": "III.4.9.1.5",
+      "title": "Actifs de régularisation",
+      "risk": "Dépense de N différée abusivement ou produit acquis non enregistré.",
+      "assertions": "Séparation des périodes, exactitude, exhaustivité",
+      "rows": [
+        [
+          "Recalculer la part d’assurance ou de loyer relative à N+1.",
+          "Facture couvrant deux exercices et prorata temporis."
+        ],
+        [
+          "Rechercher les prestations acquises avant la clôture et facturées après.",
+          "Contrats, traces de prestation, écritures de janvier et extournes."
+        ]
+      ],
+      "tip": "Réaffecter au bon exercice et éliminer tout double comptage avec les clients.",
+      "refs": [
+        "isa500:6",
+        "isa520:5"
+      ]
+    },
+    {
+      "id": "1.6",
+      "sec": "III.4.9.1.6",
+      "title": "Immobilisations financières",
+      "risk": "Prêt durable irrécouvrable ou conditions non respectées.",
+      "assertions": "Droits, existence, évaluation, classement",
+      "rows": [
+        [
+          "Confirmer la dette de la contrepartie et rapprocher les flux du contrat.",
+          "Convention, confirmation externe et tableau de remboursement."
+        ],
+        [
+          "Examiner la capacité de remboursement et les garanties réalisables.",
+          "Comptes récents du débiteur et encaissements."
+        ]
+      ],
+      "tip": "Chiffrer la perte de valeur éventuelle et séparer la part exigible à court terme.",
+      "refs": [
+        "isa505:7",
+        "isa540:18"
+      ]
+    },
+    {
+      "id": "1.7",
+      "sec": "III.4.9.1.7",
+      "title": "Participations",
+      "risk": "Valeur comptable maintenue malgré les pertes d’une filiale.",
+      "assertions": "Droits, évaluation, présentation",
+      "rows": [
+        [
+          "Vérifier le pourcentage détenu et les droits de vote.",
+          "Contrat, registre des titres et comptes de la filiale."
+        ],
+        [
+          "Confronter la valeur portée aux fonds propres corrigés et aux perspectives étayées.",
+          "Rapport audité, budget comparé au réalisé et sensibilité de la valorisation."
+        ]
+      ],
+      "tip": "Discuter la dépréciation et vérifier séparément les informations sur la participation et les garanties.",
+      "refs": [
+        "isa540:22",
+        "isa550:18"
+      ]
+    },
+    {
+      "id": "1.8",
+      "sec": "III.4.9.1.8",
+      "title": "Immobilisations corporelles",
+      "risk": "Réparation activée, actif sorti encore amorti ou durée excessive.",
+      "assertions": "Existence, droits, classement, évaluation",
+      "rows": [
+        [
+          "Boucler ouverture, entrées, sorties, amortissements et clôture.",
+          "Registre des immobilisations et grand livre."
+        ],
+        [
+          "Inspecter les ajouts sur site et vérifier les critères d’activation.",
+          "Facture, réception, mise en service et acte de propriété."
+        ],
+        [
+          "Recalculer les amortissements et contrôler les sorties.",
+          "Durées approuvées, décomptes de cession et PV de mise au rebut."
+        ]
+      ],
+      "tip": "Corriger ensemble coût, amortissement et résultat de cession. Examiner les indices de perte de valeur.",
+      "refs": [
+        "isa500:6",
+        "isa540:18"
+      ]
+    },
+    {
+      "id": "1.9",
+      "sec": "III.4.9.1.9",
+      "title": "Biens incorporels",
+      "risk": "Développement activé sans avantage démontré ou licence expirée.",
+      "assertions": "Droits, réalité, évaluation",
+      "rows": [
+        [
+          "Vérifier le contrôle du droit et les conditions d’activation par projet.",
+          "Contrats de licence, jalons et coûts attribuables."
+        ],
+        [
+          "Comparer durée et valeur retenues aux perspectives d’utilisation.",
+          "Date de disponibilité, projections documentées, renouvellements et analyse de sensibilité."
+        ]
+      ],
+      "tip": "Écarter les coûts non admissibles et revoir durée, amortissement et perte de valeur.",
+      "refs": [
+        "isa540:18",
+        "isa620:9"
+      ]
+    },
+    {
+      "id": "1.10",
+      "sec": "III.4.9.1.10",
+      "title": "Capital non libéré",
+      "risk": "Créance sur les souscripteurs incorrecte ou libération annoncée trop tôt.",
+      "assertions": "Droits, exactitude, présentation",
+      "rows": [
+        [
+          "Rapprocher capital souscrit, appelé et effectivement versé.",
+          "Extrait du registre du commerce, statuts, acte et justificatifs bancaires."
+        ],
+        [
+          "Vérifier le solde dû par détenteur et sa recouvrabilité.",
+          "Bulletins de souscription et appels de fonds ultérieurs."
+        ]
+      ],
+      "tip": "Rapprocher le montant non libéré du nominal au passif et examiner la présentation séparée.",
+      "refs": [
+        "isa500:6",
+        "isa250:14"
+      ]
+    },
+    {
+      "id": "1.11",
+      "sec": "III.4.9.1.11",
+      "title": "Créances envers actionnaires et proches",
+      "risk": "Prêt hors marché, irrécouvrable ou bloquant une distribution.",
+      "assertions": "Exhaustivité des liens, droits, évaluation, présentation",
+      "rows": [
+        [
+          "Identifier les bénéficiaires réels et examiner les autorisations.",
+          "Organigramme, déclarations, PV et compte courant."
+        ],
+        [
+          "Comparer intérêt, sûretés et remboursement à des conditions indépendantes.",
+          "Convention, offre de marché et solvabilité documentée."
+        ],
+        [
+          "Calculer l’effet sur les capitaux disponibles et distribuables.",
+          "Tableau des réserves, créances et proposition du CA."
+        ]
+      ],
+      "tip": "Conclure séparément sur la valeur, le classement, l’art. 680 CO et la distribution. Refaire les tableaux 71 à 74.",
+      "refs": [
+        "isa550:23",
+        "nas700:45-1"
+      ]
+    },
+    {
+      "id": "2.1",
+      "sec": "III.4.9.2.1",
+      "title": "Fournisseurs",
+      "risk": "Facture de décembre enregistrée en janvier afin de minorer les charges.",
+      "assertions": "Exhaustivité, séparation des périodes",
+      "rows": [
+        [
+          "Partir des sorties bancaires et factures reçues après clôture et remonter à la livraison.",
+          "Paiements, bons de réception et journal des achats."
+        ],
+        [
+          "Rapprocher les relevés de fournisseurs actifs, y compris ceux à solde nul.",
+          "Relevés externes et explication des différences."
+        ]
+      ],
+      "tip": "Identifier les dettes et charges à payer manquantes, sans les doubler avec les régularisations.",
+      "refs": [
+        "isa500:6",
+        "isa505:7"
+      ]
+    },
+    {
+      "id": "2.2",
+      "sec": "III.4.9.2.2",
+      "title": "Dettes financières à court terme",
+      "risk": "Découvert omis ou échéance proche laissée au long terme.",
+      "assertions": "Exhaustivité, classement, exactitude",
+      "rows": [
+        [
+          "Confirmer les limites, tirages, conditions et sûretés.",
+          "Réponse bancaire et contrats."
+        ],
+        [
+          "Recalculer intérêts courus et part remboursable à court terme.",
+          "Échéanciers, clauses et extraits postérieurs."
+        ]
+      ],
+      "tip": "Corriger classement et intérêts. Signaler les tensions de liquidité au dossier de continuité.",
+      "refs": [
+        "isa505:7",
+        "isa520:5"
+      ]
+    },
+    {
+      "id": "2.3",
+      "sec": "III.4.9.2.3",
+      "title": "Autres dettes à court terme",
+      "risk": "TVA due ou cotisations retenues insuffisamment comptabilisées.",
+      "assertions": "Exhaustivité, exactitude, obligations",
+      "rows": [
+        [
+          "Rapprocher TVA collectée et impôt préalable avec les décomptes.",
+          "Concordance annuelle et comptes de passage."
+        ],
+        [
+          "Réconcilier charges de personnel, retenues et décomptes sociaux.",
+          "Paie, factures des caisses et règlements ultérieurs."
+        ]
+      ],
+      "tip": "Chiffrer les compléments, identifier les retards et apprécier les conséquences des irrégularités.",
+      "refs": [
+        "isa500:6",
+        "isa250:14"
+      ]
+    },
+    {
+      "id": "2.4",
+      "sec": "III.4.9.2.4",
+      "title": "Passifs de régularisation",
+      "risk": "Primes non provisionnées ou produit encaissé trop tôt.",
+      "assertions": "Exhaustivité, séparation des périodes, exactitude",
+      "rows": [
+        [
+          "Recalculer les charges encourues sur la période.",
+          "Plan de bonus, temps de travail et décomptes payés en N+1."
+        ],
+        [
+          "Ventiler les contrats facturés d’avance selon la prestation restant à fournir.",
+          "Contrats d’abonnement, facturation et extournes."
+        ]
+      ],
+      "tip": "Corriger les rattachements et distinguer les obligations suffisamment déterminées des provisions.",
+      "refs": [
+        "isa500:6",
+        "isa540:18"
+      ]
+    },
+    {
+      "id": "2.5",
+      "sec": "III.4.9.2.5",
+      "title": "Dettes financières à long terme",
+      "risk": "Emprunt devenu exigible après rupture d’un covenant.",
+      "assertions": "Obligations, classement, présentation",
+      "rows": [
+        [
+          "Rapprocher capital restant dû et conditions auprès du prêteur.",
+          "Confirmation, contrat, avenants et échéancier."
+        ],
+        [
+          "Recalculer les ratios et dater les éventuelles renonciations de la banque.",
+          "Calcul du covenant, correspondance et accords signés."
+        ],
+        [
+          "Vérifier les garanties et les échéances publiées.",
+          "Actes hypothécaires et annexe."
+        ]
+      ],
+      "tip": "Selon les droits à la clôture et le référentiel, revoir le classement et la continuité d’exploitation.",
+      "refs": [
+        "isa505:7",
+        "isa570:16"
+      ]
+    },
+    {
+      "id": "2.6",
+      "sec": "III.4.9.2.6",
+      "title": "Autres dettes à long terme",
+      "risk": "Dépôt reçu ou engagement différé omis, classé comme produit.",
+      "assertions": "Obligations, exhaustivité, classement",
+      "rows": [
+        [
+          "Rechercher les engagements de restitution dans les contrats durables.",
+          "Contrats de bail, dépôts de garantie et conventions."
+        ],
+        [
+          "Rapprocher chaque solde à son échéance et aux mouvements ultérieurs.",
+          "Décompte du cocontractant et remboursements."
+        ]
+      ],
+      "tip": "Isoler les montants à rembourser à court terme et examiner les conditions particulières à publier.",
+      "refs": [
+        "isa500:6",
+        "isa505:7"
+      ]
+    },
+    {
+      "id": "2.7",
+      "sec": "III.4.9.2.7",
+      "title": "Provisions",
+      "risk": "Litige oublié, garantie sous-évaluée ou reprise opportuniste.",
+      "assertions": "Exhaustivité, évaluation, présentation",
+      "rows": [
+        [
+          "Recenser les obligations et investiguer les litiges pertinents.",
+          "PV, factures d’avocats, échanges directs avec les conseils lorsque requis."
+        ],
+        [
+          "Refaire le modèle et confronter les hypothèses à l’expérience passée.",
+          "Historique de garanties, fréquence, coût moyen et analyse de sensibilité."
+        ],
+        [
+          "Tester les utilisations et reprises de l’exercice.",
+          "Mouvements de provisions, accords et paiements ultérieurs."
+        ]
+      ],
+      "tip": "Appliquer les règles du référentiel. Distinguer dette, provision et engagement à mentionner. Examiner les biais de direction.",
+      "refs": [
+        "isa501:9",
+        "isa540:18",
+        "isa580:10"
+      ]
+    },
+    {
+      "id": "2.8",
+      "sec": "III.4.9.2.8",
+      "title": "Dettes envers actionnaires et proches",
+      "risk": "Prêt apparenté non déclaré ou postposition insuffisante.",
+      "assertions": "Exhaustivité, obligations, présentation",
+      "rows": [
+        [
+          "Rapprocher les parties liées des soldes créditeurs et vérifier les conditions.",
+          "Confirmations, conventions et calcul des intérêts."
+        ],
+        [
+          "En cas de découvert, comparer l’étendue de la postposition au besoin actualisé.",
+          "Convention signée, rang, ajournement, intérêts et comptes intermédiaires."
+        ]
+      ],
+      "tip": "Maintenir la dette au bilan et distinguer la couverture d’une éventuelle dispense d’avis au tribunal.",
+      "refs": [
+        "isa550:18",
+        "nas290:21"
+      ]
+    },
+    {
+      "id": "3.1",
+      "sec": "III.4.9.3.1",
+      "title": "Capital social",
+      "risk": "Augmentation enregistrée avant sa prise d’effet.",
+      "assertions": "Existence, exactitude, présentation",
+      "rows": [
+        [
+          "Rapprocher le nominal et les catégories de parts avec les documents sociaux.",
+          "Statuts, extrait du registre et PV notarié."
+        ],
+        [
+          "Suivre les variations et vérifier les libérations en espèces ou en nature.",
+          "Justificatifs bancaires, rapport et attestations applicables."
+        ]
+      ],
+      "tip": "Rapprocher nominal, libération et agio. Vérifier date d’effet et mentions de l’annexe.",
+      "refs": [
+        "isa250:14",
+        "isa500:6"
+      ]
+    },
+    {
+      "id": "3.2",
+      "sec": "III.4.9.3.2",
+      "title": "Réserve légale issue du capital",
+      "risk": "Agio mal classé ou remboursement portant sur une partie indisponible.",
+      "assertions": "Classement, exactitude, présentation",
+      "rows": [
+        [
+          "Reconstituer le produit d’émission au-delà du nominal et les frais imputables.",
+          "Acte d’émission, relevés et décompte de frais."
+        ],
+        [
+          "Comparer les remboursements et la part protégée aux décisions prises.",
+          "Mouvements de réserves, PV et calcul de disponibilité."
+        ]
+      ],
+      "tip": "Séparer la qualification commerciale de la reconnaissance fiscale des apports et contrôler le blocage.",
+      "refs": [
+        "isa250:14",
+        "nas700:45-1"
+      ]
+    },
+    {
+      "id": "3.3",
+      "sec": "III.4.9.3.3",
+      "title": "Réserve légale issue du bénéfice",
+      "risk": "Dotation calculée sur le bénéfice au bilan ou sur le mauvais plafond.",
+      "assertions": "Exactitude, classement",
+      "rows": [
+        [
+          "Recalculer la base après pertes reportées et la dotation nécessaire.",
+          "Résultat, report, capital inscrit et détail des réserves déterminantes."
+        ],
+        [
+          "Isoler les réserves spéciales et vérifier la décision d’affectation.",
+          "PV de l’AG et tableau de variation."
+        ]
+      ],
+      "tip": "Documenter les seuils applicables, la qualité de holding éventuelle et la cohérence avec la proposition du CA.",
+      "refs": [
+        "nas700:45-1",
+        "isa250:14"
+      ]
+    },
+    {
+      "id": "3.4",
+      "sec": "III.4.9.3.4",
+      "title": "Réserves facultatives et résultat reporté",
+      "risk": "Dividende excessif ou compensation de pertes dans le mauvais ordre.",
+      "assertions": "Exactitude, disponibilité, présentation",
+      "rows": [
+        [
+          "Pointer le report après affectation du résultat précédent.",
+          "Comptes approuvés et PV d’affectation."
+        ],
+        [
+          "Rejouer la compensation puis vérifier la disponibilité des réserves.",
+          "Statuts, tableau de variation et proposition du CA."
+        ]
+      ],
+      "tip": "Expliquer séparément l’effet de la décision passée et la conformité de la proposition soumise à la prochaine AG.",
+      "refs": [
+        "nas700:45-1",
+        "isa500:6"
+      ]
+    },
+    {
+      "id": "3.5",
+      "sec": "III.4.9.3.5",
+      "title": "Propres parts du capital",
+      "risk": "Titres propres comptés comme un actif ou rachat sans fonds suffisants.",
+      "assertions": "Classement, exhaustivité, évaluation",
+      "rows": [
+        [
+          "Reconstituer acquisitions, ventes et détention directe et indirecte.",
+          "Relevés de dépôt, registre et contrats des filiales."
+        ],
+        [
+          "Vérifier limites, fonds libres et coût des titres propres détenus directement.",
+          "Prix d’achat, calcul des seuils, PV et annexe."
+        ]
+      ],
+      "tip": "Contrôler le poste négatif des capitaux propres et traiter à part les détentions par une société contrôlée.",
+      "refs": [
+        "isa250:14",
+        "isa550:18"
+      ]
+    },
+    {
+      "id": "3.6",
+      "sec": "III.4.9.3.6",
+      "title": "Réévaluation et réserves d’apports",
+      "risk": "Réserve spéciale distribuée ou apports non justifiés.",
+      "assertions": "Évaluation, classement, présentation",
+      "rows": [
+        [
+          "Vérifier motif, actif admissible, plafond et attestation de réévaluation.",
+          "Expertise, attestation et écriture de contrepartie."
+        ],
+        [
+          "Rapprocher les apports suivis séparément avec les justificatifs et notifications.",
+          "Compte distinct, historique des apports et correspondance avec l’AFC."
+        ]
+      ],
+      "tip": "Vérifier les restrictions, les mentions en annexe et les variations de chaque sous-réserve.",
+      "refs": [
+        "nas290:16",
+        "isa500:6"
+      ]
+    }
+  ],
+  "trees": [
+    {
+      "id": "opinion",
+      "title": "Opinion d’audit",
+      "tables": [
+        77,
+        76
+      ],
+      "nodes": {
+        "start": {
+          "q": "Après les travaux complémentaires et les corrections, que reste-t-il à évaluer ?",
+          "options": [
+            [
+              "Anomalie avérée",
+              "anomalie"
+            ],
+            [
+              "Preuves insuffisantes",
+              "limite"
+            ],
+            [
+              "Comptes réguliers et preuves suffisantes",
+              "ok"
+            ]
+          ]
+        },
+        "anomalie": {
+          "q": "L’anomalie est-elle significative, seule ou cumulée, par sa taille ou sa nature ?",
+          "options": [
+            [
+              "Oui",
+              "diffuse"
+            ],
+            [
+              "Non",
+              "ok"
+            ]
+          ]
+        },
+        "limite": {
+          "q": "Même après les procédures alternatives, les effets possibles pourraient-ils être significatifs ?",
+          "options": [
+            [
+              "Oui",
+              "portee"
+            ],
+            [
+              "Non",
+              "ok"
+            ]
+          ]
+        },
+        "diffuse": {
+          "q": "Les effets sont-ils diffus ? Pense à plusieurs rubriques, à une part substantielle ou à une information fondamentale pour comprendre les comptes.",
+          "options": [
+            [
+              "Oui",
+              "defav"
+            ],
+            [
+              "Non",
+              "reserve"
+            ]
+          ]
+        },
+        "portee": {
+          "q": "Les effets possibles sont-ils diffus, y compris sur une part substantielle des comptes ou une information fondamentale ?",
+          "options": [
+            [
+              "Oui",
+              "refus"
+            ],
+            [
+              "Non",
+              "reslim"
+            ]
+          ]
+        },
+        "ok": {
+          "result": "Opinion non modifiée sur ce point",
+          "reason": "Vérifie les autres motifs, la continuité et les sections légales. En contrôle ordinaire, formule aussi la recommandation à l’AG.",
+          "refs": [
+            "nas700:16",
+            "nas700:45-6"
+          ]
+        },
+        "reserve": {
+          "result": "Réserve pour anomalie",
+          "reason": "Décrire et quantifier les effets si possible. En contrôle ordinaire, une recommandation d’approbation reste possible avec justification.",
+          "refs": [
+            "isa705:7",
+            "nas700:45-7"
+          ]
+        },
+        "reslim": {
+          "result": "Réserve pour limitation",
+          "reason": "Expliquer pourquoi la preuve manque et viser les effets possibles. Motiver la recommandation suisse séparément.",
+          "refs": [
+            "isa705:7",
+            "nas700:45-7"
+          ]
+        },
+        "defav": {
+          "result": "Opinion défavorable",
+          "reason": "Les comptes sont significativement faussés de manière diffuse. Exposer le motif et recommander en principe le refus en contrôle ordinaire.",
+          "refs": [
+            "isa705:8",
+            "nas700:45-7"
+          ]
+        },
+        "refus": {
+          "result": "Impossibilité d’exprimer une opinion",
+          "reason": "Décrire la limitation et les effets possibles. En contrôle ordinaire, recommander en général le refus. Examiner si un report permet d’obtenir les preuves.",
+          "refs": [
+            "isa705:9",
+            "isa705:13",
+            "nas700:45-7"
+          ]
+        }
+      }
+    },
+    {
+      "id": "continuite",
+      "title": "Continuité d’exploitation",
+      "tables": [
+        52,
+        77
+      ],
+      "nodes": {
+        "start": {
+          "q": "Les travaux sur la continuité donnent-ils des preuves suffisantes ?",
+          "options": [
+            [
+              "Oui",
+              "base"
+            ],
+            [
+              "Pas encore",
+              "preuves"
+            ]
+          ]
+        },
+        "base": {
+          "q": "Les comptes utilisent-ils la base de continuité ?",
+          "options": [
+            [
+              "Oui",
+              "justifie"
+            ],
+            [
+              "Non",
+              "autre"
+            ]
+          ]
+        },
+        "justifie": {
+          "q": "Cette hypothèse est-elle appropriée au regard des plans, de la trésorerie et du financement ?",
+          "options": [
+            [
+              "Oui",
+              "incert"
+            ],
+            [
+              "Non",
+              "defav"
+            ]
+          ]
+        },
+        "incert": {
+          "q": "Après prise en compte des mesures crédibles, reste-t-il une incertitude significative ?",
+          "options": [
+            [
+              "Oui",
+              "annexe"
+            ],
+            [
+              "Non",
+              "ok"
+            ]
+          ]
+        },
+        "annexe": {
+          "q": "L’annexe décrit-elle les événements, les plans et l’incertitude significative de manière adéquate ?",
+          "options": [
+            [
+              "Oui",
+              "section"
+            ],
+            [
+              "Non",
+              "diffus"
+            ]
+          ]
+        },
+        "diffus": {
+          "q": "Les effets de l’information manquante sont-ils diffus ?",
+          "options": [
+            [
+              "Oui",
+              "infoDef"
+            ],
+            [
+              "Non",
+              "infoRes"
+            ]
+          ]
+        },
+        "preuves": {
+          "result": "Compléter les travaux",
+          "reason": "Examiner budgets, réalisation des plans et financements. Demander une évaluation prolongée si nécessaire. Si les preuves restent insuffisantes, passer au parcours Opinion, branche limitation.",
+          "refs": [
+            "isa570:13",
+            "isa570:16",
+            "isa570:24"
+          ]
+        },
+        "autre": {
+          "result": "Examiner la base alternative",
+          "reason": "Contrôler son acceptabilité, les valeurs retenues et l’explication fournie. Si elle convient et est bien décrite, envisager une observation si les conditions sont réunies.",
+          "refs": [
+            "isa570:A27",
+            "isa706:8"
+          ]
+        },
+        "defav": {
+          "result": "Opinion défavorable",
+          "reason": "La base utilisée est incorrecte. Une information en annexe ne suffit pas à réparer les valeurs établies sur cette base.",
+          "refs": [
+            "isa570:21"
+          ]
+        },
+        "ok": {
+          "result": "Vérifier les informations résiduelles",
+          "reason": "Si des événements suscitaient un doute important, vérifier les informations exigées. Pas de section d’incertitude significative à ce seul titre.",
+          "refs": [
+            "isa570:20"
+          ]
+        },
+        "section": {
+          "result": "Section spécifique sur l’incertitude significative",
+          "reason": "Sans modifier l’opinion pour ce motif, renvoyer à la note et expliciter l’incertitude dans la section consacrée à la continuité.",
+          "refs": [
+            "isa570:22",
+            "isa701:15"
+          ]
+        },
+        "infoDef": {
+          "result": "Opinion défavorable pour information insuffisante",
+          "reason": "Rendre explicite l’incertitude et l’insuffisance de l’information dans le fondement de l’opinion défavorable.",
+          "refs": [
+            "isa570:23",
+            "isa705:8"
+          ]
+        },
+        "infoRes": {
+          "result": "Réserve pour information insuffisante",
+          "reason": "Décrire l’incertitude et l’omission dans le fondement de l’opinion avec réserve.",
+          "refs": [
+            "isa570:23",
+            "isa705:7"
+          ]
+        }
+      }
+    },
+    {
+      "id": "alerte",
+      "title": "Difficultés financières et avis",
+      "tables": [
+        53,
+        54,
+        55,
+        56
+      ],
+      "nodes": {
+        "start": {
+          "q": "Quel signal veux-tu traiter pour cette SA ? Si plusieurs signaux coexistent, parcours chaque branche.",
+          "options": [
+            [
+              "Liquidités menacées",
+              "liquidite"
+            ],
+            [
+              "Perte de capital possible",
+              "perte"
+            ],
+            [
+              "Indices sérieux de surendettement",
+              "valeurs"
+            ]
+          ]
+        },
+        "perte": {
+          "q": "L’actif net des derniers comptes annuels couvre-t-il moins de la moitié du capital et des réserves légales protégés selon l’art. 725a CO ?",
+          "options": [
+            [
+              "Oui",
+              "organe"
+            ],
+            [
+              "Non",
+              "suivi"
+            ]
+          ]
+        },
+        "organe": {
+          "q": "Y a-t-il un organe de révision ?",
+          "options": [
+            [
+              "Oui",
+              "mesures"
+            ],
+            [
+              "Non",
+              "absence"
+            ]
+          ]
+        },
+        "valeurs": {
+          "q": "La poursuite de l’exploitation est-elle envisagée et justifiable ?",
+          "options": [
+            [
+              "Oui",
+              "continuation"
+            ],
+            [
+              "Non",
+              "liquidation"
+            ]
+          ]
+        },
+        "continuation": {
+          "q": "Le CA doit établir sans délai des comptes intermédiaires et les faire vérifier. Aux valeurs de continuation, les créances sont-elles couvertes ?",
+          "options": [
+            [
+              "Oui",
+              "couvert"
+            ],
+            [
+              "Non",
+              "deux"
+            ],
+            [
+              "Comptes ou contrôle manquants",
+              "exiger"
+            ]
+          ]
+        },
+        "deux": {
+          "q": "Les comptes intermédiaires contrôlés aux valeurs de liquidation couvrent-ils les dettes ?",
+          "options": [
+            [
+              "Oui",
+              "couvertDeux"
+            ],
+            [
+              "Non",
+              "post"
+            ],
+            [
+              "Inconnus",
+              "exiger"
+            ]
+          ]
+        },
+        "liquidation": {
+          "q": "Dans cette situation, les comptes intermédiaires aux valeurs de liquidation suffisent. Après contrôle, les dettes sont-elles couvertes ?",
+          "options": [
+            [
+              "Oui",
+              "couvertLiq"
+            ],
+            [
+              "Non",
+              "post"
+            ],
+            [
+              "Inconnus",
+              "exiger"
+            ]
+          ]
+        },
+        "post": {
+          "q": "Existe-t-il une postposition valable et suffisante, avec rang inférieur, ajournement et intérêts pendant toute la durée du surendettement ?",
+          "options": [
+            [
+              "Oui",
+              "postOk"
+            ],
+            [
+              "Non",
+              "assainir"
+            ]
+          ]
+        },
+        "assainir": {
+          "q": "Des raisons sérieuses permettent-elles de supprimer le découvert en temps utile, au plus dans les 90 jours suivant l’établissement des comptes intermédiaires, sans compromettre davantage les créances ?",
+          "options": [
+            [
+              "Oui",
+              "delai"
+            ],
+            [
+              "Non",
+              "avis"
+            ]
+          ]
+        },
+        "avis": {
+          "q": "Le CA a-t-il avisé le tribunal ou présenté une demande de sursis concordataire ?",
+          "options": [
+            [
+              "Avis effectué",
+              "fait"
+            ],
+            [
+              "Demande de sursis",
+              "sursis"
+            ],
+            [
+              "Ni l’un ni l’autre",
+              "rappel"
+            ]
+          ]
+        },
+        "rappel": {
+          "q": "L’organe de révision rappelle le devoir du CA avec un délai raisonnable et mentionne son obligation subsidiaire. Après ce rappel, le CA reste-t-il inactif ?",
+          "options": [
+            [
+              "Oui",
+              "manifeste"
+            ],
+            [
+              "Non",
+              "fait"
+            ]
+          ]
+        },
+        "manifeste": {
+          "q": "Le surendettement est-il manifeste ?",
+          "options": [
+            [
+              "Oui",
+              "tribunal"
+            ],
+            [
+              "À clarifier",
+              "clarifier"
+            ]
+          ]
+        },
+        "liquidite": {
+          "result": "Art. 725 CO · agir avec célérité",
+          "reason": "Le CA surveille la solvabilité, prend les mesures de trésorerie et d’assainissement nécessaires et sollicite au besoin un sursis. Examiner aussi l’incidence sur la continuité.",
+          "refs": [
+            "nas290:9",
+            "nas290:10",
+            "isa570:16"
+          ]
+        },
+        "suivi": {
+          "result": "Critère de perte de capital non atteint",
+          "reason": "Documenter les deux montants comparés. Tester séparément liquidité et indices de surendettement.",
+          "refs": [
+            "nas290:11"
+          ]
+        },
+        "mesures": {
+          "result": "Art. 725a CO · mesures du CA",
+          "reason": "Vérifier les mesures prises ou proposées à l’AG et la communication appropriée. Rechercher parallèlement les signes de surendettement.",
+          "refs": [
+            "nas290:11",
+            "nas290:12"
+          ]
+        },
+        "absence": {
+          "result": "Contrôle ponctuel malgré l’opting-out",
+          "reason": "Le CA désigne un réviseur agréé pour un contrôle restreint des derniers comptes avant approbation, sauf demande de sursis concordataire. Les mesures du CA demeurent nécessaires.",
+          "refs": [
+            "nas290:15"
+          ]
+        },
+        "couvert": {
+          "result": "Couverture en continuation",
+          "reason": "La poursuite étant admise et la couverture établie, on peut renoncer au second bilan de liquidation. Documenter et suivre la situation.",
+          "refs": [
+            "nas290:16",
+            "nas290:17"
+          ]
+        },
+        "couvertDeux": {
+          "result": "Pas de découvert sur les deux bases",
+          "reason": "Dans ce cas, pas d’avis au titre de l’art. 725b al. 3 CO. Maintenir le suivi des mesures et examiner les autres obligations.",
+          "refs": [
+            "nas290:16",
+            "nas290:23"
+          ]
+        },
+        "couvertLiq": {
+          "result": "Couverture en liquidation",
+          "reason": "Documenter les valeurs nettes réalisables et les coûts de liquidation. Vérifier la base comptable des comptes annuels et l’information donnée.",
+          "refs": [
+            "nas290:16",
+            "isa570:21"
+          ]
+        },
+        "exiger": {
+          "result": "Exiger des comptes actuels vérifiés",
+          "reason": "Le CA les établit sans délai. L’organe de révision ou, à défaut, un réviseur agréé les contrôle. En cas d’inaction, appliquer les diligences relatives aux manquements du CA.",
+          "refs": [
+            "nas290:16",
+            "nas290:19",
+            "nas290:20"
+          ]
+        },
+        "postOk": {
+          "result": "Exception à l’avis sous conditions",
+          "reason": "Contrôler la convention, la solvabilité du créancier et la couverture actualisée. Le découvert subsiste, ainsi que le besoin d’assainissement.",
+          "refs": [
+            "nas290:21",
+            "nas290:22"
+          ]
+        },
+        "delai": {
+          "result": "Suivre l’assainissement sans attendre",
+          "reason": "Le délai de 90 jours est un maximum. Réévaluer immédiatement l’exception si les perspectives ou la protection des créanciers se dégradent.",
+          "refs": [
+            "nas290:21",
+            "nas290:22"
+          ]
+        },
+        "fait": {
+          "result": "Documenter la réaction du CA",
+          "reason": "Obtenir la preuve de la démarche et suivre ses effets sur les comptes, la continuité et les communications.",
+          "refs": [
+            "nas290:23",
+            "nas290:24"
+          ]
+        },
+        "sursis": {
+          "result": "Vérifier la demande et son évolution",
+          "reason": "Contrôler le dépôt effectif et suivre la décision. Réexaminer les obligations si les circonstances changent.",
+          "refs": [
+            "nas290:24",
+            "nas290:25"
+          ]
+        },
+        "tribunal": {
+          "result": "Avis subsidiaire de l’organe de révision",
+          "reason": "Après rappel infructueux, sans demande de sursis et en présence d’un surendettement manifeste, aviser le tribunal. Une démission ne permet pas d’éviter cette obligation.",
+          "refs": [
+            "nas290:25",
+            "nas290:26"
+          ]
+        },
+        "clarifier": {
+          "result": "Lever l’incertitude avec célérité",
+          "reason": "Obtenir les éléments manquants et documenter le caractère manifeste ou non. Suivre l’inaction du CA et réévaluer l’avis subsidiaire.",
+          "refs": [
+            "nas290:24",
+            "nas290:25"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sci",
+      "title": "SCI et stratégie de contrôle",
+      "tables": [
+        63,
+        25,
+        35
+      ],
+      "nodes": {
+        "start": {
+          "q": "Quelle conclusion cherches-tu ?",
+          "options": [
+            [
+              "Existence du SCI en contrôle ordinaire",
+              "existe"
+            ],
+            [
+              "Efficacité pour planifier mes tests",
+              "appui"
+            ]
+          ]
+        },
+        "existe": {
+          "q": "Le SCI est-il adapté à l’entité, documenté, mis en place et appliqué dans les domaines essentiels ?",
+          "options": [
+            [
+              "Oui",
+              "confirme"
+            ],
+            [
+              "Déficiences",
+              "etendue"
+            ]
+          ]
+        },
+        "etendue": {
+          "q": "Les lacunes permettent-elles encore une confirmation globale avec une restriction bien délimitée ?",
+          "options": [
+            [
+              "Oui",
+              "restriction"
+            ],
+            [
+              "Non",
+              "negatif"
+            ]
+          ]
+        },
+        "appui": {
+          "q": "L’équipe compte-t-elle sur les contrôles ou la substance seule est-elle insuffisante ?",
+          "options": [
+            [
+              "Oui",
+              "test"
+            ],
+            [
+              "Non",
+              "substance"
+            ]
+          ]
+        },
+        "test": {
+          "q": "Les tests démontrent-ils le fonctionnement attendu sur la période visée ?",
+          "options": [
+            [
+              "Oui",
+              "combiner"
+            ],
+            [
+              "Non",
+              "revoir"
+            ],
+            [
+              "Pas encore testés",
+              "tester"
+            ]
+          ]
+        },
+        "confirme": {
+          "result": "Confirmation envisageable",
+          "reason": "Documenter les éléments observés et communiquer les faiblesses. Une faiblesse mineure ne bloque pas nécessairement la confirmation.",
+          "refs": [
+            "nas890:44",
+            "nas890:46"
+          ]
+        },
+        "restriction": {
+          "result": "Envisager une restriction ciblée",
+          "reason": "Préciser les domaines touchés et les conséquences pour la stratégie. Examiner les communications au CA.",
+          "refs": [
+            "nas890:49",
+            "nas890:51"
+          ]
+        },
+        "negatif": {
+          "result": "Envisager la non-confirmation",
+          "reason": "Justifier le caractère essentiel des lacunes. Adapter la stratégie et examiner séparément l’effet sur les comptes et leur audit.",
+          "refs": [
+            "nas890:47",
+            "nas890:52"
+          ]
+        },
+        "substance": {
+          "result": "Approche substantive possible",
+          "reason": "Comprendre les contrôles pertinents, apprécier conception et mise en place, puis définir des procédures de substance suffisantes.",
+          "refs": [
+            "isa315:26",
+            "isa330:18"
+          ]
+        },
+        "tester": {
+          "result": "Tester le fonctionnement",
+          "reason": "Choisir nature, période et étendue. Combiner les entretiens avec d’autres procédures et vérifier les dépendances informatiques.",
+          "refs": [
+            "isa330:8",
+            "isa330:10"
+          ]
+        },
+        "combiner": {
+          "result": "Combiner contrôles et substance",
+          "reason": "Adapter les travaux à l’assurance obtenue et conserver la substance requise sur les rubriques significatives.",
+          "refs": [
+            "isa330:18",
+            "isa330:21"
+          ]
+        },
+        "revoir": {
+          "result": "Revoir l’appui prévu",
+          "reason": "Analyser les écarts et tester d’autres contrôles ou renforcer la substance. Si elle ne suffit pas, considérer une limitation.",
+          "refs": [
+            "isa330:17",
+            "isa330:27",
+            "isa705:7"
+          ]
+        }
+      }
+    },
+    {
+      "id": "rapport",
+      "title": "KAM, observation ou autre point",
+      "tables": [
+        78,
+        76,
+        77
+      ],
+      "nodes": {
+        "start": {
+          "q": "De quelle nature est le sujet envisagé ?",
+          "options": [
+            [
+              "Motif d’opinion modifiée",
+              "motif"
+            ],
+            [
+              "Incertitude significative sur la continuité",
+              "continuite"
+            ],
+            [
+              "Autre sujet",
+              "kam"
+            ]
+          ]
+        },
+        "kam": {
+          "q": "ISA-CH 701 s’applique-t-elle et ce sujet communiqué à la gouvernance compte-t-il parmi les plus importants après avoir exigé une attention importante ?",
+          "options": [
+            [
+              "Oui",
+              "cle"
+            ],
+            [
+              "Non",
+              "present"
+            ]
+          ]
+        },
+        "present": {
+          "q": "Le sujet est-il correctement présenté dans les états financiers ?",
+          "options": [
+            [
+              "Oui",
+              "fondamental"
+            ],
+            [
+              "Extérieur aux états financiers",
+              "autre"
+            ],
+            [
+              "Une information requise manque",
+              "motif"
+            ]
+          ]
+        },
+        "fondamental": {
+          "q": "Est-il fondamental pour comprendre les états financiers ?",
+          "options": [
+            [
+              "Oui",
+              "obs"
+            ],
+            [
+              "Non",
+              "rien"
+            ]
+          ]
+        },
+        "autre": {
+          "q": "Aide-t-il à comprendre l’audit, la responsabilité de l’auditeur ou le rapport, et sa communication est-elle permise ?",
+          "options": [
+            [
+              "Oui",
+              "autrePt"
+            ],
+            [
+              "Non",
+              "rien"
+            ]
+          ]
+        },
+        "motif": {
+          "result": "Revenir à l’opinion",
+          "reason": "Évaluer l’incidence selon ISA-CH 705 et utiliser la rubrique appropriée. Une observation ne corrige pas une omission significative.",
+          "refs": [
+            "isa705:7",
+            "isa701:15"
+          ]
+        },
+        "continuite": {
+          "result": "Revenir à ISA-CH 570",
+          "reason": "Vérifier l’adéquation de la base et de l’information. Utiliser le parcours Continuité pour déterminer la section ou la modification requise.",
+          "refs": [
+            "isa570:22",
+            "isa570:23",
+            "isa701:15"
+          ]
+        },
+        "cle": {
+          "result": "Point clé de l’audit",
+          "reason": "Vérifier les exceptions de publication. Décrire la raison du choix, le traitement en audit et le renvoi à la note, sans opinion distincte.",
+          "refs": [
+            "isa701:10",
+            "isa701:13",
+            "isa701:14"
+          ]
+        },
+        "obs": {
+          "result": "Paragraphe d’observations",
+          "reason": "Faire référence au sujet et à la note pertinente. Préciser que ce point ne modifie pas l’opinion.",
+          "refs": [
+            "isa706:8",
+            "isa706:9"
+          ]
+        },
+        "autrePt": {
+          "result": "Paragraphe relatif à d’autres points",
+          "reason": "Vérifier les restrictions légales et la pertinence pour le lecteur avant de choisir l’emplacement.",
+          "refs": [
+            "isa706:10",
+            "isa706:11"
+          ]
+        },
+        "rien": {
+          "result": "Pas de paragraphe supplémentaire pour ce seul motif",
+          "reason": "Documenter le jugement et vérifier les autres obligations de communication.",
+          "refs": [
+            "isa706:8",
+            "isa706:10"
+          ]
+        }
+      }
+    },
+    {
+      "id": "prestataire",
+      "title": "Prestataire de services",
+      "tables": [
+        31,
+        34,
+        35
+      ],
+      "nodes": {
+        "start": {
+          "q": "Les services externalisés influencent-ils les comptes et le système d’information pertinent ?",
+          "options": [
+            [
+              "Oui",
+              "comprendre"
+            ],
+            [
+              "Non",
+              "hors"
+            ]
+          ]
+        },
+        "comprendre": {
+          "q": "Les flux et contrôles sont-ils suffisamment compris à partir des informations disponibles chez le client ?",
+          "options": [
+            [
+              "Oui",
+              "appui"
+            ],
+            [
+              "Non",
+              "chercher"
+            ]
+          ]
+        },
+        "appui": {
+          "q": "Faut-il s’appuyer sur le fonctionnement des contrôles du prestataire ?",
+          "options": [
+            [
+              "Oui",
+              "type"
+            ],
+            [
+              "Non",
+              "substance"
+            ]
+          ]
+        },
+        "type": {
+          "q": "Un rapport de type 2 approprié couvre-t-il les contrôles et la période utiles ?",
+          "options": [
+            [
+              "Oui",
+              "lire"
+            ],
+            [
+              "Non ou type 1 seul",
+              "autre"
+            ]
+          ]
+        },
+        "hors": {
+          "result": "Justifier le périmètre",
+          "reason": "Documenter la prestation et la raison de son absence d’effet sur l’information financière pertinente.",
+          "refs": [
+            "isa402:9"
+          ]
+        },
+        "chercher": {
+          "result": "Compléter la compréhension",
+          "reason": "Obtenir un rapport adapté de type 1 ou 2, interroger le prestataire par le client, le visiter ou recourir à un autre auditeur. Puis réévaluer les risques.",
+          "refs": [
+            "isa402:12",
+            "isa402:13"
+          ]
+        },
+        "substance": {
+          "result": "Vérifier la faisabilité des tests",
+          "reason": "Établir si les pièces du client suffisent. Sinon, réaliser des procédures chez le prestataire ou les confier à un autre auditeur.",
+          "refs": [
+            "isa402:15"
+          ]
+        },
+        "lire": {
+          "result": "Apprécier le rapport et les exceptions",
+          "reason": "Contrôler la compétence et l’indépendance, les tests, la période, les exceptions et les contrôles complémentaires du client. Couvrir les lacunes.",
+          "refs": [
+            "isa402:13",
+            "isa402:17"
+          ]
+        },
+        "autre": {
+          "result": "Obtenir une preuve de fonctionnement",
+          "reason": "Tester les contrôles chez le prestataire ou faire intervenir un autre auditeur. Si la preuve demeure insuffisante, examiner l’incidence sur le rapport.",
+          "refs": [
+            "isa402:16",
+            "isa402:20"
+          ]
+        }
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "ids": [
+        "isa315",
+        "isa330"
+      ],
+      "title": "Identifier ou répondre",
+      "focus": [
+        "Où une erreur significative pourrait-elle survenir ?",
+        "Quel test répond au risque évalué ?"
+      ],
+      "example": "Ventes anticipées. Identifier le risque de coupure, puis contrôler les bons de livraison autour de la clôture.",
+      "tables": [
+        24,
+        25
+      ]
+    },
+    {
+      "ids": [
+        "isa705",
+        "isa706"
+      ],
+      "title": "Modifier ou attirer l’attention",
+      "focus": [
+        "L’opinion doit-elle changer pour anomalie ou manque de preuve ?",
+        "Faut-il attirer l’attention sur un point ou expliquer le rapport ?"
+      ],
+      "example": "Une annexe omise significative relève de 705. Un sujet correctement décrit et fondamental peut relever de 706 si les conditions sont remplies.",
+      "tables": [
+        77,
+        76
+      ]
+    },
+    {
+      "ids": [
+        "isa700",
+        "nas700"
+      ],
+      "title": "Quelle norme 700 ?",
+      "focus": [
+        "Rapport général sous NA-CH hors contrôle ordinaire suisse.",
+        "Rapport de contrôle ordinaire avec ses obligations suisses."
+      ],
+      "example": "Pour une SA en contrôle ordinaire, partir de NAS-CH 700 et traiter la recommandation à l’AG.",
+      "tables": [
+        75,
+        76
+      ]
+    },
+    {
+      "ids": [
+        "isa570",
+        "nas290"
+      ],
+      "title": "Continuité ou avis",
+      "focus": [
+        "La base de continuation et les informations sont-elles appropriées ?",
+        "Quelles mesures légales et quelles alertes face aux difficultés ?"
+      ],
+      "example": "Une postposition valable peut dispenser d’avis tout en laissant une incertitude sur la continuité.",
+      "tables": [
+        52,
+        56
+      ]
+    },
+    {
+      "ids": [
+        "isa320",
+        "isa450"
+      ],
+      "title": "Fixer ou évaluer les seuils",
+      "focus": [
+        "Quelles grandeurs fixer et revoir pour planifier les travaux ?",
+        "Comment cumuler, communiquer et apprécier les anomalies trouvées ?"
+      ],
+      "example": "Trois petites erreurs peuvent ensemble changer la décision. Revoir la base et le cumul, y compris la nature des écarts.",
+      "tables": [
+        19,
+        22,
+        48
+      ]
+    },
+    {
+      "ids": [
+        "isa315",
+        "nas890"
+      ],
+      "title": "Deux objectifs pour le SCI",
+      "focus": [
+        "Comprendre les contrôles pour évaluer les risques.",
+        "Conclure sur l’existence du SCI dans le cadre suisse."
+      ],
+      "example": "Une lacune peut changer l’évaluation du risque sans empêcher à elle seule toute confirmation du SCI.",
+      "tables": [
+        27,
+        63
+      ]
+    },
+    {
+      "ids": [
+        "nas890",
+        "isa330"
+      ],
+      "title": "Existence ou fonctionnement",
+      "focus": [
+        "Puis-je confirmer que le SCI existe ?",
+        "Puis-je compter sur les contrôles pendant la période ?"
+      ],
+      "example": "Un visa observé en décembre ne documente pas le fonctionnement sur tout l’exercice.",
+      "tables": [
+        63,
+        25
+      ]
+    },
+    {
+      "ids": [
+        "isa501",
+        "isa505"
+      ],
+      "title": "Inventaire ou confirmation",
+      "focus": [
+        "Quelles diligences particulières selon l’objet ?",
+        "Comment maîtriser une confirmation externe ?"
+      ],
+      "example": "Pour des stocks significatifs chez un tiers, examiner les exigences de 501 puis, si confirmation, appliquer 505.",
+      "tables": [
+        38,
+        40
+      ]
+    },
+    {
+      "ids": [
+        "isa540",
+        "isa620"
+      ],
+      "title": "Estimation et expert",
+      "focus": [
+        "La méthode, les données et les hypothèses sont-elles raisonnables ?",
+        "Comment encadrer les travaux d’un expert choisi par l’auditeur ?"
+      ],
+      "example": "Évaluer une provision complexe avec un actuaire. L’auditeur reste responsable de sa conclusion.",
+      "tables": [
+        26,
+        41
+      ]
+    },
+    {
+      "ids": [
+        "isa260",
+        "isa265"
+      ],
+      "title": "Communication au CA",
+      "focus": [
+        "Quels points du déroulement et des conclusions communiquer ?",
+        "Comment communiquer les déficiences identifiées du SCI ?"
+      ],
+      "example": "Une faiblesse importante du processus achats appelle une communication écrite adaptée aux responsables de la gouvernance.",
+      "tables": [
+        63
+      ]
+    },
+    {
+      "ids": [
+        "isa560",
+        "isa570"
+      ],
+      "title": "Événement et continuité",
+      "focus": [
+        "Quand le fait est-il connu et quelles suites lui donner ?",
+        "Que signifie le fait pour l’avenir de l’exploitation ?"
+      ],
+      "example": "Une banque retire son financement après clôture. Dater la découverte puis tester le financement de remplacement.",
+      "tables": [
+        57,
+        52
+      ]
+    },
+    {
+      "ids": [
+        "isa600",
+        "isa610"
+      ],
+      "title": "Composant ou audit interne",
+      "focus": [
+        "Comment piloter les travaux sur les composants d’un groupe ?",
+        "Dans quelle mesure utiliser les travaux de la fonction d’audit interne ?"
+      ],
+      "example": "Identifier d’abord qui a réalisé les travaux et dans quel rôle. L’équipe de groupe conserve la responsabilité de son opinion.",
+      "tables": [
+        81,
+        82
+      ]
+    },
+    {
+      "ids": [
+        "isa701",
+        "isa706"
+      ],
+      "title": "KAM ou observation",
+      "focus": [
+        "Quels points ont été les plus importants pour conduire l’audit ?",
+        "Quel élément déjà présenté est fondamental pour le lecteur ?"
+      ],
+      "example": "Un sujet retenu comme KAM ne se répète pas en observation pour la même raison.",
+      "tables": [
+        78
+      ]
+    },
+    {
+      "ids": [
+        "isa240",
+        "isa250"
+      ],
+      "title": "Fraude ou non-conformité",
+      "focus": [
+        "Existe-t-il une anomalie intentionnelle ?",
+        "Quelle loi est concernée et quelles suites impose-t-elle ?"
+      ],
+      "example": "Une commission dissimulée peut déclencher les deux analyses. Traiter l’effet comptable et les obligations de signalement.",
+      "tables": [
+        29,
+        30,
+        70
+      ]
+    },
+    {
+      "ids": [
+        "isa500",
+        "isa580"
+      ],
+      "title": "Preuves et déclarations",
+      "focus": [
+        "Ai-je des preuves suffisantes et appropriées ?",
+        "Quelles confirmations écrites obtenir des dirigeants ?"
+      ],
+      "example": "Une lettre de déclaration ne remplace pas les pièces nécessaires sur la propriété d’un actif.",
+      "tables": [
+        39,
+        51
+      ]
+    },
+    {
+      "ids": [
+        "isa520",
+        "isa530"
+      ],
+      "title": "Analytique ou sondage",
+      "focus": [
+        "Le montant cadre-t-il avec une attente indépendante assez précise ?",
+        "Comment sélectionner et projeter à partir d’une partie de la population ?"
+      ],
+      "example": "Pour les intérêts, construire une attente. Pour les factures, définir la population puis évaluer les écarts du sondage.",
+      "tables": [
+        43,
+        47,
+        48
+      ]
+    },
+    {
+      "ids": [
+        "isqm1",
+        "isqm2"
+      ],
+      "title": "Qualité du cabinet ou revue",
+      "focus": [
+        "Comment le cabinet conçoit-il et suit-il son système de gestion de la qualité ?",
+        "Qui peut revoir la mission et comment réaliser la revue ?"
+      ],
+      "example": "Distinguer la politique qui impose une revue de l’exécution de cette revue par une personne éligible.",
+      "tables": [
+        14,
+        15
+      ]
+    },
+    {
+      "ids": [
+        "isa710",
+        "isa720"
+      ],
+      "title": "Comparatifs ou autres informations",
+      "focus": [
+        "Les chiffres comparatifs intégrés aux comptes sont-ils fiables et bien présentés ?",
+        "Les autres parties du rapport annuel sont-elles cohérentes avec les comptes et les connaissances acquises ?"
+      ],
+      "example": "Un chiffre N−1 dans le bilan et le même chiffre dans le commentaire de gestion n’appellent pas les mêmes travaux.",
+      "tables": [
+        58,
+        59
+      ]
+    }
+  ]
+}

@@ -352,12 +352,13 @@ function appZoomTabReset() {
 
 document.addEventListener('DOMContentLoaded', async () => {
     await waitForApi();
-    const direct = location.hash === '#reperes';
-    if (direct) normesOpenView('reperes');
-    else navigate('dashboard');
-    window.addEventListener('hashchange', () => {
-        if (location.hash === '#reperes') normesOpenView('reperes');
-    });
+    const auditLink = () => {
+        if (location.hash === '#reperes') { normesOpenView('reperes'); return true; }
+        return typeof NAAtelier !== 'undefined' && NAAtelier.route(location.hash);
+    };
+    const direct = auditLink();
+    if (!direct) navigate('dashboard');
+    window.addEventListener('hashchange', auditLink);
 
     // "Reprends ici" banner — restore last context
     setTimeout(() => {

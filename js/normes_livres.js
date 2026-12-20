@@ -206,7 +206,7 @@ function _nalSearchHtml(q) {
 
 // ── Lecture : une norme de la NA-CH ──────────────────────────────────
 function _nalTop(label, i, L) {
-    return `<div class="nal-top"><button class="na-btn sm" onclick="naLivresHome()">← Sommaire</button>${NARep.returning() ? '<button class="na-btn sm primary" onclick="NARep.back()">← Repères</button>' : '<span class="nal-top-t">' + label + '</span>'}
+    return `<div class="nal-top"><button class="na-btn sm" onclick="naLivresHome()">← Sommaire</button>${typeof NAAtelier !== 'undefined' && NAAtelier.returning() ? '<button class="na-btn sm primary" onclick="NAAtelier.resume()">← Outils</button>' : NARep.returning() ? '<button class="na-btn sm primary" onclick="NARep.back()">← Repères</button>' : '<span class="nal-top-t">' + label + '</span>'}
       <select class="nr-jump" aria-label="Aller à une rubrique du chapitre" onchange="naLivreJump(this.value);this.selectedIndex=0"><option value="">Aller à une rubrique…</option></select>
       <span class="nal-top-n"><button class="na-btn sm" ${i <= 0 ? 'disabled' : ''} onclick="naLivresStep(-1)" aria-label="Chapitre précédent">‹</button><small>${i + 1}/${L.length}</small><button class="na-btn sm" ${i >= L.length - 1 ? 'disabled' : ''} onclick="naLivresStep(1)" aria-label="Chapitre suivant">›</button></span></div>`;
 }
@@ -331,7 +331,7 @@ function _nalMsaHtml(num) {
     const nm = (s) => s[5] != null ? `<small>Nm ${s[5]}${s[6] != null && s[6] !== s[5] ? '–' + s[6] : ''}</small>` : '';
     const blocks = (sec) => (d.bySec[sec] || []).map(b => `<div class="nal-blk"><h5>${_naEsc(b.h)} <button class="nal-les" onclick="${_naOn('naCoursOpen', b.l)}" title="Ouvrir la leçon complète">📖 leçon</button></h5><div class="nal-md">${_nacMd(b.md)}</div></div>`).join('')
         + (d.msa[sec] ? `<div class="nal-blk"><div class="nal-md">${_nacMd(d.msa[sec])}</div></div>` : '')
-        + (d.msaTab[sec] || []).map(t => `<button class="nal-tab" onclick="${_naOn('naOpenPdf', 'msa', t[2] + _naOff(), 0, 'Tableau ' + t[0])}">📊 Tableau ${t[0]} — ${_naEsc(t[1])} <small>p. ${t[2]}</small></button>`).join('');
+        + (d.msaTab[sec] || []).map(t => `<button class="nal-tab" onclick="${_naOn('NAAtelier.openTable', t[0])}">📊 Tableau ${t[0]} — ${_naEsc(t[1])} <small>p. ${t[2]}</small></button>`).join('');
     let html = blocks(num);
     const idx = S.findIndex(s => s[0] === num);
     for (let k = idx + 1; k < S.length; k++) {
