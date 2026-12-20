@@ -2,6 +2,11 @@
 import json, sys, random, re
 sys.path.insert(0, __import__('os').path.dirname(__file__))
 import qcm_lib, qcm_a, qcm_b, qcm_c, qcm_d  # noqa
+import glob as _glob, importlib as _il, os as _os
+N_OLD = len(qcm_lib.Q)  # les questions des lots a–d gardent leur ordre et leur mélange d'options
+for _f in sorted(_glob.glob(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'qcm_e*.py'))):
+    _il.import_module(_os.path.basename(_f)[:-3])
+for _i, _q in enumerate(qcm_lib.Q): _q['_new'] = _i >= N_OLD
 data = json.load(open(sys.argv[1], encoding='utf-8'))   # data/normes_audit.json
 out = sys.argv[2]
 MOD = {}
@@ -49,9 +54,15 @@ if errs:
 rnd = random.Random(2027)
 for g in groups.values():
     for q in g['questions']:
-        if q['type'] == 'mcq':
+        if q['type'] == 'mcq' and not q['_new']:
             opts = q['options']; good = opts[q['answer']]
             rnd.shuffle(opts); q['answer'] = opts.index(good)
+for g in groups.values():
+    for q in g['questions']:
+        if q['type'] == 'mcq' and q['_new']:
+            opts = q['options']; good = opts[q['answer']]
+            random.Random(q['id']).shuffle(opts); q['answer'] = opts.index(good)
+        q.pop('_new', None)
 order = [n['id'] for n in data['norms']] + ['msa1', 'msa2', 'msa3', 'msa4', 'msa5']
 res = {'_note': "QCM NA-CH 2026 et MSA contrôle ordinaire 2024 — rédigés en mots propres ; chaque explication renvoie au paragraphe (NA-CH) ou à la section (MSA). Lu par _build_qcm_catalog (api-client-static.js) : relancer tools/sync_subapps.py --write qcm après modification.",
        'groups': [groups[k] for k in order if k in groups]}
