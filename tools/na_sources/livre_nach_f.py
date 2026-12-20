@@ -24,7 +24,7 @@ Rapport **écrit** (§ 20), avec dans l'ordre (§ 21–49) :
 5. **Responsabilités de la direction** (établissement, contrôle interne, continuité) et du **gouvernement d'entreprise** ;
 6. **Responsabilités de l'auditeur** (assurance raisonnable, jugement, esprit critique, procédures) — dans le rapport, en annexe ou par renvoi au site d'une autorité ; 🇨🇭 renvoi au site d'EXPERTsuisse possible (§ 42-1) ;
 7. **Autres obligations légales** dans une section séparée ;
-8. **Nom de l'associé** (entités cotées), **signature**, **adresse**, **date** (pas avant d'avoir les éléments probants et l'approbation des comptes).
+8. **Nom de l'associé** (entités cotées), **signature**, **adresse**, **date** (pas avant d'avoir les éléments probants, que tous les états soient établis et que la direction en ait **assumé la responsabilité**).
 - Rapport imposé par la loi, ou audit selon deux jeux de normes : conditions (§ 50–52) ; 🇨🇭 audit à la fois ISA et NA-CH, mention des ISA pour les IFRS / US GAAP (§ 51-1 à 51-3).
 """),
 ('Informations supplémentaires', "Informations **non exigées** par le référentiel présentées avec les états financiers : couvertes par l'opinion si elles en font partie intégrante ; sinon les **distinguer** clairement (§ 53–54)."),
@@ -47,28 +47,30 @@ norm('nas700',
 - Apprécier méthodes, estimations, qualité des informations, terminologie, aspects qualitatifs et biais (§ 12–13), présentation sincère pour un référentiel d'image fidèle (§ 14), description du référentiel (§ 15).
 """),
 ('Forme', "Non modifiée ou modifiée selon [[nach:isa705]] (§ 16–19). 🇨🇭 Une opinion modifiée a des **conséquences sur la recommandation** d'approbation (§ 17-1)."),
-('Rapport de l', "Rapport **écrit** (§ 20) ; 🇨🇭 recueil de **modèles** NA-CH (§ 20-1). Structure : titre, destinataire (**l'assemblée générale**), opinion, fondement, continuité, KAM, autres informations, responsabilités, autres obligations légales, nom, signature, lieu, date (§ 21–49)."),
+('Rapport de l', "Rapport **écrit** (§ 20) ; 🇨🇭 recueil de **modèles** NA-CH (§ 20-1). Structure : titre, destinataire (**l'assemblée générale**), opinion, fondement, continuité, KAM, autres informations, responsabilités, autres obligations légales, nom, signature, lieu, date (§ 21–49). 🇨🇭 Société d'intérêt public en IFRS ou autre référentiel étranger : audit aussi selon les **ISA** (ou normes équivalentes reconnues par l'ASR), **en plus** des NA-CH (§ 51-2)."),
 ('Opinion d', """
 - Section « **Opinion d'audit** » en tête (§ 23) ; 🇨🇭 elle cite les dispositions **légales et statutaires** (« conformes à la loi suisse et aux statuts ») (§ 23-1).
-- Identifier l'entité, les états audités, la date, les **principes appliqués** (§ 24 ; 🇨🇭 § 24-1) ; comptes conformes à la loi mais sans image fidèle (§ 24-2) ; **consolidés** selon un référentiel reconnu (art. 963b, al. 3, CO) (§ 24-3) ; référentiel suisse → pas besoin de préciser le pays (§ 27-1).
+- Identifier l'entité, les états audités, la date, les **principes appliqués** (§ 24 ; 🇨🇭 § 24-1) ; comptes conformes à la loi mais sans image fidèle (§ 24-2) ; **consolidés** établis selon l'art. 963b, al. 3, CO (sans référentiel reconnu ni image fidèle) : opinion « conformes à la loi suisse » et aux règles de consolidation et d'évaluation exposées dans l'annexe (§ 24-3) ; référentiel suisse → pas besoin de préciser le pays (§ 27-1).
 """),
 ('Fondement de l’opinion d’audit', "Section qui suit l'opinion : audit selon la **loi suisse et les NA-CH**, renvoi à la section des responsabilités, éléments probants suffisants (§ 28)."),
 ('Indépendance', """
 - 🇨🇭 Déclaration que l'auditeur est **indépendant** au regard de la loi suisse et des règles de la profession (§ 28-1) ; l'indépendance est une **responsabilité partagée** auditeur / entité (§ 28-2).
-- **Violation** des règles d'indépendance pendant l'exercice → la **mentionner** dans le rapport (§ 28-3) ; rester attentif aux autres menaces (§ 28-4).
+- **Violation** des règles d'indépendance pendant l'exercice (non manifestement insignifiante) → la **mentionner** dans le rapport résumé à l'AG, avec les **mesures** prises pour rétablir l'indépendance (§ 28-3) ; autres menaces ramenées à un niveau acceptable par des mesures de sauvegarde → forme standard, mais à exposer dans le **rapport détaillé** au CA (§ 28-4).
 """),
 ('Existence du système', "🇨🇭 La vérification de l'**existence du SCI** et son rapport relèvent de [[nach:nas890]] (§ 45-4)."),
 ('Autres objets', """
 - 🇨🇭 Opinion sur la **proposition d'emploi du bénéfice** (et autres objets statutaires) : conforme à la loi et aux statuts (§ 45-5).
-- **Recommandation** à l'AG d'**approuver ou de refuser** les comptes (§ 45-6) : réserve → approbation possible, **justifiée** ; opinion **défavorable** → recommander le **refus** ; impossibilité d'exprimer une opinion → pas de recommandation (§ 45-7).
+- **Recommandation** à l'AG d'**approuver ou de refuser** les comptes (§ 45-6) : réserve → approbation possible, **justifiée** ; opinion **défavorable** → recommander le **refus** ; impossibilité d'exprimer une opinion → en général recommandation de **refus** (ou report du rapport pour réunir les éléments probants) (§ 45-7). Le refus permet au CA de **corriger** les comptes ; approuver malgré une opinion défavorable reste exceptionnel.
 - Exceptionnellement, approbation **sous condition** simple et claire (§ 45-8).
 """),
 ('Obligations d', """
-- 🇨🇭 Annonce des violations en **deux étapes** (art. 728c CO) : d'abord **par écrit au CA** ; puis à l'**AG** si elles sont **graves** ou si le CA ne prend pas de mesures (§ 45-9 à 45-10).
-- L'organe de révision vérifie la conformité des **comptes**, pas de **toute la gestion** : l'absence de remarque ne prouve pas l'absence de violation (§ 45-11, § 45-12).
+- 🇨🇭 Annonce des violations en **deux étapes** (art. 728c CO) : d'abord **par écrit au CA**, en général dans le **rapport détaillé** (§ 45-9) ; puis à l'**AG**, dans le rapport résumé, si elles sont **graves** ou si le CA ne prend pas de mesures adéquates après l'avertissement (§ 45-10).
+- Cet avis à l'AG figure **après** la recommandation et n'a **aucun effet** sur l'opinion ni sur la recommandation (§ 45-10).
+- Il peut viser d'autres domaines (droit social, fiscal, pénal), mais l'organe de révision ne recherche pas de violations hors de son contrôle des comptes : il ne signale que les violations **essentielles, claires ou évidentes** (ex. pas de comptes consolidés, remboursement de capital interdit, AG tenue après six mois) (§ 45-11, § A61-5).
+- L'absence de remarque ne prouve pas que la gestion est conforme à la loi (§ 45-12).
 """),
 ('Nom de l', "🇨🇭 Indiquer le **réviseur responsable** et son **agrément** (art. 728b, al. 2, ch. 3, CO) ; il signe le rapport (§ 46)."),
-('Date du rapport', "Pas avant d'avoir des éléments probants suffisants, que **tous les états** soient établis et que l'organe compétent les ait **approuvés** (§ 49)."),
+('Date du rapport', "Pas avant d'avoir des éléments probants suffisants, que **tous les états** soient établis et que la **direction** en ait assumé la responsabilité : jamais avant la **signature ou l'approbation formelle** des comptes par la direction (art. 958, al. 3, CO) (§ 49). ⚠️ Pas l'approbation par l'AG, qui vient après le rapport."),
 ('Informations supplémentaires', "Mêmes règles qu'en ISA-CH 700 pour les informations non exigées (§ 53–54)."),
 ('Modalités', """
 - 🇨🇭 Indépendance renforcée des **sociétés d'intérêt public** (art. 11 LSR) (§ A34-2).
@@ -101,7 +103,7 @@ Entonnoir (§ 9–10) :
 ('Documentation', "Documenter les points ayant demandé une attention importante, la raison du choix des KAM ou de l'absence de KAM, et les raisons d'une non-communication (§ 18)."),
 ('Modalités', """
 - Une description utile est **spécifique** à l'entité, évite le jargon et ne donne pas d'opinion séparée sur un élément (§ A34–A51).
-- 🇨🇭 Le secret de révision (art. 730b CO) limite la divulgation d'**informations originales** non publiées par l'entité (voir [[nach:isa210:A25-1]]).
+- 🇨🇭 Le **secret de révision** (art. 730b, al. 2, CO) n'empêche **pas** de publier des KAM : ils décrivent le travail de l'auditeur, pas les secrets d'affaires de l'entité ; il est recommandé de l'annoncer dans la **lettre de mission** (voir [[nach:isa210:A25-1]]).
 📌 Dans le MSA : [[msa:III.8.2]].
 """),
 )
@@ -129,7 +131,7 @@ norm('isa705',
 """),
 ('Communication avec', "Informer **à l'avance** le gouvernement d'entreprise de l'opinion modifiée envisagée et de sa formulation (§ 30)."),
 ('Modalités', """
-- Une réserve pour **limitation** se rédige « à l'exception des incidences éventuelles » ; une réserve pour **anomalie** « à l'exception des incidences du point décrit » (§ A17–A18 et annexe : modèles).
+- Réserve pour **anomalie** : « sous réserve des incidences » du ou des points décrits ; réserve pour **limitation** : « sous réserve des incidences **éventuelles** » (§ 17). Pas de formule floue dans la section Opinion (§ A20). 🇨🇭 Opinion de **conformité** (loi suisse et statuts) : « à l'exception des conséquences » des points décrits ; image fidèle : « sous réserve de l'incidence » (§ 17-1). Modèles dans le recueil NA-CH (§ A17–A18).
 - 🇨🇭 Démission : le conseil d'administration doit être informé des **motifs** (art. 730a, al. 3, CO) (§ A15-1).
 📌 Rapport modifié dans le MSA : [[msa:III.8.2]].
 """),
@@ -147,7 +149,7 @@ norm('isa706',
 ('Communication avec', "Informer le gouvernement d'entreprise de l'intention d'inclure ces paragraphes et de leur libellé (§ 12)."),
 ('Modalités', """
 - Usage **modéré** : trop d'observations diluent leur portée (§ A6).
-- 🇨🇭 Les points sur d'autres obligations légales vont dans la section « **Rapport sur d'autres obligations légales et réglementaires** » (§ A16-1).
+- 🇨🇭 À placer sous le titre « **Rapport sur d'autres obligations légales et réglementaires** » notamment : **perte de capital**, **surendettement** ou **postposition** de créances (art. 725a / 725b CO, voir [[nach:nas290]]) et les conséquences juridiques possibles selon l'art. 725b CO (§ A16-1).
 """),
 )
 
@@ -160,7 +162,7 @@ norm('isa710',
 ('Définitions', "Informations comparatives, **chiffres correspondants**, **états financiers comparatifs** (§ 6)."),
 ('Procédures', """
 - Vérifier que les comparatifs **concordent** avec les comptes précédents (ou sont correctement retraités) et que les **méthodes** sont cohérentes (§ 7).
-- Anomalie découverte dans les comptes précédents → procédures supplémentaires ; comptes précédents corrigés ? (§ 8) 🇨🇭 Correction d'erreurs selon le référentiel (§ 8-2, § 8-3).
+- Anomalie possible dans les comparatifs → procédures supplémentaires (et [[nach:isa560]] si l'on avait audité l'exercice précédent) ; comptes précédents corrigés → comparatifs alignés sur eux (§ 8). 🇨🇭 Comptes selon le **CO** : l'anomalie significative de l'exercice précédent se corrige en principe dans le **compte de résultat de l'exercice en cours**, avec explication dans l'**annexe** ; les reclassements sans effet sur le résultat ni sur les fonds propres sont admis avec explication (§ 8-2). RPC / IFRS : traitement propre au référentiel (ex. retraitement) (§ 8-3).
 - Déclarations écrites pour **tous** les exercices couverts (§ 9).
 """),
 ('Rapport d', "Rapport selon l'approche (§ 10–19)."),
@@ -169,7 +171,7 @@ norm('isa710',
 - Exercice précédent audité par un **autre auditeur** : on peut le mentionner dans un paragraphe « autre point » (§ 13) ; **non audité** : le dire (§ 14).
 """),
 ('États financiers comparatifs', "L'opinion porte sur **chaque exercice** présenté ; elle peut différer de l'opinion émise précédemment → expliquer pourquoi (§ 15–19)."),
-('Modalités', "🇨🇭 En Suisse, les chiffres de l'exercice précédent font partie des comptes annuels (chiffres correspondants) ; le **destinataire** du rapport est l'organe qui approuve les comptes (§ 8-1). 📌 Dans le MSA : [[msa:III.4.13]]."),
+('Modalités', "🇨🇭 En Suisse, les chiffres de l'exercice précédent font partie des comptes annuels (chiffres correspondants). Audit légal : rapport adressé à l'organe qui approuve les comptes ; **révoquer** des comptes déjà approuvés exige une décision de cet organe, une nouvelle approbation et un nouveau rapport avec la recommandation correspondante — seulement dans de **rares cas** (erreurs graves), en tenant compte des effets juridiques de la première approbation (§ 8-1). 📌 Dans le MSA : [[msa:III.4.13]]."),
 )
 
 norm('isa720',
@@ -189,7 +191,7 @@ norm('isa720',
 ('Réponse de l’auditeur lorsqu’il existe', "L'anomalie est dans les **états financiers** ou la connaissance de l'auditeur doit être mise à jour → réagir selon les autres normes (§ 20)."),
 ('Rapport', """
 - Section « **Autres informations** » si l'auditeur a obtenu des autres informations à la date du rapport (entités **cotées** : aussi celles attendues après) (§ 21–22) : responsabilités de la direction, ce qui a été obtenu, absence d'opinion, **résultat** de la lecture (rien à signaler ou description de l'anomalie non corrigée) (§ 22).
-- 🇨🇭 Responsabilité du **CA** pour le rapport de gestion ; formulation suisse du résultat (§ 22-1, § 22-2).
+- 🇨🇭 La mention sur la responsabilité vise l'organe désigné par le droit selon la forme juridique (art. 958, al. 3, CO ; le CA pour la SA) (§ 22-1). Décrire une anomalie non corrigée doit respecter le **secret de révision et des affaires** (art. 730b, al. 2, CO ; art. 162 et 321 CP) : demander d'en être délié ; à défaut, avis juridique, démission si possible, ou mention compatible avec le secret (renvoi à des informations publiques, ou indication qu'on ne peut pas commenter) (§ 22-2).
 - Opinion modifiée : en tenir compte dans la section (§ 23) ; rapport prescrit par la loi (§ 24).
 """),
 ('Documentation', "Documenter les procédures sur les autres informations et la **version finale** lue (§ 25)."),

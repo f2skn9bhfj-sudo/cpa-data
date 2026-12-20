@@ -3,7 +3,7 @@ from livre_lib import exam
 
 exam('pp',
 retenir=[
-    "NA-CH = **ISA-CH** (ISA reprises avec adaptations suisses) + **NAS-CH** (normes purement suisses : 290, 700, 870, 880, 890, 980) (§ 13, § 22).",
+    "NA-CH = **ISA-CH** (ISA reprises avec adaptations suisses) + **NAS-CH 290 et 700** ; les NAS-CH 870, 880, 890 et 980 visent d'**autres missions d'assurance** et ne font pas partie des NA-CH (§ 13, § 22, § 69).",
     "Le **contrôle restreint** suit la **NCR**, pas la NA-CH (§ 11–12, § 62).",
     "On ne peut se réclamer des normes que si **toutes** les normes pertinentes ont été appliquées (§ 31).",
     "Les **RA** orientent la pratique mais sont **moins contraignantes** qu'une norme (§ 73).",
@@ -40,7 +40,7 @@ pieges=[
 quiz=[
     ("Quelles sont les trois parties d'une mission d'assurance ?", "Le **professionnel**, la **partie responsable** et les **destinataires visés** (§ 27)."),
     ("Formulez une conclusion d'assurance limitée.", "« Nous n'avons rien relevé qui nous laisse penser que… » : forme **négative** (§ 86)."),
-    ("Que faire si les critères s'avèrent inappropriés après l'acceptation ?", "Conclusion **modifiée** (réserve ou défavorable) ou démission si la loi le permet (§ 92)."),
+    ("Que faire si les critères s'avèrent inappropriés après l'acceptation ?", "Envisager le **retrait** si la loi le permet ; si l'on poursuit : réserve ou conclusion défavorable si cela risque d'induire les destinataires en erreur, sinon réserve ou impossibilité de conclure (§ 92)."),
     ("Le risque lié à la mission peut-il être nul ?", "Non, rarement possible ou économique : l'assurance raisonnable est **inférieure à absolue** (§ 73)."),
 ])
 
@@ -61,6 +61,8 @@ chiffres=[
     "Cabinets sous surveillance de l'État : SGQ au **15.12.2025** ; autres cabinets : **15.12.2026** (§ 13, § 13-1).",
     "Évaluation du SGQ : **au moins une fois l'an** (§ 9, § 53).",
     "Confirmation d'indépendance : **au moins une fois l'an** (§ 34).",
+    "🇨🇭 Rotation du réviseur responsable (contrôle ordinaire) : **7 ans** au plus, puis **3 ans** d'interruption (art. 730a, al. 2, CO ; § A63-1).",
+    "🇨🇭 Conservation des rapports et pièces importantes : **10 ans** (art. 730c CO ; § A85-1).",
 ],
 quiz=[
     ("Quelles sont les trois conclusions possibles de l'évaluation annuelle du SGQ ?", "Assurance raisonnable ; assurance raisonnable **sauf** déficiences graves non généralisées ; **pas** d'assurance raisonnable (§ 54)."),
@@ -85,7 +87,7 @@ chiffres=[
     "Application : exercices ouverts dès le **15.12.2025** (surveillés) / **15.12.2026** (autres) (§ 11, § 11-1).",
 ],
 quiz=[
-    ("Que doit faire le réviseur si ses doutes ne sont pas levés ?", "En informer l'associé, puis le cabinet applique ses procédures de divergence (§ 26)."),
+    ("Que doit faire le réviseur si ses doutes ne sont pas levés ?", "En informer l'associé ; si le désaccord subsiste, prévenir les personnes compétentes du cabinet qu'il **ne peut pas achever** la revue, ce qui bloque la date du rapport (§ 26, § 24)."),
     ("Le réviseur peut-il se faire assister ?", "Oui, par des assistants qualifiés, mais il garde la responsabilité de la revue (§ 20–21)."),
     ("Que revoit au minimum le réviseur ?", "Points et jugements importants, indépendance, consultations, participation de l'associé, états financiers et rapport (§ 25)."),
 ])
@@ -119,7 +121,7 @@ retenir=[
 pieges=[
     "Limitation d'étendue **imposée d'avance** menant à une impossibilité d'opinion → **refuser** la mission (§ 7).",
     "Une **limitation d'étendue** n'est pas un motif raisonnable pour transformer un audit en review (§ 15).",
-    "🇨🇭 En audit légal, l'auditeur est **élu par l'AG** ; la lettre de mission précise surtout les responsabilités (§ A1-1).",
+    "🇨🇭 En audit légal, la **loi** fixe l'organe qui élit l'auditeur (SA : l'**AG**, art. 730 CO) ; la lettre de mission reste utile pour éviter les malentendus (§ A1-1, § A23).",
 ],
 quiz=[
     ("Quelles sont les trois responsabilités que la direction doit reconnaître ?", "Établir les comptes selon le référentiel, mettre en place le **contrôle interne** nécessaire, donner **l'accès** à l'information et aux personnes (§ 6)."),
@@ -131,12 +133,12 @@ exam('isa220',
 retenir=[
     "L'**associé responsable** assume la responsabilité **globale** de la qualité de la mission et doit être **suffisamment impliqué** (§ 13–15, § 40).",
     "Avant de dater le rapport : indépendance confirmée, revue des points importants, RQM terminée, divergences résolues (§ 21, § 32–38).",
-    "🇨🇭 Indépendance (art. 728 CO) et **rotation** (art. 730a CO) ; vérifier indépendance et capacité **avant d'accepter l'élection** (§ 21-1, § 22-1).",
+    "🇨🇭 Indépendance (art. 728 CO) et **rotation** (art. 730a CO) ; vérifier **éligibilité, agrément et indépendance** avant d'accepter l'élection ou la réélection (§ 21-1, § 22-1).",
 ],
 pieges=[
     "Déléguer des tâches **ne transfère pas** la responsabilité de l'associé (§ 15).",
     "L'associé n'a pas à tout revoir, mais doit revoir les zones de **jugement important** (§ 31).",
-    "L'équipe affectée à la mission comprend aussi les personnes d'**autres cabinets**, mais pas les **experts externes** (§ 12).",
+    "L'équipe affectée à la mission comprend aussi les personnes d'**autres cabinets**, mais ni les **experts externes** ni les **auditeurs internes** en assistance directe (§ 12).",
 ],
 chiffres=["🇨🇭 Rotation du réviseur responsable : **7 ans** maximum, reprise après **3 ans** (art. 730a CO, § 21-1)."],
 quiz=[
@@ -202,7 +204,7 @@ quiz=[
 
 exam('isa260',
 retenir=[
-    "Quatre familles de points : **responsabilités** de l'auditeur, **étendue et calendrier**, **constatations importantes**, **indépendance** (entités cotées) (§ 14–18).",
+    "Quatre familles de points : **responsabilités** de l'auditeur, **étendue et calendrier**, **constatations importantes**, **éthique et indépendance** (toutes les missions ; déclaration détaillée et honoraires pour les entités cotées) (§ 14–18).",
     "Communication **écrite** des constatations importantes si l'oral ne suffit pas (§ 20).",
     "🇨🇭 SA : communiquer au **CA dans son ensemble** ; le **rapport détaillé** (art. 728b, al. 1, CO) est écrit et remis avant l'approbation des comptes (§ 12-1, § A42-1, § A42-5).",
 ],

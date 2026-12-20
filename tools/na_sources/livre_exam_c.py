@@ -113,7 +113,7 @@ retenir=[
 ],
 pieges=[
     "Moins d'audit interne utilisé dans les zones de **risque élevé** et de **jugement** (§ 18).",
-    "Pas d'assistance directe sur des travaux auxquels l'auditeur interne a **participé** (§ 30).",
+    "Pas d'assistance directe sur des travaux auxquels l'auditeur interne a **participé** et dont l'audit interne a rendu ou rendra compte à la direction ou au gouvernement d'entreprise (§ 30).",
     "La responsabilité de l'auditeur externe n'est **jamais réduite** (§ 11).",
 ],
 quiz=[

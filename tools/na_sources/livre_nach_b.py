@@ -61,11 +61,11 @@ norm('isa210',
 """),
 ('Considérations supplémentaires', """
 - Référentiel complété par la loi : vérifier l'absence de **conflit** (§ 18).
-- Référentiel prescrit mais non acceptable : accepter seulement si la présentation **n'induit pas en erreur** et que le rapport le signale (§ 19–20).
-- Rapport au libellé imposé par la loi très différent des NA-CH : n'accepter que si le rapport peut l'expliquer, sans mention de conformité aux NA-CH (§ 21).
+- Référentiel acceptable **seulement parce que la loi l'impose** : accepter seulement si la direction ajoute les informations qui évitent des comptes **trompeurs** et si les termes prévoient un **paragraphe d'observation** et une opinion **sans** la formule « image fidèle » (sauf si la loi l'exige) (§ 19) ; à défaut, si la loi oblige à faire l'audit, évaluer l'effet sur le rapport et le mentionner dans les termes de la mission (§ 20).
+- Rapport au libellé imposé par la loi très différent des NA-CH : si des explications dans le rapport ne peuvent pas éviter un malentendu, **ne pas accepter** (sauf obligation légale) ; un audit fait selon cette loi n'est **pas conforme** aux NA-CH et le rapport ne doit pas s'y référer (§ 21).
 """),
 ('Modalités', """
-- 🇨🇭 Dans les audits légaux, l'auditeur est **élu par l'assemblée générale** ; la lettre de mission sert surtout à clarifier les responsabilités (§ A1-1).
+- 🇨🇭 Dans les audits légaux, c'est la **loi** qui fixe l'organe qui **élit** l'auditeur (pour la SA : l'**assemblée générale**, art. 730 CO) (§ A1-1) ; une lettre de mission reste utile pour éviter les malentendus (§ A23).
 - 🇨🇭 **Swiss GAAP RPC** et le **droit comptable du CO** (art. 957 ss) sont des référentiels à **usage général** acceptables (§ A8-1, § A9-1).
 - Contenu possible de la lettre : composition de l'équipe, calendrier, recours à des experts, honoraires, rapport détaillé, déclarations écrites (§ A24–A26) ; 🇨🇭 KAM et secret de révision (§ A25-1).
 """),
@@ -78,7 +78,7 @@ norm('isa220',
 - Application proportionnée ; l'associé garde la **responsabilité ultime** même s'il délègue (§ 8–9).
 """),
 ('Objectif', "Gérer la qualité au niveau de la mission pour obtenir l'assurance raisonnable que l'audit respecte les normes et que le rapport est **approprié** (§ 11)."),
-('Définitions', "**Associé responsable**, **équipe affectée à la mission** (tous ceux qui réalisent des procédures, y compris d'autres cabinets, hors experts externes), revue de la qualité de la mission, personne chargée de la RQM, réseau (§ 12)."),
+('Définitions', "**Associé responsable**, **équipe affectée à la mission** (tous ceux qui réalisent des procédures, y compris d'autres cabinets, hors experts externes et auditeurs internes en assistance directe), revue de la qualité de la mission, personne chargée de la RQM, réseau (§ 12)."),
 ('Responsabilités de l', """
 - L'associé assume la **responsabilité globale** de la qualité ; il crée un environnement qui valorise la qualité, la culture du cabinet et l'**esprit critique** (§ 13–14).
 - Il peut déléguer des tâches à des membres compétents mais **reste responsable** et doit être **impliqué suffisamment** tout au long de l'audit (§ 15).
@@ -90,7 +90,7 @@ norm('isa220',
 """),
 ('Acceptation', """
 - S'assurer que les procédures d'**acceptation / maintien** du cabinet ont été suivies et que les conclusions sont appropriées (§ 22).
-- 🇨🇭 Avant d'accepter l'**élection** dans un audit légal : vérifier **indépendance** et **capacité** (§ 22-1).
+- 🇨🇭 Avant d'accepter la mission (audit légal : avant d'accepter l'**élection** ou la **réélection**) : vérifier **éligibilité, agrément et indépendance**, ainsi que les conditions liées à l'entreprise (attentes, intégrité des responsables, risque d'audit) (§ 22-1).
 - Utiliser ces informations pour la planification ; informations découvertes après coup qui auraient conduit à refuser → informer le cabinet (§ 23–24).
 """),
 ('Affectation', "Vérifier que l'équipe dispose de **ressources suffisantes et appropriées** (humaines, technologiques, intellectuelles), à temps, et que ses membres ont **compétence, capacités et temps** ; sinon agir (§ 25–28)."),
@@ -148,7 +148,7 @@ norm('isa240',
 - L'auditeur cherche une assurance raisonnable, mais le risque de ne pas détecter une fraude est **plus élevé** que pour une erreur (collusion, faux, dissimulation) — et encore plus pour une fraude de la **direction** (contournement des contrôles) (§ 5–7). D'où l'**esprit critique** tout au long de l'audit (§ 8).
 """),
 ('Objectifs', "Identifier et évaluer les risques d'anomalies significatives **provenant de fraudes** ; recueillir des éléments probants suffisants et appropriés en réponse ; **répondre de façon appropriée** à une fraude identifiée ou suspectée (§ 11)."),
-('Définitions', "**Fraude** : acte **intentionnel** de la direction, du gouvernement d'entreprise, d'employés ou de tiers, impliquant une **tromperie** pour obtenir un avantage injuste ou illégal. **Facteurs de risque de fraude** : incitations/pressions, occasions, attitudes/justifications (le *triangle de la fraude*) (§ 12)."),
+('Définitions', "**Fraude** : acte **intentionnel** de la direction, du gouvernement d'entreprise, d'employés ou de tiers, impliquant une **tromperie** pour obtenir un avantage injuste ou illégal. **Facteurs de risque de fraude** : faits ou conditions qui révèlent une **incitation / pression** à frauder ou offrent une **occasion** de le faire (§ 12) ; avec la **justification**, ils forment le *triangle de la fraude* (§ A1)."),
 ('Esprit critique', """
 - Garder l'esprit critique **malgré** l'expérience passée d'honnêteté de la direction (§ 13).
 - Les documents sont présumés authentiques, sauf indice contraire → enquêter (§ 14) ; réponses **incohérentes** de la direction → creuser (§ 15).
@@ -173,14 +173,15 @@ norm('isa240',
 ('Procédures d’audit répondant aux risques évalués', "Procédures dont la **nature, le calendrier et l'étendue** répondent aux risques évalués au niveau des assertions (§ 31)."),
 ('Procédures d’audit répondant aux risques que', """
 Le risque de **contournement des contrôles par la direction** existe dans **toutes** les entités (§ 32). Quelle que soit l'évaluation, l'auditeur doit (§ 33) :
-1. **Tester les écritures** de journal et autres ajustements (comprendre le processus, interroger, choisir des écritures à la clôture et en cours d'exercice) ;
+1. **Tester les écritures** de journal et autres ajustements : interroger les personnes qui participent à l'élaboration des comptes sur des écritures inappropriées ou inhabituelles, **sélectionner** des écritures de **fin de période** (obligatoire) et **examiner s'il faut** aussi tester celles passées en cours d'exercice ;
 2. **Revoir les estimations comptables** à la recherche de **biais** (y compris rétrospectivement sur l'exercice précédent) ;
 3. Évaluer la **logique économique** des opérations importantes inhabituelles ou hors du cours normal.
 Ajouter d'autres procédures si nécessaire (§ 34).
 """),
 ('Evaluation', """
 - Les **procédures analytiques de fin d'audit** révèlent-elles un risque de fraude non identifié (§ 35) ?
-- Une anomalie peut **indiquer une fraude** : en tirer les conséquences sur les autres éléments, surtout la **fiabilité des déclarations** (§ 36–37).
+- Une anomalie peut **indiquer une fraude** : en tirer les conséquences sur les autres aspects de l'audit, surtout la **fiabilité des déclarations**, une fraude étant rarement isolée (§ 36).
+- Anomalie, **même non significative**, pouvant impliquer la **direction** → réévaluer les risques de fraude et les procédures prévues, envisager une **collusion** et reconsidérer la fiabilité des éléments probants déjà obtenus (§ 37).
 - Fraude significative confirmée ou impossible à exclure → évaluer l'effet sur l'audit (§ 38).
 """),
 ('Impossibilité', "Si la fraude met en question la poursuite de la mission : déterminer les obligations, envisager de **démissionner** si la loi le permet, et en discuter avec la direction et le gouvernement d'entreprise (§ 39)."),
@@ -189,7 +190,7 @@ Ajouter d'autres procédures si nécessaire (§ 34).
 - Fraude identifiée ou soupçonnée → informer **rapidement** le niveau de direction approprié (§ 41).
 - Fraude impliquant la **direction**, des employés clés du contrôle interne, ou ayant un effet significatif → informer le **gouvernement d'entreprise** (§ 42) ; autres points de fraude utiles aussi (§ 43).
 """),
-('Communication de cas', "Déterminer s'il existe une obligation de **signaler à une autorité externe** (§ 44). 🇨🇭 Le **secret de révision** (art. 730b, al. 2, CO) et le **secret professionnel** (art. 321 CP) limitent ces annonces (§ 44-1)."),
+('Communication de cas', "Déterminer s'il existe une obligation de **signaler à une autorité externe** (§ 44). 🇨🇭 En principe, l'organe de révision **ne peut pas** révéler une fraude à des tiers (actionnaires, créanciers, autorités) : **secret de révision** (art. 730b, al. 2, CO) et **secret professionnel** (art. 321 CP) ; seules des lois spéciales y dérogent (ex. annonce à la **FINMA**, art. 29 LFINMA) ; les règles d'éthique ne suffisent pas à lever le secret (§ 44-1)."),
 ('Documentation', "Documenter la discussion d'équipe, les risques de fraude identifiés, les réponses, les résultats (dont les tests d'écritures), les communications et, le cas échéant, la **réfutation** de la présomption sur les produits (§ 45–48)."),
 ('Modalités', """
 - Triangle de la fraude et exemples de fraudes sur les produits, les stocks, les estimations (§ A1–A5 ; annexes 1 à 3).
@@ -240,7 +241,7 @@ norm('isa260',
 ('Introduction', """
 - Communication de l'auditeur avec le **gouvernement d'entreprise** (en Suisse : le conseil d'administration ou son comité d'audit) (§ 1–3).
 - Elle sert à : comprendre ensemble l'étendue de l'audit, échanger des informations utiles, aider le gouvernement d'entreprise dans sa **surveillance** (§ 4).
-- Le gouvernement d'entreprise reste responsable de demander les informations dont il a besoin ; l'audit ne remplace pas ses propres processus (§ 5–7).
+- Double obligation : la communication de l'auditeur ne libère pas la **direction** de la sienne envers le gouvernement d'entreprise, et celle de la direction ne libère pas l'auditeur (elle peut seulement en modifier la forme ou le moment) (§ 5) ; pas de procédures spéciales pour chercher d'autres points (§ 6) ; la loi peut restreindre certaines communications, ex. blanchiment (§ 7).
 """),
 ('Objectifs', "Communiquer clairement les **responsabilités** de l'auditeur et l'**étendue / calendrier** ; obtenir les informations utiles ; transmettre en temps utile les **constatations importantes** ; favoriser un **échange réciproque** efficace (§ 9)."),
 ('Définitions', "Personnes constituant le **gouvernement d'entreprise** (surveillance de la stratégie et de l'information financière) et **direction** (gestion opérationnelle) (§ 10). 🇨🇭 « Direction » = les organes de gestion et de surveillance selon la loi (§ 10-1)."),
@@ -258,7 +259,7 @@ Communiquer (§ 16) :
 4. les circonstances qui modifient la **forme ou le contenu du rapport** (opinion modifiée, KAM, observations) ;
 5. tout autre point important pour la surveillance de l'information financière.
 """),
-('Indépendance', "Pour les **entités cotées** : déclaration que l'équipe et le cabinet ont respecté l'indépendance, relations et liens pouvant l'affecter (dont **honoraires** d'audit et hors audit) et mesures de sauvegarde (§ 17–18)."),
+('Indépendance', "**Toutes les missions** : communiquer les règles d'éthique pertinentes appliquées, dont celles sur l'**indépendance** (y compris les règles propres à certaines entités, ex. EIP) (§ 17). **Entités cotées**, en plus : déclaration que l'équipe, le cabinet et le réseau ont respecté l'indépendance, relations et liens pouvant l'affecter, dont le total des **honoraires** d'audit et hors audit **ventilés par nature**, et mesures de sauvegarde (§ 18)."),
 ('Processus de communication', "Organisation, forme et moment des communications (§ 19–23)."),
 ('Définition du processus', "Communiquer **la forme, le calendrier et le contenu général** prévus des communications (§ 19)."),
 ('Forme et contenu', "**Par écrit** : les constatations importantes quand une communication orale ne suffit pas (§ 20) et la déclaration d'indépendance des entités cotées (§ 21)."),
@@ -283,13 +284,14 @@ norm('isa265',
 ('Diligences', """
 - Déterminer si des **faiblesses** ont été relevées (§ 7) et si elles sont, seules ou combinées, **significatives** (§ 8).
 - **Faiblesses significatives** → **par écrit**, en temps opportun, au **gouvernement d'entreprise** (§ 9).
-- Informer aussi la **direction** (à un niveau approprié) des faiblesses significatives et des **autres faiblesses** méritant son attention (§ 10).
+- Informer aussi la **direction** (à un niveau approprié), en temps opportun : **par écrit** des faiblesses significatives, sauf s'il est inapproprié de les lui adresser (ex. fraude ou intégrité de la direction en cause), et des **autres faiblesses** méritant son attention, ce qui peut se faire oralement (§ 10, § A20, § A23).
 - 🇨🇭 Contrôle ordinaire : faiblesses dans le **rapport détaillé** au conseil d'administration (art. 728b CO) (§ 10-1).
 - Contenu écrit : **description** et effets potentiels, et le rappel que l'audit ne vise pas une opinion sur le contrôle interne (§ 11).
 """),
 ('Modalités', """
 - Indices de faiblesse significative : fraude de la direction, absence de processus d'évaluation des risques, anomalies non détectées par les contrôles, retraitement de comptes antérieurs, direction incapable de surveiller (§ A7).
 - La gravité dépend de la **probabilité** et de l'**ampleur** potentielle d'une anomalie, pas de la survenance réelle (§ A5–A6).
+- Une faiblesse significative se communique **même si** la direction a choisi de ne pas la corriger (coût) (§ A16) et **se répète** chaque année tant qu'elle subsiste ; ne pas y remédier sans explication valable peut constituer en soi une faiblesse significative (§ A17).
 - PME : la communication peut être plus simple, mais l'écrit reste requis pour les faiblesses significatives (§ A18).
 📌 Existence du SCI en Suisse : [[msa:III.6]] et la norme [[nach:nas890]].
 """),
@@ -309,15 +311,15 @@ norm('nas290',
 - L'art. 725 CO **n'impose pas d'action directe** à l'organe de révision ; il reste attentif à la continuité d'exploitation ([[nach:isa570]]) (§ 10).
 """),
 ('Procédures et devoirs en cas de perte', "Comment calculer, quoi faire si le CA reste passif, cas de l'opting-out (§ 11–15)."),
-('Détermination', "Calcul (§ 11) : comparer les **fonds propres** (actifs − dettes) à la **moitié** du capital + réserves légales protégées ; attention aux réserves légales issues du bénéfice prises seulement jusqu'au plafond légal."),
+('Détermination', "Calcul sur les **derniers comptes annuels** (§ 11) : fonds propres **protégés** = capital-actions (et capital-participation) nominal + réserve légale issue du capital et réserve légale issue du bénéfice, **ensemble plafonnées à 50 %** du capital inscrit (**20 %** pour une holding) + réserves pour propres parts du groupe et de réévaluation (en totalité). Fonds propres du bilan (actifs − dettes) **≥ 0** mais inférieurs à la **moitié** de ce total → perte de capital (négatifs → surendettement possible)."),
 ('Mesures d', """
 - Perte de capital dans les derniers comptes → le **CA** prend des mesures et, si nécessaire, les propose à l'**AG** (§ 12).
 - CA inactif → l'organe de révision le **signale** (§ 13) ; omission persistante → **annonce à l'AG** dans le rapport (violation de la loi) ; ce n'est **pas** un cas de convocation subsidiaire de l'AG (§ 14).
 """),
-('Vérification des comptes', "Société **sans organe de révision** (opting-out) avec perte de capital : les comptes doivent passer un **contrôle restreint** par un réviseur agréé désigné par le CA avant leur approbation (art. 725a, al. 2, CO) (§ 15)."),
+('Vérification des comptes', "Société **sans organe de révision** (opting-out) avec perte de capital : les comptes doivent passer un **contrôle restreint** par un réviseur agréé désigné par le CA avant leur approbation (art. 725a, al. 2, CO) ; obligation supprimée si le CA demande un **sursis concordataire** (art. 725a, al. 3, CO) (§ 15)."),
 ('Procédures et devoirs en cas de surendettement', "Comptes intermédiaires, exceptions, avis au tribunal, impossibilité de se retirer, réévaluation (§ 16–30)."),
 ('Raisons sérieuses', """
-- Raisons sérieuses de craindre un surendettement → le CA établit **immédiatement** des **comptes intermédiaires** ; CA et organe de révision agissent **avec célérité** (§ 16–17).
+- Raisons sérieuses de craindre un surendettement → le CA établit **immédiatement** des **comptes intermédiaires**, que l'organe de révision doit **auditer** (art. 725b, al. 2, CO) (§ 16) ; CA et organe agissent **avec célérité** et vérifient d'abord si la **continuité d'exploitation** est admise ([[nach:isa570]]) (§ 17).
 - **Valeurs d'exploitation** si la continuité est admise ; **valeurs de liquidation** si elle ne l'est pas ou s'il y a surendettement aux valeurs d'exploitation (§ 18–19).
 - Il y a surendettement si les dettes ne sont couvertes **ni** aux valeurs d'exploitation **ni** aux valeurs de liquidation (§ 20).
 """),
@@ -330,7 +332,8 @@ norm('nas290',
 - CA inactif → l'organe de révision lui fixe un **délai** par un **rappel** (§ 24), puis **avise lui-même le tribunal** si le surendettement est **manifeste** (avis subsidiaire, art. 728c, al. 3, CO) (§ 25).
 """),
 ('Résiliation', "L'organe de révision **ne peut pas démissionner** pour échapper à l'avis (§ 26) ; le CA ne peut pas l'écarter par révocation ou opting-out (§ 27) : la révocation exige de **justes motifs** (art. 730a, al. 4, CO) (§ 28)."),
-('Réévaluation', "Pour éliminer une perte de capital ou un surendettement, **immeubles et participations** peuvent être réévalués au-delà du coût jusqu'à leur **valeur réelle** (art. 725c CO), montant présenté à part (§ 29) ; condition : **attestation écrite** de l'organe de révision ou d'un réviseur agréé (§ 30)."),
+('Réévaluation', "Pour éliminer une perte de capital ou un surendettement, **immeubles et participations** peuvent être réévalués au-delà du coût jusqu'à leur **valeur réelle** (art. 725c CO), montant présenté à part (§ 29) ; condition : **attestation écrite** de l'organe de révision ou d'un réviseur agréé (§ 30). La réévaluation renforce les fonds propres mais **pas les liquidités** : elle ne dispense ni le CA ni l'organe de leurs devoirs des art. 725a et 725b CO (§ 31)."),
+('Exigences générales', "Conduite attendue de l'organe de révision (§ 32) : aucune erreur de forme, **délais** toujours fixés et réalistes, annonce claire des démarches qui suivront s'ils ne sont pas tenus, attitude ferme et crédible face à un CA récalcitrant, suivi des actions demandées, **célérité** (art. 725a, al. 4, et 725b, al. 6, CO)."),
 ('Modalités', """
 - Postposition **suffisante** : écrite, irrévocable, intérêts compris, montant ≥ découvert + marge pour les pertes prévisibles ; **garanties et lettres de soutien** ne la remplacent pas (§ A20–A24).
 - Divergence d'évaluation CA / organe : l'organe n'agit que si le surendettement est **manifeste** au-delà d'une marge raisonnable (§ A28).

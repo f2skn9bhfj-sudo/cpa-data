@@ -5,7 +5,7 @@ exam('isa700',
 retenir=[
     "🇨🇭 ISA-CH 700 = audits **hors contrôle ordinaire** (volontaires…) ; contrôle ordinaire → **NAS-CH 700** (§ 1-1).",
     "Ordre du rapport : **opinion** en tête, puis **fondement** (dont indépendance), continuité, KAM, autres informations, responsabilités (§ 21–40).",
-    "Date du rapport : pas avant d'avoir tous les éléments probants et l'**approbation** des comptes (§ 49).",
+    "Date du rapport : pas avant d'avoir tous les éléments probants, y compris des états **complets** dont la direction a **assumé la responsabilité** (§ 49) — pas l'approbation par l'AG.",
 ],
 pieges=[
     "KAM obligatoires pour les **entités cotées** ; en général pas pour un audit volontaire (§ 30, § 1-1).",
@@ -20,12 +20,12 @@ quiz=[
 exam('nas700',
 retenir=[
     "Rapport **résumé** du contrôle ordinaire à l'**AG** (art. 728b, al. 2, CO) (§ 1).",
-    "🇨🇭 Opinion sur les comptes **et** sur la **proposition d'emploi du bénéfice**, **recommandation** d'approuver ou de refuser, renvoi au **SCI** (§ 45-4 à 45-6).",
+    "🇨🇭 Opinion sur les comptes **et** sur la **proposition d'emploi du bénéfice**, **recommandation** d'approuver ou de refuser, opinion sur l'**existence du SCI** ([[nach:nas890]]) (§ 45-1, § 45-4 à 45-6).",
     "🇨🇭 Déclaration d'**indépendance** ; une violation pendant l'exercice doit être **mentionnée** (§ 28-1, § 28-3).",
     "🇨🇭 Violations de la loi : d'abord **par écrit au CA**, puis **AG** si graves ou sans mesures (§ 45-9, § 45-10).",
 ],
 pieges=[
-    "Réserve → approbation possible, **justifiée** ; défavorable → **refus** ; impossibilité → **pas de recommandation** (§ 45-7).",
+    "Réserve → approbation possible, **justifiée** ; défavorable → **refus** (sauf exception) ; impossibilité → en général **refus** (ou report du rapport) : une recommandation est toujours exigée (§ 45-6, § 45-7).",
     "L'absence de remarque sur les violations **ne prouve pas** qu'il n'y en a pas (§ 45-12).",
     "Le **rapport détaillé** au CA n'est **pas** traité par NAS-CH 700 (§ 3).",
     "Approbation **sous condition** : seulement exceptionnellement, condition simple et claire (§ 45-8).",
@@ -44,7 +44,7 @@ retenir=[
 pieges=[
     "Un motif d'**opinion modifiée** ou une **incertitude significative** n'est pas présenté comme KAM : section propre (§ 12, § 15).",
     "Les KAM **ne remplacent pas** une opinion modifiée (§ 4).",
-    "🇨🇭 Le **secret de révision** limite la divulgation d'informations non publiées (voir [[nach:isa210:A25-1]]).",
+    "🇨🇭 Publier des KAM est **compatible** avec le secret de révision (ils portent sur le travail de l'auditeur, pas sur les secrets d'affaires) ; le prévoir dans la lettre de mission (voir [[nach:isa210:A25-1]]).",
 ],
 quiz=[
     ("Comment se déterminent les KAM ?", "Points communiqués → ceux ayant demandé une **attention importante** → les **plus importants** (§ 9–10)."),
@@ -114,7 +114,7 @@ retenir=[
     "Référentiel à **usage particulier** : conçu pour des utilisateurs **déterminés** (§ 6–7).",
     "Paragraphe d'**observation** obligatoire : comptes pouvant ne pas convenir à d'autres usages (§ 14).",
 ],
-pieges=["Appliquer **toutes** les ISA-CH pertinentes (§ 9).", "Décrire les interprétations d'un contrat choisies par la direction (§ 13)."],
+pieges=["Appliquer **toutes** les ISA-CH pertinentes (§ 9).", "Référentiel contractuel : les **états financiers** décrivent les interprétations importantes du contrat (§ 12) ; le **rapport** décrit leur but et les utilisateurs visés (§ 13)."],
 quiz=[("Exemples de référentiels à usage particulier ?", "Base fiscale, base de trésorerie, clauses d'un contrat, exigences d'un régulateur (§ 1–3).")],
 )
 
@@ -124,7 +124,7 @@ retenir=[
     "Rapports **distincts** si l'on fait aussi les comptes complets (§ 12–14).",
 ],
 pieges=["Opinion défavorable ou impossibilité sur les comptes complets : opinion non modifiée sur un élément seulement s'il n'est **pas une part importante** et en rapport **séparé** (§ 15–17)."],
-quiz=[("Le seuil pour un élément isolé est-il le même que pour les comptes ?", "Non, il est propre à l'élément, souvent **plus bas** (§ 10, § A10–A14).")],
+quiz=[("Le seuil pour un élément isolé est-il le même que pour les comptes ?", "Pas forcément : il est fixé pour l'élément et **peut être inférieur** à celui des comptes complets, ce qui influe sur les procédures et l'évaluation des anomalies (§ A15).")],
 )
 
 exam('isa810',
@@ -132,7 +132,7 @@ retenir=[
     "Seulement si l'on est l'**auditeur des états complets** (§ 5).",
     "Opinion : états résumés **cohérents** avec les états audités, selon les critères appliqués (§ 9).",
 ],
-pieges=["Rapport **pas antérieur** au rapport sur les états audités (§ 12).", "Informations non auditées : les **distinguer** (§ 25)."],
+pieges=["Rapport **pas antérieur** au rapport sur les états audités (§ 18) ; daté plus tard, il signale que les événements postérieurs ne sont pas reflétés (§ 12).", "Informations non auditées : les **distinguer** (§ 25)."],
 quiz=[("Que vérifier sur des états résumés ?", "Mention de leur caractère résumé, **rapprochement** avec les états audités, application des critères (§ 8).")],
 )
 

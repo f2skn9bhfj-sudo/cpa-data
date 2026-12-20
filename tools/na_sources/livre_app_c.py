@@ -3,8 +3,8 @@ from livre_lib import app
 
 app('isqm1',
 ('Champ', "La norme vaut pour tous les cabinets, quelle que soit leur taille ; d'autres normes (missions) s'appuient sur le SGQ du cabinet (§ A1–A2)."),
-('Système de gestion de la qualité du cabinet', "Le SGQ est **intégré** aux activités du cabinet et itératif ; la responsabilité ultime de l'**évaluation annuelle** ne se délègue pas (§ A3–A5)."),
-('Autorité', "Les objectifs de qualité requis sont un **minimum** ; le cabinet ajoute ce que sa situation exige (§ A6–A9)."),
+('Système de gestion de la qualité du cabinet', "Les huit composantes interagissent et peuvent être nommées autrement par le cabinet ; l'**assurance raisonnable** visée est élevée mais **pas absolue**, à cause des limites inhérentes (erreurs de jugement, défaillances humaines ou informatiques) (§ A3–A5)."),
+('Autorité', "Rôle de l'**objectif**, diligences signalées par « doit », modalités d'application qui expliquent sans rien imposer, **définitions** reprises dans le glossaire des NA-CH (§ A6–A9)."),
 ('Définitions', "Précisions sur **déficience**, équipe, **inspections externes**, **constatations**, cabinet, réseau, membres du cabinet, règles d'éthique, **réponse**, fournisseur de services (§ A10–A28)."),
 ('Application des diligences', "Une diligence non pertinente (ex. pas de cotées) peut être écartée ; la conformité reste à démontrer pour le reste (§ A29)."),
 ('Système de gestion de la qualité', "Concevoir, mettre en œuvre et faire fonctionner le SGQ en exerçant son **jugement** ; attribuer clairement les **responsabilités** (ultime, opérationnelle, indépendance, suivi) à des personnes qualifiées (§ A30–A38)."),
@@ -39,7 +39,7 @@ app('isa200',
 )
 
 app('isa210',
-('Champ', "🇨🇭 Dans les audits légaux, l'auditeur est **élu par l'AG** ; la lettre de mission précise le cadre (§ A1–A1-1)."),
+('Champ', "🇨🇭 Dans les audits légaux, la **loi** fixe l'organe qui élit l'auditeur (SA : l'AG) ; l'acceptation côté auditeur relève d'ISA-CH 220 (§ A1–A1-1)."),
 ('Conditions préalables', "Juger si le référentiel est **acceptable** (nature de l'entité, but des comptes, utilisateurs, loi) — 🇨🇭 RPC et CO sont des référentiels à usage général — et obtenir l'accord écrit de la direction sur ses responsabilités (comptes, contrôle interne, informations) (§ A2–A21)."),
 ('Accord sur les termes', "Forme et contenu de la **lettre de mission** (objectif, responsabilités, référentiel, rapport, équipe, honoraires…), audits de composants, responsabilités fixées par la loi, secteur public ; 🇨🇭 KAM et secret de révision (§ A22–A29)."),
 ('Audits récurrents', "Raisons de revoir les termes : malentendu, termes modifiés ou spéciaux, changement de direction ou d'actionnaires, de taille, d'exigences légales ou de référentiel (§ A30)."),
@@ -60,7 +60,7 @@ app('isa220',
 app('isa230',
 ('Préparation', "Préparer la documentation **au fil de l'eau** : une documentation tardive est moins fiable (§ A1)."),
 ('Documentation des procédures', "Forme et étendue selon la taille, la nature des procédures, les risques et l'importance des éléments probants ; conformité aux NA-CH, **points importants** et jugements ; identification des éléments testés, qui a fait et revu, discussions et incohérences ; PME (§ A2–A20)."),
-('Mise en forme', "Dossier final en général dans les **60 jours** ; ensuite pas de suppression avant la fin de la conservation (🇨🇭 **10 ans**) ; seules des modifications administratives (§ A21–A24)."),
+('Mise en forme', "Dossier final en général dans les **60 jours** ; pendant cette mise en forme, seules des modifications **administratives** (tri, renvois, retrait des versions dépassées), sans nouvelles procédures ; ensuite rien n'est supprimé avant la fin de la conservation (🇨🇭 **10 ans**) et toute modification est documentée (§ A21–A24)."),
 )
 
 app('isa240',

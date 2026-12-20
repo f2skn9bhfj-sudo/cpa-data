@@ -23,7 +23,7 @@ norm('isa320',
 - Un **élément de référence** × un pourcentage sert de point de départ : par exemple **5 % du résultat avant impôt** pour une entité à but lucratif, **1 % des produits ou des charges** pour une entité à but non lucratif (§ A8). Le choix dépend des utilisateurs, de la volatilité, de la structure de financement (§ A4–A7).
 - Résultat volatil ou proche de zéro : prendre un résultat **normalisé** ou un autre élément (produits, total du bilan, capitaux propres) (§ A5) ; PME dont le propriétaire prélève le résultat en salaire : résultat **avant rémunération et impôt** (§ A9).
 - Le seuil de planification n'est pas un calcul mécanique : il dépend de la connaissance de l'entité, des anomalies passées et des attentes d'anomalies (§ A13).
-- Le montant fixé au départ n'oblige pas à juger « non significative » toute anomalie inférieure (§ A14 renvoie à [[nach:isa450]]).
+- Le montant fixé au départ n'oblige pas à juger « non significative » toute anomalie inférieure (§ 6 ; évaluation des anomalies → [[nach:isa450]]).
 📌 Côté suisse, le MSA donne les fourchettes usuelles et l'arbre de décision : [[msa:III.3.5]].
 """),
 )
@@ -35,9 +35,9 @@ norm('isa300',
 ('Travaux préliminaires', "Au début de chaque mission (§ 6) : procédures d'**acceptation / maintien** ([[nach:isa220]]), respect de l'**éthique et de l'indépendance**, **compréhension des termes** de la mission ([[nach:isa210]])."),
 ('Planification de l', """
 - **Stratégie générale** : étendue, calendrier et orientation de l'audit (§ 7), en tenant compte des caractéristiques de la mission, des objectifs de rapport, des facteurs importants (seuil, risques), des travaux préliminaires et de la **nature, du calendrier et de l'étendue des ressources** (§ 8).
-- **Programme de travail** : nature, calendrier et étendue des **procédures d'évaluation des risques**, des **procédures complémentaires** au niveau des assertions et des **autres procédures** requises (§ 9).
+- **Programme de travail** : nature, calendrier et étendue de la **direction, de la supervision et de la revue** de l'équipe, des **procédures d'évaluation des risques**, des **procédures complémentaires** au niveau des assertions et des **autres procédures** requises (§ 9).
 - **Mettre à jour** stratégie et programme quand les circonstances changent (§ 10).
-- Planifier la **direction, la supervision et la revue** de l'équipe (§ 11).
+- L'**associé responsable** doit **revoir** la stratégie générale et le programme de travail (§ 11).
 """),
 ('Documentation', "Documenter la stratégie générale, le programme de travail et les **changements importants** apportés en cours d'audit, avec leurs raisons (§ 12)."),
 ('Questions additionnelles', "**Premier audit** (§ 13) : procédures d'acceptation, **contacter l'auditeur précédent** (dans le respect de l'éthique) et revoir ses dossiers si possible ; soldes d'ouverture → [[nach:isa510]]."),
@@ -84,7 +84,7 @@ Définitions clés (§ 12) :
 """),
 ('Système d’information', """
 - **Système d'information et communication** : flux des opérations importantes (initiation, enregistrement, traitement, présentation), écritures de journal, environnement informatique, communication des rôles (§ 25).
-- **Activités de contrôle** (§ 26) : identifier les contrôles qui répondent aux **risques importants**, les contrôles sur les **écritures de journal**, ceux que l'auditeur prévoit de **tester**, et d'autres jugés utiles ; pour eux, identifier les **applications informatiques** et les **risques informatiques** ainsi que les **CGI** ; évaluer la **conception** et vérifier la **mise en œuvre** (pas l'efficacité).
+- **Activités de contrôle** (§ 26) : identifier les contrôles qui répondent aux **risques importants**, les contrôles sur les **écritures de journal**, ceux que l'auditeur prévoit de **tester** (dont obligatoirement ceux qui couvrent les risques où les **contrôles de substance seuls ne suffisent pas**), et d'autres jugés utiles ; pour eux, identifier les **applications informatiques** et les **risques informatiques** ainsi que les **CGI** ; évaluer la **conception** et vérifier la **mise en œuvre** (pas l'efficacité).
 """),
 ('Déficiences', "Déterminer si une ou plusieurs **déficiences du contrôle** ont été identifiées (→ communication selon [[nach:isa265]]) (§ 27)."),
 ('Identification et évaluation des risques', "Identifier, évaluer, conclure, réviser (§ 28–37)."),

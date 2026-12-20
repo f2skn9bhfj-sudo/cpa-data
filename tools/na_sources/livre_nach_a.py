@@ -13,7 +13,7 @@ norm('pp',
 - Le **contrôle restreint** (art. 727a ss CO) suit la **NCR**, édictée avec FIDUCIAIRE SUISSE et obligatoire pour les membres des deux associations (§ 11).
 - Les autres publications (NA-CH…) **ne s'y appliquent pas** (§ 12).
 """),
-('Les Normes suisses', "Les **NA-CH** = les ISA reprises avec des adaptations suisses (**ISA-CH**) + des normes purement suisses (**NAS-CH**) (§ 13)."),
+('Les Normes suisses', "Les **NA-CH** = les ISA reprises avec des adaptations suisses (**ISA-CH**) + des normes purement suisses (**NAS-CH**) : pour l'audit des états financiers, **ISA-CH 200 à 799 + NAS-CH 290 et 700** ; pour les autres audits d'informations financières historiques, **ISA-CH 800 à 810** ; le rapport mentionne que l'audit suit les NA-CH (§ 13)."),
 ('Rapport des publications', """
 - Membre de l'IFAC, EXPERTsuisse reprend les normes de l'**IAASB** en les adaptant au droit suisse, avec une **reprise dynamique** des modifications (§ 14–17).
 - ISQM-CH 1 et 2 = ISQM 1 et 2 ; le cadre conceptuel transpose l'*International Framework for Assurance Engagements* (§ 18–19).
@@ -91,13 +91,13 @@ La conclusion limitée doit tout de même accroître **de manière significative
 """),
 ('Champ d', """
 - Ne sont **pas** des missions d'assurance : procédures convenues, compilations, conseils fiscaux, conseil de gestion (§ 17–17-1) ; une mission d'assurance peut s'insérer dans une mission plus large (§ 18).
-- Exclus aussi : rapports purement juridiques, avis d'expert en justice, etc. (§ 19).
+- Exclus aussi, même s'ils répondent à la définition : le **témoignage en justice** et les avis **accessoires** à une mission, à usage restreint, non conçus ni présentés comme assurance selon un accord écrit (§ 19).
 """),
 ('Rapports relatifs', "Pour une mission qui n'est pas d'assurance, le rapport doit éviter toute **confusion** avec un rapport d'assurance (§ 20–21)."),
 ('Conditions', """
 - Avant d'accepter : **rôles et responsabilités** adaptés, état de fait **approprié**, **critères** adaptés et disponibles, accès aux **éléments probants**, rapport écrit, **objectif rationnel** (§ 22).
 - Si ce n'est pas réuni : proposer une autre mission (ex. procédures convenues) (§ 24).
-- Une mission acceptée ne peut être **transformée** en mission sans assurance (ou raisonnable → limitée) sans **motif raisonnable** (§ 25).
+- Une mission acceptée ne peut être **transformée** en mission sans assurance (ou raisonnable → limitée) sans **motif raisonnable** (changement de circonstances touchant les besoins des destinataires, malentendu) ; ne pas obtenir assez d'éléments probants pour l'assurance raisonnable n'en est **pas** un (§ 25).
 """),
 ('Composantes', "Cinq composantes : **relation tripartite**, **état de fait sous-jacent**, **critères**, **éléments probants**, **rapport** (§ 26)."),
 ('Relation tripartite', """
@@ -118,8 +118,8 @@ La conclusion limitée doit tout de même accroître **de manière significative
 ('Esprit critique', "Attitude interrogative : prêter attention aux contradictions, aux indices de fraude et aux circonstances inhabituelles, tout au long de la mission ; les documents sont présumés authentiques sauf indice contraire (§ 51–55)."),
 ('Jugement', "Indispensable pour appliquer les normes aux faits ; il doit être exercé et **documenté** pendant toute la mission, sans servir d'excuse à une décision non étayée (§ 56–60)."),
 ('Caractère suffisant', """
-- **Suffisant** = quantité ; **approprié** = qualité (pertinence + fiabilité) (§ 61–62).
-- Fiabilité : source externe > interne, preuve directe > indirecte, écrite > orale, original > copie ; des preuves **concordantes** de sources différentes renforcent l'assurance (§ 63–64).
+- **Suffisant** = quantité ; **approprié** = qualité (pertinence + fiabilité) ; plus de quantité ne rattrape pas une qualité insuffisante (§ 61–62).
+- Fiabilité : source externe > interne (l'interne est plus fiable si les contrôles sont efficaces), preuve directe > indirecte, documentée > orale ; des preuves **concordantes** de sources différentes renforcent l'assurance (§ 63–64).
 """),
 ('Caractère significatif', "Les anomalies sont significatives si elles peuvent influencer les **décisions** des destinataires ; appréciation **quantitative et qualitative** (§ 67–70)."),
 ('Risque lié', """
@@ -177,9 +177,9 @@ Réponses **obligatoires** en plus de celles que le cabinet conçoit (§ 34) :
 """),
 ('Processus de suivi', """
 - Un processus de **suivi et de mesures correctives** (§ 35) : activités de suivi adaptées (risques, changements, suivis antérieurs) (§ 36–37), dont l'**inspection de missions achevées** pour chaque associé selon un cycle (§ 38).
-- Les personnes qui inspectent sont **compétentes et objectives** ; 🇨🇭 le contrôle a posteriori se fait par un professionnel qualifié (agrément au moins égal à celui de l'associé) qui n'a **pas participé** à la mission (§ 39, § 39-1).
+- Les personnes qui inspectent sont **compétentes et objectives** — interdiction pour les membres de l'équipe et pour le réviseur qualité d'inspecter leur propre mission ; 🇨🇭 le contrôle a posteriori se fait par un professionnel qualifié (agrément au moins égal à celui de l'associé) qui n'a **pas participé** à la mission (§ 39, § 39-1).
 - Évaluer les **constatations** → **déficiences** ; en apprécier la **gravité** et le **caractère généralisé** en recherchant les **causes profondes** (§ 40–41).
-- Concevoir des **mesures correctives**, vérifier leur efficacité (§ 42–44) ; mission mal réalisée ou rapport inapproprié → mesures (dont avis juridique) (§ 45) ; communiquer les résultats du suivi au moins une fois par an (§ 46–47).
+- Concevoir des **mesures correctives**, vérifier leur efficacité (§ 42–44) ; mission mal réalisée ou rapport inapproprié → mesures (dont avis juridique) (§ 45) ; communiquer **en temps opportun** les activités de suivi, les déficiences (gravité, caractère généralisé) et les mesures correctives aux responsables du SGQ, puis aux équipes concernées (§ 46–47).
 """),
 ('Exigences du réseau', """
 - Comprendre les exigences et services du **réseau** et déterminer comment les intégrer dans son propre SGQ (le cabinet reste **responsable**) (§ 48–49).
@@ -190,7 +190,7 @@ Réponses **obligatoires** en plus de celles que le cabinet conçoit (§ 34) :
   - assurance raisonnable que les objectifs sont atteints ;
   - assurance raisonnable **sauf** déficiences graves mais non généralisées ;
   - **pas** d'assurance raisonnable (déficiences graves et généralisées).
-- Conclusion négative → **mesures immédiates** et communications (§ 55). Le cabinet évalue périodiquement la **performance** des responsables du SGQ (§ 56).
+- Conclusion (b) « sauf déficiences » ou (c) négative → **mesures sans délai** et communications aux équipes et, selon les politiques du cabinet, aux parties externes (§ 55). Le cabinet évalue périodiquement la **performance** des responsables du SGQ (§ 56).
 """),
 ('Documentation', "Documenter le SGQ (responsables, objectifs, risques, réponses, suivi, évaluation) de façon suffisante (§ 57–59) et fixer un **délai de conservation** adapté ou plus long si la loi l'exige (§ 60)."),
 ('Modalités', """
@@ -217,7 +217,7 @@ norm('isqm2',
 - Critères (§ 18) : pas membre de l'équipe ; **compétence, temps et autorité** ; respect de l'**éthique** (objectivité, indépendance) ; exigences légales.
 - **Délai de viduité de 2 ans** (ou plus selon l'éthique) avant qu'un ancien **associé responsable** de la mission puisse en être le réviseur (§ 19).
 - Critères aussi pour les **assistants** du réviseur ; le réviseur garde la responsabilité (§ 20–21).
-- Si la qualification du réviseur est compromise : il prévient le cabinet, qui en désigne un autre (§ 22–23).
+- Si la qualification du réviseur est compromise : il avise le cabinet et **refuse** la désignation (revue pas commencée) ou **y met fin** (revue commencée) ; le cabinet désigne un remplaçant (§ 22–23).
 """),
 ('Réalisation de la revue', """
 - Le réviseur, **à des moments appropriés** de la mission (§ 24–25) :
@@ -226,7 +226,7 @@ norm('isqm2',
   - revoit la documentation choisie, l'**indépendance**, les **consultations** et les divergences ;
   - vérifie la **participation suffisante** de l'associé ;
   - revoit les **états financiers** et le **rapport** (et pour l'audit, les KAM s'il y en a).
-- Doutes non levés → en informer l'associé ; s'ils persistent, le cabinet applique ses procédures (§ 26).
+- Doutes non levés → en informer l'associé ; s'ils persistent, il signale aux personnes compétentes du cabinet qu'il **ne peut pas achever** la revue — le rapport ne peut alors pas être daté (§ 26, § 24).
 - Le réviseur détermine que la revue est **achevée** et en informe l'associé ; le rapport **ne peut pas être daté** avant (§ 27 avec [[nach:isa220:36]]).
 """),
 ('Documentation', "Le réviseur répond de la documentation de la RQM : identité des réviseurs, éléments revus, achèvement — incluse dans le dossier de la mission (§ 28–30)."),

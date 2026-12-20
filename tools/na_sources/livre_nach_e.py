@@ -29,7 +29,7 @@ norm('isa600',
 """),
 ('Identification et évaluation', "Identifier et évaluer les risques d'anomalies significatives des états financiers du **groupe**, y compris liés à la **consolidation** (§ 33), avec l'aide des auditeurs de composants (§ 34)."),
 ('Caractère significatif', """
-- Fixer le seuil du groupe, et un **seuil de planification du composant** (inférieur au seuil de planification du groupe pour limiter le **risque d'agrégation**) là où des travaux sont faits, ainsi que le seuil d'**anomalies manifestement insignifiantes** (§ 35).
+- Fixer le seuil du groupe, et un **seuil de planification du composant** (inférieur au seuil de planification du groupe pour limiter le **risque d'agrégation**) là où des travaux sont faits, ainsi que le **seuil de communication** des anomalies relevées dans les composants, qui ne peut pas dépasser le seuil des anomalies **manifestement insignifiantes** du groupe (§ 35).
 - Communiquer ces montants aux auditeurs de composants (§ 36).
 """),
 ('Réponses', """
@@ -83,7 +83,7 @@ Faiblesses importantes sur l'un de ces points → **ne pas utiliser** ses travau
 ('Détermination de la possibilité', "Évaluer les **menaces à l'objectivité** et la **compétence** des personnes ; menaces importantes ou compétence insuffisante → pas d'assistance directe (§ 27–28)."),
 ('Détermination de la nature et de l’étendue des travaux pouvant', """
 - Ne pas confier : les **jugements importants**, les risques **élevés**, les travaux sur lesquels l'auditeur interne a déjà travaillé ou qu'il doit rapporter, les décisions sur les procédures liées à son **propre** travail (§ 29–30).
-- Vérifier que l'ensemble reste compatible avec une implication suffisante de l'auditeur externe (§ 31–32).
+- Indiquer au gouvernement d'entreprise la nature et l'étendue de l'assistance directe prévue, pour convenir qu'elle n'est pas **excessive** (§ 31), et vérifier que l'ensemble laisse une implication suffisante de l'auditeur externe (§ 32).
 """),
 ('Recours à l’assistance', "Avant : accord **écrit** de l'entité (l'auditeur interne ne sera pas entravé) et des auditeurs internes (confidentialité, information de l'auditeur externe) (§ 33). Pendant : **diriger, superviser et revoir** les travaux, en tenant compte du fait qu'ils ne sont pas indépendants (§ 34–35)."),
 ('Documentation', "Documenter l'évaluation de la fonction, les domaines utilisés et les procédures de vérification ; pour l'assistance directe, l'évaluation des menaces, les accords écrits et les **papiers** préparés (§ 36–37)."),

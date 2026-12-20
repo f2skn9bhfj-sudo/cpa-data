@@ -2,7 +2,7 @@
 from livre_lib import app
 
 app('nas290',
-('Détermination', "La perte de capital est un **seuil d'alerte** : le CA doit agir **avec célérité** ; elle se distingue de la notion comptable de perte (§ A1)."),
+('Détermination', "La perte de capital est un **seuil d'alerte** : le CA doit agir **avec célérité** ; elle se distingue du **bilan déficitaire** (pertes ayant entamé le capital alors que les dettes restent couvertes, notion liée à la réduction de capital déclarative, art. 653p CO) (§ A1)."),
 ('Mesures d', """
 - Mesures d'assainissement possibles : **organisationnelles** (fermetures, recentrage, réduction des coûts), **financières** (apport de fonds, abandon de créances, augmentation de capital), compensation avec des **réserves** (§ A2–A4).
 - Utiliser les réserves facultatives ou légales pour compenser une perte exige une **décision de l'AG** (§ A3–A4).
@@ -19,7 +19,7 @@ app('nas290',
 ('Assainissement à court terme', """
 - Report de l'avis : perspective **raisonnable et concrète** d'assainissement dans les **90 jours** et pas d'**aggravation** de la situation des créanciers — conditions **cumulatives** (§ A16–A18).
 - **Postposition** : acte **bilatéral** sur une créance existante ; garanties ou lettres de soutien **ne la remplacent pas** ; elle **n'assainit pas** et n'apporte pas de liquidités (§ A19–A21).
-- Postposition **suffisante** : écrite, irrévocable, intérêts compris ; montant = découvert + **marge** pour les pertes prévisibles (§ A22–A24).
+- Postposition **suffisante** : écrite, pour un montant défini, irrévocable tant que le surendettement n'est pas durablement éliminé, intérêts compris, avec interdiction de remboursement ; montant = découvert + **marge** pour les pertes prévisibles sur les **12 mois** suivant la signature (au moins jusqu'au prochain audit) (§ A22–A24).
 - Remboursement d'une créance postposée pendant le surendettement → **violation de la loi** à signaler (§ A25).
 """),
 ('Obligation d', """
@@ -83,7 +83,7 @@ app('isa240',
 - Tests d'écritures : cibler écritures **de fin de période**, passées par des personnes inhabituelles, sans justification, montants ronds, comptes rarement utilisés (§ A42–A45).
 - Estimations : rechercher un **biais** ; opérations inhabituelles : apprécier leur **logique économique** (§ A46–A49).
 """),
-('Evaluation des éléments probants', "Une anomalie due à une fraude n'est jamais un **cas isolé** : réévaluer la fiabilité des déclarations et des documents (§ A50–A54)."),
+('Evaluation des éléments probants', "Une anomalie due à une fraude n'est **probablement pas** un cas isolé (plusieurs petites anomalies sur un même site peuvent signaler un risque de fraude) : réévaluer la fiabilité des déclarations et des documents (§ A50–A54)."),
 ('Communications à la direction', "Communiquer **rapidement** au bon niveau ; fraude impliquant la direction → directement au **gouvernement d'entreprise** (§ A61–A66)."),
 )
 

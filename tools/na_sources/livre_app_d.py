@@ -13,7 +13,7 @@ app('isa300',
 
 app('isa320',
 ('Caractère significatif et risque', "Le risque d'audit est fonction des risques d'anomalies significatives et du risque de non-détection ; le seuil sert à évaluer ces risques (§ A1)."),
-('Caractère significatif dans', "Le seuil fixé au départ n'oblige pas à juger non significative toute anomalie inférieure : la **nature** compte (§ A2)."),
+('Caractère significatif dans', "Le jugement sert à repérer les postes et informations, y compris **qualitatives**, où une anomalie pourrait être significative : faits marquants de la période (ex. gros regroupement), changement de référentiel, informations clés pour les utilisateurs (ex. risque de liquidité d'une banque) (§ A2)."),
 ('Détermination', "Éléments de référence (résultat, produits, charges, capitaux propres, total du bilan) et pourcentages ; résultat **normalisé** ; PME (rémunération du propriétaire) ; secteur public ; seuils **spécifiques** ; seuil de planification (§ A3–A13)."),
 ('Modification', "Réviser si de nouvelles informations l'auraient changé : résultats réels très différents, cession d'une activité (§ A14)."),
 )

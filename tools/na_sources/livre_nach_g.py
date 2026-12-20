@@ -9,10 +9,10 @@ norm('isa800',
 ('Aspects à prendre en compte lors de la planification', "Appliquer **toutes** les ISA-CH pertinentes ; comprendre comment la direction **interprète** un contrat qui sert de référentiel (§ 9–10)."),
 ('Fondement de l’opinion', """
 - Former l'opinion et rédiger le rapport selon [[nach:isa700]] (§ 11).
-- **Décrire** le référentiel ; si la direction a dû choisir entre plusieurs interprétations d'un contrat, le mentionner (§ 12–13).
+- Référentiel contractuel : apprécier si les états financiers décrivent correctement toutes les **interprétations importantes** du contrat (§ 12). Le rapport décrit le **but** des états financiers et, au besoin, les **utilisateurs visés** (ou renvoie à la note qui le fait) ; si la direction pouvait choisir entre plusieurs référentiels, ses responsabilités incluent le caractère **acceptable** du référentiel retenu (§ 13).
 - Paragraphe d'**observation** obligatoire : comptes établis selon un référentiel à usage particulier, **pouvant ne pas convenir** à d'autres usages (§ 14).
 """),
-('Modalités', "Une **restriction de diffusion** du rapport peut être ajoutée dans un paragraphe « autre point » ([[nach:isa706]]) ; annexe : modèles de rapports (§ A15–A21)."),
+('Modalités', "Une **restriction de diffusion ou d'utilisation** du rapport s'ajoute en **développant le paragraphe d'observation** du § 14 (titre adapté) (§ A21). Un paragraphe « autre point » ([[nach:isa706]]) peut renvoyer au rapport sur les comptes à usage général, ex. sa section sur l'incertitude liée à la continuité (§ A19). Adaptations pour la continuité, les KAM, les autres informations et le nom de l'associé (§ A15–A18) ; modèles dans le recueil NA-CH (§ A13)."),
 )
 
 norm('isa805',
@@ -38,8 +38,8 @@ norm('isa810',
 ('Définitions', "**Critères appliqués** (règles de la direction pour résumer), **états financiers audités**, **états financiers résumés** (§ 4)."),
 ('Acceptation', "N'accepter que si l'on est l'**auditeur** des états complets ; vérifier que les **critères** sont acceptables ; accord de la direction sur ses responsabilités (dont la mise à disposition des états audités) (§ 5–7)."),
 ('Nature des procédures', "Procédures (§ 8) : les états résumés indiquent-ils leur caractère **résumé** et les états audités ? Sont-ils **cohérents** avec eux (rapprochement) ? Les critères sont-ils correctement appliqués ? Les informations nécessaires sont-elles présentes ?"),
-('Forme de l’opinion', "Opinion **non modifiée** : « cohérents dans tous leurs aspects significatifs » ou « résumé fidèle » (§ 9) ; sinon opinion défavorable (§ 10–11)."),
-('Calendrier', "Rapport **pas antérieur** au rapport sur les états audités ; événements postérieurs à prendre en compte (§ 12–13)."),
+('Forme de l’opinion', "Opinion **non modifiée** : « cohérents dans tous leurs aspects significatifs » ou « agrégation sincère » (résumé fidèle) (§ 9). Libellé **imposé par la loi** : procédures du § 8 et explications pour éviter un malentendu, sinon refuser la mission (§ 10–11). Résumés incohérents que la direction refuse de corriger → opinion **défavorable** (§ 21) ; opinion défavorable ou impossibilité sur les états audités → **pas d'opinion** sur les résumés (§ 20)."),
+('Calendrier', "Rapport daté **après** celui sur les états audités : indiquer que ni les résumés ni les états audités ne reflètent les événements survenus depuis (§ 12) ; fait préexistant découvert entre-temps → l'examiner selon [[nach:isa560]] avant de faire rapport (§ 13). Date jamais **antérieure** à celle du rapport sur les états audités (§ 18)."),
 ('Informations présentées', "Lire les **autres informations** du document pour repérer des incohérences (§ 14–15)."),
 ('Rapport de l', "Éléments du rapport (titre, destinataire, opinion, renvoi au rapport sur les états audités, responsabilités, signature, date), avec les cas d'opinion modifiée ou de KAM dans le rapport complet (§ 16–21)."),
 ('Restriction', "Si l'utilisation du rapport sur les états audités est **restreinte**, mentionner la même restriction (§ 22)."),
@@ -64,8 +64,10 @@ norm('nas890',
 | But | concevoir les procédures d'audit | confirmer à l'AG qu'un SCI **existe** |
 | Étendue | contrôles **pertinents** pour l'audit | **contrôles clés** au niveau entité et processus |
 | Efficacité | testée si l'auditeur veut s'y appuyer | **pas** testée (la loi ne l'exige pas) |
+| Profondeur | tests de procédures seulement là où l'auditeur s'appuie sur les contrôles | **plus large** (aussi les domaines couverts par des contrôles de substance) mais **moins approfondie** (surtout tests de cheminement) ; les tests de procédures déjà faits valent aussi pour l'existence |
 """),
 ('VII. Exigences', """
+- **Conditions d'existence** : un SCI **documenté** (donc vérifiable), adapté aux risques et à l'activité, **connu** des collaborateurs responsables, effectivement **appliqué**, et une sensibilité au contrôle dans l'entité. Sans documentation écrite des éléments essentiels (niveau entité : buts du CA, mise en place par la direction, évaluation des risques, réponse du SCI ; niveau processus : risques significatifs, contrôles clés et preuve de leur exécution), l'existence ne peut pas être vérifiée.
 - **Planification** : évaluer le SCI, vérifier l'existence des contrôles clés **au niveau de l'entité** (toujours importants) et **des processus** selon la taille, la complexité et le risque ; couvrir les **CGI** (exploitation, logiciels, modifications de programmes, accès) ; approche **orientée risque** (§ 1–8).
 - **Programme** : l'existence s'évalue au regard de l'objectif fixé par le CA ; la loi ne demande **pas** de tester l'efficacité (§ 9–11).
 - **Opérations** : entretiens, observation, examen de documents, **suivi de transactions** ; la documentation seule ou les entretiens seuls **ne suffisent pas** ; le **walk-through** est très efficace ; possibilité d'utiliser l'audit interne (§ 12–20).
@@ -79,14 +81,14 @@ norm('nas890',
 ('Rapport', """
 - Deux rapports **écrits** : au **CA** (rapport détaillé, art. 728b, al. 1) et à l'**AG** (rapport résumé, art. 728b, al. 2) ; le CA est responsable du SCI, l'auditeur se prononce sur son existence (§ 41–43).
 - À l'AG, trois issues (§ 44–52) :
-  1. **Existence confirmée**, même avec quelques faiblesses (ce n'est pas un SCI idéal) ;
+  1. **Existence confirmée**, même avec quelques faiblesses (ce n'est pas un SCI idéal) : principes du SCI fixés par le CA **documentés**, conformes aux exigences minimales (taille, complexité, risques), mise en place **documentée par écrit** et contrôles clés effectivement en place (§ 46) ; des défauts de mise en place ou des contrôles clés appliqués de façon irrégulière vont en règle générale dans le **rapport détaillé au CA**, sans opinion négative (§ 48) ;
   2. **Non confirmée** (opinion négative) : SCI sans lien avec les risques, **pas de documentation écrite** dans les domaines essentiels, ou SCI **non appliqué** dans les aspects significatifs ;
   3. **Confirmée avec réserve** : un domaine important (filiale, processus) n'a pas de SCI.
-- Non-confirmation : l'auditeur doit toujours faire les **contrôles de substance** nécessaires (§ 52). Une non-confirmation ou réserve doit figurer **dans le rapport à l'AG**, pas seulement au CA (§ 53–54).
+- Non-confirmation ou réserve en vue : prévenir **assez tôt** la direction pour qu'elle puisse remédier avant le rapport (§ 51). Non-confirmation : l'auditeur doit toujours faire les **contrôles de substance** nécessaires (§ 52). Une non-confirmation ou réserve doit figurer **dans le rapport à l'AG**, pas seulement au CA (§ 53–54).
 """),
 ('Vérification de l', """
 - Le **réviseur des comptes consolidés** évalue le **SCI à l'échelle du groupe** : contrôles du groupe, du **processus de consolidation** et des **composants** (§ 55–64).
-- Sélection des composants : **importants** financièrement et ceux à **risque spécifique** ; un composant **acquis** est intégré au plus tard l'**année suivant** l'acquisition, sinon le rapport en tient compte (§ 65–70).
+- Sélection des composants : **importants** financièrement et ceux à **risque spécifique** — pour ces derniers, seuls les contrôles liés à ce risque (§ 65–68). Un composant **acquis** entre dans la sélection au plus tard l'**année suivant** l'acquisition ; si, l'année de l'acquisition, le SCI d'un composant important ou à risque n'a pas été évalué, le réviseur du groupe doit en tenir compte dans son rapport (§ 69–70).
 - Rapports étrangers sur le SCI (ex. SOX) utilisables sous conditions (§ 71).
 📌 Dans le MSA : [[msa:III.6]] (et [[msa:III.6.6]] pour le groupe).
 """),
