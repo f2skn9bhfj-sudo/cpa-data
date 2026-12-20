@@ -18,11 +18,11 @@ const NA_DOCS = {
     msa: { label: 'MSA', ic: '📗', pages: 677, long: 'Manuel suisse d’audit — contrôle ordinaire (2024)' },
 };
 const NA_VIEWS = [
-    ['cours', '📖', 'Cours'], ['livres', '📕', 'Livres résumés'], ['qcm', '❓', 'QCM'], ['carte', '🧭', 'Carte NA-CH'], ['msa', '📗', 'MSA'], ['chercher', '🔎', 'Chercher'],
+    ['reperes', '📍', 'Repères papier'], ['atelier', '📊', 'Tableaux & outils'], ['livres', '📕', 'Livres résumés'], ['cours', '📖', 'Cours'], ['qcm', '❓', 'QCM'], ['carte', '🧭', 'Carte NA-CH'], ['msa', '📗', 'MSA'], ['chercher', '🔎', 'Chercher'],
     ['train', '🎯', "S'entraîner"], ['coeur', '🃏', 'Par cœur'], ['onglets', '📑', 'Onglets'], ['pdf', '📂', 'Mes PDF'],
 ];
 const NA = {
-    data: null, view: 'carte', norm: null, msaSub: 'chap', msaQ: '', idxLetter: '', glQ: '',
+    data: null, view: 'reperes', norm: null, msaSub: 'chap', msaQ: '', idxLetter: '', glQ: '',
     q: '', files: {}, pdf: {}, _pdfP: {}, lib: null, text: {}, textN: {}, indexing: null,
     train: null, trainCfg: { n: 10, bloc: '' }, deck: null, pending: null, v: null, searchIdx: null,
 };
@@ -46,6 +46,11 @@ async function _naLoad() {
         });
         d.secBy = {};
         d.msa.sec.forEach(s => { if (s[0]) d.secBy[s[0]] = s; });
+        // Le titre suivant commence parfois sur la même page que le tableau.
+        const tableSections = { 5:'I.2.5.1', 7:'II.2.3.4', 9:'II.2.3.5', 13:'II.3.1.2',
+            14:'II.3.2.3', 17:'III.3.2', 26:'III.3.6.5', 27:'III.3.8', 36:'III.3.11.9.5',
+            46:'III.4.5.2.1', 58:'III.5.5.2', 80:'IV.1.1' };
+        d.msa.tab.forEach(t => { if (tableSections[t[0]]) t[3] = tableSections[t[0]]; });
         d.chapters = d.msa.sec.filter(s => s[1] === 2 && s[0]);
         d.msaWhere = d.msa.sec.filter(s => s[0] && s[1] <= 3).map(s => [s[3], s[0] + ' ' + s[2]]);
         d.swissN = d.norms.reduce((a, n) => a + n.sw.length, 0);
@@ -148,7 +153,7 @@ async function renderNormes(container) {
       <header class="na-hero">
         <div class="na-kicker">🇨🇭 Audit · examen d'expert-comptable</div>
         <h1 class="na-title">NA-CH &amp; Manuel suisse d'audit</h1>
-        <p class="na-sub">Te repérer en quelques secondes dans les <b>${d.norms.length} normes</b> de la NA-CH (${_naEsc(d.meta.nach.edition)}) et dans le <b>MSA</b> (${_naEsc(d.meta.msa.edition)}) : où est quoi, les paragraphes à connaître, les <b>${d.swissN} ajouts suisses</b>, et un entraînement « Où trouves-tu… ? ». Charge tes PDF une fois : chaque renvoi les ouvre à la bonne page.</p>
+        <p class="na-sub">NA-CH · ${_naEsc(d.meta.nach.edition)} · ${d.norms.length} fiches · ${d.swissN} ajouts suisses &nbsp; / &nbsp; MSA · ${_naEsc(d.meta.msa.edition)} · ${d.chapters.length} chapitres · ${d.msa.tab.length} tableaux</p>
         <div class="na-pdfstate" id="naPdfState"></div>
       </header>
       <nav class="na-tabs" role="tablist" aria-label="Vues NA-CH et MSA">
@@ -157,6 +162,7 @@ async function renderNormes(container) {
       <div id="naBody" class="na-body"></div>
     </div>`;
     _naRenderStatus();
+    _naAlignTab();
     _naRenderBody();
     _naRefreshFiles().then(() => { _naRenderStatus(); if (NA.view === 'pdf') _naRenderBody(); }).catch(() => {});
 }
@@ -172,8 +178,17 @@ function naSetView(v) {
         const on = b.id === 'naTab_' + v;
         b.classList.toggle('on', on); b.setAttribute('aria-selected', on);
     });
+    _naAlignTab();
     _naRenderBody();
     _naScrollTop();
+}
+function _naAlignTab() {
+    const tab = document.getElementById('naTab_' + NA.view);
+    if (tab) {
+        const bar = tab.parentElement;
+        const gap = tab.getBoundingClientRect().left - bar.getBoundingClientRect().left;
+        if (gap < 0 || gap + tab.offsetWidth > bar.clientWidth) bar.scrollLeft += gap - 6;
+    }
 }
 function _naScrollTop() {
     const r = document.querySelector('#naRoot .na-tabs') || document.getElementById('naRoot');
@@ -187,6 +202,8 @@ function _naRenderBody() {
     const b = document.getElementById('naBody');
     if (!b) return;
     switch (NA.view) {
+        case 'reperes': NARep.render(b); break;
+        case 'atelier': NAAtelier.render(b); break;
         case 'qcm': if (typeof naQcmRender === 'function') naQcmRender(b); else b.innerHTML = '<div class="na-loading">QCM indisponibles.</div>'; break;
         case 'cours': if (typeof naCoursRender === 'function') naCoursRender(b); else b.innerHTML = '<div class="na-loading">Cours indisponibles.</div>'; break;
         case 'livres': if (typeof naLivresRender === 'function') naLivresRender(b); else b.innerHTML = '<div class="na-loading">Résumés indisponibles.</div>'; break;
@@ -363,14 +380,14 @@ function naOpenCourse(c) {
 }
 
 // ══ 📗 MSA ═══════════════════════════════════════════════════════════
-function naMsaSub(s) { NA.msaSub = s; _naRenderBody(); }
+function naMsaSub(s) {
+    if (s === 'tab') return NAAtelier.go('tableaux');
+    NA.msaSub = s; _naRenderBody();
+}
 function _naMsaHtml() {
     const d = NA.data;
     const subs = [['chap', '📚 Chapitres'], ['tab', `📊 Tableaux (${d.msa.tab.length})`], ['idx', '🔤 Index A–Z']];
-    let body = '';
-    if (NA.msaSub === 'tab') body = _naMsaTablesHtml();
-    else if (NA.msaSub === 'idx') body = _naMsaIdxHtml();
-    else body = _naMsaChapHtml();
+    const body = NA.msaSub === 'idx' ? _naMsaIdxHtml() : _naMsaChapHtml();
     return `
     <div class="na-tip">📗 Le MSA a deux numérotations : les <b>pages imprimées</b> (celles du livre, utilisées par l'index) et les <b>Nm</b> (numéros en marge, qui repartent à 1 dans chaque partie). Ici, « p. » = page imprimée ; tout s'ouvre au bon endroit dans ton PDF.</div>
     <div class="na-seg">${subs.map(([k, l]) => `<button class="${NA.msaSub === k ? 'on' : ''}" onclick="naMsaSub('${k}')">${l}</button>`).join('')}</div>
@@ -428,12 +445,6 @@ function naMsaFilter(v) {
     const inp = b.querySelector('.na-search input');
     if (inp) { inp.focus(); try { inp.setSelectionRange(pos, pos); } catch (e) {} }
 }
-function _naMsaTablesHtml() {
-    const d = NA.data;
-    return `<div class="na-mlist">${d.msa.tab.map(([n, t, pp, sec]) => `
-      <div class="na-msec l3"><button class="na-msec-main" onclick="naOpenPdf('msa',${pp + _naOff()},0)"><span class="na-msec-num">Tab. ${n}</span><span class="na-msec-t">${_naEsc(t)}</span></button>
-      <span class="na-msec-meta">p. ${pp}${sec ? ' · ' + _naEsc(sec) : ''}</span></div>`).join('')}</div>`;
-}
 function _naMsaIdxHtml() {
     const d = NA.data;
     const letters = [...new Set(d.msa.idx.map(e => _naN(e[0])[0].toUpperCase()))].filter(l => /[A-Z]/.test(l));
@@ -463,6 +474,7 @@ function _naSearchViewHtml() {
     return `
     <label class="na-search big"><span aria-hidden="true">🔎</span><input id="naQ" type="search" placeholder="Ex. : 320 A8 · nas 700 45-1 · nm 1195 · surendettement · materiality" value="${_naEsc(NA.q)}" oninput="naSearch(this.value)" autocomplete="off"></label>
     <div class="na-hint">Un <b>numéro</b> (« 570 », « 240.27 », « ISQM 1 A63-1 »), un <b>Nm du MSA</b> (« nm 1195 », « III 1195 »), une <b>page</b> (« p 507 ») ou des <b>mots</b> en français, anglais ou allemand : titres, définitions, glossaire, ajouts suisses, sections et index du MSA.${anyText ? ' Le <b>texte intégral</b> de tes PDF indexés est aussi fouillé.' : ' Pour fouiller aussi le texte intégral, indexe tes PDF dans « Mes PDF ».'}</div>
+    <button class="na-btn sm" onclick="NARep.fromSearch(NA.q)">Chercher aussi dans les résumés et les cas →</button>
     <div id="naRes" class="na-res"></div>`;
 }
 let _naSearchT = null;
@@ -482,7 +494,7 @@ function _naBuildIdx() {
     d.gl.forEach(g => add('gl', g[0], '🇬🇧 ' + g[1] + ' · 🇩🇪 ' + g[2] + (g[3].length ? ' · ' + g[3].join(', ') : ''), '', 'naOpenPdf(\'nach\',' + g[4] + ',0)', g[3]));
     d.corr.forEach(g => add('gl', g[0], '🇬🇧 ' + g[1] + ' · 🇩🇪 ' + g[2] + ' · correspondance', '', 'naOpenPdf(\'nach\',' + g[3] + ',0)'));
     d.msa.sec.forEach(s => { if (s[0]) add('msa', s[0] + ' ' + s[2], 'MSA · ' + _naPageTxt('msa', s[3]) + (s[5] != null ? ' · Nm ' + s[5] : ''), (d.msa.chap[s[0]] || ''), _naOn('naOpenSec', s[0])); });
-    d.msa.tab.forEach(([n, t, pp, sec]) => add('msa', 'Tableau ' + n + ' — ' + t, 'MSA · p. ' + pp + (sec ? ' · ' + sec : ''), 'tableau', 'naOpenPdf(\'msa\',' + (pp + _naOff()) + ',0)'));
+    d.msa.tab.forEach(([n, t, pp, sec]) => add('msa', 'Tableau ' + n + ' — ' + t, 'MSA · p. ' + pp + (sec ? ' · ' + sec : ''), 'tableau', _naOn('NAAtelier.openTable', n)));
     d.msa.idx.forEach(e => {
         add('idx', e[0], 'Index du MSA · p. ' + e[1].join(', '), e[2].map(s => s[0]).join(' '), e[1].length ? 'naOpenPdf(\'msa\',' + (e[1][0] + _naOff()) + ',0)' : '', { pages: e[1] });
         e[2].forEach(s => add('idx', e[0] + ' › ' + s[0], 'Index du MSA · p. ' + s[1].join(', '), '', s[1].length ? 'naOpenPdf(\'msa\',' + (s[1][0] + _naOff()) + ',0)' : '', { pages: s[1] }));
@@ -507,7 +519,7 @@ function _naDirect(qRaw) {
         cands.filter(Boolean).forEach(n => {
             if (par) {
                 const hit = n.pm[par] || n.pm[par.replace(/^A/, 'A')];
-                if (hit) out.push({ t: _naShort(n) + ' par. ' + par, sub: 'NA-CH p. ' + hit[1] + ' — ouvrir au paragraphe', act: _naOn('naOpenPar', n.id, par) });
+                if (hit) out.push({ t: _naShort(n) + ' par. ' + par, sub: 'NA-CH · PDF p. ' + hit[1] + ' — ouvrir au paragraphe', act: _naOn('naOpenPar', n.id, par) });
                 else out.push({ t: _naShort(n) + ' : paragraphe ' + par + ' introuvable', sub: 'La norme compte ' + n.par.length + ' paragraphes (p. ' + n.p + '–' + n.e + ')', act: _naOn('naShowNorm', n.id) });
             } else {
                 out.push({ t: _naShort(n) + ' — ' + n.t, sub: 'Fiche de la norme · NA-CH p. ' + n.p + '–' + n.e, act: _naOn('naShowNorm', n.id) });
@@ -527,9 +539,9 @@ function _naDirect(qRaw) {
     m = q.match(/^(?:p\.?|page)\s*(\d{1,4})$/);
     if (m) {
         const p = +m[1];
-        if (p >= 1 && p <= d.meta.nach.pages) out.push({ t: 'NA-CH page ' + p, sub: _naWhere('nach', p), act: 'naOpenPdf(\'nach\',' + p + ',0)' });
+        if (p >= 1 && p <= d.meta.nach.pages) out.push({ t: 'NA-CH · PDF p. ' + p, sub: _naWhere('nach', p), act: 'naOpenPdf(\'nach\',' + p + ',0)' });
         const pdfP = p + _naOff();
-        if (pdfP <= d.meta.msa.pages) out.push({ t: 'MSA page imprimée ' + p, sub: 'PDF p. ' + pdfP + ' · ' + _naWhere('msa', pdfP), act: 'naOpenPdf(\'msa\',' + pdfP + ',0)' });
+        if (p > 0 && pdfP <= d.meta.msa.pages) out.push({ t: 'MSA page imprimée ' + p, sub: 'PDF p. ' + pdfP + ' · ' + _naWhere('msa', pdfP), act: 'naOpenPdf(\'msa\',' + pdfP + ',0)' });
     }
     return out;
 }

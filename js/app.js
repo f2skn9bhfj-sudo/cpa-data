@@ -352,10 +352,17 @@ function appZoomTabReset() {
 
 document.addEventListener('DOMContentLoaded', async () => {
     await waitForApi();
-    navigate('dashboard');
+    const auditLink = () => {
+        if (location.hash === '#reperes') { normesOpenView('reperes'); return true; }
+        return typeof NAAtelier !== 'undefined' && NAAtelier.route(location.hash);
+    };
+    const direct = auditLink();
+    if (!direct) navigate('dashboard');
+    window.addEventListener('hashchange', auditLink);
 
     // "Reprends ici" banner — restore last context
     setTimeout(() => {
+        if (direct) return;
         const lastCtx = JSON.parse(localStorage.getItem('swisscpa_last_ctx') || 'null');
         if (lastCtx && lastCtx.tab && lastCtx.tab !== 'dashboard' && !HIDDEN_TABS.includes(lastCtx.tab)) {
             const banner = document.createElement('div');
