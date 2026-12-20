@@ -81,6 +81,10 @@ for nid, items in livre_lib.N.items():
             need += subs or [r0]
     else:
         need = [i for i in L1 if not re.match(r'(Table des|Sommaire|Avant-propos)', H[i][1])]
+    mod = [i for i in L1 if re.match(r'Modalit', H[i][1])]
+    for r0 in mod:
+        nxt = next((i for i in L1 if i > r0), len(H))
+        need += [i for i in range(r0 + 1, nxt) if H[i][0] == 2]
     miss = [i for i in need if str(i) not in m]
     for i in miss: err.append(f'{nid}: pas de résumé pour [{i}] {H[i][1][:60]}')
     # ajouts suisses → rubrique la plus fine qui contient le paragraphe
@@ -90,6 +94,11 @@ for nid, items in livre_lib.N.items():
         if cands: w.setdefault(str(max(cands, key=lambda i: H[i][0])), []).append(si)
         else: warn.append(f'{nid}: ajout suisse {s[0]} sans rubrique')
     nach[nid] = {'r': [fmt(ps) for ps in R], 'm': m, 'w': w}
+    an = livre_lib.AN.get(nid, {})
+    for k in an: chk(an[k], f'{nid} / annexe {k}', nid)
+    for a_ in n.get('ann') or []:
+        if str(a_[0]) not in an: err.append(f'{nid}: pas de résumé pour l\'annexe {a_[0]} {a_[1][:50]}')
+    if an: nach[nid]['a'] = an
     x = livre_lib.X.get(nid)
     if x:
         for k in ('retenir', 'pieges', 'chiffres'):
@@ -111,6 +120,10 @@ for i, s in enumerate(secs):
     if s[1] == 2 and any(x[0].startswith(s[0] + '.') and x[1] == 3 for x in secs): continue
     ok = s[0] in livre_lib.M or any(b == s[0] or b.startswith(s[0] + '.') for b in blocks)
     if not ok: (err if missing == [] else warn).append(f'MSA {s[0]} sans résumé : {s[2][:60]}')
+for s in secs:
+    if not s[0] or s[1] != 4: continue
+    ok = s[0] in livre_lib.M or any(b == s[0] or b.startswith(s[0] + '.') for b in blocks)
+    if not ok: err.append(f'MSA {s[0]} (niv. 4) sans résumé : {s[2][:60]}')
 for ch, x in livre_lib.MX.items():
     if ch not in SEC or SEC[ch][1] != 2: err.append('chapitre MSA inconnu ' + ch)
     for k in ('retenir', 'pieges', 'chiffres'):
@@ -118,7 +131,7 @@ for ch, x in livre_lib.MX.items():
     for q, a in x['quiz']: chk(q + '\n' + a, f'MSA {ch} / quiz')
 if warn: print('\n'.join('⚠ ' + x for x in warn[:60]))
 if err:
-    print('\n'.join(err[:200])); print(len(err), 'erreur(s)'); sys.exit(1)
+    print('\n'.join(err[:200])); import collections as _c; print(len(err), 'erreur(s)', dict(_c.Counter('modalités' if 'pas de résumé pour [' in e else 'annexe' if 'annexe' in e else 'MSA niv.4' if 'niv. 4' in e else 'autre' for e in err))); sys.exit(1)
 out = {'_note': "Résumés « livre » rédigés pour l'app (mots propres) en suivant le sommaire de la NA-CH 09-2026 et du MSA contrôle ordinaire 2024 ; "
                 "aucun extrait des ouvrages. r = paragraphes couverts par chaque titre de n.h, m = résumé par titre, w = ajouts suisses (index de n.sw) par titre ; "
                 "msa = résumés des sections que les leçons de normes_cours.json ne couvrent pas.",

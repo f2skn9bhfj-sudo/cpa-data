@@ -43,3 +43,10 @@ AP = {}
 
 def app(id, *items):
     AP.setdefault(id, []).extend((p, textwrap.dedent(md).strip('\n')) for p, md in items)
+
+# Résumés des annexes des normes (n.ann : [n°, titre, page, y]).
+AN = {}
+
+
+def annexe(id, k, md):
+    AN.setdefault(id, {})[str(k)] = textwrap.dedent(md).strip('\n')
