@@ -361,7 +361,8 @@ function _nacHead(kicker, title, meta, id, extraBtns) {
     const on = !!_nacState().r[id];
     return `<button class="na-back" onclick="naCoursHome()">← Tous les cours</button>
       <header class="nac-h"><div class="nac-kick">${kicker}</div><h2>${_naEsc(title)}</h2><div class="nac-meta">${meta}</div>
-      <div class="na-actions"><button id="nacReadBtn" class="na-btn${on ? ' on' : ''} nac-read" onclick="${_naOn('naCoursToggleRead', id)}">${on ? '✓ Lu' : '○ Marquer comme lu'}</button>${_nacBookEntry(id)}<button class="na-btn" onclick="${_naOn('Carte.open',id.startsWith('nach-')?id.slice(5):id)}">🗺️ Carte des connaissances</button>${extraBtns}<button class="na-btn" onclick="${_naOn('naCoursPdf', id)}">📄 PDF</button></div></header>`;
+      <div class="na-actions"><button id="nacReadBtn" class="na-btn${on ? ' on' : ''} nac-read" onclick="${_naOn('naCoursToggleRead', id)}">${on ? '✓ Lu' : '○ Marquer comme lu'}</button>${_nacBookEntry(id)}<button class="na-btn" onclick="${_naOn('Carte.open',id.startsWith('nach-')?id.slice(5):id)}">🗺️ Carte des connaissances</button>${extraBtns}<button class="na-btn" onclick="${_naOn('naCoursPdf', id)}">📄 PDF</button></div></header>
+      ${typeof NAAnalyse === 'undefined' ? '' : NAAnalyse.mini(id,true)}`;
 }
 function _nacList(title, cls, arr, ctx) {
     return arr && arr.length ? `<section class="nac-box ${cls}"><h3>${title}</h3><ul class="nac-l">${arr.map(x => `<li>${_nacIn(x, ctx)}</li>`).join('')}</ul></section>` : '';

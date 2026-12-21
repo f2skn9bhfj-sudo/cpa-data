@@ -283,6 +283,7 @@ function _nalNormHtml(id) {
           <button class="na-btn" onclick="${_naOn('naShowNorm', id)}">🧭 Fiche</button>
           <button class="na-btn" onclick="naLivresPdf()">📄 PDF</button></div></header>
       ${Object.keys(R.m).length ? '' : '<div class="na-empty">Le résumé de cette norme arrive ; voici déjà son plan complet avec les pages.</div>'}
+      ${typeof NAAnalyse === 'undefined' ? '' : NAAnalyse.mini(id)}
       ${NALire.note(id)}
       ${X.retenir ? _nacList('📌 L’essentiel à retenir', 'key', X.retenir, ctx) : ''}
       <div class="nal-body">${html}</div>
@@ -371,6 +372,7 @@ function _nalMsaHtml(num) {
           <button class="na-btn" onclick="${_naOn('naQcm', 'msa' + ({ I: 1, II: 2, III: 3, IV: 4, V: 5 }[partN] || ''))}">❓ QCM de la partie</button>
           <button class="na-btn" onclick="naLivresPdf()">📄 PDF</button></div></header>
       ${partN === 'IV' ? '<p class="na-tip"><b>Attention aux éditions.</b> Le MSA 2024 présente l’audit de groupe selon la NA-CH 2022 (IV.1.3, p. 549, Nm 17). Pour les diligences de la norme révisée, compare avec <button class="na-btn sm" onclick="naLivresOpen(&quot;nach&quot;,&quot;isa600&quot;)">ISA-CH 600 révisée</button>.</p>' : ''}
+      ${typeof NAAnalyse === 'undefined' ? '' : NAAnalyse.mini(num)}
       ${ess}
       <div class="nal-body">${html}</div>
       ${_nalExamHtml(MX, {})}

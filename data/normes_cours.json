@@ -1591,7 +1591,7 @@
     "III.4.14.2",
     "III.4.14.3"
    ],
-   "tldr": "Le **CA** surveille la solvabilité et agit en cas de menace d'insolvabilité (art. 725 CO) ; l'organe de révision n'a **pas\nd'obligation directe** dans ce cas. Il y a **perte de capital** quand les actifs moins les dettes ne couvrent plus **la moitié**\ndu capital + réserves légales (dans la limite de 50 % du capital, 20 % pour une holding) : le CA doit prendre **avec célérité**\ndes mesures d'assainissement. L'organe de révision vérifie le calcul, que le CA agit, et le mentionne dans son rapport.\nCes règles valent pour **toutes** les SA, même en opting-out ([[nach:nas290]]).",
+   "tldr": "Le **CA** surveille la solvabilité et agit en cas de menace d'insolvabilité (art. 725 CO) ; l'organe de révision n'a **pas\nd'obligation directe** dans ce cas. Il y a perte de capital si les actifs nets sont non négatifs et inférieurs à la **moitié des fonds propres protégés** calculés selon le § 11. Le CA agit avec célérité. L’organe de révision vérifie le calcul et les démarches du CA. Voir [[nach:nas290:11]] et [[nach:nas290:15]].",
    "blocks": [
     {
      "h": "Menace d'insolvabilité (art. 725 CO)",
@@ -1601,7 +1601,7 @@
     {
      "h": "Perte de capital : définition et calcul (tableau refait)",
      "sec": "III.4.14.3.1",
-     "md": "Base : les **derniers comptes annuels** (valeurs d'exploitation ; valeurs de liquidation si la continuité n'est plus possible), **sans tenir compte des réserves latentes**.\n\n| Étape | Calcul |\n|---|---|\n| 1. **Fonds propres protégés** | Capital-actions (+ capital-participation) **+** réserve légale issue du capital et réserve légale issue du bénéfice, **ensemble au plus 50 %** du capital inscrit au RC (**20 %** pour une **holding**) **+** réserves légales pour propres parts du groupe et **de réévaluation** (en entier) |\n| 2. **Valeur de référence** | **50 %** des fonds propres protégés |\n| 3. **Comparaison** | Fonds propres du bilan (actifs − dettes) **<** valeur de référence → **perte de capital** |\n\n🧮 Exemple (chiffres de l'app) : capital 400 ; réserve légale issue du capital 150 ; réserve légale issue du bénéfice 80 ; société non holding. Réserves légales retenues : 230, mais plafonnées à 50 % × 400 = **200**. Fonds propres protégés = 400 + 200 = **600** ; référence = **300**. Fonds propres du bilan **270** → **perte de capital** (270 < 300), même si les fonds propres sont positifs. Holding identique : plafond 20 % × 400 = 80 → protégés 480, référence 240 → **pas** de perte de capital.\n\n⚠️ À distinguer du **bilan déficitaire** (une perte entame le capital, mais les dettes restent couvertes) — notion utilisée pour la **réduction de capital** (art. 653p CO)."
+     "md": "Base : les **derniers comptes annuels** (valeurs d'exploitation ; valeurs de liquidation si la continuité n'est plus possible), **sans tenir compte des réserves latentes**.\n\n| Étape | Calcul |\n|---|---|\n| 1. **Fonds propres protégés** | Capital-actions (+ capital-participation) **+** réserve légale issue du capital et réserve légale issue du bénéfice, **ensemble au plus 50 %** du capital inscrit au RC (**20 %** pour une **holding**) **+** réserves légales pour propres parts du groupe et **de réévaluation** (en entier) |\n| 2. **Valeur de référence** | **50 %** des fonds propres protégés |\n| 3. **Comparaison** | 0 ≤ fonds propres du bilan (actifs − dettes) **<** valeur de référence → **perte de capital** |\n\n🧮 Exemple (chiffres de l'app) : capital 400 ; réserve légale issue du capital 150 ; réserve légale issue du bénéfice 80 ; société non holding. Réserves légales retenues : 230, mais plafonnées à 50 % × 400 = **200**. Fonds propres protégés = 400 + 200 = **600** ; référence = **300**. Fonds propres du bilan **270** → **perte de capital** (270 < 300), même si les fonds propres sont positifs. Holding identique : plafond 20 % × 400 = 80 → protégés 480, référence 240 → **pas** de perte de capital.\n\n⚠️ À distinguer du **bilan déficitaire** (une perte entame le capital, mais les dettes restent couvertes) — notion utilisée pour la **réduction de capital** (art. 653p CO)."
     },
     {
      "h": "Mesures d'assainissement et rôle du CA",
@@ -1620,11 +1620,11 @@
    ],
    "retenir": [
     "Insolvabilité : devoir du CA ; pas d'obligation directe de l'organe de révision.",
-    "Perte de capital : actifs − dettes < 50 % de (capital + réserves légales plafonnées à 50 % du capital, 20 % holding).",
+    "Il y a perte de capital si les actifs nets sont non négatifs et inférieurs à la **moitié des fonds propres protégés** calculés selon le § 11.",
     "Réserves latentes ignorées dans le calcul.",
     "CA : mesures avec célérité ; plus d'AG d'assainissement obligatoire.",
     "Organe de révision : vérifie, mentionne dans le rapport, ne convoque pas l'AG.",
-    "Opting-out + perte de capital → contrôle restreint des derniers comptes (art. 725a al. 2 CO)."
+    "En l’absence d’organe de révision et en cas de perte de capital, faire contrôler les derniers comptes avant leur approbation par un réviseur agréé (contrôle restreint), sauf si le CA dépose une demande de sursis concordataire (§ 15)."
    ],
    "pieges": [
     "Calculer la perte de capital sur la moitié du capital seul, sans les réserves légales.",
@@ -1655,7 +1655,7 @@
     "III.4.14.7",
     "III.4.14.8"
    ],
-   "tldr": "Dès qu'il existe des **raisons sérieuses** de craindre que les dettes ne soient plus couvertes, le CA établit des **comptes\nintermédiaires aux valeurs d'exploitation et de liquidation** et les fait **auditer** (organe de révision ou réviseur agréé). En cas\nde surendettement, il **avise le tribunal**, sauf **postposition** suffisante ou assainissement crédible **dans les 90 jours**.\nS'il ne le fait pas, l'organe de révision le met en demeure puis, si le surendettement est **manifeste**, avise lui-même le juge.",
+   "tldr": "Si le CA a des raisons sérieuses de craindre un surendettement, il établit sans délai les comptes intermédiaires aux valeurs requises et les fait auditer (§§ 16–19). En cas de surendettement, il avise le tribunal, sous réserve d’une postposition suffisante ou d’un assainissement satisfaisant aux conditions du § 21. Si le CA reste inactif, l’organe de révision le met en demeure puis, si le surendettement est manifeste, avise lui-même le tribunal.",
    "blocks": [
     {
      "h": "Définitions",
@@ -1670,7 +1670,7 @@
     {
      "h": "Les deux exceptions à l'avis au tribunal (art. 725b al. 4 CO)",
      "sec": "III.4.14.5",
-     "md": "| Exception | Conditions |\n|---|---|\n| **1. Postposition** | Des créanciers acceptent que leurs créances passent **après toutes les autres** dans la mesure du découvert, **ajournent** leurs créances et postposent aussi les **intérêts** pendant toute la durée du surendettement ; engagement **irrévocable**, au moins tant que des créances ne sont pas couvertes ; contrat en faveur de tiers (art. 112 CO) ; **écrit** en pratique (modèle d'EXPERTsuisse) |\n| **2. Assainissement rapide** | Raisons sérieuses de penser que le surendettement sera **supprimé** par des mesures avec effet sur le bilan **au plus dans les 90 jours** suivant l'établissement des comptes intermédiaires **audités**, sans compromettre davantage les créances |\n\n**Montant de la postposition** : **au moins** le surendettement ; si la société est viable, le découvert aux **valeurs d'exploitation** peut suffire ; si d'autres pertes sont prévisibles, prévoir **plus** (jusqu'au découvert aux valeurs de liquidation).\n\n**Effets** : libère le CA de l'avis au juge, **n'assainit pas** la société, ne crée pas de liquidités et ne transforme pas la dette en fonds propres → à combiner avec d'autres mesures ; utile seulement si l'entreprise reste **viable**. Elle est mentionnée dans les comptes du **débiteur** (bilan ou annexe) ; le **créancier** corrige la valeur de sa créance. Abandon de créance ≠ postposition : il éteint la créance (assainit le bilan).\n\n**Levée / réduction** : remplacement par une postposition équivalente ; réduction seulement si des comptes **audités** montrent que le surendettement a baissé d'autant, si le CA déclare par écrit qu'aucune nouvelle perte n'est attendue sur **12 mois**, et sans désavantager les créanciers postposants.\n\n**Rôle de l'organe de révision** : vérifier que la postposition est **suffisante** en qualité et en quantité, y compris la **solvabilité du créancier** (risque d'action paulienne) ; signaler tout **remboursement** de créances postposées malgré le surendettement."
+     "md": "| Exception | Conditions |\n|---|---|\n| **1. Postposition** | Des créanciers acceptent que leurs créances passent **après toutes les autres** dans la mesure du découvert, **ajournent** leurs créances et postposent aussi les **intérêts** pendant toute la durée du surendettement ; engagement **irrévocable**, au moins tant que des créances ne sont pas couvertes ; contrat en faveur de tiers (art. 112 CO) ; **écrit** en pratique (modèle d'EXPERTsuisse) |\n| **2. Assainissement rapide** | Raisons sérieuses de penser que le surendettement sera **supprimé** par des mesures avec effet sur le bilan **au plus dans les 90 jours** suivant l’établissement des comptes intermédiaires (Nm 1270), sans compromettre davantage les créances |\n\n**Montant de la postposition** : **au moins** le surendettement ; si la société est viable, le découvert aux **valeurs d'exploitation** peut suffire ; si d'autres pertes sont prévisibles, prévoir **plus** (jusqu'au découvert aux valeurs de liquidation).\n\n**Effets** : libère le CA de l'avis au juge, **n'assainit pas** la société, ne crée pas de liquidités et ne transforme pas la dette en fonds propres → à combiner avec d'autres mesures ; utile seulement si l'entreprise reste **viable**. Elle est mentionnée dans les comptes du **débiteur** (bilan ou annexe) ; le **créancier** corrige la valeur de sa créance. Abandon de créance ≠ postposition : il éteint la créance (assainit le bilan).\n\n**Levée / réduction** : remplacement par une postposition équivalente ; réduction seulement si des comptes **audités** montrent que le surendettement a baissé d'autant, si le CA déclare par écrit qu'aucune nouvelle perte n'est attendue sur **12 mois**, et sans désavantager les créanciers postposants.\n\n**Rôle de l'organe de révision** : vérifier que la postposition est **suffisante** en qualité et en quantité, y compris la **solvabilité du créancier** (risque d'action paulienne) ; signaler tout **remboursement** de créances postposées malgré le surendettement.\n\nLe § 21 et le MSA III, Nm 1270, parlent de l’établissement des comptes intermédiaires. Le § A17 précise que les **90 jours** courent dès que les comptes intermédiaires audités sont disponibles. Comparer [[nach:nas290:21]] et [[nach:nas290:A17]]."
     },
     {
      "h": "L'avis au tribunal : qui, quand, comment",
@@ -1691,7 +1691,7 @@
    "retenir": [
     "Raisons sérieuses → comptes intermédiaires (exploitation et liquidation) audités.",
     "Audit des comptes intermédiaires = contrôle spécial, NA-CH / NAS-CH 290, assurance raisonnable.",
-    "Exceptions à l'avis : postposition (avec intérêts) ou assainissement dans les 90 jours.",
+    "Le CA vérifie si une **postposition suffisante** ou un assainissement réalisable à temps sans compromettre davantage les créances permet de différer l’avis (§ 21).",
     "Postposition ≥ surendettement ; vérifier la solvabilité du créancier.",
     "CA inactif → mise en demeure avec délai → avis subsidiaire si surendettement manifeste.",
     "Crédits COVID cautionnés exclus des capitaux étrangers (jusqu'en 2031/2032)."
@@ -1699,7 +1699,7 @@
    "pieges": [
     "Croire qu'une postposition supprime le surendettement : elle ne fait que dispenser de l'avis au juge.",
     "Oublier de postposer les intérêts.",
-    "Laisser le délai de 90 jours courir depuis la clôture : il part des comptes intermédiaires audités.",
+    "Ne pas compter depuis la clôture annuelle. Le § 21 et le MSA III, Nm 1270, parlent de l’établissement des comptes intermédiaires. Le § A17 précise que les **90 jours** courent dès que les comptes intermédiaires audités sont disponibles.",
     "Aviser le juge sans mise en demeure préalable du CA.",
     "Mentionner la perte de capital comme une violation de la loi."
    ],
@@ -2179,7 +2179,7 @@
     {
      "h": "Ce que l'audit de groupe ajoute",
      "sec": "IV.1.2",
-     "md": "- **Contrôle ordinaire** obligatoire (art. 727 al. 1 ch. 3 CO) par un **expert-réviseur** (ou une entreprise **surveillée** si la société est ouverte au public).\n- En plus d'un audit « normal » : la **consolidation** (agréger, éliminer, convertir) ; le travail des **auditeurs des composants** ; les **directives** du groupe ; le **SCI à l'échelle du groupe** ([[msa:III.6.6]]).\n- **ISA-CH 600 (révisée)** : applicable aux exercices commençant dès le **15.12.2024** ; approche **fondée sur les risques** : l'équipe du groupe détermine où faire des travaux (*scoping*) plutôt que de classer mécaniquement les composants « importants »."
+     "md": "- **Contrôle ordinaire** obligatoire (art. 727 al. 1 ch. 3 CO) par un **expert-réviseur** (ou une entreprise **surveillée** si la société est ouverte au public).\n- En plus d'un audit « normal » : la **consolidation** (agréger, éliminer, convertir) ; le travail des **auditeurs des composants** ; les **directives** du groupe ; le **SCI à l'échelle du groupe** ([[msa:III.6.6]]).\n- Le MSA 2024 (IV, Nm 17, p. 549) présente le modèle de 2022 et annonce le **15 décembre 2024** pour la révision suisse. Le recueil NA-CH 09-2026 indique au § 12 d’ISA-CH 600 les périodes **ouvertes dès le 15 décembre 2023**. Préciser l’édition citée. Voir [[nach:isa600:12]].\n- Avec la norme révisée, les risques identifiés guident le choix des composants et la nature des travaux."
     },
     {
      "h": "Accepter et poursuivre la mission",
@@ -2189,7 +2189,7 @@
    ],
    "chiffres": [
     "20 Mio de bilan · 40 Mio de chiffre d'affaires · 250 EPT (groupe).",
-    "ISA-CH 600 révisée : exercices dès le 15.12.2024."
+    "ISA-CH 600, § 12 (NA-CH 09-2026) • ouverture dès le 15.12.2023. Le Nm 17 du MSA IV annonçait le 15.12.2024."
    ],
    "retenir": [
     "Consolidation : contrôle ; exemption si 2 des 3 seuils (20/40/250) non dépassés deux années de suite.",
@@ -2456,7 +2456,7 @@
     {
      "h": "Définitions clés",
      "sec": "3",
-     "md": "- **Insolvabilité** : la société ne peut plus payer ses dettes exigibles ni obtenir le crédit nécessaire ([[nach:nas290:3]]).\n- **Perte de capital** : actifs − dettes < **moitié** de (capital + réserve légale issue du capital + réserve légale issue du bénéfice non remboursables) ([[nach:nas290:4]]).\n- **Surendettement** : dettes non couvertes par les actifs ([[nach:nas290:5]]).\n- **Avis obligatoire** : celui du CA (art. 725b al. 3 CO) ou, à titre **subsidiaire**, de l'organe de révision (art. 728c al. 3 / 729c CO).\n- **Postposition** : acte **bilatéral** entre créancier et débiteur ; créance et **intérêts** ajournés pendant le surendettement et placés après toutes les autres ([[nach:nas290:8]])."
+     "md": "- **Insolvabilité** : la société ne peut plus payer ses dettes exigibles ni obtenir le crédit nécessaire ([[nach:nas290:3]]).\n- Il y a perte de capital si les actifs nets sont non négatifs et inférieurs à la **moitié des fonds propres protégés** calculés selon le § 11. Voir [[nach:nas290:4]] et [[nach:nas290:11]].\n- **Surendettement** : dettes non couvertes par les actifs ([[nach:nas290:5]]).\n- **Avis obligatoire** : celui du CA (art. 725b al. 3 CO) ou, à titre **subsidiaire**, de l'organe de révision (art. 728c al. 3 / 729c CO).\n- **Postposition** : acte **bilatéral** entre créancier et débiteur ; créance et **intérêts** ajournés pendant le surendettement et placés après toutes les autres ([[nach:nas290:8]])."
     },
     {
      "h": "Insolvabilité et perte de capital",
@@ -2466,7 +2466,7 @@
     {
      "h": "Surendettement : la marche à suivre",
      "sec": "16",
-     "md": "1. **Raisons sérieuses** → le CA établit **immédiatement** des comptes intermédiaires ; organe de révision et CA agissent **avec célérité** ([[nach:nas290:16]]).\n2. **Continuité** admise → valeurs d'**exploitation** ; pas de surendettement → on peut **renoncer** aux valeurs de liquidation ([[nach:nas290:18]]).\n3. Continuité impossible ou surendettement aux valeurs d'exploitation → valeurs de **liquidation** (en y comptant tous les coûts de cessation) ([[nach:nas290:19]]).\n4. **Surendettement** = créances non couvertes **ni** aux valeurs d'exploitation **ni** aux valeurs de liquidation ([[nach:nas290:20]]).\n5. **Exceptions** à l'avis ([[nach:nas290:21]]) : **postposition** suffisante ; ou assainissement crédible dans les **90 jours** après les comptes intermédiaires audités, sans aggraver la situation des créanciers.\n6. L'organe juge si l'exception invoquée tient ([[nach:nas290:22]]) ; sinon le CA doit aviser ([[nach:nas290:23]]).\n7. CA inactif → **rappel avec délai raisonnable** ([[nach:nas290:24]]) → puis **avis subsidiaire** si le surendettement est **manifeste** ([[nach:nas290:25]])."
+     "md": "1. **Raisons sérieuses** → le CA établit **immédiatement** des comptes intermédiaires ; organe de révision et CA agissent **avec célérité** ([[nach:nas290:16]]).\n2. **Continuité** admise → valeurs d'**exploitation** ; pas de surendettement → on peut **renoncer** aux valeurs de liquidation ([[nach:nas290:18]]).\n3. Continuité impossible ou surendettement aux valeurs d'exploitation → valeurs de **liquidation** (en y comptant tous les coûts de cessation) ([[nach:nas290:19]]).\n4. **Surendettement** = créances non couvertes **ni** aux valeurs d'exploitation **ni** aux valeurs de liquidation ([[nach:nas290:20]]).\n5. **Exceptions à l’avis** ([[nach:nas290:21]]). Vérifier si les postpositions suffisent. Le CA ne peut différer l’avis en vue d’un assainissement que s’il existe des raisons sérieuses de prévoir la suppression du surendettement à temps, sans compromettre davantage les créances. Réévaluer ces conditions sans attendre l’échéance. Le § 21 et le MSA III, Nm 1270, parlent de l’établissement des comptes intermédiaires. Le § A17 précise que les **90 jours** courent dès que les comptes intermédiaires audités sont disponibles. Voir [[nach:nas290:A17]].\n6. L'organe juge si l'exception invoquée tient ([[nach:nas290:22]]) ; sinon le CA doit aviser ([[nach:nas290:23]]).\n7. CA inactif → **rappel avec délai raisonnable** ([[nach:nas290:24]]) → puis **avis subsidiaire** si le surendettement est **manifeste** ([[nach:nas290:25]])."
     },
     {
      "h": "Ce que l'organe ne peut pas faire (ni subir)",
@@ -2495,7 +2495,7 @@
    "quiz": [
     [
      "Une lettre de confort de la société mère suffit-elle à dispenser le CA d'aviser le juge ?",
-     "Non : seules une postposition suffisante ou des perspectives d'assainissement dans les 90 jours le permettent ; les garanties ne remplacent pas une postposition."
+     "Non. Une garantie ne remplace pas une postposition suffisante. Le CA ne peut différer l’avis en vue d’un assainissement que s’il existe des raisons sérieuses de prévoir la suppression du surendettement à temps, sans compromettre davantage les créances. Réévaluer ces conditions sans attendre l’échéance."
     ],
     [
      "L'AG veut révoquer l'organe de révision qui s'apprête à aviser le juge. Est-ce possible ?",

@@ -18,7 +18,7 @@ const NA_DOCS = {
     msa: { label: 'MSA', ic: '📗', pages: 677, long: 'Manuel suisse d’audit — contrôle ordinaire (2024)' },
 };
 const NA_VIEWS = [
-    ['reperes', '📍', 'Repères papier'], ['atelier', '📊', 'Tableaux & outils'], ['livres', '📕', 'Livres résumés'], ['complements', '📚', 'Approfondissements'], ['cours', '📖', 'Cours'], ['qcm', '❓', 'QCM'], ['carte', '🧭', 'Carte NA-CH'], ['msa', '📗', 'MSA'], ['chercher', '🔎', 'Chercher'],
+    ['reperes', '📍', 'Repères papier'], ['analyse', '🔍', 'Analyses'], ['atelier', '📊', 'Tableaux & outils'], ['livres', '📕', 'Livres résumés'], ['complements', '📚', 'Approfondissements'], ['cours', '📖', 'Cours'], ['qcm', '❓', 'QCM'], ['carte', '🧭', 'Carte NA-CH'], ['msa', '📗', 'MSA'], ['chercher', '🔎', 'Chercher'],
     ['train', '🎯', "S'entraîner"], ['coeur', '🃏', 'Par cœur'], ['onglets', '📑', 'Onglets'], ['pdf', '📂', 'Mes PDF'],
 ];
 const NA = {
@@ -216,6 +216,7 @@ function _naRenderBody() {
     if (!b) return;
     switch (NA.view) {
         case 'reperes': NARep.render(b); break;
+        case 'analyse': NAAnalyse.render(b); break;
         case 'atelier': NAAtelier.render(b); break;
         case 'qcm': if (typeof naQcmRender === 'function') naQcmRender(b); else b.innerHTML = '<div class="na-loading">QCM indisponibles.</div>'; break;
         case 'cours': if (typeof naCoursRender === 'function') naCoursRender(b); else b.innerHTML = '<div class="na-loading">Cours indisponibles.</div>'; break;
