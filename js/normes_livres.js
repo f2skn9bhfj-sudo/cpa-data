@@ -105,6 +105,7 @@ function naLivreJump(id) {
     });
 }
 function naLivresOpen(book, key, anchor) {
+    if (NA.view === 'cours') naCoursRemember();
     if (NA.view === 'complements' && key) NALire.remember();
     NAL.book = book; NAL.cur = key; NAL.anchor = anchor == null ? null : anchor;
     const st = _nalState(); st.book = book; if (key) st.last[book] = key; _nalSave(st);
@@ -216,7 +217,7 @@ function _nalSearchHtml(q) {
 
 // ── Lecture : une norme de la NA-CH ──────────────────────────────────
 function _nalTop(label, i, L) {
-    return `<div class="nal-top"><button class="na-btn sm" onclick="naLivresHome()">← Sommaire</button>${NALire.returning() ? '<button class="na-btn sm primary" onclick="naSetView(&quot;complements&quot;)">← Fiches</button>' : typeof NAAtelier !== 'undefined' && NAAtelier.returning() ? '<button class="na-btn sm primary" onclick="NAAtelier.resume()">← Outils</button>' : NARep.returning() ? '<button class="na-btn sm primary" onclick="NARep.back()">← Repères</button>' : '<span class="nal-top-t">' + label + '</span>'}
+    return `<div class="nal-top"><button class="na-btn sm" onclick="naLivresHome()">← Sommaire</button>${NAC.returnTo ? '<button class="na-btn sm primary" onclick="naCoursBack()">← Cours</button>' : NALire.returning() ? '<button class="na-btn sm primary" onclick="naSetView(&quot;complements&quot;)">← Fiches</button>' : typeof NAAtelier !== 'undefined' && NAAtelier.returning() ? '<button class="na-btn sm primary" onclick="NAAtelier.resume()">← Outils</button>' : NARep.returning() ? '<button class="na-btn sm primary" onclick="NARep.back()">← Repères</button>' : '<span class="nal-top-t">' + label + '</span>'}
       <select class="nr-jump" aria-label="Aller à une rubrique du chapitre" onchange="naLivreJump(this.value);this.selectedIndex=0"><option value="">Aller à une rubrique…</option></select>
       <span class="nal-top-n"><button class="na-btn sm" ${i <= 0 ? 'disabled' : ''} onclick="naLivresStep(-1)" aria-label="Chapitre précédent">‹</button><small>${i + 1}/${L.length}</small><button class="na-btn sm" ${i >= L.length - 1 ? 'disabled' : ''} onclick="naLivresStep(1)" aria-label="Chapitre suivant">›</button></span></div>`;
 }

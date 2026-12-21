@@ -353,6 +353,7 @@ function appZoomTabReset() {
 document.addEventListener('DOMContentLoaded', async () => {
     await waitForApi();
     const auditLink = () => {
+        if (typeof naCoursRoute === 'function' && naCoursRoute(location.hash)) return true;
         if (typeof NALire !== 'undefined' && NALire.route(location.hash)) return true;
         if (location.hash === '#reperes') { normesOpenView('reperes'); return true; }
         return typeof NAAtelier !== 'undefined' && NAAtelier.route(location.hash);

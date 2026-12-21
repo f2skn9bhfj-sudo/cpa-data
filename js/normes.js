@@ -109,6 +109,11 @@ function _naParLoc(n, par) {
     if (!n) return [1, 0];
     if (!par) return [n.bp || n.p, 0];
     const first = String(par).split(/–|,|;| à /)[0].trim().replace(/\(.*$/, '').replace(/^par\.?\s*/i, '');
+    // NAS-CH 890 place les chapitres théoriques en chiffres romains avant le § 1.
+    if (/^[IVX]+$/.test(first)) {
+        const h = n.h.find(item=>item[1].startsWith(first + '. '));
+        if (h) return [h[2],h[3]];
+    }
     const hit = n.pm[first];
     return hit ? [hit[1], hit[2]] : [n.bp || n.p, 0];
 }
@@ -170,7 +175,11 @@ async function renderNormes(container) {
 function naSetView(v) {
     if (NA.train && NA.train.timer) { clearInterval(NA.train.timer); NA.train.timer = null; }
     if (v !== 'carte' || NA.view === 'carte') NA.norm = null;
-    if (v === 'cours' && NA.view === 'cours' && typeof NAC !== 'undefined') NAC.cur = null;
+    if (typeof NAC !== 'undefined') {
+        if (v === 'cours' && NA.view === 'cours') { NAC.cur = null; NAC.sec = null; }
+        if (v !== 'livres') NAC.returnTo = null;
+        if (v !== 'atelier' && v !== 'cours') NAC.restore = null;
+    }
     if (v === 'livres' && NA.view === 'livres' && typeof NAL !== 'undefined') NAL.cur = null;
     if (v !== 'complements' && v !== 'livres') NALire.forget();
     NA.view = v;
