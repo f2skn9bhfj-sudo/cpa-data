@@ -229,7 +229,7 @@ const NAAnalyse = (() => {
         return `<details class="nan-mini"><summary>Lectures croisées · ${entries.length} <span>${esc(entries[0].title)}${entries.length>1?'…':''}</span></summary>
             <div class="nan-list">${entries.map((r,i)=>tile(r,true,i===0)).join('')}</div>${btn('Toutes les analyses','NAAnalyse.all')}</details>`;
     }
-    return {render,route,mini,search,quick,select,switchTo,clear:()=>switchTo(mode),
+    return {render,route,mini,search,quick,catalogue:()=>fiches,select,switchTo,clear:()=>switchTo(mode),
         all(){init('fiches');naSetView('analyse');},
         track(i,el){ if(el.isConnected){if(el.open)opened.add(i);else opened.delete(i);} }};
 })();

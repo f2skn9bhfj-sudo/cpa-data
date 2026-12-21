@@ -83,6 +83,11 @@ const NAAtelier = (() => {
         resetDetail();
         naSetView('atelier');
     }
+    function openBalance(id) {
+        active=mixedLink=false;
+        source={view:NA.view,y:window.scrollY};
+        section='bilan'; resetDetail(id); naSetView('atelier');
+    }
     function openTable(id) {
         active=mixedLink=false;
         if (NA.view !== 'atelier') source = {view:NA.view,y:window.scrollY};
@@ -200,7 +205,7 @@ const NAAtelier = (() => {
         const near = (dir,title) => list[at+dir]?button(title,'show',[list[at+dir].id]):'';
         const label = t?'Tableau '+x.id:'Fiche '+x.id+' · '+x.group;
         return `<div class="nat-flex nat-split"><div class="nat-flex">
-            ${t&&source?button('← Retour','back'):''}${button(t?'← Liste des tableaux':'← Liste des postes','go',[section])}</div>
+            ${source?button('← Retour','back'):''}${button(t?'← Liste des tableaux':'← Liste des postes','go',[section])}</div>
             <div class="nat-flex">${near(-1,'← Précédent')}${near(1,'Suivant →')}</div></div>
             <article class="nat-card">
             <div class="nat-flex nat-split"><div class="nat-eyebrow">${label} · MSA ${pages(x)}</div>
@@ -500,7 +505,8 @@ const NAAtelier = (() => {
         container.innerHTML=`<div class="nat">${shortcuts(section)}<div id="natContent"></div></div>`;
         redraw(false);
     }
-    return {render,shortcuts,route,go,openTable,back,book,filter,clear,reveal,mark,
+    return {render,shortcuts,route,go,openTable,openBalance,
+        catalogue:async()=>{await load();return {tables:data.tables,balance:data.balance};},back,book,filter,clear,reveal,mark,
         train,relatedRound,resumeTraining,leaveTraining,consult,answer,next,retryMisses,
         selectAnswer:i=>{ if (active && waiting() && !session.items[session.at].result) session.items[session.at].pick=i; },
         guess:value=>{ if (active && waiting() && !session.items[session.at].result) session.items[session.at].guess=value.trim(); },

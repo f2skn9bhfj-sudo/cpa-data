@@ -418,7 +418,7 @@ const NARep = (() => {
             clock();
         }
     }
-    return { render, annotate, anchor, search, select, example, toggle, star, start, rate, reveal, open, back,
+    return { render, annotate, anchor, section, buildIndex, search, select, example, toggle, star, start, rate, reveal, open, back,
         clear: () => example(''), review: () => example('', 'review'), more: () => { limit += 8; results(); },
         draft: value => { if (run) run.draft = value; }, leave: () => { run = null; show(); },
         retry: () => start(run.log.filter(a => !a.ok).map(a => a.id)),

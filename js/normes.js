@@ -18,7 +18,7 @@ const NA_DOCS = {
     msa: { label: 'MSA', ic: '📗', pages: 677, long: 'Manuel suisse d’audit — contrôle ordinaire (2024)' },
 };
 const NA_VIEWS = [
-    ['reperes', '📍', 'Repères papier'], ['analyse', '🔍', 'Analyses'], ['atelier', '📊', 'Tableaux & outils'], ['livres', '📕', 'Livres résumés'], ['complements', '📚', 'Approfondissements'], ['cours', '📖', 'Cours'], ['qcm', '❓', 'QCM'], ['carte', '🧭', 'Carte NA-CH'], ['msa', '📗', 'MSA'], ['chercher', '🔎', 'Chercher'],
+    ['chercher', '🔎', 'Recherche d’audit'], ['reperes', '📍', 'Repères papier'], ['analyse', '🔍', 'Analyses'], ['atelier', '📊', 'Tableaux & outils'], ['livres', '📕', 'Livres résumés'], ['complements', '📚', 'Approfondissements'], ['cours', '📖', 'Cours'], ['qcm', '❓', 'QCM'], ['carte', '🧭', 'Carte NA-CH'], ['msa', '📗', 'MSA'],
     ['train', '🎯', "S'entraîner"], ['coeur', '🃏', 'Par cœur'], ['onglets', '📑', 'Onglets'], ['pdf', '📂', 'Mes PDF'],
 ];
 const NA = {
@@ -184,6 +184,7 @@ function naSetView(v) {
         if (v !== 'atelier' && v !== 'cours') NAC.restore = null;
     }
     if (v === 'livres' && NA.view === 'livres' && typeof NAL !== 'undefined') NAL.cur = null;
+    if (v !== 'livres' && typeof NAMoteur !== 'undefined') NAMoteur.forget();
     if (v !== 'complements' && v !== 'livres') NALire.forget();
     NA.view = v;
     _naSavePrefs();
@@ -224,7 +225,7 @@ function _naRenderBody() {
         case 'livres': if (typeof naLivresRender === 'function') naLivresRender(b); else b.innerHTML = '<div class="na-loading">Résumés indisponibles.</div>'; break;
         case 'msa': b.innerHTML = _naMsaHtml(); break;
         case 'chercher': {
-            b.innerHTML = _naSearchViewHtml(); _naRunSearch();
+            b.innerHTML = NAMoteur.layout(); NAMoteur.run();
             const qi = document.getElementById('naQ');
             try { if (qi && window.matchMedia('(pointer:fine)').matches) qi.focus({ preventScroll: true }); } catch (e) {}
             break;
@@ -484,17 +485,8 @@ function naIdxFilter(v) {
 }
 
 // ══ 🔎 CHERCHER ══════════════════════════════════════════════════════
-function _naSearchViewHtml() {
-    const anyText = Object.keys(NA.files).some(k => NA.files[k] && NA.files[k].indexed);
-    return `
-    <label class="na-search big"><span aria-hidden="true">🔎</span><input id="naQ" type="search" placeholder="Ex. : 320 A8 · nas 700 45-1 · nm 1195 · surendettement · materiality" value="${_naEsc(NA.q)}" oninput="naSearch(this.value)" autocomplete="off"></label>
-    <div class="na-hint">Un <b>numéro</b> (« 570 », « 240.27 », « ISQM 1 A63-1 »), un <b>Nm du MSA</b> (« nm 1195 », « III 1195 »), une <b>page</b> (« p 507 ») ou des <b>mots</b> en français, anglais ou allemand : titres, définitions, glossaire, ajouts suisses, sections et index du MSA.${anyText ? ' Le <b>texte intégral</b> de tes PDF indexés est aussi fouillé.' : ' Pour fouiller aussi le texte intégral, indexe tes PDF dans « Mes PDF ».'}</div>
-    <button class="na-btn sm" onclick="NALire.find(NA.q)">Dans les approfondissements</button>
-    <button class="na-btn sm" onclick="NARep.fromSearch(NA.q)">Chercher aussi dans les résumés et les cas →</button>
-    <div id="naRes" class="na-res"></div>`;
-}
 let _naSearchT = null;
-function naSearch(v) { NA.q = v; clearTimeout(_naSearchT); _naSearchT = setTimeout(_naRunSearch, 140); }
+function naSearch(v) { NA.q = v; clearTimeout(_naSearchT); _naSearchT = setTimeout(NAMoteur.run, 135); }
 
 function _naBuildIdx() {
     if (NA.searchIdx) return NA.searchIdx;
@@ -562,7 +554,7 @@ function _naDirect(qRaw) {
     return out;
 }
 
-async function _naRunSearch() {
+async function _naLiteralSearch() {
     const el = document.getElementById('naRes');
     if (!el) return;
     const raw = NA.q || '';
@@ -599,7 +591,7 @@ function _naSearchHelp() {
     const ex = [['320 A8', 'seuil : bases de calcul'], ['240.27', 'présomption de fraude'], ['nas 700 45-1', 'ajout suisse du rapport'], ['nm 1195', 'Nm du MSA'], ['surendettement', 'mot'], ['key audit matters', 'anglais'], ['p 507', 'une page']];
     return `<div class="na-examples">${ex.map(([q, l]) => `<button class="na-ex" onclick="${_naOn('naSearchSet', q)}"><b>${_naEsc(q)}</b><span>${_naEsc(l)}</span></button>`).join('')}</div>`;
 }
-function naSearchSet(q) { NA.q = q; const i = document.getElementById('naQ'); if (i) i.value = q; _naRunSearch(); }
+function naSearchSet(q) { return NAMoteur.ask(q); }
 
 async function _naTextSearch(toks) {
     const out = [];

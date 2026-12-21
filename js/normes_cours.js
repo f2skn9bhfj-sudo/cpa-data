@@ -315,6 +315,7 @@ function _nacHomeHtml() {
       <div class="nal-hero"><h2>Cours NA-CH &amp; MSA</h2>
         <p>Retrouve une leçon dans les deux livres. Les repères donnent la page imprimée du MSA et les paragraphes de ton recueil NA-CH.</p>
         <div class="nal-search"><input type="search" aria-label="Rechercher un cours" placeholder="ISA 315, postposition, p. 389, III Nm 1256, tableau 77…" value="${_naEsc(NAC.query)}" oninput="naCoursSearch(this.value)"></div>
+        <button type="button" class="na-btn sm" onclick="NAMoteur.enter(NAC.query)">🔎 Rechercher aussi dans les deux livres</button>
         <div class="na-seg">${[['msa','MSA · '+NAC.data.msa.length+' leçons'],['nach','NA-CH · '+NA.data.norms.length+' normes']].map(([id,t])=>`<button class="${NAC.tab===id?'on':''}" onclick="${_naOn('naCoursTab',id)}">${t}</button>`).join('')}</div>
       </div>
       ${last ? `<button class="nac-resume" onclick="${_naOn('naCoursOpen',last)}"><span>▶</span><b>Reprendre</b> ${_naEsc(lastT)}</button>` : ''}

@@ -356,6 +356,7 @@ function appZoomTabReset() {
 document.addEventListener('DOMContentLoaded', async () => {
     await waitForApi();
     const auditLink = () => {
+        if (typeof NAMoteur !== 'undefined' && NAMoteur.route(location.hash)) return true;
         if (typeof NAAnalyse !== 'undefined' && NAAnalyse.route(location.hash)) return true;
         if (typeof Carte !== 'undefined' && Carte.route(location.hash)) return true;
         if (typeof naCoursRoute === 'function' && naCoursRoute(location.hash)) return true;
