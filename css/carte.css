@@ -1,0 +1,158 @@
+/* Carte transversale. Toutes les zones interactives restent des boutons HTML. */
+.km {
+  --ink:#f1f5ff; --muted:#a9bbd4; --line:#35455f; --bg:#172337; --soft:#101c30;
+  --accent:#b4adff; --shadow:0 6px 24px #0001; --dots:#9caff323;
+  color:var(--ink); margin:0 auto 72px; max-width:1260px; font-size:14px; line-height:1.45;
+}
+.light-mode .km {
+  --ink:#192644; --muted:#536581; --line:#dae3f0; --bg:#fff; --soft:#f7f9ff;
+  --accent:#5143bd; --shadow:0 6px 24px #253c7010; --dots:#738ccb31;
+}
+.km button,.km input,.km-loading button {font:inherit;color:inherit}
+.km button {cursor:pointer;background:transparent;border:0;text-align:left;line-height:1.3}
+.km button:focus-visible {outline:3px solid var(--accent);outline-offset:2px}
+.km svg {flex:none;vertical-align:middle}
+.km h1,.km h2,.km p {margin:0;color:inherit;line-height:1.25;overflow-wrap:anywhere}
+.km h1 {display:flex;align-items:center;gap:12px;font-size:clamp(21px,2.1vw,30px);letter-spacing:-.7px;font-weight:780}
+.km h1 svg,.km-search svg,.km-tool svg {color:var(--accent)}
+.km h2 {font-size:22px;letter-spacing:-.45px}
+.km p {font-size:14px;line-height:1.52;color:var(--muted)}
+.km-tools,.km-top,.km-line,.km button.km-tool,.km button.km-open,.km-mini,.km-search,.km-quick,
+.km-hint,.km-node span,.km-panelhead span,.km-route>div,.km-row {display:flex;align-items:center;gap:8px}
+.km-top,.km-line {justify-content:space-between;gap:14px}
+.km-tools {flex-wrap:wrap}
+.km .km-tool,.km-search,.km .km-open {font-size:13px;font-weight:650;min-height:43px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 14px;white-space:nowrap}
+.km-search {width:clamp(240px,23vw,370px);min-width:0}
+.km-search:focus-within,.km .km-tool[aria-expanded=true],.km .km-tool:hover {border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 10%,transparent)}
+.km-search input {width:100%;border:0;background:transparent;outline:0;box-shadow:none;font-weight:500;min-width:0;padding:0}
+.km-search input::placeholder {color:var(--muted);opacity:.94}
+.km .km-open {min-height:38px;color:white;background:#5045c8;border-color:#5045c8}
+.km .km-open:hover {background:#3d32aa}
+.km-quick {margin:17px 0 20px;gap:7px;flex-wrap:wrap}
+.km-quick span,.km-kicker {font-size:11px;text-transform:uppercase;letter-spacing:1.2px;font-weight:750;color:var(--muted);margin-right:5px}
+.km-quick button,.km-route button:not(.km-close) {font-size:12px;font-weight:600;padding:7px 12px;border:1px solid var(--line);color:var(--muted);border-radius:20px;background:var(--bg)}
+.km-quick button:hover,.km-route button:hover,.km button[aria-current] {color:var(--accent);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--bg))}
+.km-layout {display:grid;grid-template-columns:minmax(0,1.9fr) minmax(332px,1fr);gap:18px;align-items:stretch}
+.km-map,.km-panel,#kmFind,.km-route {background:var(--bg);border:1px solid var(--line);border-radius:21px;box-shadow:var(--shadow);overflow:hidden;min-width:0}
+.km-map {display:flex;flex-direction:column;scroll-margin-top:calc(var(--tabbar-h,55px) + 60px)}
+.km-intro {padding:22px 24px 18px}
+.km-intro h2 {font-size:clamp(22px,2.2vw,30px);margin:7px 0 8px;line-height:1.15}
+.km-intro .km-kicker {color:var(--accent);overflow-wrap:anywhere;font-weight:750}
+.km button.km-mini {font-size:12px;font-weight:650;white-space:nowrap;padding:5px;color:var(--accent)}
+.km button.km-mini:hover {text-decoration:underline}
+.km-graph {
+    position:relative;isolation:isolate;flex:1;min-height:350px;border-block:1px solid var(--line);
+    background:radial-gradient(var(--dots) 1px,transparent 1.2px) center/16px 16px,
+        radial-gradient(ellipse at center,color-mix(in srgb,var(--accent) 11%,transparent),transparent 65%),var(--soft)
+}
+.km-edges {position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.km-edges path {stroke:var(--tone);stroke-width:1.7;fill:none;opacity:.38;vector-effect:non-scaling-stroke}
+.km-edges .chosen {opacity:.9;stroke-width:2.6}
+.km-hub,.km .km-node {position:absolute;transform:translateY(-50%);border-radius:16px}
+.km-hub {top:50%;left:37.5%;width:25%;display:grid;justify-items:center;gap:6px;min-height:115px;align-content:center;
+    padding:13px 10px;text-align:center;background:linear-gradient(140deg,#6558dd,#3937a8);color:#fff;
+    box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 11%,transparent),0 8px 22px #3730a331}
+.km-hub strong {font-size:clamp(14px,1.28vw,19px);letter-spacing:-.2px;line-height:1.18;max-width:100%;overflow-wrap:anywhere}
+.km-hub small {color:#e2e4ff;font-size:12px}
+.km-cadre {--tone:#6859d8}
+.km-audit {--tone:#007e77}
+.km-valeur,.km-comptes {--tone:#ad5c13}
+.km-rapport,.km-cours {--tone:#ae4573}
+.km-livre {--tone:#2467bb}
+.km-themes {--tone:#537731}
+body:not(.light-mode) .km :is(.km-panel,.km-node) {--tint:color-mix(in srgb,var(--tone) 55%,white)}
+.mod-lesson-row.km-note {outline:2px solid #8277ef;background:#8277ef20;border-radius:8px}
+.light-mode .km :is(.km-panel,.km-node) {--tint:var(--tone)}
+.km .km-node {background:var(--bg);color:var(--ink);left:3%;top:var(--y);width:27%;padding:13px 12px;
+    box-shadow:0 3px 9px #102e5610;border:1.5px solid var(--line);min-height:78px;
+    transition:background .16s,border-color .16s,box-shadow .16s}
+.km .km-node.km-right {left:auto;right:3%}
+.km-node span {gap:6px;font-size:clamp(12px,1.05vw,15px);letter-spacing:-.18px}
+.km-node span b {overflow-wrap:anywhere}
+.km-node span svg {color:var(--tint)}
+.km-node small,.km-total {display:grid;place-items:center;font-size:11px;font-weight:750;margin-left:auto;line-height:20px;min-width:21px;
+    padding:0 5px;color:var(--tint);background:color-mix(in srgb,var(--tone) 11%,var(--bg));border-radius:20px}
+.km-node em {display:block;font-style:normal;color:var(--muted);margin-top:7px;font-size:12px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.km .km-node:hover,.km .km-node[aria-pressed=true] {border-color:var(--tint);background:color-mix(in srgb,var(--tone) 6%,var(--bg))}
+.km .km-node[aria-pressed=true] {box-shadow:0 0 0 3px color-mix(in srgb,var(--tone) 17%,transparent);color:var(--tint)}
+.km-hint {padding:13px 20px;font-size:12px;color:var(--muted)}
+.km-panel {display:flex;flex-direction:column;scroll-margin-top:calc(var(--tabbar-h,55px) + 60px)}
+.km-panelhead {padding:18px 20px;border-bottom:1px solid var(--line);font-size:18px;font-weight:750;color:var(--tint);background:color-mix(in srgb,var(--tone) 5%,var(--bg))}
+.km-panelhead .km-total {font-size:13px;padding:3px 10px}
+.km-panel .km-up {display:none}
+.km-list {flex:1 1 0;overflow-y:auto;scrollbar-width:thin;padding:0 12px}
+.km-row {padding:4px 0;border-bottom:1px solid var(--line);gap:3px}
+.km-row:last-child {border-bottom:0}
+.km .km-item {flex:1;min-width:0;display:grid;gap:4px;padding:12px 9px;border-radius:10px;overflow-wrap:anywhere}
+.km-item span,.km-picks span {color:var(--tint,var(--accent));font-weight:680;font-size:12px;line-height:1.45}
+.km-item b,.km-picks b {font-weight:650;font-size:14px;line-height:1.35}
+.km-item svg {vertical-align:-2px;color:var(--tint)}
+.km-item em {font-style:normal;color:var(--muted);font-size:12px}
+.km .km-focus,.km .km-close {display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:11px;background:var(--soft);color:var(--muted)}
+.km .km-focus:hover,.km .km-item:hover,.km .km-close:hover {background:color-mix(in srgb,var(--tint,var(--accent)) 10%,var(--bg));color:var(--tint,var(--accent))}
+#kmFind,.km-route {padding:14px 20px;margin:14px 0;max-height:55vh;overflow-y:auto}
+#kmFind summary {padding:11px 0;border-top:1px solid var(--line);font-weight:650;cursor:pointer}
+#kmFind details:first-of-type {margin-top:8px}
+#kmFind small {color:var(--muted);font-weight:550;margin-left:6px}
+.km-picks {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:7px;margin:8px 0}
+.km-picks button {display:grid;gap:3px;background:var(--soft);border:1px solid transparent;border-radius:10px;padding:11px;overflow-wrap:anywhere;align-content:start}
+.km-picks button:hover {border-color:var(--accent)}
+.km-picks span {color:var(--accent)}
+.km-route>div {flex-wrap:wrap}
+.km-route span {font-size:12px;color:var(--muted)}
+.km-loading {text-align:center;padding:56px 10px;color:var(--text-secondary)}
+.km-return {position:sticky;top:calc(var(--tabbar-h,52px) + 46px);z-index:96;display:block;width:fit-content;
+    max-width:90%;margin:0 auto;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;
+    padding:6px 16px;color:#fff!important;background:#493bb8;border-radius:0 0 13px 13px;font-size:13px;font-weight:650;line-height:19px;
+    text-decoration:none;box-shadow:0 4px 14px #20175b22}
+.km-return:hover {background:#36308f}
+@media(min-width:901px) and (max-width:1100px){
+  .km-top{flex-wrap:wrap}
+  .km .km-node {width:29%;left:2%;padding:10px 8px}
+  .km .km-node.km-right {right:2%}
+  .km-node span {gap:4px}
+  .km-node span svg {display:none}
+  .km .km-intro .km-line {flex-wrap:wrap;gap:4px}
+}
+@media(max-width:900px){
+  .km-layout {grid-template-columns:1fr;gap:14px}
+  .km-top {align-items:stretch;flex-direction:column}
+  .km-tools {gap:7px}
+  .km-search {flex:1;width:auto}
+  .km .km-up {display:block;padding:0;margin-top:8px}
+  .km-panelhead {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px}
+  .km-panelhead .km-up {margin:0}
+  .km-list {flex:auto;overflow:visible}
+  .km .km-focus,.km .km-close {width:42px;height:42px}
+  .km-quick {flex-wrap:nowrap;overflow:auto;scrollbar-width:none;margin:11px 0;padding:3px;white-space:nowrap}
+  .km-quick span {display:none}
+  .km-node span {font-size:14px}
+}
+@media(max-width:680px){
+  .km-top {gap:11px}
+  .km h1 {gap:7px;font-size:21px}
+  .km-search {flex-basis:100%}
+  .km .km-tool {flex:1;justify-content:center;min-height:38px}
+  .km-intro {padding:14px 16px}
+  .km-intro .km-line {gap:4px;flex-wrap:wrap}
+  .km-intro .km-line .km-open {margin-bottom:5px}
+  .km-intro p {font-size:13px}
+  .km-graph {display:grid;position:relative;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;min-height:auto;padding:14px 10px}
+  .km-edges {display:none}
+  .km .km-node,.km .km-node.km-right,.km-hub {position:relative;inset:auto;transform:none;width:auto}
+  .km-hub {grid-column:span 2;display:flex;align-items:center;justify-content:center;justify-self:center;gap:8px;
+    max-width:95%;padding:12px 17px;min-height:48px;margin-bottom:5px}
+  .km-hub strong {font-size:16px}
+  .km-hub small {white-space:nowrap}
+  .km-graph:before {content:'';position:absolute;top:40px;bottom:44px;left:calc(50% - 1px);border-left:2px solid var(--line)}
+  .km .km-node {min-height:68px;padding:9px 10px;border-radius:12px}
+  .km-node:before {content:'';position:absolute;top:50%;width:8px;left:100%;border-top:2px solid var(--tint)}
+  .km-node.km-right:before {left:auto;right:100%}
+  .km-node span {font-size:13px;gap:4px}
+  .km-node em {font-size:11px;margin-top:5px}
+  .km-hint {padding:10px 14px}
+  #kmFind,.km-route {padding:12px}
+  #kmFind h2 {font-size:17px}
+}
+@media(max-width:439px){.km-node span svg{display:none}.km-node span{font-size:12px}.km .km-node{padding:9px 7px}}
+

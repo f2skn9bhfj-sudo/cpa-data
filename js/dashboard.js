@@ -14,6 +14,7 @@ const HUB_SECTIONS = [
         title: '📚 Cours',
         cards: [
             { tab: 'modules', d: 'Les 16 modules du diplôme : cours, normes CO / RPC / IFRS, leçons et fiches.' },
+            { tab: 'carte', d: 'Explore les liens entre les 16 modules, les normes, les comptes et les pages du MSA. Relie deux notions pour trouver un parcours de lecture.' },
             { tab: 'audit', d: "NAS/ISA, Manuel suisse d'audit, cycles, fraude, Nestlé, seuils…" },
             { tab: 'normes', d: "Révise la NA-CH 2026 et le MSA 2024. Retrouve les passages dans tes livres avec 48 cas pratiques, les résumés et le défi papier." },
             // Masqué (HIDDEN_TABS) : { tab: 'grandlivre', d: 'La comptabilité suisse de A à Z : écritures, TVA, bouclement, cas.' },

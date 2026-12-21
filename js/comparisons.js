@@ -18,11 +18,12 @@ const COMP_CATEGORIES = [
     { id: 'Révision', label: 'Révision', icon: '🔍' },
 ];
 
-async function renderComparisons(container) {
+async function renderComparisons(container, themeId) {
     const data = await api('get_comparisons');
+    if (currentTab !== 'compare') return;
     compData = (data && data.themes) ? data.themes : [];
 
-    selectedThemeId = null;
+    selectedThemeId = compData.some(t=>t.id===themeId) ? themeId : null;
     compFilter = { category: null, search: '' };
 
     renderCompPage(container);

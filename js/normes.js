@@ -143,9 +143,11 @@ async function renderNormes(container) {
     container.innerHTML = '<div class="na"><div class="na-loading">Chargement des normes…</div></div>';
     try { await _naLoad(); }
     catch (e) {
+        if (typeof currentTab !== 'undefined' && currentTab !== 'normes') return;
         container.innerHTML = '<div class="na"><div class="na-loading">Impossible de charger les normes (' + _naEsc(e.message) + ').</div></div>';
         return;
     }
+    if (typeof currentTab !== 'undefined' && currentTab !== 'normes') { NA.pending=null; return; }
     if (NA.pending) {
         const p = NA.pending; NA.pending = null;
         if (p.norm) { NA.view = 'carte'; NA.norm = p.norm; }
@@ -160,6 +162,7 @@ async function renderNormes(container) {
         <h1 class="na-title">NA-CH &amp; Manuel suisse d'audit</h1>
         <p class="na-sub">NA-CH · ${_naEsc(d.meta.nach.edition)} · ${d.norms.length} fiches · ${d.swissN} ajouts suisses &nbsp; / &nbsp; MSA · ${_naEsc(d.meta.msa.edition)} · ${d.chapters.length} chapitres · ${d.msa.tab.length} tableaux</p>
         <div class="na-pdfstate" id="naPdfState"></div>
+        <button class="na-btn sm" onclick="Carte.open()" style="margin-top:8px">🗺️ Carte des connaissances · toutes les matières</button>
       </header>
       <nav class="na-tabs" role="tablist" aria-label="Vues NA-CH et MSA">
         ${NA_VIEWS.map(([v, ic, l]) => `<button role="tab" id="naTab_${v}" aria-selected="${NA.view === v}" class="na-tab${NA.view === v ? ' on' : ''}" onclick="naSetView('${v}')"><span aria-hidden="true">${ic}</span> ${l}</button>`).join('')}

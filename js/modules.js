@@ -24,6 +24,7 @@ async function renderModules(container) {
         api('get_unified_modules'),
         api('get_trainer_courses'),
     ]);
+    if (currentTab !== 'modules') { _modPendingDeepLink = null; return; }
     modData = (resp && resp.modules) ? resp.modules : [];
 
     // Cache norm_code -> norm_title for the sidebar labels
@@ -669,6 +670,19 @@ function _applyPendingDeepLink() {
     modSelectedId = owner.id;
     modExpandedTopics = new Set();
 
+    if (!lessonId || /^note-\d+$/.test(lessonId)) {
+        modSelectedItem = null;
+        modRenderPills();
+        modRenderSidebar();
+        if (!lessonId) { modRenderEmpty(); return; }
+        modSelectNotionLessons();
+        const target = document.getElementById('mod-' + lessonId);
+        if (target) {
+            target.classList.add('km-note');
+            requestAnimationFrame(() => { if (target.isConnected) target.scrollIntoView({block:'center'}); });
+        }
+        return;
+    }
     // Tente d'abord les leçons IFP, puis fallback sur les normes (M3/M4).
     const lesson = (owner.lessons_ifp || []).find(x => x.id === lessonId);
     if (lesson) {
@@ -811,6 +825,7 @@ function modRenderNormDetail(n, m) {
                 <h2 class="mod-hc-title">${escapeHtml(n.title || n.code)}</h2>
             </div>
             <div class="mod-hc-actions">
+                <button class="btn btn-outline" style="padding:6px 12px;font-size:12px" onclick="Carte.open('${escapeAttr(Carte.uid(n.id))}')">🗺️ Carte des connaissances</button>
                 <div class="mod-hc-stars" id="modStars_${escapeAttr(n.id)}">${modClickableStars(n.id, n.confidence)}</div>
                 <button class="btn btn-primary" style="padding:8px 16px;font-size:13px" onclick="modMarkRevised('${escapeAttr(n.id)}')">
                     ✅ Revise
@@ -1490,6 +1505,7 @@ function modRenderLessonIfpDetail(l, m) {
                 </h2>
             </div>
             <div class="mod-hc-actions">
+                <button class="btn btn-outline" style="padding:6px 12px;font-size:12px" onclick="Carte.open('${escapeAttr(l.id)}')">🗺️ Carte des connaissances</button>
                 <span class="mod-relevance ${rel.cls}">Pertinence : ${rel.label}</span>
                 <button class="btn btn-outline" style="padding:6px 12px;font-size:12px" onclick="modExportLessonPdf('${escapeAttr(m.id)}', '${escapeAttr(l.id)}', this)" title="Exporter cette leçon en PDF">
                     📄 PDF
@@ -2179,7 +2195,7 @@ function modRenderNotionLessons() {
                               (l.priority || '').includes('Moyenne') ? 'mod-lesson-prio-moyenne' : 'mod-lesson-prio-faible';
             const typeTag = l.type ? `<span class="mod-notion-type">${escapeHtml(l.type)}</span>` : '';
             html += `
-            <div class="mod-lesson-row">
+            <div class="mod-lesson-row" id="mod-note-${lessons.indexOf(l)}">
                 <span class="mod-lesson-status">${statusIcon}</span>
                 <span class="mod-lesson-text">${addCrossRefs(l.concept || '')}</span>
                 ${typeTag}

@@ -85,6 +85,7 @@ async function api(method, ...args) {
 const TAB_META = {
     dashboard:  { ic: '🏠', label: 'Accueil' },
     modules:    { ic: '📚', label: 'Modules M1–M16' },
+    carte:      { ic: '🗺️', label: 'Carte des connaissances' },
     audit:      { ic: '🔍', label: 'Audit' },
     normes:     { ic: '🗂️', label: 'NA-CH & MSA' },
     grandlivre: { ic: '📗', label: 'Grand Livre' },
@@ -111,7 +112,7 @@ const TAB_META = {
 };
 const NAV_GROUPS = [
     { id: 'accueil',      ic: '🏠', label: 'Accueil',      tabs: ['dashboard'] },
-    { id: 'cours',        ic: '📚', label: 'Cours',        tabs: ['modules', 'audit', 'normes', 'conso', 'fusion', 'social', 'hec', 'english', 'podcasts'] },
+    { id: 'cours',        ic: '📚', label: 'Cours',        tabs: ['modules', 'carte', 'audit', 'normes', 'conso', 'fusion', 'social', 'hec', 'english', 'podcasts'] },
     { id: 'entrainement', ic: '🎯', label: "S'entraîner",  tabs: ['practice', 'trainer', 'qcm', 'carnet', 'fcdb', 'oral', 'progress'] },
     { id: 'ressources',   ic: '🧰', label: 'Ressources',   tabs: ['plancompta', 'references', 'compare', 'fs', 'recherche'] },
 ];
@@ -185,6 +186,7 @@ function announce(msg) {
 }
 
 function navigate(tab, subTab) {
+    if (typeof Carte !== 'undefined') Carte.beforeNavigate(tab);
     currentTab = tab;
     currentSubTab = subTab || null;
     // Expose l'onglet courant au CSS (ex. remonter les bulles flottantes
@@ -238,7 +240,8 @@ function navigate(tab, subTab) {
             else main.innerHTML = '<p style="padding:40px;color:#94a3b8">Recherche en cours de chargement...</p>';
             break;
         case 'modules': renderModules(main); break;
-        case 'compare': renderComparisons(main); break;
+        case 'carte': Carte.render(main, subTab); break;
+        case 'compare': renderComparisons(main, subTab); break;
         case 'fs': renderFsExplorer(main); break;
         case 'fcdb': renderFcdb(main); break;
         case 'flashcards': renderFlashcards(main); break; // legacy
@@ -353,6 +356,7 @@ function appZoomTabReset() {
 document.addEventListener('DOMContentLoaded', async () => {
     await waitForApi();
     const auditLink = () => {
+        if (typeof Carte !== 'undefined' && Carte.route(location.hash)) return true;
         if (typeof naCoursRoute === 'function' && naCoursRoute(location.hash)) return true;
         if (typeof NALire !== 'undefined' && NALire.route(location.hash)) return true;
         if (location.hash === '#reperes') { normesOpenView('reperes'); return true; }
