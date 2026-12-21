@@ -64,6 +64,22 @@ async function test(){
         view.search(term);
         assert(area.innerHTML.includes(expected),term);
     }
+    for(const term of ['a5-1','A5‑1','ISA-CH 320 § A5-1','paragraphe A5–1']){
+        view.search(term);
+        assert(area.innerHTML.includes('2 résultats'),term);
+        assert(!area.innerHTML.includes('ISA-CH 540'),term);
+    }
+    render('suisse');
+    view.search('A5-1');
+    assert(area.innerHTML.includes('2 résultats'));
+    view.search('ISA 320 § A5-1');
+    assert(area.innerHTML.includes('1 résultat'));
+    assert(area.innerHTML.includes('ISA-CH 320 § A5-1 · p. 510'));
+    view.search('§ 6-1');
+    assert(area.innerHTML.includes('ISA-CH 300 § 6-1 · p. 378'));
+    view.search('§ A5');
+    assert(!area.innerHTML.includes('§ A5-1 ·'));
+    render('');
     view.search('<script>');
     assert(!area.innerHTML.includes('<script>'));
     view.search('');view.select('msa');

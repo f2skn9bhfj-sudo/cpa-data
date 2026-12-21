@@ -166,8 +166,15 @@ const NAAnalyse = (() => {
           ${sources(r,inline)}</details>`;
     }
     function matches() {
-        const terms=clean(query).split(' ');
+        // Un ajout suisse conserve son numéro complet, y compris le suffixe après le tiret.
+        const pars=[];
+        const rest=_naN(query).replace(/[‐‑‒–−]/g,'-').replace(
+            /(?:§+\s*|(?:paragraphe|par\.)\s*)(a?\d+(?:-\d+)?)\b|\b(a\d+(?:-\d+)?|\d+-\d+)\b/g,
+            (_,explicit,bare)=>{ pars.push((explicit||bare).toUpperCase()); return ' '; });
+        const terms=clean(rest).split(' ');
+        const norms=terms.filter(t=>/^(?:isa|nas|isqm)\d+$/.test(t));
         return rows()[mode].filter(r=>(!focus||r.keys.includes(focus))&&(!book||r.home.type===book)
+            &&pars.every(q=>r.refs.some(p=>p.type==='nach'&&p.args[2]===q&&(!norms.length||norms.includes(p.key))))
             &&terms.every(t=>(/^(?:isa|nas|isqm|nm|t)\d+$/.test(t)?r.index.split(' ').includes(t):r.index.includes(t))));
     }
     function results() {
