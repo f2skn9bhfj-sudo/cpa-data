@@ -655,3 +655,12 @@ body[data-tab=progress] #mainContent .page-title{margin:0 0 16px}
   #mainContent .na-tab{letter-spacing:-.02em}
   #mainContent #naTab_complements{font-size:12px;letter-spacing:-.035em}
 }
+
+/* Raccourci de reprise dans le flux normal de l'accueil. */
+.scResume{display:flex;align-items:stretch;gap:6px;border-radius:14px;background:var(--wash);margin-top:12px}
+.scResume button{display:flex;align-items:center;gap:10px;cursor:pointer;margin:0;padding:10px 15px;min-height:44px;background:transparent;color:var(--pine);font-size:14px;font-weight:550;border:0;border-radius:12px;text-align:left}
+.scResume button:first-child{flex:1;min-width:0}
+.scResume strong{font-weight:680;line-height:1.3;letter-spacing:-.01em;overflow-wrap:anywhere;color:var(--ink1)}
+.scResume button:last-child{justify-content:center;min-width:44px;font-size:21px;padding-inline:10px}
+.scResume button:hover{background:color-mix(in srgb,var(--pine) 9%,transparent)}
+@media(max-width:425px){.scResume button{gap:7px;padding-inline:10px;font-size:13px}}

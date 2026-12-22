@@ -192,6 +192,26 @@ function announce(msg) {
     if (live) live.textContent = msg;
 }
 
+// Le retour est intégré à l'accueil. Il disparaît avec cette vue.
+function showResume(main) {
+    const cover = main.querySelector('.scCover');
+    if (!cover) return;
+    let ctx;
+    try { ctx = JSON.parse(localStorage.getItem('swisscpa_last_ctx')); } catch (_) { return; }
+    if (!ctx || ctx.tab === 'dashboard' || !navGroupOf(ctx.tab) || HIDDEN_TABS.includes(ctx.tab)) return;
+    const resume = document.createElement('div');
+    resume.className = 'scResume';
+    resume.innerHTML = `<button type="button">${Design.icon('back',17)} Reprendre <strong></strong></button>
+        <button type="button" aria-label="Masquer le raccourci de reprise">×</button>`;
+    resume.querySelector('strong').textContent = TAB_META[ctx.tab].label;
+    resume.firstElementChild.onclick = () => navigate(ctx.tab, ctx.sub);
+    resume.lastElementChild.onclick = () => {
+        resume.remove();
+        try { localStorage.removeItem('swisscpa_last_ctx'); } catch (_) {}
+    };
+    cover.after(resume);
+}
+
 function navigate(tab, subTab) {
     if (['#fusion', '#social'].includes(location.hash) && location.hash !== '#' + tab) {
         history.replaceState(null, '', location.pathname + location.search);
@@ -240,9 +260,11 @@ function navigate(tab, subTab) {
     // Announce the page change to assistive tech.
     announce('Page : ' + (TAB_LABELS[tab] || tab));
 
-    localStorage.setItem('swisscpa_last_ctx', JSON.stringify({
-        tab, sub: subTab || null, label: TAB_LABELS[tab] || tab
-    }));
+    if (tab !== 'dashboard') {
+        try {
+            localStorage.setItem('swisscpa_last_ctx', JSON.stringify({tab, sub: subTab || null}));
+        } catch (_) { /* Le stockage peut être désactivé sur le téléphone. */ }
+    }
 
     // Une réponse tardive de l'ancienne page ne doit pas remplacer la suivante.
     // Les vues asynchrones gardent leur propre élément, retiré à la navigation.
@@ -254,7 +276,7 @@ function navigate(tab, subTab) {
         return panel;
     }
     switch (tab) {
-        case 'dashboard': renderDashboard(main); break;
+        case 'dashboard': renderDashboard(main); showResume(main); break;
         case 'coherence':
         case 'recherche':
             if (typeof Univers !== 'undefined') { Univers.render(main,tab); break; }
@@ -393,27 +415,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     const direct = auditLink();
     if (!direct) navigate('dashboard');
     window.addEventListener('hashchange', auditLink);
-
-    // "Reprends ici" banner — restore last context
-    setTimeout(() => {
-        if (direct) return;
-        const lastCtx = JSON.parse(localStorage.getItem('swisscpa_last_ctx') || 'null');
-        if (lastCtx && lastCtx.tab && lastCtx.tab !== 'dashboard' && !HIDDEN_TABS.includes(lastCtx.tab)) {
-            const banner = document.createElement('div');
-            banner.id = 'reprendsBanner';
-            banner.style.cssText = 'position:fixed;top:52px;right:16px;background:#1e3a5f;border:1px solid #3b82f6;border-radius:10px;padding:10px 16px;font-size:13px;color:#93c5fd;z-index:200;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.4);display:flex;align-items:center;gap:10px';
-            banner.innerHTML = `<span>↩ Reprendre : <strong>${lastCtx.label}</strong></span><button onclick="document.getElementById('reprendsBanner')?.remove()" style="background:none;border:none;color:#64748b;cursor:pointer;font-size:16px;line-height:1;padding:0">×</button>`;
-            banner.onclick = (e) => {
-                if (e.target.tagName !== 'BUTTON') {
-                    navigate(lastCtx.tab, lastCtx.sub);
-                    banner.remove();
-                }
-            };
-            document.body.appendChild(banner);
-            setTimeout(() => banner?.remove(), 8000);
-        }
-    }, 600);
-
 });
 
 document.addEventListener('click', (e) => {
@@ -570,7 +571,6 @@ document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
         hideSearchResults();
         document.getElementById('mindDumpPanel')?.remove();
-        document.getElementById('reprendsBanner')?.remove();
         if (typeof closeCrossRefPopover === 'function') closeCrossRefPopover();
     }
 });
