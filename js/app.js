@@ -161,7 +161,14 @@ function renderNavState(tab) {
     }
     const bar = document.getElementById('subTabBar');
     if (!bar) return;
-    if (!g || g.tabs.length < 2) { bar.classList.add('hidden'); bar.innerHTML = ''; return; }
+    const picker = document.getElementById('scPagePicker');
+    picker.hidden = !g || g.tabs.length < 2;
+    if (picker.hidden) { bar.classList.add('hidden'); bar.innerHTML = ''; return; }
+    const select = document.getElementById('scCurrentPage');
+    select.setAttribute('aria-label', g.label + ' — choisir une page');
+    select.replaceChildren(...g.tabs.map(t => new Option(TAB_META[t].label, t)));
+    select.value = activeSub;
+    picker.firstElementChild.innerHTML = Design.icon(activeSub, 18) + TAB_META[activeSub].label;
     bar.setAttribute('aria-label', g.label);
     bar.innerHTML = g.tabs.map(t => {
         const meta = TAB_META[t] || { ic: '', label: t };
@@ -170,8 +177,7 @@ function renderNavState(tab) {
              + `${typeof Design !== 'undefined' ? Design.icon(t,16) : meta.ic} ${meta.label}</button>`;
     }).join('');
     bar.classList.remove('hidden');
-    const act = bar.querySelector('.sub-tab.active');
-    if (act) { try { act.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (_) {} }
+    Design.size();
 }
 
 // La sous-barre colle sous la barre principale, dont la hauteur varie (mobile).
@@ -187,6 +193,9 @@ function announce(msg) {
 }
 
 function navigate(tab, subTab) {
+    if (['#fusion', '#social'].includes(location.hash) && location.hash !== '#' + tab) {
+        history.replaceState(null, '', location.pathname + location.search);
+    }
     if (typeof Univers !== 'undefined') Univers.beforeNavigate(tab);
     if (typeof Carte !== 'undefined') Carte.beforeNavigate(tab);
     currentTab = tab;
@@ -301,8 +310,7 @@ function navigate(tab, subTab) {
     // Clearing aria-busy after a micro-tick is enough for AT to resync.
     setTimeout(() => main.setAttribute('aria-busy', 'false'), 120);
 
-    // Met à jour la barre de zoom globale en bas-droite : visible uniquement
-    // sur les onglets qui ont une cible de zoom (modules / qcm / fcdb).
+    // Réapplique le zoom de page dès que la vue est montée.
     if (typeof updateAppZoomBar === 'function') updateAppZoomBar();
 
     hideSearchResults();
@@ -317,6 +325,8 @@ function toggleNavMenu() {
     if (burger) burger.setAttribute('aria-expanded', open ? 'true' : 'false');
 }
 function closeNavMenu() {
+    const tools = document.getElementById('scTools');
+    if (tools) tools.open = false;
     const bar = document.getElementById('tabBar');
     if (!bar || !bar.classList.contains('menu-open')) return;
     bar.classList.remove('menu-open');
@@ -341,7 +351,7 @@ function updateAppZoomBar() {
     bar.style.display = 'flex';
     // Re-applique le zoom mémorisé sur le contenu courant.
     if (typeof window.appZoomApply === 'function') {
-        setTimeout(() => window.appZoomApply(APP_ZOOM_SELECTOR), 80);
+        window.appZoomApply(APP_ZOOM_SELECTOR);
     }
 }
 
@@ -360,6 +370,7 @@ function appZoomTabReset() {
 document.addEventListener('DOMContentLoaded', async () => {
     await waitForApi();
     const auditLink = () => {
+        if (['#fusion', '#social'].includes(location.hash)) { navigate(location.hash.slice(1)); return true; }
         if (typeof Univers !== 'undefined' && Univers.route(location.hash)) return true;
         if (typeof NAMoteur !== 'undefined' && NAMoteur.route(location.hash)) return true;
         if (typeof NAAnalyse !== 'undefined' && NAAnalyse.route(location.hash)) return true;
@@ -393,23 +404,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     }, 600);
 
-    // Mind dump floating button
-    const dumpBtn = document.createElement('button');
-    dumpBtn.id = 'mindDumpBtn';
-    dumpBtn.style.cssText = 'position:fixed;bottom:20px;left:20px;z-index:300;background:#1e3a5f;border:1px solid #3b82f6;border-radius:50%;width:44px;height:44px;font-size:18px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.4);display:flex;align-items:center;justify-content:center';
-    dumpBtn.innerHTML = Design.icon('memo',19);
-    dumpBtn.title = 'Décharge mentale (Ctrl+D)';
-    dumpBtn.onclick = toggleMindDump;
-    document.body.appendChild(dumpBtn);
-
-    // Pomodoro floating button (AM1)
-    const pomoBtn = document.createElement('button');
-    pomoBtn.id = 'pomoBtn';
-    pomoBtn.style.cssText = 'position:fixed;bottom:20px;left:74px;z-index:300;background:#3f1212;border:1px solid #dc2626;border-radius:50%;width:44px;height:44px;font-size:18px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.4);display:flex;align-items:center;justify-content:center';
-    pomoBtn.innerHTML = Design.icon('timer',19);
-    pomoBtn.title = 'Pomodoro (Ctrl+T) — 20 min focus / 5 min pause';
-    pomoBtn.onclick = togglePomodoro;
-    document.body.appendChild(pomoBtn);
 });
 
 document.addEventListener('click', (e) => {
@@ -460,14 +454,15 @@ function toggleMindDump() {
     panel.style.cssText = 'position:fixed;bottom:74px;left:20px;z-index:300;background:#0f172a;border:1px solid #1e3a5f;border-radius:12px;padding:14px;width:340px;max-height:520px;box-shadow:0 4px 20px rgba(0,0,0,0.7);display:flex;flex-direction:column;gap:10px';
     panel.innerHTML = `
         <div style="display:flex;align-items:center;gap:8px">
-            <div style="font-size:13px;color:var(--text-bright,#e2e8f0);font-weight:600">💭 Décharge mentale</div>
+            <strong>Mes notes</strong>
             <div style="font-size:11px;color:#64748b;margin-left:auto" id="mindDumpCount"></div>
+            <button type="button" class="scNoteClose" aria-label="Fermer les notes" onclick="toggleMindDump()">×</button>
         </div>
-        <div style="font-size:11px;color:#64748b">Vide ton cerveau ici, retrouve tes notes à tout moment.</div>
+        <div style="font-size:11px;color:#64748b">Tes notes sont enregistrées sur cet appareil.</div>
         <textarea id="mindDumpText" placeholder="Écris ce qui t'occupe l'esprit..."
             style="width:100%;background:#1e293b;color:#e2e8f0;border:1px solid #334155;border-radius:6px;padding:8px;font-size:12px;resize:none;height:80px;font-family:inherit;box-sizing:border-box" autofocus></textarea>
         <button onclick="saveMindDump()" style="background:#1e3a5f;border:1px solid #3b82f6;color:#93c5fd;border-radius:6px;padding:7px;font-size:12px;cursor:pointer">
-            ✓ Noté — retour à la révision
+            Enregistrer la note
         </button>
         <div style="border-top:1px solid #1e293b;padding-top:10px;display:flex;align-items:center;gap:8px">
             <div style="font-size:11px;color:#94a3b8;font-weight:600;text-transform:uppercase;letter-spacing:0.5px">Tes notes</div>

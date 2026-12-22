@@ -78,7 +78,8 @@ const Univers=(()=>{
         b.innerHTML=`<button type="button">${ic('back')} ${origin==='recherche'?'Résultats':'Contrôles'}</button><button type="button" aria-label="Masquer le retour">×</button>`;
         b.firstElementChild.onclick=()=>{resume=y;navigate(origin);};
         b.lastElementChild.onclick=()=>b.remove();
-        document.body.appendChild(b);
+        const nav=E('pageNav');
+        if(nav){nav.prepend(b);Design.size();}
     }
     function close(){const d=E('uDialog');if(d){d.close?.();d.remove();}}
     function read(d,paired=false){

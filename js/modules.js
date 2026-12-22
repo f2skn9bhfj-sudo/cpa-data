@@ -80,11 +80,6 @@ async function renderModules(container) {
                         <div>Sélectionnez un élément dans la liste</div>
                     </div>
                 </div>
-                <div class="mod-zoom" id="modZoom" role="group" aria-label="Zoom de la lecture">
-                    <button class="mod-zoom-btn" onclick="modZoomStep(-1)" aria-label="Réduire" title="Réduire (Ctrl+−)">−</button>
-                    <button class="mod-zoom-level" id="modZoomLevel" onclick="modZoomReset()" aria-label="Réinitialiser le zoom" title="Réinitialiser (Ctrl+0)">100%</button>
-                    <button class="mod-zoom-btn" onclick="modZoomStep(1)" aria-label="Agrandir" title="Agrandir (Ctrl+=)">+</button>
-                </div>
             </div>
         </div>
     </div>`;
@@ -760,7 +755,8 @@ function modGotoSection(id) {
         if (!e) return;
         const reading = document.getElementById('modReading');
         if (window.innerWidth >= 769 && reading && reading.contains(e)) {
-            const top = e.getBoundingClientRect().top - reading.getBoundingClientRect().top + reading.scrollTop - 14;
+            const ratio = reading.getBoundingClientRect().width / (reading.offsetWidth || 1) || 1;
+            const top = (e.getBoundingClientRect().top - reading.getBoundingClientRect().top) / ratio + reading.scrollTop - 14;
             reading.scrollTop = Math.max(0, top);
         } else {
             e.scrollIntoView({ block: 'start' });
@@ -2484,7 +2480,7 @@ function appZoomApply(selector) {
     document.querySelectorAll(sel).forEach(el => { el.style.zoom = z; });
     // Met à jour le label du zoom global (s'il est visible).
     const label = document.getElementById('appZoomLevel');
-    if (label) label.textContent = Math.round(z * 100) + '%';
+    if (label && sel === '#mainContent') label.textContent = Math.round(z * 100) + '%';
     // Met aussi à jour l'ancien label de l'onglet Modules pour rétro-compat.
     const oldLabel = document.getElementById('modZoomLevel');
     if (oldLabel && sel === '.mod-reading') oldLabel.textContent = Math.round(z * 100) + '%';
@@ -2495,6 +2491,10 @@ function appZoomApply(selector) {
         if (i === 0) btn.disabled = z <= z0 + 1e-6;
         if (i === 1) btn.disabled = z >= zN - 1e-6;
     });
+    if (sel !== '#mainContent') return z;
+    document.documentElement.style.setProperty('--sc-zoom',String(z));
+    const host = document.getElementById('podcastHost');
+    if (host) host.style.zoom = z;
     const minus = document.getElementById('appZoomMinus');
     const plus  = document.getElementById('appZoomPlus');
     if (minus) minus.disabled = z <= z0 + 1e-6;

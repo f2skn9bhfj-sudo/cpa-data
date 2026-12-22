@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swiss CPA · Test de mise en page</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e1e9e5;color:#142f2e;font:14px system-ui}
+main{width:max-content;min-width:100%;text-align:center}
+p{margin:0 0 16px}
+input{position:absolute;opacity:0}
+label{display:inline-block;cursor:pointer;border:1px solid #bdcec8;background:white;border-radius:8px;padding:8px 12px;margin:10px 3px}
+input:focus-visible+label{outline:2px solid #116451;outline-offset:3px}
+input:checked+label{color:#fff;background:#116451}
+iframe{display:block;width:390px;height:844px;border:0;margin:0 auto 16px;box-shadow:0 4px 14px #102e2822;background:white}
+#petit:checked~iframe{width:320px;height:640px}
+#large:checked~iframe{width:430px;height:932px}
+#tablette:checked~iframe{width:768px;height:1024px}
+#paysage:checked~iframe{width:844px;height:390px}
+#portable:checked~iframe{width:1024px;height:768px}
+#bureau:checked~iframe{width:1280px;height:800px}
+</style>
+<main>
+<input name="taille" type="radio" id="petit"><label for="petit">320 × 640</label>
+<input name="taille" type="radio" id="mobile"><label for="mobile">390 × 844</label>
+<input name="taille" type="radio" id="large" checked><label for="large">430 × 932</label>
+<input name="taille" type="radio" id="tablette"><label for="tablette">768 × 1024</label>
+<input name="taille" type="radio" id="paysage"><label for="paysage">844 × 390</label>
+<input name="taille" type="radio" id="portable"><label for="portable">1 024 × 768</label>
+<input name="taille" type="radio" id="bureau"><label for="bureau">1 280 × 800</label>
+<iframe title="Swiss CPA" src="../index.html"></iframe>
+<p>Application réelle. Les changements de taille conservent la page ouverte.</p>
+</main>
+</html>

@@ -6,14 +6,14 @@
     <title>Swiss CPA · Espace de révision</title>
     <!-- Styles de la coquille et des onglets natifs. Les sous-apps (iframes)
          ont leurs propres styles (Tailwind local, vendor/tailwind.js). -->
-    <link rel="stylesheet" href="css/carte.css?v=1797962240">
-    <link rel="stylesheet" href="css/style.css?v=1797962240">
-    <link rel="stylesheet" href="css/pdf_export.css?v=1797962240">
-    <link rel="stylesheet" href="css/normes_reperes.css?v=1797962240">
-    <link rel="stylesheet" href="css/normes_moteur.css?v=1797962240">
-    <link rel="stylesheet" href="css/normes_analyse.css?v=1797962240">
-    <link rel="stylesheet" href="css/normes_atelier.css?v=1797962240">
-    <link rel="stylesheet" href="css/bureau.css?v=1797962240">
+    <link rel="stylesheet" href="css/carte.css?v=1797980301">
+    <link rel="stylesheet" href="css/style.css?v=1797980301">
+    <link rel="stylesheet" href="css/pdf_export.css?v=1797980301">
+    <link rel="stylesheet" href="css/normes_reperes.css?v=1797980301">
+    <link rel="stylesheet" href="css/normes_moteur.css?v=1797980301">
+    <link rel="stylesheet" href="css/normes_analyse.css?v=1797980301">
+    <link rel="stylesheet" href="css/normes_atelier.css?v=1797980301">
+    <link rel="stylesheet" href="css/bureau.css?v=1797980301">
     <meta name="theme-color" content="#153e3d">
 </head>
 <body>
@@ -43,8 +43,30 @@
                 </div>
                 <button class="theme-toggle" id="pdfExportBtn" onclick="pdfExportOpen()" aria-label="Exporter des cours en PDF" title="Exporter des cours en PDF"><span aria-hidden="true">📄</span></button>
                 <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Basculer thème clair/sombre" title="Basculer thème clair/sombre"><span aria-hidden="true">☀️</span></button>
-                <button class="theme-toggle nav-mobile-only" onclick="closeNavMenu();toggleMindDump()" aria-label="Décharge mentale" title="Décharge mentale"><span aria-hidden="true">💭</span></button>
-                <button class="theme-toggle nav-mobile-only" onclick="closeNavMenu();togglePomodoro()" aria-label="Pomodoro" title="Pomodoro"><span aria-hidden="true">🍅</span></button>
+                <details id="scTools">
+                    <summary aria-label="Outils de révision" title="Notes, Pomodoro et zoom"><span>Outils</span></summary>
+                    <div class="scPopover">
+                        <div class="scActionRow">
+                            <button id="mindDumpBtn" type="button" onclick="closeNavMenu();toggleMindDump()" title="Décharge mentale (Ctrl+D)">Mes notes</button>
+                            <button id="pomoBtn" type="button" onclick="closeNavMenu();togglePomodoro()" title="Pomodoro (Ctrl+T)">Pomodoro</button>
+                        </div>
+                        <div class="scScale"><span>Zoom de la page</span>
+                            <div class="app-zoom-bar" id="appZoomBar" role="group" aria-label="Zoom global" style="display:flex">
+                            <button class="app-zoom-btn" id="appZoomMinus" onclick="appZoomTabStep(-1)" aria-label="Réduire" title="Réduire">−</button>
+                            <button class="app-zoom-level" id="appZoomLevel" onclick="appZoomTabReset()" aria-label="Réinitialiser le zoom" title="Réinitialiser">100%</button>
+                            <button class="app-zoom-btn" id="appZoomPlus" onclick="appZoomTabStep(1)" aria-label="Agrandir" title="Agrandir">+</button>
+                            <button class="app-zoom-btn" id="appZoomReset" onclick="appZoomTabReset()" aria-label="Réinitialiser" title="Réinitialiser">↻</button>
+                            </div>
+                        </div>
+                        <div class="scScale scReadScale"><span>Zoom du cours</span>
+                            <div class="mod-zoom" id="modZoom" role="group" aria-label="Zoom de la lecture">
+                            <button class="mod-zoom-btn" onclick="modZoomStep(-1)" aria-label="Réduire" title="Réduire (Ctrl+−)">−</button>
+                            <button class="mod-zoom-level" id="modZoomLevel" onclick="modZoomReset()" aria-label="Réinitialiser le zoom" title="Réinitialiser (Ctrl+0)">100%</button>
+                            <button class="mod-zoom-btn" onclick="modZoomStep(1)" aria-label="Agrandir" title="Agrandir (Ctrl+=)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </details>
             </div>
         </div>
         <button class="nav-burger" id="navBurger" onclick="toggleNavMenu()" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navMenu">
@@ -59,7 +81,15 @@
     <div id="pdfPrintContainer" class="pdf-print-container"></div>
 
     <!-- Sous-barre : pages de la rubrique active (remplie par renderNavState, js/app.js) -->
-    <div class="sub-tab-bar hidden" id="subTabBar" role="tablist" aria-label="Pages de la rubrique"></div>
+    <div id="pageNav">
+        <button hidden type="button" class="scPageStep" id="scPrev" aria-label="Afficher les pages précédentes"></button>
+        <div class="sub-tab-bar hidden" id="subTabBar" role="tablist" aria-label="Pages de la rubrique"></div>
+        <label id="scPagePicker" hidden>
+            <span aria-hidden="true"></span>
+            <select id="scCurrentPage" aria-label="Page de la rubrique" onchange="navigate(this.value)"></select>
+        </label>
+        <button hidden type="button" class="scPageStep" id="scNext" aria-label="Afficher les pages suivantes"></button>
+    </div>
 
     <!-- Main content -->
     <main class="main-content fade-in" id="mainContent" role="main" tabindex="-1" aria-live="polite" aria-busy="true">
@@ -73,67 +103,59 @@
          change d'onglet (on masque juste cet hôte). -->
     <div class="main-content full-width" id="podcastHost" style="display:none"></div>
 
-    <!-- Barre de zoom globale (bas-droite, fixe). Visible sur tous les onglets. -->
-    <div class="app-zoom-bar" id="appZoomBar" role="group" aria-label="Zoom global" style="display:flex">
-        <button class="app-zoom-btn" id="appZoomMinus" onclick="appZoomTabStep(-1)" aria-label="Réduire" title="Réduire">−</button>
-        <button class="app-zoom-level" id="appZoomLevel" onclick="appZoomTabReset()" aria-label="Réinitialiser le zoom" title="Réinitialiser">100%</button>
-        <button class="app-zoom-btn" id="appZoomPlus" onclick="appZoomTabStep(1)" aria-label="Agrandir" title="Agrandir">+</button>
-        <button class="app-zoom-btn" id="appZoomReset" onclick="appZoomTabReset()" aria-label="Réinitialiser" title="Réinitialiser">↻</button>
-    </div>
-
     <!-- Scripts -->
     <!-- api-client.js DOIT être chargé en premier : il installe window.pywebview.api
          en mode web (no-op en mode desktop). Cf. commentaire dans le fichier. -->
-    <script src="js/api-client-static.js?v=1797962240"></script>
-    <script src="js/crossref.js?v=1797962240"></script>
-    <script src="js/search.js?v=1797962240"></script>
-    <script src="js/search_tab.js?v=1797962240"></script>
-    <script src="js/dashboard.js?v=1797962240"></script>
-    <script src="js/translator.js?v=1797962240"></script>
-    <script src="js/modules.js?v=1797962240"></script>
-    <script src="js/flashcards.js?v=1797962240"></script>
-    <script src="js/fcdb.js?v=1797962240"></script>
-    <script src="js/free_recall.js?v=1797962240"></script>
-    <script src="js/exam_mode.js?v=1797962240"></script>
-    <script src="js/references.js?v=1797962240"></script>
-    <script src="js/comparisons.js?v=1797962240"></script>
-    <script src="js/fs_explorer.js?v=1797962240"></script>
-    <script src="js/progress.js?v=1797962240"></script>
-    <script src="js/qcm.js?v=1797962240"></script>
-    <script src="js/errbook.js?v=1797962240"></script>
-    <script src="js/practice.js?v=1797962240"></script>
-    <script src="js/plancompta.js?v=1797962240"></script>
-    <script src="js/normes.js?v=1797962240"></script>
-    <script src="js/normes_moteur.js?v=1797962240"></script>
-    <script src="js/normes_analyse.js?v=1797962240"></script>
-    <script src="js/normes_cours.js?v=1797962240"></script>
-    <script src="js/normes_qcm.js?v=1797962240"></script>
-    <script src="js/normes_livres.js?v=1797962240"></script>
-    <script src="js/normes_reperes.js?v=1797962240"></script>
-    <script src="js/normes_atelier.js?v=1797962240"></script>
-    <script src="js/trainer.js?v=1797962240"></script>
-    <script src="js/audit.js?v=1797962240"></script>
-    <script src="js/hec.js?v=1797962240"></script>
-    <script src="js/social.js?v=1797962240"></script>
-    <script src="js/eymanual.js?v=1797962240"></script>
-    <script src="js/grandlivre.js?v=1797962240"></script>
-    <script src="js/oral.js?v=1797962240"></script>
-    <script src="js/conso.js?v=1797962240"></script>
-    <script src="js/fusion.js?v=1797962240"></script>
-    <script src="js/english.js?v=1797962240"></script>
-    <script src="js/podcasts.js?v=1797962240"></script>
-    <script src="js/ai_explain.js?v=1797962240"></script>
-    <script src="js/pdf_export.js?v=1797962240"></script>
-    <script src="js/pdf_maker.js?v=1797962240"></script>
-    <script src="js/mindmap.js?v=1797962240"></script>
-    <script src="js/carte_themes.js?v=1797962240"></script>
-    <script src="js/carte_graphe.js?v=1797962240"></script>
-    <script src="js/carte.js?v=1797962240"></script>
-    <script src="js/design.js?v=1797962240"></script>
-    <script src="js/catalogue.js?v=1797962240"></script>
-    <script src="js/transversal.js?v=1797962240"></script>
-    <script src="js/coherence.js?v=1797962240"></script>
-    <script src="js/univers.js?v=1797962240"></script>
-    <script src="js/app.js?v=1797962240"></script>
+    <script src="js/api-client-static.js?v=1797980301"></script>
+    <script src="js/crossref.js?v=1797980301"></script>
+    <script src="js/search.js?v=1797980301"></script>
+    <script src="js/search_tab.js?v=1797980301"></script>
+    <script src="js/dashboard.js?v=1797980301"></script>
+    <script src="js/translator.js?v=1797980301"></script>
+    <script src="js/modules.js?v=1797980301"></script>
+    <script src="js/flashcards.js?v=1797980301"></script>
+    <script src="js/fcdb.js?v=1797980301"></script>
+    <script src="js/free_recall.js?v=1797980301"></script>
+    <script src="js/exam_mode.js?v=1797980301"></script>
+    <script src="js/references.js?v=1797980301"></script>
+    <script src="js/comparisons.js?v=1797980301"></script>
+    <script src="js/fs_explorer.js?v=1797980301"></script>
+    <script src="js/progress.js?v=1797980301"></script>
+    <script src="js/qcm.js?v=1797980301"></script>
+    <script src="js/errbook.js?v=1797980301"></script>
+    <script src="js/practice.js?v=1797980301"></script>
+    <script src="js/plancompta.js?v=1797980301"></script>
+    <script src="js/normes.js?v=1797980301"></script>
+    <script src="js/normes_moteur.js?v=1797980301"></script>
+    <script src="js/normes_analyse.js?v=1797980301"></script>
+    <script src="js/normes_cours.js?v=1797980301"></script>
+    <script src="js/normes_qcm.js?v=1797980301"></script>
+    <script src="js/normes_livres.js?v=1797980301"></script>
+    <script src="js/normes_reperes.js?v=1797980301"></script>
+    <script src="js/normes_atelier.js?v=1797980301"></script>
+    <script src="js/trainer.js?v=1797980301"></script>
+    <script src="js/audit.js?v=1797980301"></script>
+    <script src="js/hec.js?v=1797980301"></script>
+    <script src="js/social.js?v=1797980301"></script>
+    <script src="js/eymanual.js?v=1797980301"></script>
+    <script src="js/grandlivre.js?v=1797980301"></script>
+    <script src="js/oral.js?v=1797980301"></script>
+    <script src="js/conso.js?v=1797980301"></script>
+    <script src="js/fusion.js?v=1797980301"></script>
+    <script src="js/english.js?v=1797980301"></script>
+    <script src="js/podcasts.js?v=1797980301"></script>
+    <script src="js/ai_explain.js?v=1797980301"></script>
+    <script src="js/pdf_export.js?v=1797980301"></script>
+    <script src="js/pdf_maker.js?v=1797980301"></script>
+    <script src="js/mindmap.js?v=1797980301"></script>
+    <script src="js/carte_themes.js?v=1797980301"></script>
+    <script src="js/carte_graphe.js?v=1797980301"></script>
+    <script src="js/carte.js?v=1797980301"></script>
+    <script src="js/design.js?v=1797980301"></script>
+    <script src="js/catalogue.js?v=1797980301"></script>
+    <script src="js/transversal.js?v=1797980301"></script>
+    <script src="js/coherence.js?v=1797980301"></script>
+    <script src="js/univers.js?v=1797980301"></script>
+    <script src="js/app.js?v=1797980301"></script>
 </body>
 </html>
