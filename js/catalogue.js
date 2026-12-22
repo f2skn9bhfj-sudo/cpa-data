@@ -2,7 +2,7 @@
    La lecture des modules autonomes ne lance aucun de leurs scripts. */
 const Catalogue = (() => {
     'use strict';
-    const plain = s => String(s ?? '').replace(/\*\*|__|\u00ad/g,'').replace(/\[([^\]]+)]\([^)]+\)/g,'$1').trim();
+    const plain = s => String(s ?? '').replace(/\*\*|__|\u00ad/g,'').replace(/(?:\uFFFD){3,}/g,'\n').replace(/\[([^\]]+)]\([^)]+\)/g,'$1').trim();
     const norm = s => plain(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
         .replace(/œ/g,'oe').replace(/(\d)['’](?=\d{3}\b)/g,'$1')
         .replace(/\b(isa|isqm|isae|nas|ias|ifrs|rpc)\s*[-‑–]?\s*(?:ch\s*)?(?=\d)/g,'$1 ')
@@ -84,7 +84,7 @@ const Catalogue = (() => {
                     if(main&&!main.text){main.text=words(n.sections?.map(s=>s.title));main.body=norm(main.text);}
                     let seq=0;
                     for(const s of n.sections||[]){
-                        if(!s)continue;
+                        if(!s||!(s.title?.trim()||s.content?.trim().length>20||s.info||s.legal_quote||s.example||s.comparison||s.key_point||s.tip||s.warning))continue;
                         const title=s.title||'Section '+(seq+1), content={...s,title:null};
                         seq++;const anchor=s.section_id||n.id+'_s'+seq;
                         add(area,'Cours',title,[m.id,name].join(' · '),content,[...go,anchor],{m:m.id,section:s,parent:n.id});

@@ -81,10 +81,10 @@ const Univers=(()=>{
         document.body.appendChild(b);
     }
     function close(){const d=E('uDialog');if(d){d.close?.();d.remove();}}
-    function read(d){
+    function read(d,paired=false){
         const variant=d.variant==null?null:doc(d.variant);
         const context=report?.issuesByDoc.get(d.i)||[];
-        const action=variant?btn('Voir les deux versions','variants',d.i,'attention'):context.length?btn('Voir le signalement','issue',context[0].id,'attention'):'';
+        const action=paired?'':variant?btn('Voir les deux versions','variants',d.i,'attention'):context.length?btn('Voir le signalement','issue',context[0].id,'attention'):'';
         const label=d.q?.id||d.card?.id;
         return `<article class="uRead"><div class="uOver">${esc(source(d))}${label?' · '+esc(label):''}</div>
             <h3>${mark(d.title)}</h3><div class="uMeta">${esc(pretty(d))}</div>
@@ -97,13 +97,13 @@ const Univers=(()=>{
         const modal=document.createElement('dialog');
         modal.id='uDialog';modal.className='uni'+(docs.length===2?' double':'');
         modal.setAttribute('aria-labelledby','uDialogTitle');
-        modal.innerHTML=`<div class="uHead"><h2 id="uDialogTitle">${esc(title)}</h2>${btn('Fermer ×','close')}</div>${message?`<p class="uNotice">${esc(message)}</p>`:''}<div class="uPane">${docs.map(read).join('')}</div>`;
+        modal.innerHTML=`<div class="uHead"><h2 id="uDialogTitle">${esc(title)}</h2>${btn('Fermer ×','close')}</div>${message?`<p class="uNotice">${esc(message)}</p>`:''}<div class="uPane">${docs.map(d=>read(d,docs.length>1||!!message)).join('')}</div>`;
         modal.addEventListener('click',evt=>{if(evt.target===modal)close();else click(evt);});
         modal.addEventListener('close',()=>modal.remove());
         document.body.appendChild(modal);modal.showModal();
     }
     function card(d){
-        const alert=d.variant!=null||report?.issuesByDoc.get(d.i)?.length;
+        const alert=d.variant!=null||report?.issuesByDoc.get(d.i)?.some(it=>!reviewed.has(it.id));
         return `<article class="uHit">
           <div class="uMeta"><b>${esc(d.area)}</b><span>${esc(d.kind)}</span>${esc(wrap(d.ref,125))}</div>
           <h3><button data-u="read" data-v="${d.i}">${mark(wrap(d.title,220))}</button></h3>
@@ -133,6 +133,12 @@ const Univers=(()=>{
             <div class="uStack">${linked.slice(0,9).map(d=>`<button data-u="read" data-v="${d.i}"><small>${esc(d.kind)}</small>${esc(wrap(d.title,70))}</button>`).join('')}</div>
             ${topics.length>1?`<h4>Autres notions</h4><div class="uLine">${topics.slice(1).map(t=>btn(esc(t.title),'ask',t.title,'chip')).join('')}</div>`:''}
         </aside>`:'';
+        const order=['Comparaisons','IFRS','Swiss GAAP RPC','Code des obligations','Consolidation','NA-CH et MSA','Audit','Fiscalité','TVA','Comptabilité','Fusions'];
+        const priority=d=>order.includes(d.area)?order.indexOf(d.area):order.length;
+        // Faire remonter les matières situées sur le parcours pédagogique.
+        const areas=new Set(linked.map(d=>d.area));
+        first.sort((a,b)=>Number(areas.has(b.area))-Number(areas.has(a.area))||
+            (areas.has(a.area)?priority(a)-priority(b):0));
         const bridge=first.length>1?`<div class="uSplit"><h2>La notion par matière</h2><span class="uMeta">${first.length} matières</span></div>
             <div class="uRail">${first.map(d=>`<button data-u="area" data-v="${esc(d.area)}" class="uSubject ${opts.area===d.area?'on':''}"><b>${esc(d.area)} ${ic('arrow',15)}</b><span>${esc(wrap(d.title,74))}</span></button>`).join('')}</div>`:'';
         box.innerHTML=`${bridge}
@@ -270,7 +276,7 @@ const Univers=(()=>{
             case 'unpin':pin=null;draw();return;
             case 'variants':case 'warning':case 'issue':{
                 if(d?.variant!=null){dialog('Deux versions de la note',[d,doc(d.variant)],'Le module et le catalogue de notes diffèrent. Vérifie le référentiel et l’édition.');return;}
-                const it=k==='issue'?report?.items.find(t=>t.id===v):report?.issuesByDoc.get(d.i)?.[0];
+                const it=k==='issue'?report?.items.find(t=>t.id===v):report?.issuesByDoc.get(d.i)?.find(t=>!reviewed.has(t.id));
                 if(it)dialog(it.title,it.docs,it.why);return;
             }
             case 'clearChecks':ctl={status:'',limit:16};checks();return;

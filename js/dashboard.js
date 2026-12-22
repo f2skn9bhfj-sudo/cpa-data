@@ -338,9 +338,9 @@ async function renderDashCardOfDay() {
                             <span style="margin-left:8px">• ${diffBadge}</span>
                         </div>
                     </div>
-                    <button onclick="dashCardReveal(${card.id})" id="dashCardRevealBtn" class="hub-qod-btn">Révéler la réponse →</button>
                 </div>
                 <div class="hub-qod-q">${formatInline(card.question)}</div>
+                <button onclick="dashCardReveal(${card.id})" id="dashCardRevealBtn" class="hub-qod-btn">Révéler la réponse →</button>
                 <div id="dashCardAnswer" class="hub-qod-a">${formatAnswer(card.answer)}</div>
             </div>
         `;

@@ -706,20 +706,10 @@ function _applyPendingDeepLink() {
         modRenderNormDetail(norm, owner);
     }
 
-    // Scroll après render (laisse le DOM se settler).
-    // Mobile : scroll robuste vers reading pane (plusieurs tentatives car
-    // le contenu lazy-load décale la position après coup).
-    _modScrollToReadingOnMobile();
-    requestAnimationFrame(() => {
-        setTimeout(() => {
-            // Desktop ou ancre précise : scroll vers la section
-            if (!sectionId) return;
-            const target = document.getElementById(sectionId);
-            if (target && target.scrollIntoView) {
-                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-        }, 80);
-    });
+    // La section peut être dans le cours replié. Le sommaire sait déjà
+    // le déplier et recaler la lecture après le chargement des compléments.
+    if (sectionId && document.getElementById(sectionId)) modGotoSection(sectionId);
+    else _modScrollToReadingOnMobile();
 }
 // Expose globalement : appelé depuis qcm.js (deep-link "Voir la leçon").
 if (typeof window !== 'undefined') window.modOpenLessonAt = modOpenLessonAt;
@@ -769,7 +759,7 @@ function modGotoSection(id) {
         const e = document.getElementById(id);
         if (!e) return;
         const reading = document.getElementById('modReading');
-        if (reading && reading.contains(e)) {
+        if (window.innerWidth >= 769 && reading && reading.contains(e)) {
             const top = e.getBoundingClientRect().top - reading.getBoundingClientRect().top + reading.scrollTop - 14;
             reading.scrollTop = Math.max(0, top);
         } else {
@@ -1879,7 +1869,8 @@ function _modNormEndCard(n, m, color) {
 // cachée derrière « Voir la solution » pour que l'on essaie d'abord.
 const MOD_SOL = '\u2063\u2063';
 function _modTextWithSolution(text, cls, extraHtml) {
-    const t = String(text || '');
+    // Les pictogrammes illisibles entre deux phrases sont des séparateurs.
+    const t = String(text || '').replace(/(?:\uFFFD){3,}/g, '\n');
     const k = t.indexOf(MOD_SOL);
     if (k < 0) return `<div class="${cls}">${formatAnswer(t)}</div>`;
     return `<div class="${cls}">${formatAnswer(t.slice(0, k))}</div>

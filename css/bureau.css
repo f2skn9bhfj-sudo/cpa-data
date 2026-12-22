@@ -319,3 +319,27 @@ body button,body select,body input,body textarea{font-family:inherit}
 body #mainContent .km{--line:var(--border)}
 #mainContent .scCover input, #mainContent .uField input{line-height:1.35}
 #mainContent .uColumns>section{min-width:0}
+/* Le titre et ses outils restent sur deux lignes dans la colonne de lecture. */
+#mainContent .mod-header-card{padding:clamp(16px,2vw,24px);background:linear-gradient(112deg,var(--card),var(--wash))!important;border-color:var(--line)!important;border-radius:17px;box-shadow:var(--fine)}
+#mainContent .mod-hc-top{display:grid;grid-template-columns:minmax(0,1fr);gap:15px;justify-content:stretch}
+#mainContent .mod-hc-left,#mainContent .mod-hc-actions{width:100%;min-width:0}
+#mainContent .mod-hc-cat{color:var(--pine)!important;font-size:12px;letter-spacing:1px}
+#mainContent .mod-hc-title{font-size:clamp(22px,2.1vw,28px);line-height:1.24;color:var(--ink1)!important;letter-spacing:-.03em!important;margin-top:5px;text-wrap:pretty;overflow-wrap:anywhere}
+#mainContent .mod-hc-actions{align-items:center;gap:8px;flex-wrap:wrap}
+#mainContent .mod-hc-actions .btn{min-height:37px;box-shadow:none;border-radius:10px}
+#mainContent .mod-hc-actions .btn-outline{background:var(--card);border-color:var(--line);color:var(--pine)}
+#mainContent .mod-hc-meta{color:var(--ink2)!important}
+#mainContent .mod-section{scroll-margin-top:calc(var(--tabbar-h,60px) + 60px)}
+#mainContent .mod-section-title{font-size:clamp(18px,1.7vw,22px);margin-bottom:13px}
+#mainContent .mod-section-text{line-height:1.7}
+#mainContent .na-tab.on{background:var(--solid)!important;border-color:var(--solid)!important;color:white!important}
+#mainContent .na-tab:not(.on):hover{background:var(--wash);color:var(--pine)}
+#mainContent .hub-qod-btn{margin-top:20px}
+#mainContent .uField button{background:var(--solid);color:white;display:grid;place-items:center}
+#mainContent .uField button:hover{background:#104537}
+.uni .uBtn.link:hover{background:var(--wash);color:var(--pine)}
+.uni .uBtn.attention:hover{color:var(--warn)}
+.uni .uBtn.chip:hover{color:#fff}
+#mainContent .hub-plan-ic{display:grid;place-items:center}
+#mainContent .scCover input:focus{box-shadow:none!important}
+@media(min-width:769px){#mainContent .mod-hc-actions .btn{font-size:13px!important}}
