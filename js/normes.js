@@ -164,8 +164,13 @@ async function renderNormes(container) {
         <div class="na-pdfstate" id="naPdfState"></div>
         <button class="na-btn sm" onclick="Carte.open()" style="margin-top:8px">🗺️ Carte des connaissances · toutes les matières</button>
       </header>
-      <nav class="na-tabs" role="tablist" aria-label="Vues NA-CH et MSA">
-        ${NA_VIEWS.map(([v, ic, l]) => `<button role="tab" id="naTab_${v}" aria-selected="${NA.view === v}" class="na-tab${NA.view === v ? ' on' : ''}" onclick="naSetView('${v}')"><span aria-hidden="true">${ic}</span> ${l}</button>`).join('')}
+      <button type="button" class="na-views-toggle" aria-controls="naTabs" aria-expanded="false"
+              onclick="this.setAttribute('aria-expanded', this.getAttribute('aria-expanded') !== 'true')">
+        ${Design.icon('ressources',18)}<strong id="naCurrent"></strong>
+        <span>${NA_VIEWS.length} vues</span>${Design.icon('down',16)}
+      </button>
+      <nav class="na-tabs" id="naTabs" role="tablist" aria-label="Vues NA-CH et MSA">
+        ${NA_VIEWS.map(([v, ic, l]) => `<button role="tab" id="naTab_${v}" aria-selected="${NA.view === v}" class="na-tab${NA.view === v ? ' on' : ''}" onclick="naSetView('${v}')">${Design.icon(({chercher:'recherche',reperes:'bookmark',analyse:'audit',atelier:'table',livres:'cours',complements:'modules',cours:'cours',train:'entrainement',coeur:'fcdb',onglets:'bookmark'})[v]||v,16)} ${l}</button>`).join('')}
       </nav>
       <div id="naBody" class="na-body"></div>
     </div>`;
@@ -197,6 +202,15 @@ function naSetView(v) {
     _naScrollTop();
 }
 function _naAlignTab() {
+    const current=document.getElementById('naCurrent');
+    if(current) {
+        current.textContent=NA_VIEWS.find(([id])=>id===NA.view)?.[2] || 'Choisir une vue';
+        const picker=current.parentElement;
+        if(picker.getAttribute('aria-expanded')==='true'){
+            picker.setAttribute('aria-expanded','false');
+            if(picker.offsetWidth)picker.focus({preventScroll:true});
+        }
+    }
     const tab = document.getElementById('naTab_' + NA.view);
     if (tab) {
         const bar = tab.parentElement;
@@ -205,9 +219,10 @@ function _naAlignTab() {
     }
 }
 function _naScrollTop() {
-    const r = document.querySelector('#naRoot .na-tabs') || document.getElementById('naRoot');
+    const button=document.querySelector('#naRoot .na-views-toggle');
+    const r = button?.offsetWidth ? button : document.querySelector('#naRoot .na-tabs') || document.getElementById('naRoot');
     if (!r) return;
-    const bar = document.getElementById('subTabBar');
+    const bar = document.getElementById('pageNav');
     const off = (bar ? bar.getBoundingClientRect().bottom : 70) + 6;
     const top = r.getBoundingClientRect().top + window.scrollY - off;
     if (window.scrollY > top) window.scrollTo(0, Math.max(0, top));
@@ -255,6 +270,7 @@ function naShowNorm(id) {
         document.querySelectorAll('#naRoot .na-tab').forEach(b => { const on = b.id === 'naTab_carte'; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
     }
     NA.norm = id;
+    _naAlignTab();
     _naRenderBody();
     _naScrollTop();
 }
@@ -723,6 +739,7 @@ function naQcm(id) {
 function naTrainNorm(id) {
     NA.view = 'train';
     document.querySelectorAll('#naRoot .na-tab').forEach(b => { const on = b.id === 'naTab_train'; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    _naAlignTab();
     naTrainStart('mix', { norm: id });
 }
 function naTrainStart(modeId, opts) {

@@ -609,7 +609,7 @@ function _modScrollToReadingOnMobile() {
         const reading = document.getElementById('modReading');
         if (!reading) return;
         // Décale sous les barres collantes (rubriques + sous-barre), sinon le titre est masqué.
-        const sticky = ['tabBar', 'subTabBar'].reduce((h, id) => {
+        const sticky = ['tabBar', 'pageNav'].reduce((h, id) => {
             const e = document.getElementById(id);
             return h + (e && !e.classList.contains('hidden') ? e.offsetHeight : 0);
         }, 0);

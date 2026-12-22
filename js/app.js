@@ -320,6 +320,7 @@ function navigate(tab, subTab) {
 function toggleNavMenu() {
     const bar = document.getElementById('tabBar');
     if (!bar) return;
+    if (bar.classList.contains('menu-open')) { closeNavMenu(); return; }
     const open = bar.classList.toggle('menu-open');
     const burger = document.getElementById('navBurger');
     if (burger) burger.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -336,7 +337,7 @@ function closeNavMenu() {
 // Ferme le menu au clic en dehors de la barre, ou avec Échap.
 document.addEventListener('click', (e) => {
     const bar = document.getElementById('tabBar');
-    if (bar && bar.classList.contains('menu-open') && !bar.contains(e.target)) closeNavMenu();
+    if (bar && bar.classList.contains('menu-open') && !e.composedPath().includes(bar)) closeNavMenu();
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeNavMenu(); });
 

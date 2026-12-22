@@ -24,37 +24,36 @@ function _fcdbStyles() {
 async function renderFcdb(main) {
     _fcdbStyles();
     main.innerHTML = `
-    <div class="page-header">
-        <h1 class="page-title">🃏 Base de données — Flashcards</h1>
-        <p class="page-subtitle">Vue globale, recherche & filtres avancés sur toute la base</p>
-    </div>
-    <div id="fcdbStats" style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:18px"></div>
+    <header class="scLibHead">
+        <div>${Design.icon('fcdb',22)}<h1>Flashcards</h1></div>
+        <details><summary>Répartition des cartes</summary><div id="fcdbStats"></div></details>
+    </header>
     <div class="card" style="padding:16px;margin-bottom:14px">
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px">
+        <div class="scLibFilters">
             <div>
-                <label style="font-size:11px;color:#94a3b8;display:block;margin-bottom:4px">Recherche texte</label>
+                <label for="fcdbSearch">Recherche texte</label>
                 <input id="fcdbSearch" type="text" placeholder="Question ou réponse..." class="fcdb-input" style="width:100%;padding:8px 10px;border-radius:6px">
             </div>
             <div>
-                <label style="font-size:11px;color:#94a3b8;display:block;margin-bottom:4px">Catégorie</label>
+                <label for="fcdbCat">Catégorie</label>
                 <select id="fcdbCat" style="width:100%;padding:8px 10px;background:#0f172a;border:1px solid #334155;border-radius:6px;color:#e2e8f0">
                     <option value="">Toutes</option>
                 </select>
             </div>
             <div>
-                <label style="font-size:11px;color:#94a3b8;display:block;margin-bottom:4px">Sous-catégorie</label>
+                <label for="fcdbSub">Sous-catégorie</label>
                 <select id="fcdbSub" style="width:100%;padding:8px 10px;background:#0f172a;border:1px solid #334155;border-radius:6px;color:#e2e8f0">
                     <option value="">Toutes</option>
                 </select>
             </div>
             <div>
-                <label style="font-size:11px;color:#94a3b8;display:block;margin-bottom:4px">Module</label>
+                <label for="fcdbModule">Module</label>
                 <select id="fcdbModule" style="width:100%;padding:8px 10px;background:#0f172a;border:1px solid #334155;border-radius:6px;color:#e2e8f0">
                     <option value="">Tous</option>
                 </select>
             </div>
             <div>
-                <label style="font-size:11px;color:#94a3b8;display:block;margin-bottom:4px">Difficulté</label>
+                <label for="fcdbDiff">Difficulté</label>
                 <select id="fcdbDiff" style="width:100%;padding:8px 10px;background:#0f172a;border:1px solid #334155;border-radius:6px;color:#e2e8f0">
                     <option value="">Toutes</option>
                     <option value="facile">Facile</option>
@@ -64,7 +63,7 @@ async function renderFcdb(main) {
                 </select>
             </div>
             <div>
-                <label style="font-size:11px;color:#94a3b8;display:block;margin-bottom:4px">Maîtrise</label>
+                <label for="fcdbMastery">Maîtrise</label>
                 <select id="fcdbMastery" style="width:100%;padding:8px 10px;background:#0f172a;border:1px solid #334155;border-radius:6px;color:#e2e8f0">
                     <option value="">Toutes</option>
                     <option value="0">Jamais étudiée</option>
@@ -74,11 +73,11 @@ async function renderFcdb(main) {
                 </select>
             </div>
         </div>
-        <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
-            <button class="btn btn-primary" onclick="fcdbApply()">🔍 Filtrer</button>
-            <button class="btn btn-outline" onclick="fcdbReset()">↺ Réinitialiser</button>
-            <button class="btn btn-outline" onclick="fcdbReviewSelection()">▶ Réviser cette sélection</button>
-            <button class="btn btn-outline" onclick="fcdbExportCsv()">📥 Export CSV</button>
+        <div class="scLibActions">
+            <button class="btn btn-outline" onclick="fcdbApply()">Filtrer</button>
+            <button class="btn btn-outline" onclick="fcdbReset()">Réinitialiser</button>
+            <button class="btn btn-primary" onclick="fcdbReviewSelection()">Réviser la sélection</button>
+            <button class="btn btn-outline" onclick="fcdbExportCsv()">Exporter en CSV</button>
         </div>
     </div>
     <div id="fcdbCount" style="margin-bottom:8px;font-size:13px;color:#94a3b8"></div>
@@ -93,7 +92,10 @@ async function renderFcdb(main) {
 
     // Load all cards once
     try {
-        _fcdbAll = await api('get_flashcards');
+        const pending = document.getElementById('fcdbList');
+        const cards = await api('get_flashcards');
+        if(!pending.isConnected)return;
+        _fcdbAll = cards;
         if (!Array.isArray(_fcdbAll)) _fcdbAll = [];
         _fcdbBuildFilters();
         _fcdbRenderStats();
@@ -112,6 +114,7 @@ async function renderFcdb(main) {
 
         fcdbApply();
     } catch (e) {
+        if(!document.getElementById('fcdbList'))return;
         document.getElementById('fcdbList').innerHTML =
             `<div style="color:#ef4444;padding:16px">Erreur de chargement : ${escapeHtml(String(e))}</div>`;
     }
@@ -225,21 +228,23 @@ function _fcdbRenderList() {
         const masteryDot = reps >= 6 ? '#22c55e' : reps >= 3 ? '#3b82f6' : reps > 0 ? '#f59e0b' : '#475569';
         const detailId = `fcdb_d_${c.id}`;
         html += `
-        <div style="border:1px solid #334155;border-radius:8px;padding:14px;margin-bottom:8px;background:#1e293b">
-            <div style="display:flex;gap:10px;align-items:center;cursor:pointer" onclick="document.getElementById('${detailId}').style.display=document.getElementById('${detailId}').style.display==='none'?'block':'none'">
-                <span style="background:${masteryDot};width:8px;height:8px;border-radius:50%;flex:0 0 auto"></span>
-                <span style="font-size:11px;color:#94a3b8;min-width:50px">#${c.id}</span>
-                <span class="fcdb-diff" style="--dc:${diffColor};padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;text-transform:uppercase">${escapeHtml(c.difficulty || '?')}</span>
-                <span style="font-size:11px;color:#94a3b8">${escapeHtml(c.module_code || '')} · ${escapeHtml(c.category || '')}</span>
-                <span style="flex:1;font-size:13px;color:#e2e8f0">${escapeHtml((c.question || '').slice(0,140))}</span>
+        <details class="scFlash" id="${escapeAttr(detailId)}">
+            <summary>
+                <span class="scFlashMeta">
+                    <i aria-hidden="true" style="background:${masteryDot}"></i>
+                    <span>#${escapeHtml(String(c.id))}</span>
+                    <span class="fcdb-diff" style="--dc:${diffColor}">${escapeHtml(c.difficulty || '?')}</span>
+                    <span>${escapeHtml([c.module_code,c.category].filter(Boolean).join(' · '))}</span>
+                </span>
+                <strong>${escapeHtml(c.question || '')}</strong>
+                ${Design.icon('down',18)}
+            </summary>
+            <div class="scFlashAnswer">
+                <small>${escapeHtml(c.subcategory || '')}</small>
+                <div>${formatAnswer(c.answer || '')}</div>
+                <small>${reps} répétition${reps===1?'':'s'} · Facilité ${(c.ease_factor || 2.5).toFixed(2)} · Intervalle ${c.interval_days || 0} j</small>
             </div>
-            <div id="${detailId}" style="display:none;margin-top:10px;padding-top:10px;border-top:1px solid #334155">
-                <div style="font-size:12px;color:#94a3b8;margin-bottom:4px">${escapeHtml(c.subcategory || '')}</div>
-                <div style="font-weight:600;font-size:14px;color:#e2e8f0;margin-bottom:8px">${formatInline(c.question || '')}</div>
-                <div style="font-size:13px;color:#cbd5e1;line-height:1.6;white-space:pre-wrap">${formatAnswer(c.answer || '')}</div>
-                <div style="margin-top:10px;font-size:11px;color:#94a3b8">Répétitions : ${reps} · Facilité : ${(c.ease_factor || 2.5).toFixed(2)} · Intervalle : ${c.interval_days || 0}j</div>
-            </div>
-        </div>`;
+        </details>`;
     });
 
     document.getElementById('fcdbList').innerHTML = html;

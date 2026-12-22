@@ -106,7 +106,7 @@ async function renderPlanCompta(container) {
       <aside id="pcDrawer" class="pc-drawer" role="dialog" aria-modal="true" aria-label="Fiche du compte" tabindex="-1"></aside>
     </div>`;
     try {
-        const tb = document.getElementById('tabBar'), sb = document.getElementById('subTabBar');
+        const tb = document.getElementById('tabBar'), sb = document.getElementById('pageNav');
         const h = (tb ? tb.offsetHeight : 0) + (sb && sb.offsetParent ? sb.offsetHeight : 0) + 6;
         document.getElementById('pcRoot').style.setProperty('--pc-sticky', h + 'px');
     } catch (e) {}
