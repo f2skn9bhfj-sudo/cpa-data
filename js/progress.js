@@ -20,6 +20,7 @@ async function renderProgress(container) {
         api('get_unified_modules'),
     ]);
 
+    if (!container.isConnected) return;
     const modStats = Array.isArray(moduleStats) ? moduleStats : [];
     const sessList = sessions || [];
     const hist = history || [];
@@ -31,24 +32,25 @@ async function renderProgress(container) {
     window._coursNormMap = {};
     try {
         const tc = await api('get_trainer_courses');
+        if (!container.isConnected) return;
         const coursList = (tc && tc.courses) ? tc.courses : [];
         coursList.forEach(c => {
             if (c.norm_code) window._coursNormMap[c.norm_code] = c.norm_title || '';
         });
     } catch (e) { /* best effort */ }
 
+    if (!container.isConnected) return;
     // ─ Compute overall aggregate (weighted over all modules) ─
     const totals = _aggregateAll(modStats);
 
     container.innerHTML = `
         ${_progressStyles()}
-        <div class="page-title">Progression</div>
-        <div class="page-subtitle">Vue synthétique par module — clique une carte pour l'ouvrir</div>
+        <h1 class="page-title">Progression</h1>
 
         <!-- Hero : progression globale ultra-simple -->
         <div class="pg-hero">
             <div class="pg-hero-left">
-                <div class="pg-hero-label">Progression globale</div>
+                <div class="pg-hero-label">Avancement global</div>
                 <div class="pg-hero-pct">${totals.progress_pct}<span class="pg-hero-pct-unit">%</span></div>
                 <div class="pg-hero-bar"><div class="pg-hero-bar-fill" style="width:${totals.progress_pct}%"></div></div>
                 <div class="pg-hero-sub">
@@ -60,10 +62,10 @@ async function renderProgress(container) {
                 </div>
             </div>
             <div class="pg-hero-right">
-                <button class="pg-hero-btn pg-hero-btn-primary" onclick="navigate('trainer')">⚡ Révision active</button>
-                <button class="pg-hero-btn" onclick="navigate('qcm')">❓ QCM</button>
-                <button class="pg-hero-btn" onclick="navigate('fcdb')">🃏 BDD Flashcards</button>
-                <button class="pg-hero-btn" onclick="navigate('modules')">📘 Modules</button>
+                <button class="pg-hero-btn pg-hero-btn-primary" onclick="navigate('trainer')">${Design.icon('trainer',16)} Révision active</button>
+                <button class="pg-hero-btn" onclick="navigate('qcm')">${Design.icon('qcm',16)} QCM</button>
+                <button class="pg-hero-btn" onclick="navigate('fcdb')">${Design.icon('fcdb',16)} Flashcards</button>
+                <button class="pg-hero-btn" onclick="navigate('modules')">${Design.icon('modules',16)} Modules</button>
                 ${totals.fc_due > 0 ? `<div class="pg-hero-due" onclick="_progressGoTrainerDue()">
                     ⚠ <b>${totals.fc_due}</b> cartes à réviser
                 </div>` : ''}
@@ -604,7 +606,7 @@ function _progressStyles() {
     /* ── Module grid ── */
     .pg-mod-grid {
         display: grid; gap: 14px;
-        grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
         margin-bottom: 28px;
     }
     .pg-mc {
@@ -680,7 +682,7 @@ function _progressStyles() {
     /* ── Two-col section (heatmap + quizz) ── */
     .pg-twocol {
         display: grid; gap: 14px;
-        grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
         margin-bottom: 24px;
     }
     .pg-card {

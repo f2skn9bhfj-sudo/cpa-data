@@ -544,7 +544,6 @@ body.light-mode{color-scheme:light}
 #mainContent .pc :is(.pc-clchip:not(.on) b,.pc-row.is-neg .pc-num,.pc-je-acc){color:color-mix(in srgb,var(--c) 37%,var(--ink1))}
 #mainContent .pc :is(.pc-clchip.on,.pc-row:not(.is-neg) .pc-num){background:color-mix(in srgb,var(--c) 65%,#102e2d);color:white}
 #mainContent :is(.comp-pill.active,.pr-go,.pr-step,.pr-mod-code,.qcm-chip.active){color:#fff!important;background:var(--solid)!important;border-color:var(--solid)!important;box-shadow:none}
-#mainContent .pg-mod-grid{grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))}
 #mainContent .pg-mc{min-width:0;border-radius:16px;box-shadow:var(--fine)}
 #mainContent :is(.pg-mc-head,.pg-mc-metric-head,.pg-mc-ctas,.pg-mc-foot,.pg-mc-meta){flex-wrap:wrap}
 #mainContent .pg-mc-code{color:var(--ink1)!important}
@@ -578,7 +577,7 @@ body[data-tab=fcdb] #mainContent .scLibFilters :is(input,select){
 }
 .scLibActions,#fcdbPagination{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px}
 #fcdbPagination{justify-content:center}
-#mainContent .scLibActions .btn,#fcdbPagination .btn{border-radius:10px;min-height:39px;font-size:14px}
+#mainContent .scLibActions .btn,#fcdbPagination .btn{display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;min-height:39px;font-size:14px}
 #mainContent .scLibActions .btn-outline{background:var(--raised);border:1px solid var(--line);color:var(--ink1)}
 .scFlash{border:1px solid var(--line);border-radius:15px;box-shadow:var(--fine);background:var(--card);margin-bottom:10px;overflow-wrap:anywhere;color:var(--ink1)}
 .scFlash summary{display:grid;grid-template-columns:minmax(0,1fr) 22px;gap:10px 15px;align-items:center;cursor:pointer;list-style:none;padding:17px 19px}
@@ -619,7 +618,7 @@ body[data-tab=fcdb] #mainContent .scLibFilters :is(input,select){
 }
 @media(max-width:380px){
   #mainContent .na-tab>svg{display:none}
-  #mainContent .na-tab{font-size:12.5px;padding:9px 7px}
+  #mainContent .na-tab{font-size:12px;padding:9px 5px;letter-spacing:-.02em;hyphens:auto}
   #mainContent .pg-mc{padding:13px}
   #mainContent .pg-mc-metric-head{gap:4px}
   #mainContent .pg-mc-metric-value{margin-left:0}
@@ -628,4 +627,31 @@ body[data-tab=fcdb] #mainContent .scLibFilters :is(input,select){
 }
 @media(prefers-reduced-motion:reduce){
   #tabBar *,#pageNav *,#mainContent,#mainContent *,#podcastHost{scroll-behavior:auto!important;transition:none!important;animation-duration:0s!important}
+}
+
+#mainContent .scPagePanel{min-width:0}
+body[data-tab=progress] #mainContent .page-title{margin:0 0 16px}
+#mainContent .pg-hero .pg-hero-btn{display:flex;align-items:center;justify-content:flex-start;gap:8px;min-height:40px;border-radius:10px;white-space:normal}
+#mainContent .pg-hero .pg-hero-btn:not(.pg-hero-btn-primary){background:var(--card);color:var(--ink1);border:1px solid var(--line)}
+#mainContent .pg-hero .pg-hero-btn:hover{color:white;background:var(--solid)}
+#mainContent .pg-hero-bar{background:var(--line)}
+#mainContent .pg-hero-bar-fill{background:var(--pine)}
+#mainContent .pg-twocol>.pg-card{min-width:0;overflow-wrap:anywhere}
+#mainContent .pg-hero-due{grid-column:1/-1}
+@media(max-width:600px){
+  #mainContent .pg-hero{grid-template-columns:minmax(0,1fr);gap:16px}
+  #mainContent .pg-hero-sub{display:grid;grid-template-columns:1fr;gap:4px;font-size:13px}
+  #mainContent .pg-hero-sub-dot{display:none}
+  #mainContent .pg-hero-right{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  #mainContent .pg-hero .pg-hero-btn{font-size:13px;padding:8px 10px;gap:6px;min-height:46px}
+  #mainContent .pg-backup-actions .pg-hero-btn{flex:1 1 190px}
+  #mainContent .pg-hero-pct{font-size:40px}
+  #mainContent .pg-mc-foot{gap:7px}
+  #mainContent .pg-heatmap{display:grid;grid-template-columns:repeat(15,minmax(0,1fr))}
+  #mainContent .pg-heatmap .pg-hm-cell{width:100%;height:auto;aspect-ratio:1}
+  #mainContent :is(.pg-mc,.pg-card,.pg-backup){overflow-wrap:anywhere}
+}
+@media(max-width:420px){
+  #mainContent .na-tab{letter-spacing:-.02em}
+  #mainContent #naTab_complements{font-size:12px;letter-spacing:-.035em}
 }

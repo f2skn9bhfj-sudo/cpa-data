@@ -95,8 +95,7 @@ async function renderFcdb(main) {
         const pending = document.getElementById('fcdbList');
         const cards = await api('get_flashcards');
         if(!pending.isConnected)return;
-        _fcdbAll = cards;
-        if (!Array.isArray(_fcdbAll)) _fcdbAll = [];
+        _fcdbAll = Array.isArray(cards) ? cards : [];
         _fcdbBuildFilters();
         _fcdbRenderStats();
 
@@ -131,7 +130,7 @@ function _fcdbBuildFilters() {
         const sel = document.getElementById(id);
         if (!sel) return;
         const cur = sel.value;
-        sel.innerHTML = '<option value="">— Toutes —</option>' +
+        sel.innerHTML = '<option value="">' + (id === 'fcdbModule' ? 'Tous' : 'Toutes') + '</option>' +
             Array.from(set).sort().map(v => `<option value="${escapeAttr(v)}">${escapeHtml(v)}</option>`).join('');
         if (cur) sel.value = cur;
     };
@@ -221,8 +220,7 @@ function _fcdbRenderList() {
     }
 
     let html = '';
-    page.forEach((c, i) => {
-        const idx = start + i + 1;
+    page.forEach(c => {
         const diffColor = { facile:'#22c55e', moyen:'#f59e0b', difficile:'#ef4444', piège:'#a855f7' }[(c.difficulty||'').toLowerCase()] || '#64748b';
         const reps = c.repetitions || 0;
         const masteryDot = reps >= 6 ? '#22c55e' : reps >= 3 ? '#3b82f6' : reps > 0 ? '#f59e0b' : '#475569';

@@ -244,6 +244,15 @@ function navigate(tab, subTab) {
         tab, sub: subTab || null, label: TAB_LABELS[tab] || tab
     }));
 
+    // Une réponse tardive de l'ancienne page ne doit pas remplacer la suivante.
+    // Les vues asynchrones gardent leur propre élément, retiré à la navigation.
+    function pagePanel() {
+        const panel = document.createElement('div');
+        panel.className = 'scPagePanel';
+        panel.append(...main.childNodes);
+        main.appendChild(panel);
+        return panel;
+    }
     switch (tab) {
         case 'dashboard': renderDashboard(main); break;
         case 'coherence':
@@ -259,13 +268,13 @@ function navigate(tab, subTab) {
         case 'fcdb': renderFcdb(main); break;
         case 'flashcards': renderFlashcards(main); break; // legacy
         case 'references': renderReferences(main, subTab); break;
-        case 'plancompta': renderPlanCompta(main); break;
+        case 'plancompta': renderPlanCompta(pagePanel()); break;
         case 'normes': renderNormes(main); break;
-        case 'progress': renderProgress(main); break;
-        case 'qcm': renderQcm(main); break;
-        case 'carnet': renderErrbook(main); break;
-        case 'practice': renderPractice(main); break;
-        case 'trainer': renderTrainer(main); break;
+        case 'progress': renderProgress(pagePanel()); break;
+        case 'qcm': renderQcm(pagePanel()); break;
+        case 'carnet': renderErrbook(pagePanel()); break;
+        case 'practice': renderPractice(pagePanel()); break;
+        case 'trainer': renderTrainer(pagePanel()); break;
         case 'audit': renderAudit(main, subTab); break;
         case 'english':
             if (typeof renderEnglish === 'function') renderEnglish(main, subTab);
