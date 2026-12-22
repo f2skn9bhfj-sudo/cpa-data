@@ -107,6 +107,7 @@ const TAB_META = {
     compare:    { ic: '⚖️', label: 'Comparaisons' },
     fs:         { ic: '📑', label: 'États financiers' },
     recherche:  { ic: '🔎', label: 'Recherche' },
+    coherence:  { ic: '✓', label: 'Cohérence' },
     eymanual:   { ic: '📕', label: 'Manuel EY' },
     flashcards: { ic: '🃏', label: 'Flashcards — modes' },
 };
@@ -114,7 +115,7 @@ const NAV_GROUPS = [
     { id: 'accueil',      ic: '🏠', label: 'Accueil',      tabs: ['dashboard'] },
     { id: 'cours',        ic: '📚', label: 'Cours',        tabs: ['modules', 'carte', 'audit', 'normes', 'conso', 'fusion', 'social', 'hec', 'english', 'podcasts'] },
     { id: 'entrainement', ic: '🎯', label: "S'entraîner",  tabs: ['practice', 'trainer', 'qcm', 'carnet', 'fcdb', 'oral', 'progress'] },
-    { id: 'ressources',   ic: '🧰', label: 'Ressources',   tabs: ['plancompta', 'references', 'compare', 'fs', 'recherche'] },
+    { id: 'ressources',   ic: '🧰', label: 'Ressources',   tabs: ['plancompta', 'references', 'compare', 'fs', 'recherche', 'coherence'] },
 ];
 // Pages sans entrée propre dans la sous-barre → entrée qu'on y surligne.
 const TAB_ALIAS = { flashcards: 'fcdb' };
@@ -166,7 +167,7 @@ function renderNavState(tab) {
         const meta = TAB_META[t] || { ic: '', label: t };
         const on = t === activeSub;
         return `<button class="sub-tab${on ? ' active' : ''}" role="tab" aria-selected="${on}" data-sub="${t}" onclick="navigate('${t}')">`
-             + `<span aria-hidden="true">${meta.ic}</span> ${meta.label}</button>`;
+             + `${typeof Design !== 'undefined' ? Design.icon(t,16) : meta.ic} ${meta.label}</button>`;
     }).join('');
     bar.classList.remove('hidden');
     const act = bar.querySelector('.sub-tab.active');
@@ -186,6 +187,7 @@ function announce(msg) {
 }
 
 function navigate(tab, subTab) {
+    if (typeof Univers !== 'undefined') Univers.beforeNavigate(tab);
     if (typeof Carte !== 'undefined') Carte.beforeNavigate(tab);
     currentTab = tab;
     currentSubTab = subTab || null;
@@ -235,7 +237,9 @@ function navigate(tab, subTab) {
 
     switch (tab) {
         case 'dashboard': renderDashboard(main); break;
+        case 'coherence':
         case 'recherche':
+            if (typeof Univers !== 'undefined') { Univers.render(main,tab); break; }
             if (typeof renderRechercheTab === 'function') renderRechercheTab(main);
             else main.innerHTML = '<p style="padding:40px;color:#94a3b8">Recherche en cours de chargement...</p>';
             break;
@@ -356,6 +360,7 @@ function appZoomTabReset() {
 document.addEventListener('DOMContentLoaded', async () => {
     await waitForApi();
     const auditLink = () => {
+        if (typeof Univers !== 'undefined' && Univers.route(location.hash)) return true;
         if (typeof NAMoteur !== 'undefined' && NAMoteur.route(location.hash)) return true;
         if (typeof NAAnalyse !== 'undefined' && NAAnalyse.route(location.hash)) return true;
         if (typeof Carte !== 'undefined' && Carte.route(location.hash)) return true;
@@ -392,7 +397,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const dumpBtn = document.createElement('button');
     dumpBtn.id = 'mindDumpBtn';
     dumpBtn.style.cssText = 'position:fixed;bottom:20px;left:20px;z-index:300;background:#1e3a5f;border:1px solid #3b82f6;border-radius:50%;width:44px;height:44px;font-size:18px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.4);display:flex;align-items:center;justify-content:center';
-    dumpBtn.textContent = '💭';
+    dumpBtn.innerHTML = Design.icon('memo',19);
     dumpBtn.title = 'Décharge mentale (Ctrl+D)';
     dumpBtn.onclick = toggleMindDump;
     document.body.appendChild(dumpBtn);
@@ -401,7 +406,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const pomoBtn = document.createElement('button');
     pomoBtn.id = 'pomoBtn';
     pomoBtn.style.cssText = 'position:fixed;bottom:20px;left:74px;z-index:300;background:#3f1212;border:1px solid #dc2626;border-radius:50%;width:44px;height:44px;font-size:18px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.4);display:flex;align-items:center;justify-content:center';
-    pomoBtn.textContent = '🍅';
+    pomoBtn.innerHTML = Design.icon('timer',19);
     pomoBtn.title = 'Pomodoro (Ctrl+T) — 20 min focus / 5 min pause';
     pomoBtn.onclick = togglePomodoro;
     document.body.appendChild(pomoBtn);
@@ -420,7 +425,7 @@ function toggleTheme() {
     const isLight = document.body.classList.contains('light-mode');
     localStorage.setItem('swisscpa_theme', isLight ? 'light' : 'dark');
     const btn = document.getElementById('themeToggle');
-    if (btn) btn.textContent = isLight ? '🌙' : '☀️';
+    if (btn) btn.innerHTML = Design.icon(Design.theme(),19);
 }
 
 // Restore saved theme — CLAIR par défaut (préférence utilisateur) ;
@@ -431,7 +436,7 @@ function toggleTheme() {
         document.body.classList.add('light-mode');
         setTimeout(() => {
             const btn = document.getElementById('themeToggle');
-            if (btn) btn.textContent = '🌙';
+            if (btn) btn.innerHTML = Design.icon(Design.theme(),19);
         }, 50);
     }
 })();
@@ -547,10 +552,9 @@ document.addEventListener('keydown', (e) => {
     // Ctrl+Q = Trainer sprint
     if (e.ctrlKey && e.key === 'q') { e.preventDefault(); navigate('trainer'); return; }
     // Ctrl+K = Focus search
-    if (e.ctrlKey && e.key === 'k') {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        const s = document.getElementById('globalSearch');
-        if (s) { s.focus(); s.select(); }
+        Design.focusSearch();
         return;
     }
     // Ctrl+D = Mind dump
@@ -559,6 +563,7 @@ document.addEventListener('keydown', (e) => {
     if (e.ctrlKey && e.key === 't') { e.preventDefault(); togglePomodoro(); return; }
     // Escape = close panels
     if (e.key === 'Escape') {
+        hideSearchResults();
         document.getElementById('mindDumpPanel')?.remove();
         document.getElementById('reprendsBanner')?.remove();
         if (typeof closeCrossRefPopover === 'function') closeCrossRefPopover();

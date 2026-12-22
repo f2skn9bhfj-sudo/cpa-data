@@ -14,9 +14,9 @@ const HUB_SECTIONS = [
         title: '📚 Cours',
         cards: [
             { tab: 'modules', d: 'Les 16 modules du diplôme : cours, normes CO / RPC / IFRS, leçons et fiches.' },
-            { tab: 'carte', d: 'Explore les liens entre les 16 modules, les normes, les comptes et les pages du MSA. Relie deux notions pour trouver un parcours de lecture.' },
+            { tab: 'carte', d: 'Relie deux notions et suis le parcours de lecture entre les normes, les comptes et les cours.' },
             { tab: 'audit', d: "NAS/ISA, Manuel suisse d'audit, cycles, fraude, Nestlé, seuils…" },
-            { tab: 'normes', d: "Révise la NA-CH 2026 et le MSA 2024. Retrouve les passages dans tes livres avec 48 cas pratiques, les résumés et le défi papier." },
+            { tab: 'normes', d: "NA-CH 2026 et MSA 2024. Résumés, tableaux, repères papier et comparateur." },
             // Masqué (HIDDEN_TABS) : { tab: 'grandlivre', d: 'La comptabilité suisse de A à Z : écritures, TVA, bouclement, cas.' },
             { tab: 'conso', d: 'Consolidation IFRS et Swiss GAAP pas à pas, avec fil rouge chiffré.' },
             { tab: 'fusion', d: "Fusions, apports partiels d'actif et scissions : parité, prime, mali, écritures." },
@@ -29,11 +29,11 @@ const HUB_SECTIONS = [
     {
         title: "🎯 S'entraîner",
         cards: [
-            { tab: 'practice', d: 'Choisis le sujet (module ou thème précis), le format — QCM, examen chronométré, flashcards, cas pratiques — et le nombre.' },
+            { tab: 'practice', d: 'Compose ta séance en choisissant le sujet, le format et la durée.' },
             { tab: 'trainer', d: 'Sprints de flashcards en répétition espacée (SM-2) et cours guidés.' },
-            { tab: 'qcm', d: '4 098 questions corrigées sur les 16 modules, Focus IFRS, examen blanc noté sur 6.' },
+            { tab: 'qcm', d: 'Questions corrigées par module, parcours IFRS et suivi de tes réponses.' },
             { tab: 'carnet', d: 'Tes questions ratées, à refaire jusqu\'à les maîtriser (2 bonnes réponses d\'affilée).' },
-            { tab: 'fcdb', d: 'Toutes les cartes, filtrables ; révise une sélection en un clic.' },
+            { tab: 'fcdb', d: 'Filtre les cartes et révise ta sélection.' },
             { tab: 'oral', d: "Préparation à l'examen oral, thème par thème, avec simulateur." },
             { tab: 'progress', d: 'Ta progression par module : normes revues, QCM, cartes.' },
         ],
@@ -45,7 +45,8 @@ const HUB_SECTIONS = [
             { tab: 'references', d: 'Mémos, seuils, cas chiffrés, arbres de décision, restructurations.' },
             { tab: 'compare', d: 'CO vs Swiss GAAP RPC vs IFRS, thème par thème.' },
             { tab: 'fs', d: 'Explorateur des états financiers et de leurs postes.' },
-            { tab: 'recherche', d: "Trouve n'importe quoi dans toute l'app — avec l'IA en option." },
+            { tab: 'coherence', d: 'Repère les écarts entre versions, seuils, réponses et références.' },
+            { tab: 'recherche', d: "Recherche par matière et lecture de deux sources en parallèle." },
         ],
     },
 ];
@@ -156,24 +157,19 @@ async function renderDashboard(container) {
     }
     </style>
     <div class="hub fade-in">
-        <div class="hub-hero">
-            <h1 class="hub-title">Swiss CPA — Hub de révision</h1>
-            <p class="hub-sub">Diplôme fédéral d'expert-comptable · Règlement 2026</p>
-            <div class="hub-search" role="button" tabindex="0" onclick="navigate('recherche')"
-                 onkeydown="if(event.key==='Enter')navigate('recherche')">
-                <span>🔎</span><span>Rechercher un cours, une norme, un seuil, un mot…</span>
-            </div>
+        ${Design.hero()}
+        <div class="scDaily">
+          <div id="dashPlan"></div>
+          <div class="hub-qod" id="dashCardOfDay"></div>
         </div>
-        <div id="dashPlan"></div>
-        <div class="hub-qod" id="dashCardOfDay"></div>
-        ${HUB_SECTIONS.map(sec => `
+        ${HUB_SECTIONS.map((sec,i) => `
         <div class="hub-sec">
-            <div class="hub-sec-h">${sec.title}</div>
+            <h2 class="hub-sec-h"><span>0${i+1}</span>${NAV_GROUPS[i+1].label}</h2>
             <div class="hub-grid">
                 ${sec.cards.map(c => `
                 <div class="hub-card" role="button" tabindex="0" onclick="navigate('${c.tab}')"
                      onkeydown="if(event.key==='Enter')navigate('${c.tab}')">
-                    <div class="hub-ic">${c.ic || (TAB_META[c.tab] || {}).ic || ''}</div>
+                    <div class="hub-ic">${Design.icon(c.tab,21)}</div>
                     <div><div class="hub-t">${c.t || (TAB_META[c.tab] || {}).label || c.tab}</div><div class="hub-d">${c.d}</div></div>
                 </div>`).join('')}
             </div>
@@ -215,7 +211,7 @@ async function renderDashPlan() {
     const due = fcStats.due || 0, fresh = fcStats.never_seen || 0;
     const fcItem = due > 0
         ? { ic: '🃏', t: `${Math.min(due, 20)} carte${Math.min(due, 20) > 1 ? 's' : ''} à revoir`, s: `${due} en retard · répétition espacée`, n: today.fc }
-        : { ic: '🃏', t: '10 nouvelles cartes', s: fresh ? 'Aucune carte en retard 👌 — découvre-en de nouvelles' : 'Toutes les cartes sont vues : révision libre', n: today.fc };
+        : { ic: '🃏', t: '10 nouvelles cartes', s: fresh ? 'Tu es à jour. Découvre de nouvelles cartes.' : 'Toutes les cartes sont vues : révision libre', n: today.fc };
     fcItem.go = 'dashPlanCards()';
 
     // 2) Leçon à continuer (mode ludique des Modules)
@@ -251,7 +247,7 @@ async function renderDashPlan() {
     const attr = (x) => String(x).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
     const item = (it) => `
         <button class="hub-plan-it" onclick="${attr(it.go)}">
-            <span class="hub-plan-ic">${it.ic}</span>
+            <span class="hub-plan-ic">${Design.icon(it===fcItem?'fcdb':it===lsItem?'cours':'entrainement',20)}</span>
             <span class="hub-plan-txt"><div class="hub-plan-t">${esc(it.t)}</div><div class="hub-plan-s">${esc(it.s)}</div></span>
             ${it.n ? `<span class="hub-plan-done" title="${it.n} aujourd'hui">✓ ${it.n}<span class="hub-plan-done-l"> aujourd'hui</span></span>` : ''}
             <span class="hub-plan-go">›</span>
@@ -261,7 +257,7 @@ async function renderDashPlan() {
     <div class="hub-plan">
         <div class="hub-plan-head">
             <div>
-                <div class="hub-plan-k">🗓️ Plan du jour</div>
+                <div class="hub-plan-k">Plan du jour</div>
                 <div class="hub-plan-goal">${done >= goal ? '🎉 Objectif atteint' : 'Objectif'} : ${done} / ${goal} actions</div>
             </div>
             <div class="hub-plan-streak" title="Jours d'affilée avec au moins une carte, un QCM ou une étape de leçon">
@@ -269,11 +265,11 @@ async function renderDashPlan() {
             </div>
         </div>
         <div class="hub-plan-bar"><div style="width:${pct}%"></div></div>
-        <div class="hub-plan-week" title="7 derniers jours : violet = actif, vert = objectif atteint">
+        <div class="hub-plan-week" title="7 derniers jours · activité et objectif atteint">
             ${week.map(w => `<div class="hub-plan-day${w.today ? ' today' : ''}"><span class="hub-plan-dot${w.goal ? ' goal' : (w.on ? ' on' : '')}"></span>${w.l}</div>`).join('')}
         </div>
         <div class="hub-plan-items">${[fcItem, lsItem, qItem].map(item).join('')}</div>
-        <div class="hub-plan-foot">Objectif quotidien :
+        <div class="hub-plan-foot">Objectif quotidien
             ${[15, 30, 50].map(g => `<button class="hub-plan-g${g === goal ? ' on' : ''}" onclick="dashPlanGoal(${g})">${g}</button>`).join('')}
             <span>· carte notée, QCM répondu ou étape de leçon = 1 action</span>
         </div>
@@ -335,7 +331,7 @@ async function renderDashCardOfDay() {
             <div class="hub-qod-card">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px">
                     <div>
-                        <div class="hub-qod-k">💡 Question du jour</div>
+                        <div class="hub-qod-k">Question du jour</div>
                         <div class="hub-qod-meta">
                             <span class="hub-cat" style="--tc:${catColor.accent};padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700">${escapeHtml(card.category)}</span>
                             <span style="margin-left:8px">• ${escapeHtml(card.subcategory || '')}</span>

@@ -1,0 +1,37 @@
+/* Habillage des pages autonomes de cours. Conserver les couleurs des
+   avertissements, illustrations, écritures et tableaux de calcul. */
+html {
+  --sc-surface:#fff;--sc-base:#f4f6f2;--sc-soft:#f1f5f1;--sc-ink:#142f2e;
+  --sc-sub:#506561;--sc-rule:#dbe4de;--sc-teal:#0c6856;--sc-pale:#e1f1e9;
+  scrollbar-color:#92aa9d transparent;
+}
+html.scDark {
+  --sc-surface:#192a29;--sc-base:#101c1c;--sc-soft:#223634;--sc-ink:#f1f7f3;
+  --sc-sub:#afc4bd;--sc-rule:#354b48;--sc-teal:#87ddc0;--sc-pale:#21453d;
+}
+html body,html body .min-h-screen {font-family:Inter,"Avenir Next",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif!important;background:var(--sc-base)!important;color:var(--sc-ink);-webkit-font-smoothing:antialiased}
+html body :is(h1,h2,h3) {letter-spacing:-.026em;line-height:1.26}
+html body :is(button,input,select,textarea) {font-family:inherit}
+html body :is(input[type=text],input[type=search],select,textarea) {border-radius:11px}
+html body :is(button,input,select,textarea,a):focus-visible {outline:3px solid #45a98c;outline-offset:3px}
+html body .min-h-screen>header.text-white {background:linear-gradient(112deg,#123b38,#215f53)!important;border-bottom:1px solid #164739;color:#fff}
+html body .min-h-screen>header.text-white :is(.text-indigo-300,.text-indigo-200,.text-teal-200,.text-cyan-200,.text-slate-300){color:#c3e6d3}
+html body .min-h-screen>header h1{font-size:clamp(20px,2.4vw,27px);font-weight:680}
+html body :is(.bg-white,.bg-slate-50,.bg-gray-50).border:not([class*="border-l-4"]){border-color:var(--sc-rule)}
+html body :is(.rounded-2xl,.rounded-xl).bg-white{border-radius:16px;box-shadow:0 2px 6px #19382805}
+html body button:not(.rounded-full):is(.rounded,.rounded-md,.rounded-lg){border-radius:10px}
+html body :is(.bg-slate-100,.bg-gray-100){background-color:var(--sc-base)}
+html body :is(.sticky,nav).backdrop-blur{background:var(--sc-surface)!important;border-color:var(--sc-rule)!important}
+html body :is(.bg-white,.bg-white\/95){background-color:var(--sc-surface)}
+html body :is(.bg-slate-50,.bg-gray-50){background-color:var(--sc-soft)}
+html body :is(.text-slate-900,.text-slate-800,.text-gray-900,.text-gray-800){color:var(--sc-ink)}
+html body :is(.text-slate-700,.text-slate-600,.text-slate-500,.text-gray-700,.text-gray-600,.text-gray-500){color:var(--sc-sub)}
+html body :is(.border-slate-200,.border-slate-100,.border-gray-200){border-color:var(--sc-rule)}
+html body :is(.sticky,nav,header) button:is(.bg-indigo-600,.bg-indigo-700,.bg-teal-600,.bg-blue-600,.bg-slate-900,.bg-violet-600){background:#146653!important;color:white!important;border-color:#146653!important}
+html body :is(.sticky,nav,header) button:is(.bg-indigo-50,.bg-violet-50,.bg-teal-50){background:var(--sc-pale)!important;color:var(--sc-teal)!important}
+html.scDark body :is(input,textarea,select){background-color:var(--sc-soft);color:var(--sc-ink);border-color:var(--sc-rule)}
+html.scDark body :is(.bg-white,.bg-slate-50,.bg-gray-50) :is(.text-indigo-600,.text-indigo-700,.text-violet-700,.text-blue-700,.text-cyan-700,.text-teal-700){color:var(--sc-teal)}
+html.scDark body :is([class*="bg-"][class*="-50"],[class*="bg-"][class*="-100"]):not(.bg-slate-50,.bg-gray-50,.bg-slate-100,.bg-gray-100,.min-h-screen) {--sc-ink:#142f2e;--sc-sub:#405853;--sc-teal:#0c6856;--sc-surface:#fff}
+html.scDark body :is(.hover\:bg-slate-50,.hover\:bg-slate-100,.hover\:bg-white):hover{background-color:var(--sc-soft)}
+@media(max-width:768px){html body .min-h-screen>header h1{font-size:20px}html body button{touch-action:manipulation}html body input[type=search]{font-size:16px}}
+

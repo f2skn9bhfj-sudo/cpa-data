@@ -3,16 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Swiss CPA — Mobile</title>
+    <title>Swiss CPA · Espace de révision</title>
     <!-- Styles de la coquille et des onglets natifs. Les sous-apps (iframes)
          ont leurs propres styles (Tailwind local, vendor/tailwind.js). -->
-    <link rel="stylesheet" href="css/carte.css?v=1797864998">
-    <link rel="stylesheet" href="css/style.css?v=1797864998">
-    <link rel="stylesheet" href="css/pdf_export.css?v=1797864998">
-    <link rel="stylesheet" href="css/normes_reperes.css?v=1797864998">
-    <link rel="stylesheet" href="css/normes_moteur.css?v=1797864998">
-    <link rel="stylesheet" href="css/normes_analyse.css?v=1797864998">
-    <link rel="stylesheet" href="css/normes_atelier.css?v=1797864998">
+    <link rel="stylesheet" href="css/carte.css?v=1797897002">
+    <link rel="stylesheet" href="css/style.css?v=1797897002">
+    <link rel="stylesheet" href="css/pdf_export.css?v=1797897002">
+    <link rel="stylesheet" href="css/normes_reperes.css?v=1797897002">
+    <link rel="stylesheet" href="css/normes_moteur.css?v=1797897002">
+    <link rel="stylesheet" href="css/normes_analyse.css?v=1797897002">
+    <link rel="stylesheet" href="css/normes_atelier.css?v=1797897002">
+    <link rel="stylesheet" href="css/bureau.css?v=1797897002">
+    <meta name="theme-color" content="#153e3d">
 </head>
 <body>
     <!-- ARIA live region for page changes (assertive nav announcements) -->
@@ -20,7 +22,7 @@
 
     <!-- Tab Bar -->
     <nav class="tab-bar" id="tabBar" role="navigation" aria-label="Navigation principale">
-        <span class="logo" aria-hidden="true">Swiss CPA</span>
+        <button class="logo" type="button" onclick="navigate('dashboard')" aria-label="Swiss CPA, accueil"><i aria-hidden="true"></i>Swiss CPA</button>
         <div class="nav-menu" id="navMenu">
             <div class="nav-scroll" id="navScroll">
                 <!-- Rubriques : leurs pages s'affichent dans la sous-barre (#subTabBar).
@@ -35,7 +37,7 @@
             <div class="nav-right">
                 <div class="search-box" role="search">
                     <label for="globalSearch" class="sr-only">Rechercher dans toute l'application</label>
-                    <input type="text" id="globalSearch" placeholder="Rechercher partout…" oninput="handleSearch(this.value)" onfocus="showSearchResults()" onkeydown="if(event.key==='Enter'){event.preventDefault();openFullSearch(this.value);}" aria-describedby="searchHint" autocomplete="off" />
+                    <input type="text" id="globalSearch" placeholder="Rechercher…" maxlength="180" oninput="handleSearch(this.value)" onfocus="showSearchResults()" onkeydown="if(event.key==='Enter'){event.preventDefault();openFullSearch(this.value);}" aria-describedby="searchHint" autocomplete="off" />
                     <span id="searchHint" class="sr-only">Ctrl+K pour activer · Entrée pour lancer la recherche complète · Échap pour fermer</span>
                     <div class="search-results" id="searchResults" role="listbox" aria-label="Résultats de recherche"></div>
                 </div>
@@ -82,51 +84,56 @@
     <!-- Scripts -->
     <!-- api-client.js DOIT être chargé en premier : il installe window.pywebview.api
          en mode web (no-op en mode desktop). Cf. commentaire dans le fichier. -->
-    <script src="js/api-client-static.js?v=1797864998"></script>
-    <script src="js/crossref.js?v=1797864998"></script>
-    <script src="js/search.js?v=1797864998"></script>
-    <script src="js/search_tab.js?v=1797864998"></script>
-    <script src="js/dashboard.js?v=1797864998"></script>
-    <script src="js/translator.js?v=1797864998"></script>
-    <script src="js/modules.js?v=1797864998"></script>
-    <script src="js/flashcards.js?v=1797864998"></script>
-    <script src="js/fcdb.js?v=1797864998"></script>
-    <script src="js/free_recall.js?v=1797864998"></script>
-    <script src="js/exam_mode.js?v=1797864998"></script>
-    <script src="js/references.js?v=1797864998"></script>
-    <script src="js/comparisons.js?v=1797864998"></script>
-    <script src="js/fs_explorer.js?v=1797864998"></script>
-    <script src="js/progress.js?v=1797864998"></script>
-    <script src="js/qcm.js?v=1797864998"></script>
-    <script src="js/errbook.js?v=1797864998"></script>
-    <script src="js/practice.js?v=1797864998"></script>
-    <script src="js/plancompta.js?v=1797864998"></script>
-    <script src="js/normes.js?v=1797864998"></script>
-    <script src="js/normes_moteur.js?v=1797864998"></script>
-    <script src="js/normes_analyse.js?v=1797864998"></script>
-    <script src="js/normes_cours.js?v=1797864998"></script>
-    <script src="js/normes_qcm.js?v=1797864998"></script>
-    <script src="js/normes_livres.js?v=1797864998"></script>
-    <script src="js/normes_reperes.js?v=1797864998"></script>
-    <script src="js/normes_atelier.js?v=1797864998"></script>
-    <script src="js/trainer.js?v=1797864998"></script>
-    <script src="js/audit.js?v=1797864998"></script>
-    <script src="js/hec.js?v=1797864998"></script>
-    <script src="js/social.js?v=1797864998"></script>
-    <script src="js/eymanual.js?v=1797864998"></script>
-    <script src="js/grandlivre.js?v=1797864998"></script>
-    <script src="js/oral.js?v=1797864998"></script>
-    <script src="js/conso.js?v=1797864998"></script>
-    <script src="js/fusion.js?v=1797864998"></script>
-    <script src="js/english.js?v=1797864998"></script>
-    <script src="js/podcasts.js?v=1797864998"></script>
-    <script src="js/ai_explain.js?v=1797864998"></script>
-    <script src="js/pdf_export.js?v=1797864998"></script>
-    <script src="js/pdf_maker.js?v=1797864998"></script>
-    <script src="js/mindmap.js?v=1797864998"></script>
-    <script src="js/carte_themes.js?v=1797864998"></script>
-    <script src="js/carte_graphe.js?v=1797864998"></script>
-    <script src="js/carte.js?v=1797864998"></script>
-    <script src="js/app.js?v=1797864998"></script>
+    <script src="js/api-client-static.js?v=1797897002"></script>
+    <script src="js/crossref.js?v=1797897002"></script>
+    <script src="js/search.js?v=1797897002"></script>
+    <script src="js/search_tab.js?v=1797897002"></script>
+    <script src="js/dashboard.js?v=1797897002"></script>
+    <script src="js/translator.js?v=1797897002"></script>
+    <script src="js/modules.js?v=1797897002"></script>
+    <script src="js/flashcards.js?v=1797897002"></script>
+    <script src="js/fcdb.js?v=1797897002"></script>
+    <script src="js/free_recall.js?v=1797897002"></script>
+    <script src="js/exam_mode.js?v=1797897002"></script>
+    <script src="js/references.js?v=1797897002"></script>
+    <script src="js/comparisons.js?v=1797897002"></script>
+    <script src="js/fs_explorer.js?v=1797897002"></script>
+    <script src="js/progress.js?v=1797897002"></script>
+    <script src="js/qcm.js?v=1797897002"></script>
+    <script src="js/errbook.js?v=1797897002"></script>
+    <script src="js/practice.js?v=1797897002"></script>
+    <script src="js/plancompta.js?v=1797897002"></script>
+    <script src="js/normes.js?v=1797897002"></script>
+    <script src="js/normes_moteur.js?v=1797897002"></script>
+    <script src="js/normes_analyse.js?v=1797897002"></script>
+    <script src="js/normes_cours.js?v=1797897002"></script>
+    <script src="js/normes_qcm.js?v=1797897002"></script>
+    <script src="js/normes_livres.js?v=1797897002"></script>
+    <script src="js/normes_reperes.js?v=1797897002"></script>
+    <script src="js/normes_atelier.js?v=1797897002"></script>
+    <script src="js/trainer.js?v=1797897002"></script>
+    <script src="js/audit.js?v=1797897002"></script>
+    <script src="js/hec.js?v=1797897002"></script>
+    <script src="js/social.js?v=1797897002"></script>
+    <script src="js/eymanual.js?v=1797897002"></script>
+    <script src="js/grandlivre.js?v=1797897002"></script>
+    <script src="js/oral.js?v=1797897002"></script>
+    <script src="js/conso.js?v=1797897002"></script>
+    <script src="js/fusion.js?v=1797897002"></script>
+    <script src="js/english.js?v=1797897002"></script>
+    <script src="js/podcasts.js?v=1797897002"></script>
+    <script src="js/ai_explain.js?v=1797897002"></script>
+    <script src="js/pdf_export.js?v=1797897002"></script>
+    <script src="js/pdf_maker.js?v=1797897002"></script>
+    <script src="js/mindmap.js?v=1797897002"></script>
+    <script src="js/carte_themes.js?v=1797897002"></script>
+    <script src="js/carte_graphe.js?v=1797897002"></script>
+    <script src="js/carte.js?v=1797897002"></script>
+    <script src="js/design.js?v=1797897002"></script>
+    <script src="js/catalogue.js?v=1797897002"></script>
+    <script src="js/transversal.js?v=1797897002"></script>
+    <script src="js/coherence.js?v=1797897002"></script>
+    <script src="js/univers.js?v=1797897002"></script>
+    <script src="js/app.js?v=1797897002"></script>
 </body>
 </html>
