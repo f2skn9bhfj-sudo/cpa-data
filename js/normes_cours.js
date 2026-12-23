@@ -92,7 +92,7 @@ function _nacMd(md, ctx) {
             while (i < L.length && isTab(L[i])) { rows.push(L[i]); i++; }
             const cells = rows.filter(r => !/^\s*\|?\s*:?-{3,}/.test(r)).map(r => r.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim()));
             const [head, ...body] = cells;
-            html += `<div class="nac-tw"><table class="nac-t"><thead><tr>${head.map(c => `<th>${_nacIn(c, ctx)}</th>`).join('')}</tr></thead><tbody>${body.map(r => `<tr>${r.map((c, j) => `<td${j === 0 ? ' class="nac-t0"' : ''}>${_nacIn(c, ctx)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+            html += `<div class="nac-tw"><table class="nac-t nac-stk"><thead><tr>${head.map(c => `<th>${_nacIn(c, ctx)}</th>`).join('')}</tr></thead><tbody>${body.map(r => `<tr>${r.map((c, j) => `<td${j === 0 ? ' class="nac-t0"' : ''}${_nacLbl(head[j])}>${_nacIn(c, ctx)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
             continue;
         }
         if (isUl(ln) || isOl(ln)) {
@@ -418,15 +418,20 @@ function _nacSchema(s, ctx) {
     let inner = '';
     if (s.type === 'pyramid') inner = `<ol class="nac-pyr">${(s.levels || []).map(x => `<li><b>${_nacIn(x.t, ctx)}</b><span>${_nacIn(x.d || '', ctx)}</span></li>`).join('')}</ol>`;
     else if (s.type === 'flow') inner = `<ol class="nac-flow">${(s.steps || []).map(x => `<li><b>${_nacIn(x.t, ctx)}</b><span>${_nacIn(x.d || '', ctx)}</span></li>`).join('')}</ol>`;
-    else if (s.type === 'matrix') inner = `<div class="nac-tw"><table class="nac-t"><thead><tr><th></th>${(s.xlabels || []).map(x => `<th>${_nacIn(x, ctx)}</th>`).join('')}</tr></thead><tbody>${(s.ylabels || []).map((y, i) => `<tr><td class="nac-t0">${_nacIn(y, ctx)}</td>${((s.cells || [])[i] || []).map(c => `<td class="v-${_naEsc(c.v || '')}">${_nacIn(c.t || '', ctx)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    else if (s.type === 'matrix') inner = `<div class="nac-tw"><table class="nac-t nac-stk"><thead><tr><th></th>${(s.xlabels || []).map(x => `<th>${_nacIn(x, ctx)}</th>`).join('')}</tr></thead><tbody>${(s.ylabels || []).map((y, i) => `<tr><td class="nac-t0">${_nacIn(y, ctx)}</td>${((s.cells || [])[i] || []).map((c, j) => `<td class="v-${_naEsc(c.v || '')}"${_nacLbl((s.xlabels || [])[j])}>${_nacIn(c.t || '', ctx)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     return `<section class="nac-box"><h3>🗺️ ${_naEsc(s.title || 'Schéma')}</h3>${inner}</section>`;
 }
 // Ressources pédagogiques de l’annuaire ISA. Certains titres n’ont pas de
 // paragraphe introductif et reposent entièrement sur leur tableau.
+// Intitulé de colonne recopié dans chaque cellule : sur téléphone, le tableau devient une pile de fiches.
+function _nacLbl(h) {
+    const t = String(h == null ? '' : h).replace(/\[\[[^\]]*\]\]/g, '').replace(/\*\*|__|`/g, '').replace(/\s+/g, ' ').trim();
+    return t ? ` data-l="${_naEsc(t)}"` : '';
+}
 function _nacCompare(c) {
     if (!c) return '';
-    const table = (head, rows) => `<div class="nac-tw"><table class="nac-t"><thead><tr>${head.map(h => `<th scope="col">${_nacIn(h)}</th>`).join('')}</tr></thead>
-      <tbody>${rows.map(row=>`<tr>${row.map((v,i)=>i ? `<td>${_nacIn(v)}</td>` : `<th scope="row" class="nac-t0">${_nacIn(v)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    const table = (head, rows) => `<div class="nac-tw"><table class="nac-t nac-stk"><thead><tr>${head.map(h => `<th scope="col">${_nacIn(h)}</th>`).join('')}</tr></thead>
+      <tbody>${rows.map(row=>`<tr>${row.map((v,i)=>i ? `<td${_nacLbl(head[i])}>${_nacIn(v)}</td>` : `<th scope="row" class="nac-t0">${_nacIn(v)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     // ISA 800 et 805 terminent le tableau par un comparatif transposé des trois normes.
     const normal = c.rows.filter(r=>r.length===c.headers.length);
     const across = c.rows.filter(r=>r.length!==c.headers.length);
@@ -651,6 +656,8 @@ async function naCoursPdf(id) {
 .nac-home .nac-row-t small { display:block; color:var(--na-soft); margin-top:4px; font-size:13px; }
 .nac-home .nac-resume { text-align:left; font-size:14px; }
 .nac .nac-blk, .nac .nac-box, .nac-home .nac-row, .nac .nac-co > div { min-width:0; overflow-wrap:anywhere; }
+.nac-t th, .nac-t td { overflow-wrap:break-word; word-break:normal; }
+.nac-t td.nac-t0, .nac-t th.nac-t0 { min-width:7.5em; }
 .nac h4 { margin:8px 0; font-size:15px; color:var(--na-tx); }
 .nac-co > div > b { display:block; font-size:12px; margin-bottom:4px; }
 .nac-co.ch { border-color:color-mix(in srgb,var(--na-ch) 40%,var(--na-bd)); background:color-mix(in srgb,var(--na-ch) 6%,var(--na-card)); }
@@ -682,6 +689,18 @@ async function naCoursPdf(id) {
   .nac-blk { padding:14px 13px; } .nac-blk h3 { font-size:16px; }
   .nac-tldr p, .nac-blk p { font-size:14.5px; }
   .nac-t { font-size:12.5px; min-width:460px; }
+  /* Téléphone : chaque ligne devient une fiche (titre = 1re colonne, puis « intitulé : valeur »), sans défilement horizontal */
+  .nac-tw:has(> .nac-stk) { overflow:visible; border:0; border-radius:0; }
+  .nac-t.nac-stk { min-width:0; font-size:13.5px; display:block; }
+  .nac-t.nac-stk thead { display:none; }
+  .nac-t.nac-stk tbody { display:grid; gap:8px; }
+  .nac-t.nac-stk tr { display:block; border:1px solid var(--na-bd); border-radius:12px; overflow:hidden; background:var(--na-card); }
+  .nac-t.nac-stk td, .nac-t.nac-stk th[scope="row"] { display:block; width:auto; min-width:0; border:0; border-top:1px solid var(--na-bd); padding:8px 12px; background:transparent; }
+  .nac-t.nac-stk tr:nth-child(even) td { background:transparent; }
+  .nac-t.nac-stk tr > :first-child { border-top:0; }
+  .nac-t.nac-stk .nac-t0 { background:color-mix(in srgb, var(--na-acc) 12%, var(--na-card)) !important; color:var(--na-tx); font-weight:800; font-size:14px; }
+  .nac-t.nac-stk td[data-l]:not(.nac-t0)::before { content:attr(data-l); display:block; margin-bottom:2px; font-size:11px; font-weight:800; letter-spacing:.02em; text-transform:uppercase; color:var(--na-acc); }
+  .nac-t.nac-stk td:not(.nac-t0):empty { display:none; }
   .nac-row-t { font-size:13.5px; }
   .nac-part { padding:12px 10px; }
 }`;

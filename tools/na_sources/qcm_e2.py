@@ -60,7 +60,7 @@ mc('isa250', '27', 'hard', "La direction empêche l'auditeur de recueillir les �
     "Une opinion défavorable dans tous les cas",
     "Une opinion non modifiée assortie d'un paragraphe d'observation",
     "Une opinion non modifiée, la conformité relevant de la seule direction"], 0,
-   "Limitation imposée par la direction ou le gouvernement d'entreprise → réserve ou impossibilité d'exprimer une opinion (ISA-CH 705). L'opinion avec réserve ou défavorable sur le fond (par. 26) vise le cas où la violation est avérée et mal traitée dans les comptes.")
+   "Limitation imposée par la direction ou le gouvernement d'entreprise → réserve ou impossibilité d'exprimer une opinion (ISA-CH 705). L'opinion avec réserve ou défavorable sur le fond (par. 26) vise le cas où la violation, avérée ou soupçonnée, a une incidence significative et n'est pas correctement prise en compte dans les comptes.")
 mc('isa250', '25-2', 'medium', "En contrôle ordinaire, l'organe de révision informe aussi l'assemblée générale d'une violation de la loi ou des statuts lorsque",
    ["la violation est grave, ou que le CA ne prend pas de mesures adéquates après un avertissement écrit",
     "la violation dépasse le seuil de signification global",
