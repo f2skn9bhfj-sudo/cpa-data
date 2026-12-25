@@ -62,8 +62,8 @@ def telecharger(lien, sortie, trace=None):
     def reponse(r):
         typ = r.headers.get('content-type', '')
         notes.append(f'{r.status} {typ[:30]:30s} {r.url[:180]}')
-        if typ.startswith(('audio/', 'video/')) and r.status in (200, 206):
-            medias.append(r.url)
+        if typ.startswith(('audio/', 'video/mp4')) and r.status in (200, 206):   # pas le manifeste DASH (.mpd)
+            medias.append(re.sub(r'&(range|rn|rbuf)=[^&]*', '', r.url))
 
     with sync_playwright() as pw:
         try:
@@ -90,11 +90,17 @@ def telecharger(lien, sortie, trace=None):
                 raise RuntimeError("aucun audio trouvé derrière ce lien")
             titre = page.locator('h1').first
             titre = titre.inner_text().strip() if titre.count() else ''
-            r = ctx.request.get(medias[0], timeout=180000)
-            if not r.ok:
-                raise RuntimeError(f"l'audio répond {r.status}")
-            with open(sortie, 'wb') as f:
-                f.write(r.body())
+            with open(sortie, 'wb') as f:   # par morceaux de 4 Mo, comme le lecteur de la page
+                total = 1
+                while f.tell() < total:
+                    i = f.tell()
+                    r = ctx.request.get(medias[0], headers={'Range': f'bytes={i}-{i + 2**22 - 1}'}, timeout=120000)
+                    morceau = r.body()
+                    if not r.ok or not morceau:
+                        raise RuntimeError(f"l'audio s'arrête à {i} octets (réponse {r.status})")
+                    total = int(r.headers.get('content-range', '/0').split('/')[-1]) or len(morceau)
+                    f.write(morceau)
+            notes.append(f'audio : {total} octets')
             return titre
         finally:
             if trace:
