@@ -1,9 +1,54 @@
 {
   "_meta": {
-    "description": "Podcasts ajoutés à la main (hors unified_modules.json) pour ne pas polluer les autres onglets. Append-friendly : déposer le .m4a dans static/audio/, ajouter une entrée ici (ou un nouveau groupe), relancer build_podcasts.py.",
+    "description": "Source de l'onglet Podcasts : un groupe par module (M1 à M16) + ISA+. Rempli par tools/podcasts.py ; après une modification à la main, relancer python3 tools/sync_subapps.py --write podcasts.",
     "schema": "groups[] = {id, name, color, items[]}; item = {path (audio/xxx.m4a), title, code, ref, kind, mime}"
   },
   "groups": [
+    {
+      "id": "M2",
+      "name": "Introduction à l'audit",
+      "color": "#8b5cf6",
+      "items": [
+        { "path": "audio/audit_seuils_opting_out.m4a", "title": "Seuils, opting-out et responsabilité du réviseur", "code": "M2-L1", "ref": "L1 — Cadre légal suisse de l'audit (CO 727-731a)", "kind": "podcast", "mime": "audio/mp4" },
+        { "path": "audio/audit_hierarchie_missions.m4a", "title": "La hiérarchie des missions d'audit suisse", "code": "M2-L2", "ref": "L2 — Types de mandats — ordinaire / restreint / examens / PCC", "kind": "podcast", "mime": "audio/mp4" },
+        { "path": "audio/audit_controle_restreint.m4a", "title": "L'essentiel du contrôle restreint suisse", "code": "M2-L3", "ref": "L3 — Contrôle restreint (SER) en détail", "kind": "podcast", "mime": "audio/mp4" },
+        { "path": "audio/audit_architecture_isa_nas.m4a", "title": "L'architecture des normes ISA et NAS", "code": "M2-L4", "ref": "L4 — Architecture des normes ISA / NAS", "kind": "podcast", "mime": "audio/mp4" },
+        { "path": "audio/audit_isa_serie_200.m4a", "title": "Normes ISA série 200 et audit suisse", "code": "M2-L5", "ref": "L5 — Série 200 — Principes généraux et responsabilités", "kind": "podcast", "mime": "audio/mp4" },
+        { "path": "audio/audit_cycle_pcmr.m4a", "title": "Maîtriser le cycle PCMR en audit", "code": "M2-L6", "ref": "L6 — Série 300 — Évaluation des risques et planification", "kind": "podcast", "mime": "audio/mp4" },
+        { "path": "audio/audit_sci_coso.m4a", "title": "L'audit du SCI et du COSO", "code": "M2-L7", "ref": "L7 — Contrôle interne (SCI / COSO) — transverse", "kind": "podcast", "mime": "audio/mp4" },
+        { "path": "audio/audit_isa_402_soc.m4a", "title": "ISA 402 et rapports SOC pour EXPERTsuisse", "code": "M2-L8", "ref": "L8 — Série 400 — Organismes de service (ISA 402)", "kind": "podcast", "mime": "audio/mp4" }
+      ]
+    },
+    {
+      "id": "M4",
+      "name": "IFRS/IAS",
+      "color": "#38a169",
+      "items": [
+        { "path": "audio/ias2_swiss_cpa.m4a", "title": "Réussir l'IAS 2 au Swiss CPA", "code": "IAS 2", "ref": "IAS 2 — Stocks", "kind": "podcast", "mime": "audio/mp4" },
+        { "path": "audio/ias7_benefice_net_tresorerie.m4a", "title": "Du bénéfice net à la trésorerie réelle", "code": "IAS 7", "ref": "IAS 7 — Tableau des flux de trésorerie", "kind": "podcast", "mime": "audio/mp4" },
+        { "path": "audio/ias8_code_mee.m4a", "title": "IAS 8 et le fameux code MEE", "code": "IAS 8", "ref": "IAS 8 — Methodes, estimations et erreurs", "kind": "podcast", "mime": "audio/mp4" },
+        { "path": "audio/ias10_evenements_post_cloture.m4a", "title": "L'IAS 10 et les événements post-clôture", "code": "IAS 10", "ref": "IAS 10 — Evenements posterieurs a la date de cloture", "kind": "podcast", "mime": "audio/mp4" },
+        { "path": "audio/ias12_impot_differe.m4a", "title": "L'impôt différé IAS 12 pour EXPERTsuisse", "code": "IAS 12", "ref": "IAS 12 — Impôts sur le résultat", "kind": "podcast", "mime": "audio/mp4" },
+        { "path": "audio/ias16_droit_suisse.m4a", "title": "L'IAS 16 face au droit suisse", "code": "IAS 16", "ref": "IAS 16 — Immobilisations corporelles", "kind": "podcast", "mime": "audio/mp4" },
+        { "path": "audio/ias19_lpp.m4a", "title": "IAS 19 et le casse-tête LPP", "code": "IAS 19", "ref": "IAS 19 — Avantages du personnel", "kind": "podcast", "mime": "audio/mp4" },
+        { "path": "audio/ias20_subventions.m4a", "title": "Comptabiliser les subventions publiques selon IAS 20", "code": "IAS 20", "ref": "IAS 20 — Comptabilisation des subventions publiques et informations à fournir sur l’aide publique", "kind": "podcast", "mime": "audio/mp4" },
+        { "path": "audio/ias21_effets_change.m4a", "title": "Maîtriser les effets de change — IAS 21", "code": "IAS 21", "ref": "IAS 21 – Monnaies", "kind": "podcast", "mime": "audio/mp4" },
+        { "path": "audio/ias23_capitalisation_emprunt.m4a", "title": "Capitalisation des coûts d'emprunt — IAS 23", "code": "IAS 23", "ref": "IAS 23 – Coûts d'emprunt", "kind": "podcast", "mime": "audio/mp4" },
+        { "path": "audio/ias24_audit_parties_liees.m4a", "title": "L'audit des parties liées — IAS 24", "code": "IAS 24", "ref": "IAS 24 — Informations relatives aux parties liées", "kind": "podcast", "mime": "audio/mp4" },
+        { "path": "audio/ias32_dette_ou_cp.m4a", "title": "Verdict IAS 32 — dette ou capitaux propres ?", "code": "IAS 32", "ref": "IAS 32 — Instruments financiers : présentation", "kind": "podcast", "mime": "audio/mp4" },
+        { "path": "audio/ias33_resultat_par_action.m4a", "title": "Le calcul du Résultat Par Action (IAS 33)", "code": "IAS 33", "ref": "IAS 33 — Résultat par action", "kind": "podcast", "mime": "audio/mp4" },
+        { "path": "audio/ias36_depreciation.m4a", "title": "La dépréciation d'actifs selon IAS 36", "code": "IAS 36", "ref": "IAS 36 — Depreciation d'actifs", "kind": "podcast", "mime": "audio/mp4" },
+        { "path": "audio/ias37_provisions.m4a", "title": "Provisions IAS 37 pour l'examen EXPERTsuisse", "code": "IAS 37", "ref": "IAS 37 — Provisions, passifs eventuels et actifs eventuels", "kind": "podcast", "mime": "audio/mp4" },
+        { "path": "audio/ias38_incorporels.m4a", "title": "Actifs incorporels et IAS 38 pour EXPERTsuisse", "code": "IAS 38", "ref": "IAS 38 — Immobilisations incorporelles", "kind": "podcast", "mime": "audio/mp4" },
+        { "path": "audio/ias40_immeubles_placement.m4a", "title": "Maîtriser l'IAS 40 pour l'EXPERTsuisse", "code": "IAS 40", "ref": "IAS 40 — Immeubles de placement", "kind": "podcast", "mime": "audio/mp4" },
+        { "path": "audio/ifrs5_actifs_destines_vente.m4a", "title": "Maîtriser l'IFRS 5 pour l'EXPERTsuisse", "code": "IFRS 5", "ref": "IFRS 5 — Actifs non courants destinés à la vente et activités abandonnées", "kind": "podcast", "mime": "audio/mp4" },
+        { "path": "audio/ifrs9_sppi_ecl.m4a", "title": "IFRS 9 — du SPPI à l'ECL", "code": "IFRS 9", "ref": "IFRS 9 — Instruments financiers", "kind": "podcast", "mime": "audio/mp4" },
+        { "path": "audio/ifrs_recyclage_oci.m4a", "title": "Le recyclage de l'OCI en IFRS", "code": "IFRS 9", "ref": "IFRS 9 — Instruments financiers", "kind": "podcast", "mime": "audio/mp4" },
+        { "path": "audio/ifrs13_juste_valeur.m4a", "title": "Les clés d'IFRS 13 pour EXPERTsuisse", "code": "IFRS 13", "ref": "IFRS 13 — Evaluation a la juste valeur", "kind": "podcast", "mime": "audio/mp4" },
+        { "path": "audio/ifrs15_transfert_controle.m4a", "title": "IFRS 15 et le transfert du contrôle", "code": "IFRS 15", "ref": "IFRS 15 — Produits des activités ordinaires tirés de contrats conclus avec des clients", "kind": "podcast", "mime": "audio/mp4" },
+        { "path": "audio/ifrs16_fin_hors_bilan.m4a", "title": "IFRS 16 et la fin du hors-bilan", "code": "IFRS 16", "ref": "IFRS 16 — Contrats de location", "kind": "podcast", "mime": "audio/mp4" }
+      ]
+    },
     {
       "id": "ISA+",
       "name": "Audit — Terrain & éléments probants (ISA 320–510)",
