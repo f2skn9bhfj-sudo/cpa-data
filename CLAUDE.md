@@ -36,7 +36,7 @@ vendor/pdf/           générateur de PDF (pdfmake 0.2.15, html-to-pdfmake 2.5.1
                       réduite → vfs_dejavu.js) chargé au 1er export (tools/build_pdf_vendor.sh)
 vendor/pdfjs/         PDF.js 4.10.38 (build legacy, pdf.min.mjs + worker + standard_fonts) : lecteur
                       des PDF NA-CH / MSA de l'utilisateur (tools/build_pdfjs_vendor.sh)
-audio/*.m4a           41 podcasts (538 Mo) lus par l'onglet Podcasts
+audio/*.m4a           42 podcasts (544 Mo) lus par l'onglet Podcasts
 tools/                sync_subapps.py (+ compile_jsx.js, build_qcm_catalog.js),
                       build_vendor.sh, build_pdf_vendor.sh, build_pdfjs_vendor.sh, smoke_test.js,
                       podcasts.py (ajout des podcasts NotebookLM)

@@ -8,7 +8,7 @@ Contenu : 16 modules (M1–M16), ~4 000 QCM (examen blanc noté sur 6), ~1 630 f
 (CO, Swiss GAAP RPC, IFRS/IAS, ISA…), 47 normes ISA en cours complets, le
 Manuel suisse d'audit (54 fiches), le plan comptable suisse PME (162 comptes, FR/EN,
 écritures types), Conso, Fusion, Social, Oral, Anglais, HEC
-et 41 podcasts.
+et 42 podcasts.
 
 Ce dépôt est la source : on le modifie directement (il n'y a plus de build
 depuis un dépôt desktop). Un `push` sur `main` est en ligne en 1 à 2 minutes.
