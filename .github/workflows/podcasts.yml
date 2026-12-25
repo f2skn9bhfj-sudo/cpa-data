@@ -1,0 +1,52 @@
+name: Podcasts NotebookLM
+
+# Ajoute au site les podcasts listés dans data/podcasts_a_publier.json (voir tools/podcasts.py).
+on:
+  push:
+    branches: [main, essai-podcasts]
+    paths: [data/podcasts_a_publier.json]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # enregistrer l'audio et les données
+  pages: write      # demander la mise en ligne
+
+concurrency: podcasts
+
+jobs:
+  ajouter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      TRACE: /tmp/trace
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Installer ffmpeg et Playwright
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -yqq ffmpeg > /dev/null
+          pip install --quiet --break-system-packages playwright
+
+      - name: Télécharger les podcasts et les ajouter au site
+        run: python3 tools/podcasts.py
+
+      - name: Vérifier puis enregistrer
+        if: always()
+        run: |
+          python3 tools/sync_subapps.py podcasts
+          # branche d'essai : garder les traces du téléchargement
+          if [ "$GITHUB_REF_NAME" != main ] && [ -d "$TRACE" ]; then cp -r "$TRACE" trace && git add trace; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A audio data podcasts index.html README.md CLAUDE.md
+          git diff --cached --quiet && exit 0
+          nouveaux=$(git diff --cached --name-only --diff-filter=A -- audio | sed 's#audio/##; s#\.m4a##' | paste -sd ' ')
+          git commit -qm "feat(podcasts): ${nouveaux:-échec noté dans la file}"
+          git pull -q --rebase origin "$GITHUB_REF_NAME"
+          git push -q origin "HEAD:$GITHUB_REF_NAME"
+
+      # Un commit fait par GitHub Actions ne relance pas GitHub Pages : on le demande.
+      - name: Mettre en ligne
+        if: always() && github.ref_name == 'main'
+        run: gh api --silent -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

@@ -38,7 +38,8 @@ vendor/pdfjs/         PDF.js 4.10.38 (build legacy, pdf.min.mjs + worker + stand
                       des PDF NA-CH / MSA de l'utilisateur (tools/build_pdfjs_vendor.sh)
 audio/*.m4a           39 podcasts (531 Mo) lus par l'onglet Podcasts
 tools/                sync_subapps.py (+ compile_jsx.js, build_qcm_catalog.js),
-                      build_vendor.sh, build_pdf_vendor.sh, build_pdfjs_vendor.sh, smoke_test.js
+                      build_vendor.sh, build_pdf_vendor.sh, build_pdfjs_vendor.sh, smoke_test.js,
+                      podcasts.py (ajout des podcasts NotebookLM)
 ```
 
 **Cache-busting** : toutes les balises de `index.html` portent `?v=<nombre>`
@@ -116,7 +117,8 @@ sont dans aucune rubrique ni dans `HUB_SECTIONS`, et figurent dans
 | english_module.json + english_{my_notes,meeting,toeic,audit_lab}.json | sous-app english (+ recherche) | vocab 456, phrases 194… |
 | financial_statements.json | sous-app fs | `{statements[4],notes[23]}` |
 | fraude_postes, audit_annexes, audit_amortissements | sous-app audit | — |
-| podcasts_extra.json | sous-app podcasts | groupe « ISA+ » |
+| podcasts_extra.json | sous-app podcasts | tous les épisodes : un groupe par module (M1 à M16, dans l'ordre des cours) + « ISA+ » |
+| podcasts_a_publier.json | tools/podcasts.py | file d'attente `[{id du cours, titre, lien}]` des podcasts NotebookLM à ajouter (vide en temps normal) |
 | normes_cours.json | normes (vue Cours) | **cours rédigés** : `{msa:[{id 'msa-<section>[-a]', part, t, secs[], tldr, blocks[{h, sec, md}], chiffres[], pieges[], retenir[], quiz[[q,a]], min}], nach:{<id norme sans cours ISA>: idem}}` — **42 leçons MSA** (parties I à V, chacune découpée par sections, tableaux refaits, chiffres, pièges, quiz flash) + cours propres des 5 normes suisses sans cours ISA (pp, cadre, nas290, nas700, nas890). **Généré** par `python3 -I tools/na_sources/build_cours.py data/normes_audit.json data/normes_cours.json` à partir de `tools/na_sources/cours_*.py` (le script vérifie chaque renvoi et refuse le filigrane des PDF) : modifier les `.py` puis relancer |
 | normes_livres.json (0,2 Mo) | normes (vue Livres résumés) | **résumés « livre »** : `nach[id] = {r: [plage de § par titre de n.h], m: {index du titre: md}, w: {index du titre: [index de n.sw]}, x: {retenir, pieges, chiffres, quiz}}`, `msa = {section: md}` (sections que les leçons ne couvrent pas), `msaX = {chapitre: {retenir, pieges, chiffres, quiz}}`. Sources : `livre_nach_*.py` (résumés, `norm`), `livre_app_*.py` (modalités d'application approfondies des normes clés, `app`), `livre_exam_*.py` (couche examen, `exam` / `msax`), `livre_msa.py`. **Généré** par `python3 -I tools/na_sources/build_livres.py data/normes_audit.json data/normes_cours.json data/normes_livres.json` à partir de `tools/na_sources/livre_*.py` (`norm(id, (préfixe de titre, md)…)`, `msa(section, md)`) ; le script refuse un titre introuvable, un § ou renvoi inconnu, le filigrane, et exige un résumé pour **chaque rubrique** (diligences et modalités d'application, niveau 2) et **chaque annexe** de chaque norme (`annexe(id, n°, md)`, `livre_annexes.py`, rendu `nach[id].a`), et pour **chaque section de niveaux 2 à 4 du MSA** (bloc de leçon ou `msa(section, md)` dans `livre_msa*.py`) |
 | normes_audit.json (0,5 Mo) | normes, recherche | **structure** de la NA-CH 09-2026 (1102 p.) et du MSA contrôle ordinaire 2024 (677 p.) : `meta` (pages, tailles de page, décalage MSA 37), `blocs[10]`, `norms[44] {id,code,t,p,e,ess,keys,mn,som,h[[niv,titre,page,y]],ann,sw (ajouts suisses),def,par[[n°,page,y]],c}`, `gl` (glossaire FR/EN/DE), `corr`, `msa {parts,chap,sec,tab,idx,nm}`, `scen[186]` (situations « quelle norme ? »), `tabs` (plan d'onglets). **Généré hors dépôt** par les scripts d'extraction (PDF sous licence personnelle) : ne contient que titres, numéros, pages, termes de glossaire et des résumés écrits en mots propres ; modifications ponctuelles = remplacements ciblés dans le JSON compact (une ligne) |
@@ -204,7 +206,7 @@ et un `<script id="fm-src|fusion-src">` classique + une petite amorce.
 | fusion | lesson_engine (LJournal renommé) + fusion/fusion_app.jsx | `__FUSION__` ← fusion/lessons_fusion.json |
 | hec | hec/hec_app.jsx | `__HEC__` ← hec/manifest.json + hec/cours_*/* |
 | oral | lesson_engine + oral/oral_app.jsx | `__ORAL__` ← data/oral.json |
-| podcasts | podcasts/podcasts_app.jsx | `__PODCASTS__` : M2/M4 **sans source**, ISA+ ← data/podcasts_extra.json |
+| podcasts | podcasts/podcasts_app.jsx | `__PODCASTS__` ← data/podcasts_extra.json |
 | references | references/references_app.jsx | `__REFS__` ← data/references.json |
 | social | social/social_app.jsx | `__SOCIAL__` **sans source** |
 | eymanual | eymanual/field-manual.jsx (contenu dans le JSX) | — |
@@ -251,6 +253,18 @@ Icônes : `vendor/lucide-react.js` ne contient que les icônes importées (en-t�
 + `.jsx`, `sync_subapps.py --icons`). Une nouvelle icône → `bash tools/build_vendor.sh`
 (npm requis) ; `sync_subapps.py` signale l'oubli, sinon la sous-app plante
 (« does not provide an export named … »).
+
+### Ajouter un podcast
+
+`tools/podcasts.py` fait tout : compression dans `audio/<id du cours>.m4a` (voix, mono), lecteur 🎧 de la page
+du cours (`audio_files` de unified_modules.json), onglet Podcasts (data/podcasts_extra.json), `?v=`, compteurs.
+- **Automatique** : ajouter `{"id": "m1_L2", "titre": "…", "lien": "https://notebook.google.com/notebook/…/artifact/…"}`
+  à data/podcasts_a_publier.json et pousser sur `main` → le workflow `.github/workflows/podcasts.yml` télécharge l'audio
+  et le met en ligne. Le carnet doit être partagé en « Tous les utilisateurs disposant du lien ». En cas d'échec, l'entrée
+  reste dans la file avec son `erreur`.
+- **À la main** : `python3 tools/podcasts.py --fichier m1_L2 podcast.m4a "Titre"`, puis `smoke_test.js`.
+- GitHub Pages limite le site à **1 Go** : le script s'arrête avant (`SITE_MAX`). Les 8 fichiers `audit_isa_*` en stéréo
+  257 kbit/s (335 Mo) sont les premiers à alléger.
 
 ## Modifier des données JSON
 

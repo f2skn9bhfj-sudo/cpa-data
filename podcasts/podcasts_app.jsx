@@ -220,7 +220,7 @@ function PodcastsApp() {
           <Headphones size={26} className="text-indigo-300" />
           <div className="flex-1 min-w-[220px]">
             <h1 className="text-lg font-bold">Podcasts — révision audio</h1>
-            <p className="text-xs text-indigo-200">Épisodes NotebookLM · normes IFRS/IAS & audit · lecture suivie, vitesse réglable</p>
+            <p className="text-xs text-indigo-200">Épisodes NotebookLM · tous les modules · lecture suivie, vitesse réglable</p>
           </div>
           <div className="flex items-center gap-2 text-xs">
             <span className="bg-white/10 rounded-lg px-3 py-1.5 font-medium">{all.length} épisodes</span>
