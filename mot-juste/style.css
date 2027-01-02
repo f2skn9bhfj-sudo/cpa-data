@@ -158,6 +158,8 @@ h1 { font-size: 33px; font-weight: 700; line-height: 1.08; letter-spacing: -.022
 .bases summary { padding: 17px var(--bord); font-weight: 650; cursor: pointer; color: var(--bleu); }
 .bases[open] summary { border-bottom: 0; }
 .bases:not([open]) { border-bottom: 1px solid var(--ligne); }
+.bases h3 { padding: 22px var(--bord) 8px; font-size: 16px; font-weight: 700; line-height: 1.25; }
+.bases summary + h3 { padding-top: 6px; }
 .suivant { display: block; margin: 34px var(--bord) 20px; padding: 16px 18px 17px; border: 2px solid var(--encre); border-radius: 12px; }
 .suivant span { display: block; font-size: 14.5px; color: var(--gris); }
 .suivant b { font-size: 19px; letter-spacing: -.01em; }
@@ -211,6 +213,7 @@ h1 { font-size: 33px; font-weight: 700; line-height: 1.08; letter-spacing: -.022
 .rien { padding: 14px 0; }
 .rien > p:not(.idees) { padding: 6px var(--bord); }
 .rien a { color: var(--bleu); font-weight: 600; }
+.voisins { padding: 16px var(--bord) 9px; font-size: 18px; font-weight: 700; }
 .fin, .vide { padding: 22px var(--bord); color: var(--gris); }
 
 /* ---------- réviser */

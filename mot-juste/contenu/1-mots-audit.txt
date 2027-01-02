@@ -1,16 +1,19 @@
 // Mots, groupe « Audit ».
 // Une ligne = un mot :  anglais [nature] | français | exemple | note | k: autres mots pour la recherche
 // Dans un exemple, *…* met en valeur le mot étudié. Dans une note, *…* signale de l'anglais.
-// « -- bases » ouvre la liste des mots de base (anglais | français), repliée en fin de chapitre.
+// « -- bases » ouvre la liste des mots de base (anglais | français | k: …), repliée en fin de chapitre.
 
 # planifier | mots | Planifier la mission | Planning the engagement
 engagement | mandat, mission d'audit | The *engagement* runs from October to March. | Les normes disent *engagement*. « Mission » évoque la diplomatie ou l'armée. | k: mandat mission
 to take on a client | accepter un client, prendre un mandat | We can't *take on this client* until the independence checks are done.
 incumbent auditor | auditeur en place, auditeur sortant | The *incumbent auditor* has been in place for eleven years. | *Incumbent* s'emploie aussi pour un fournisseur ou un élu en poste.
+cooling-off period | période de carence (rotation) | After seven years, the lead auditor takes a three-year *cooling-off period*. | C'est la règle suisse du contrôle ordinaire (art. 730a CO). | k: rotation de l'auditeur, délai de carence
 to tender for | répondre à un appel d'offres pour | Three firms are *tendering for* the group audit. | Le nom : *a tender* (UK), *a request for proposal* (US). | k: appel d'offres soumission
 conflict check | vérification des conflits d'intérêts | The *conflict check* came back clean, so we can go ahead.
 independence clearance | feu vert côté indépendance | No tax work starts without *independence clearance*.
+to recuse yourself | se récuser | She *recused herself*: her brother works in the finance team. | k: récusation
 threat to independence | menace pour l'indépendance | Auditing your own work is a clear *threat to independence*. | La réponse s'appelle *a safeguard* (mesure de sauvegarde).
+safeguard | mesure de sauvegarde | The *safeguard*: a separate team handles the tax work. | Parade classique à une menace, dont l'autorévision (*self-review threat*). | k: mesures de protection, autorévision
 to scope in / to scope out | inclure dans le périmètre / en exclure | The Lugano entity was *scoped in* for the first time this year. | k: périmètre étendue
 scope limitation | limitation de l'étendue des travaux | Being denied access to the warehouse is a *scope limitation*. | Si elle est grave, elle mène à une réserve ou à une impossibilité d'exprimer une opinion.
 to gain an understanding of | acquérir une connaissance de | We first need to *gain an understanding of* the entity and its environment. | La formule des normes. Variante : *to obtain an understanding of*.
@@ -35,17 +38,28 @@ preliminary analytical review | revue analytique préliminaire | The *preliminar
 -- bases
 audit | audit, révision
 auditor | auditeur, réviseur
-engagement letter | lettre de mission
-engagement team | équipe de mission
+external auditor | auditeur externe, réviseur externe
+audit firm | société d'audit, entreprise de révision
+partner | associé
+manager | manager, responsable
 engagement partner | associé responsable du mandat
+engagement team | équipe de mission | k: audit team, équipe d'audit
+assignment | mission, mandat
+engagement letter | lettre de mission
+client acceptance | acceptation du mandat
+independence | indépendance
+audit approach | approche d'audit
+audit programme | programme de travail
 kick-off meeting | réunion de lancement
 fieldwork | travaux chez le client
+timesheet | relevé d'heures, feuille de temps
 busy season | haute saison
 year-end | clôture, fin d'exercice
 financial year | exercice comptable
-audit programme | programme de travail
 opening balances | soldes d'ouverture
 internal audit | audit interne
+joint audit | audit conjoint
+supervision | supervision, encadrement
 
 # risques | mots | Risques et matérialité | Risk and materiality
 to pinpoint | cerner, localiser avec précision | The margin analysis helped us *pinpoint* where the risk sits.
@@ -75,19 +89,38 @@ by nature / by size | par nature / par montant | Directors' remuneration is mate
 to warrant | justifier, mériter | The balance is small but *warrants* specific procedures.
 to hinge on | dépendre entièrement de | The valuation *hinges on* one assumption: the growth rate.
 professional scepticism | esprit critique | *Professional scepticism* means questioning the evidence, not distrusting people. | US : *skepticism*. | k: scepticisme
+to take sth at face value | prendre pour argent comptant | Don't *take* the explanation *at face value*: ask for the contract. | k: croire sur parole
+on the face of it | à première vue | *On the face of it*, nothing has changed. | Sous-entend que ça mérite une vérification. | k: en apparence
 to challenge | remettre en question, questionner | We *challenged* management's growth assumptions. | Rien d'agressif : c'est même ce qu'on attend d'un auditeur.
 exposure | exposition au risque, montant exposé | Our client's maximum *exposure* is the unsecured part of the loan.
+risk appetite | goût du risque, appétence au risque | The board has little *risk appetite* for acquisitions.
 blind spot | angle mort | Intercompany balances were a *blind spot* in last year's audit.
 -- bases
-materiality | seuil de signification, matérialité
+## Le risque
+materiality | seuil de signification, matérialité | k: importance relative
 performance materiality | seuil de planification
+tolerable misstatement | anomalie acceptable, erreur tolérable
 audit risk | risque d'audit
 inherent risk | risque inhérent
 control risk | risque lié au contrôle
 detection risk | risque de non-détection
+residual risk | risque résiduel
+business risk | risque lié à l'activité
+risk factor | facteur de risque
 risk assessment | évaluation des risques
 risk of material misstatement | risque d'anomalies significatives
+## Les assertions
 assertion | assertion
+existence | existence, réalité (d'un solde)
+occurrence | réalité (d'une opération)
+completeness | exhaustivité
+accuracy | exactitude
+valuation | évaluation
+rights and obligations | droits et obligations
+classification | classement, classification
+presentation | présentation
+class of transactions | catégorie d'opérations
+account balance | solde de compte
 
 # controles | mots | Contrôle interne et IT | Internal control and IT
 control owner | responsable du contrôle | Ask the *control owner* what they actually look at.
@@ -97,7 +130,7 @@ preventive control | contrôle préventif | System-enforced approval is a *preve
 detective control | contrôle a posteriori | A bank reconciliation is a *detective control*: it finds errors after the fact.
 compensating control | contrôle compensatoire | The monthly margin review acts as a *compensating control*.
 management review control | contrôle de revue par la direction | *Management review controls* are hard to test: what did they look at, and what did they question?
-four-eyes principle | principe des quatre yeux, double contrôle | All payments follow the *four-eyes principle*. | Courant en Suisse et en Allemagne. Ailleurs, on dira plutôt *dual control* ou *maker-checker*.
+four-eyes principle | principe des quatre yeux, double contrôle | All payments follow the *four-eyes principle*. | Courant en Suisse et en Allemagne. Ailleurs, on dira plutôt *dual control* ou *maker-checker*. | k: double contrôle, dual control
 to override | passer outre, forcer (un contrôle) | No one should be able to *override* the credit limit without leaving a trace. | *Management override* = contournement des contrôles par la direction.
 to bypass | contourner, court-circuiter | The approval step can be *bypassed* for urgent payments.
 workaround | solution de contournement | Staff built a *workaround* in Excel because the system was too rigid.
@@ -105,10 +138,14 @@ loophole | faille, vide (dans une règle) | The policy leaves a *loophole* for s
 tone at the top | exemple donné par la direction | *Tone at the top* matters more than any policy.
 lax [adj] | laxiste, relâché | Access management is rather *lax*.
 tick-box exercise | simple formalité, contrôle de pure forme | The quarterly review has become a *tick-box exercise*. | US : *check-the-box exercise*.
+to rubber-stamp | valider les yeux fermés | The board *rubber-stamps* whatever the CEO decides. | k: approuver sans regarder
+to cut corners | bâcler, sauter des étapes | They *cut corners* at year-end and skipped the second signature.
+by the book | dans les règles | She does everything *by the book*. | k: à la lettre
+foolproof | infaillible, à toute épreuve | No control is *foolproof*.
 to lapse | tomber en désuétude ; expirer | The monthly review *lapsed* when the controller left.
 deviation | écart par rapport au contrôle prévu | We found two *deviations* in a sample of 25. | En test de contrôles : *deviation*. En test de détail : *misstatement*.
 to remediate | corriger, remédier à | The deficiency was *remediated* before year-end.
-shortcoming | lacune, insuffisance | The report lists three *shortcomings* in the purchasing process.
+shortcoming | lacune, insuffisance | The report lists three *shortcomings* in the purchasing process. | k: manquement
 three-way match | rapprochement commande, réception et facture | The *three-way match* blocks any invoice without a goods receipt. | k: bon de commande
 delegation of authority | délégation de compétences, pouvoirs de signature | According to the *delegation of authority*, anything above CHF 50,000 goes to the board.
 exception report | rapport d'exceptions | Nobody follows up on the *exception report*.
@@ -116,18 +153,29 @@ user access review | revue des droits d'accès | The *user access review* is don
 joiners, movers and leavers | entrées, mutations et départs (du personnel) | Two *leavers* still had active accounts in March.
 to revoke access | retirer les droits d'accès | Access must be *revoked* on the last working day.
 privileged access | accès privilégié, droits étendus | Four people in finance have *privileged access* to the ERP.
+on a need-to-know basis | uniquement à ceux qui en ont besoin | Salary data is shared *on a need-to-know basis*. | k: confidentialité, accès limité
 change management | gestion des changements informatiques | Updates went live without testing: a *change management* issue. | En entreprise, c'est aussi la conduite du changement.
 to go live | être mis en production | The new ERP *went live* on 1 July. | Le nom : *the go-live*.
 hard-coded [adj] | saisi en dur | Three cells in the valuation model are *hard-coded*.
 reliance on controls | appui sur les contrôles | *Reliance on controls* only works if the IT environment is sound.
 to enforce | faire appliquer, imposer | The rule exists on paper but nobody *enforces* it.
+to keep tabs on | garder un œil sur | Head office *keeps tabs on* every purchase above CHF 5,000. | k: surveiller
 -- bases
 internal control | contrôle interne
+control environment | environnement de contrôle
+control activities | activités de contrôle
+process | processus
 walkthrough | test de cheminement
 test of controls | test des contrôles
 key control | contrôle clé
-segregation of duties | séparation des tâches
+manual control | contrôle manuel
+automated control | contrôle automatisé | k: contrôle automatique
+segregation of duties | séparation des tâches, séparation des fonctions
+authorisation | autorisation
+implementation | mise en œuvre, mise en place
+effectiveness | efficacité
 IT general controls | contrôles généraux informatiques
+weakness | faiblesse
 control deficiency | déficience du contrôle interne
 management letter | lettre de recommandations
 audit trail | piste d'audit
@@ -142,7 +190,8 @@ to reconcile | rapprocher, réconcilier | The subledger does not *reconcile* to 
 to foot | vérifier l'addition d'une colonne | We *footed* the listing and agreed the total to the ledger. | US. Au Royaume-Uni : *to cast*. En ligne : *to cross-foot*, *to cross-cast*.
 to substantiate | étayer, justifier par des preuves | Management could not *substantiate* the balance.
 to corroborate | recouper, confirmer par une autre source | We *corroborated* the explanation with sales data.
-supporting document | pièce justificative | Every entry needs a *supporting document*.
+supporting document | pièce justificative | Every entry needs a *supporting document*. | k: justificatif, pièce justificative
+paper trail | trace écrite | There is no *paper trail* for the approval. | k: preuve écrite
 sufficient appropriate audit evidence | éléments probants suffisants et appropriés | We were unable to obtain *sufficient appropriate audit evidence*. | *Evidence* est indénombrable : jamais « evidences », mais *pieces of evidence*. | k: preuve
 persuasive / conclusive [adj] | convaincant / concluant | Audit evidence is usually *persuasive* rather than *conclusive*.
 to reperform | refaire soi-même, réexécuter | We *reperformed* the ageing calculation.
@@ -150,6 +199,7 @@ enquiry | demande d'informations, entretien | *Enquiry* alone is never enough. |
 alternative procedures | procédures alternatives | Where customers did not reply, we performed *alternative procedures*.
 subsequent receipts | encaissements après la clôture | *Subsequent receipts* are the best evidence for old receivables.
 unrecorded liabilities | passifs non comptabilisés | The search for *unrecorded liabilities* turned up two invoices.
+supplier statement | relevé de compte d'un fournisseur | Compare the balance with the *supplier statement*.
 either side of year-end | de part et d'autre de la clôture | We tested deliveries five days *either side of year-end*. | La formule du test de césure (*cut-off*).
 to attend a stocktake | assister à l'inventaire physique | We *attend the stocktake* every 31 December. | US : *to observe an inventory count*.
 to draw a sample | tirer un échantillon | We *drew a sample* of 40 from the full population. | *To draw, drew, drawn*. À l'oral : *to pull a sample*.
@@ -157,11 +207,17 @@ haphazard [adj] | au hasard, sans méthode structurée | *Haphazard* selection i
 key item | élément clé, testé à coup sûr | We tested all *key items* and sampled the rest.
 coverage | couverture | The ten largest items give us 72% *coverage*.
 outlier | valeur atypique | The analysis returned three *outliers*, all booked on a Sunday.
+to jump out at sb | sauter aux yeux de qqn | Two amounts *jumped out at* me straight away.
+to cherry-pick | ne retenir que ce qui arrange | Don't *cherry-pick* the months that look good. | k: trier, sélectionner
 expectation | montant attendu (revue analytique) | Set your *expectation* before you look at the balance, not after.
 discrepancy | écart, divergence | There is a *discrepancy* between the contract and the invoice. | *Difference* est neutre ; *discrepancy* dit que quelque chose ne colle pas.
 at odds with | en contradiction avec | The explanation is *at odds with* the contract.
 spot check | vérification ponctuelle, sondage | We did a *spot check* on ten expense claims.
+sanity check | vérification de bon sens | Do a quick *sanity check* before you send the file. | Plus formel : *reasonableness check*. | k: test de vraisemblance, plausibilité
+back-of-the-envelope calculation | calcul à la louche | A *back-of-the-envelope calculation* gives about CHF 2 million. | k: estimation rapide, calcul approximatif
+to eyeball | vérifier à l'œil | I only *eyeballed* the list; I haven't tested it. | Oral.
 to get comfortable with | acquérir une assurance suffisante sur | We need to *get comfortable with* the valuation before signing. | Jargon quotidien des cabinets. Dans un rapport : *to obtain reasonable assurance*.
+to be on the safe side | par sécurité, par précaution | *To be on the safe side*, we tested five more items.
 dual-purpose test | test à double objectif (contrôle et détail) | A *dual-purpose test* saves us a second visit.
 to initial | parapher | Each page was *initialled* by the reviewer.
 by way of | au moyen de | We tested existence *by way of* external confirmation.
@@ -171,14 +227,27 @@ audit evidence | éléments probants
 substantive procedures | procédures de substance
 test of details | test de détail
 analytical procedures | procédures analytiques
-external confirmation | confirmation externe
+external confirmation | confirmation externe, circularisation
+bank confirmation | confirmation bancaire
+balance confirmation | confirmation de solde | k: confirmation de créances
+lawyer's letter | confirmation d'avocat, lettre d'avocat
+inventory count | inventaire physique, comptage, prise d'inventaire | k: physical count
+count sheet | feuille de comptage
+cash count | comptage de caisse, contrôle de caisse
 sample size | taille de l'échantillon
-sampling | échantillonnage
+sampling | échantillonnage, sondage
+random sample | échantillon aléatoire | k: échantillon statistique
 population | population testée
+error rate | taux d'erreur
 recalculation | recalcul
 inspection | inspection
 observation | observation
+verification | vérification
+voucher | pièce comptable
 cut-off | séparation des exercices, césure
+to check | vérifier, contrôler
+to compare | comparer
+to calculate | calculer
 
 # anomalies | mots | Anomalies et conclusions | Findings and conclusions
 factual misstatement | anomalie avérée | A wrong exchange rate is a *factual misstatement*. | Les deux autres types : *judgemental misstatement* (désaccord d'appréciation) et *projected misstatement* (extrapolée).
@@ -208,13 +277,23 @@ to downplay | minimiser | The CFO tried to *downplay* the issue.
 to come clean | tout avouer, jouer franc jeu | They *came clean* about the missing contracts.
 to put sth down to | attribuer, imputer à | They *put* the error *down to* a new employee.
 far-fetched [adj] | tiré par les cheveux | The explanation sounds *far-fetched*.
+to hold water | tenir la route | The explanation doesn't *hold water*. | Surtout à la forme négative. | k: être crédible, cohérent
 -- bases
 misstatement | anomalie
+overstatement | surévaluation
+understatement | sous-évaluation
+corrected misstatement | anomalie corrigée
 error | erreur
+omission | omission, oubli
+non-compliance | non-respect, non-conformité | k: nonconformity
 adjustment | ajustement, correction
 to correct | corriger
 conclusion | conclusion
 recommendation | recommandation
+corrective action | mesure corrective, mesure correctrice
+action plan | plan d'action
+follow-up | suivi
+consequence | conséquence
 
 # estimations | mots | Estimations et continuité | Estimates and going concern
 ## Estimations
@@ -249,14 +328,20 @@ to default on | ne pas honorer (un prêt, un paiement) | The borrower *defaulted
 to come to light | apparaître, être découvert | New facts *came to light* after the report was issued.
 adjusting event | événement postérieur qui modifie les comptes | A court ruling in January on a 2026 case is an *adjusting event*. | L'inverse, *a non-adjusting event*, se mentionne seulement en annexe.
 arm's-length [adj] | aux conditions du marché, comme entre tiers | The loan was not granted on *arm's-length* terms. | Sans trait d'union après *at* : *at arm's length*.
+outside the normal course of business | hors du cours normal des affaires | Any transaction *outside the normal course of business* deserves a second look. | k: inhabituel, opération exceptionnelle
 -- bases
 accounting estimate | estimation comptable
 assumption | hypothèse
-going concern | continuité d'exploitation
-fair value | juste valeur
-subsequent event | événement postérieur à la clôture
-related party | partie liée
+judgement | jugement, appréciation
+uncertainty | incertitude
+valuation method | méthode d'évaluation
+model | modèle
+scenario | scénario
 forecast | prévision
+fair value | juste valeur
+going concern | continuité d'exploitation
+subsequent event | événement postérieur à la clôture
+related party | partie liée | k: parties liées, related parties
 
 # fraude | mots | Fraude et signaux d'alerte | Fraud and warning signs
 incentive, opportunity, rationalisation | motivation, opportunité, justification (triangle de la fraude) | A bonus tied to revenue creates the *incentive*; weak controls provide the *opportunity*.
@@ -276,8 +361,11 @@ fictitious [adj] | fictif | *Fictitious* customers inflated sales by 12%.
 shell company | société écran | The payments went to a *shell company* in Cyprus.
 ghost employee | employé fictif | Payroll included two *ghost employees*.
 to conceal | dissimuler | The losses were *concealed* in a suspense account.
+to fudge | arranger, maquiller (des chiffres) | Someone had *fudged* the stock figures. | Familier.
 to inflate | gonfler | They *inflated* inventory to meet the covenant.
 whistleblower | lanceur d'alerte | The *whistleblower* contacted the audit committee directly. | Le verbe : *to blow the whistle on*.
+in good faith | de bonne foi | The entry was wrong, but it was made *in good faith*.
+to connect the dots | faire le lien, recouper | Nobody *connected the dots* between the two complaints. | k: rapprocher les indices
 money laundering | blanchiment d'argent | Banks must report any suspicion of *money laundering*.
 wrongdoing | acte répréhensible, malversation | The investigation found no evidence of *wrongdoing*. | Indénombrable.
 element of unpredictability | élément d'imprévisibilité | We change our sample dates every year to add an *element of unpredictability*.
@@ -289,14 +377,23 @@ fishy [adj] | louche | Something about this supplier is *fishy*. | Oral uniqueme
 -- bases
 fraud | fraude
 theft | vol
+to steal | voler
+bribe | pot-de-vin
+corruption | corruption
+scam | arnaque, escroquerie
+forgery | faux, falsification
+misuse | utilisation abusive, abus
+conflict of interest | conflit d'intérêts
+code of conduct | code de conduite
 suspicion | soupçon
 investigation | enquête
+forensic audit | audit forensique, investigation
 evidence | preuve, indices
 
 # rapport | mots | Rapport et opinion | Reporting and opinion
 to issue a report | émettre, délivrer un rapport | We will *issue the report* on 15 March. | *To deliver a report*, c'est l'apporter ou le présenter.
-unmodified opinion | opinion non modifiée, sans réserve | The group received an *unmodified opinion*. | À l'oral : *a clean opinion*.
-qualified opinion | opinion avec réserve | A *qualified opinion* is bad news, despite the name. | *Qualified* = assorti d'une réserve. Rien à voir avec « qualifié ».
+unmodified opinion | opinion non modifiée, sans réserve | The group received an *unmodified opinion*. | À l'oral : *a clean opinion*. | k: unqualified opinion, sans réserve
+qualified opinion | opinion avec réserve | A *qualified opinion* is bad news, despite the name. | *Qualified* = assorti d'une réserve. Rien à voir avec « qualifié ». | k: réserve, avec réserve
 adverse opinion | opinion défavorable, avis négatif | An *adverse opinion* is rare and usually fatal for the bank loan.
 disclaimer of opinion | impossibilité d'exprimer une opinion | Without access to the records, we had to issue a *disclaimer of opinion*.
 except for | à l'exception de (formule de la réserve) | *Except for* the possible effects of the matter described above, the statements comply with Swiss law.
@@ -304,11 +401,14 @@ in all material respects | dans tous les aspects significatifs | The statements 
 true and fair view | image fidèle | The financial statements give a *true and fair view*. | Formule britannique et des IFRS. Américaine : *present fairly*.
 reasonable assurance | assurance raisonnable | *Reasonable assurance* is a high level of assurance, but not a guarantee.
 limited assurance | assurance limitée | A review provides only *limited assurance*.
+agreed-upon procedures | procédures convenues | With *agreed-upon procedures*, we report the facts and give no opinion.
 to come to our attention | être porté à notre connaissance | *Nothing has come to our attention* that suggests otherwise. | Toute l'assurance négative d'un contrôle restreint tient dans cette formule.
 written representation | déclaration écrite de la direction | A *written representation* does not replace other evidence.
 disclosure | information donnée en annexe | The *disclosure* on related parties is incomplete. | Le verbe : *to disclose*.
 boilerplate [n, adj] | texte standard, formule passe-partout | The going concern note is pure *boilerplate*.
 wording | formulation | We are still agreeing the *wording* of the key audit matter.
+caveat | réserve, bémol | One *caveat*: the December figures are provisional. | Ce n'est pas la réserve d'un rapport d'audit, qui se dit *qualification*. | k: mise en garde
+to gloss over | passer vite sur, passer sous silence | The note *glosses over* the dispute with the tax authorities. | k: minimiser, éluder
 to tone down | atténuer, adoucir (un texte) | They asked us to *tone down* the second paragraph.
 executive summary | synthèse pour la direction | Put the three main points in the *executive summary*.
 addressee | destinataire | The *addressee* of the report is the general meeting.
@@ -319,15 +419,23 @@ outcome | issue, résultat | The *outcome* of the audit will be presented to the
 to take exception to | s'offusquer de, contester | The CFO *took exception to* our comment on controls.
 going-concern paragraph | paragraphe sur la continuité | The bank focused on the *going-concern paragraph*.
 -- bases
-audit report | rapport d'audit
+audit report | rapport d'audit, rapport de révision | k: auditor's report, rapport de l'organe de révision
 audit opinion | opinion d'audit
-key audit matter | point clé de l'audit
+modified opinion | opinion modifiée
+key audit matter | point clé de l'audit, élément clé de l'audit
 emphasis of matter | paragraphe d'observation
+assurance | assurance, degré d'assurance
+assurance engagement | mission d'assurance
 audit committee | comité d'audit
 those charged with governance | organes responsables de la gouvernance
-representation letter | lettre d'affirmation
-notes | annexe aux comptes
+representation letter | lettre d'affirmation, déclaration d'intégralité
+notes | annexe aux comptes | k: notes to the financial statements, annexe
+footnote | note de bas de page
+paragraph | paragraphe
+unaudited | non audité, non révisé
 draft report | projet de rapport
+final version | version définitive
+chapter | chapitre
 
 # dossier | mots | Dossier et revue | Working papers and review
 tick mark | marque de pointage | Explain every *tick mark* in the legend.
@@ -343,11 +451,13 @@ sloppy [adj] | bâclé, négligé | *Sloppy* documentation costs more time than 
 to rework | reprendre, refaire | The memo had to be *reworked* twice.
 thorough [adj] | rigoureux, approfondi | Her review is always *thorough*. | Prononce /ˈθʌrə/. À ne pas confondre avec *through*.
 to overlook | ne pas voir, laisser passer | I *overlooked* the second page of the contract. | Ni *to look over* (parcourir), ni *to oversee* (superviser).
-to archive the file | archiver le dossier | The *file must be archived* within 60 days of the report date.
+to archive the file | archiver le dossier | The *file must be archived* within 60 days of the report date. | k: archiver, archivage
 prior-year file | dossier de l'année précédente | The *prior-year file* has the same open question.
 hot review / cold review | revue avant / après émission du rapport | The file was picked for a *cold review*.
 completion checklist | liste de contrôle de fin de mission | The *completion checklist* is a safety net, not a substitute for thinking.
 to double-check | revérifier | *Double-check* the exchange rates before you send it.
+to proofread | relire (pour traquer les fautes) | Someone should *proofread* the report before it goes out. | k: relecture, correction
+to keep track of | suivre, garder la trace de | *Keep track of* every version you send.
 typo | faute de frappe | There's a *typo* in the company name on page one.
 house style | charte rédactionnelle | Our *house style* avoids abbreviations in reports.
 breadcrumb trail | fil d'Ariane, traces qui permettent de suivre un raisonnement | Leave a *breadcrumb trail* so that someone else can follow your logic.
@@ -355,13 +465,22 @@ up to scratch | au niveau attendu | The documentation wasn't *up to scratch*. | 
 to take stock of | faire le point sur | Let's *take stock of* where we are before lunch.
 to put sth on file | verser au dossier | Please *put* the signed letter *on file*.
 -- bases
-working papers | papiers de travail
-audit file | dossier d'audit
+working papers | papiers de travail, feuilles de travail
+audit file | dossier d'audit, dossier de travail
 lead schedule | feuille maîtresse
 client request list | liste des documents à fournir
+template | modèle, masque
+checklist | liste de contrôle
+index | index
+comment | commentaire, remarque
 to document | documenter
 to review | revoir, relire
+quality control | contrôle qualité
 sign-off | validation, signature
+guideline | directive, ligne directrice
+binder | classeur (papier)
+stamp | tampon, timbre
+spelling | orthographe
 
 # suisse | mots | L'audit en Suisse | Auditing in Switzerland
 ## Les types de contrôle
@@ -378,6 +497,7 @@ company limited by shares | société anonyme (SA) | A *company limited by share
 limited liability company | société à responsabilité limitée (Sàrl) | They turned the sole proprietorship into a *limited liability company*.
 Code of Obligations (CO) | Code des obligations | Under the *Code of Obligations*, the accounts must be ready within six months.
 articles of association | statuts | The purpose of the company is set out in the *articles of association*. | On lit aussi *articles of incorporation*. Pas « statutes », qui désigne des lois.
+annual report / management report | rapport de gestion / rapport annuel | The *management report* is only one part of the *annual report*. | Dans le Code des obligations, les noms se croisent. L'*annual report* (art. 958) est le rapport de gestion, comptes compris. Le *management report* (art. 961c) est le rapport annuel.
 commercial register | registre du commerce | The change was entered in the *commercial register* last week.
 board of directors | conseil d'administration | The *board of directors* is responsible for the financial statements.
 executive management | direction générale | *Executive management* reports to the board every quarter.
@@ -386,6 +506,7 @@ to grant discharge | donner décharge | The shareholders *granted discharge* to 
 joint signature by two | signature collective à deux | He has *joint signature by two*, so a second person must sign.
 ## Bénéfice, réserves, capital
 appropriation of available earnings | emploi du bénéfice au bilan | The board proposes the following *appropriation of available earnings*. | k: affectation du résultat
+interim dividend | dividende intermédiaire | Since 2023, an *interim dividend* can be paid out of the current year's profit. | k: acompte sur dividende
 legal capital reserve | réserve légale issue du capital | The share premium goes to the *legal capital reserve*. | On lit aussi *statutory capital reserve*.
 voluntary retained earnings | réserves facultatives issues du bénéfice | CHF 200,000 was transferred to *voluntary retained earnings*.
 hidden reserves | réserves latentes | *Hidden reserves* are allowed under the CO, but not under IFRS. | Le montant net dissous se mentionne en annexe s'il améliore sensiblement le résultat.
@@ -398,6 +519,37 @@ capital loss | perte de capital | A *capital loss* forces the board to take acti
 over-indebted [adj] | surendetté | If the company is *over-indebted*, the board must notify the court. | Le nom : *over-indebtedness*.
 subordination agreement | convention de postposition | The shareholder signed a *subordination agreement* for his loan. | Le verbe : *to subordinate a claim* = postposer une créance.
 interim accounts | comptes intermédiaires | The board must prepare *interim accounts* at going-concern and liquidation values.
+debt-restructuring moratorium | sursis concordataire | The court granted a provisional *debt-restructuring moratorium* of four months. | On lit aussi *composition moratorium*. | k: concordat, assainissement
 liquidation value | valeur de liquidation | At *liquidation value*, the machines are worth almost nothing.
 to notify the court | aviser le juge | The auditor must *notify the court* if the board fails to do so.
 to file for bankruptcy | déposer le bilan | The subsidiary *filed for bankruptcy* in May. | k: faillite
+-- bases
+## Les formes de société
+sole proprietorship | raison individuelle, entreprise individuelle
+general partnership | société en nom collectif
+limited partnership | société en commandite
+cooperative | société coopérative, coopérative
+association | association
+foundation | fondation
+registered office | siège social
+## Organes et votes
+general meeting | assemblée générale
+board member | administrateur, membre du conseil d'administration
+chair of the board | président du conseil d'administration
+board minutes | procès-verbal du conseil
+voting rights | droits de vote
+supervisory board | conseil de surveillance
+corporate governance | gouvernement d'entreprise, gouvernance
+owner | propriétaire, détenteur
+directors' bonus | tantième
+## Capital et difficultés
+capital increase | augmentation de capital
+capital reduction | réduction de capital
+insolvency | insolvabilité
+bankruptcy | faillite
+financial restructuring | assainissement financier
+composition agreement | concordat
+liquidation | liquidation
+liquidator | liquidateur
+share buyback | rachat d'actions
+restructuring | restructuration

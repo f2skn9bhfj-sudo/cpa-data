@@ -183,12 +183,22 @@ function preparer(d) {
     ORDRE.push(id);
     c.ids = [];
     for (const it of c.l) if (it.i) { IT[it.i] = { it, c, y: c.y }; c.ids.push(it.i); }
-    c.bases = (c.b || []).map(it => { IT[it.i] = { it, c, y: 'bases' }; return it.i; });
+    c.bases = [];
+    for (const it of c.b || []) if (it.i) { IT[it.i] = { it, c, y: 'bases' }; c.bases.push(it.i); }
   }
   // Une marque posée sur une fiche disparue depuis n'a plus de sens.
   for (const k of ['m', 'r']) for (const id in S[k]) if (!IT[id]) delete S[k][id];
 }
 const sec = id => D.s.find(s => s.i === id);
+/** Les fiches d’un chapitre, rangées sous leurs sous-titres. */
+function grouper(l) {
+  const g = [];
+  for (const it of l) {
+    if (it.h || !g.length) g.push({ h: it.h, ids: [] });
+    if (it.i) g[g.length - 1].ids.push(it.i);
+  }
+  return g;
+}
 const compte = ids => { const n = [0, 0, 0]; for (const i of ids) n[S.m[i] || 0]++; return n; };
 const aRevoir = () => Object.keys(S.m).filter(i => S.m[i] === 1 && (S.r[i] ? S.r[i][1] : 0) <= jour());
 const nomDe = id => { const { it } = IT[id]; return brut(it.en || juste(it.d)); };
@@ -356,12 +366,7 @@ function texteCompte(c) {
 
 function vueChapitre(c, cible) {
   const t = TYPES[c.y], s = sec(c.s), k = ORDRE.indexOf(c.id), suiv = CH[ORDRE[k + 1]];
-  const groupes = [];
-  for (const it of c.l) {
-    if (it.h) groupes.push({ h: it.h, ids: [] });
-    else { if (!groupes.length) groupes.push({ ids: [] }); groupes[groupes.length - 1].ids.push(it.i); }
-  }
-  const sous = groupes.filter(g => g.h);
+  const groupes = grouper(c.l), sous = groupes.filter(g => g.h);
   const cacher = t.outils.filter(o => o !== 'ex');
   vue.innerHTML = `<header class="bande b-${c.s}"><div class="haut"><a class="retour" href="#${c.s}">${DESSIN.gauche}${esc(s.t)}</a></div>
 <h1>${esc(c.t)}</h1><p class="sous en" lang="en">${esc(c.e)}</p>
@@ -371,7 +376,7 @@ ${t.outils.length ? `<div class="outils${cacher.length ? '' : ' seul'}"><div cla
 ${sous.length > 2 && c.ids.length > 30 ? `<p class="sauts">${sous.map((g, i) => `<button type="button" data-saut="${i}">${esc(g.h)}</button>`).join('')}</p>` : ''}
 ${!Object.keys(S.m).length ? '<p class="aide">Touche la marge pour entourer ce que tu veux apprendre. Touche encore quand tu le sais.</p>' : ''}
 ${groupes.map(g => `<section class="groupe">${g.h ? `<h2>${esc(g.h)}</h2>` : ''}${c.y === 'uk-us' ? '<p class="colonnes" aria-hidden="true"><span>Britannique</span><span>Américain</span></p>' : ''}${liste(g.ids)}</section>`).join('')}
-${c.bases.length ? `<details class="bases"><summary>Les bases du sujet, ${pluriel(c.bases.length, 'mot', 'mots')}</summary>${liste(c.bases)}</details>` : ''}
+${c.bases.length ? `<details class="bases"><summary>Les bases du sujet, ${pluriel(c.bases.length, 'mot', 'mots')}</summary>${grouper(c.b).map(g => (g.h ? `<h3>${esc(g.h)}</h3>` : '') + liste(g.ids)).join('')}</details>` : ''}
 </div>
 ${suiv ? `<a class="suivant" href="#${suiv.id}"><span>Chapitre suivant</span><b>${esc(suiv.t)}</b></a>` : ''}`;
   S.der = c.id;
@@ -405,28 +410,32 @@ function ouvrir(li, oui) {
 const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’‘]/g, "'").replace(/œ/g, 'oe').replace(/æ/g, 'ae').replace(/[-\u00a0\u202f]/g, ' ');
 const sansArticleEn = s => s.replace(/^(to|a|an|the) /, '');
 const sansArticleFr = s => s.replace(/^(le|la|les|un|une|des|du|de la|se|etre) |^(l|s|d)'/, '');
+const singulier = s => s.replace(/eaux\b/g, 'eau').replace(/aux\b/g, 'al').replace(/ies?\b/g, 'y').replace(/([a-z]{2})[sx]\b/g, '$1');
 let INDEX = null, requete = '';
 
 function indexer() {
   INDEX = Object.keys(IT).map(id => {
     const { it, c, y } = IT[id];
-    const en = [], fr = [], autre = [];
+    const en = [], fr = [], par = [], autre = [];
     const nu = s => brut(s.replace(/\{[^}]*\}/g, ' '));
+    // Ce qui est entre parenthèses précise le sens : ça compte, mais moins.
+    const decoupe = s => brut(s).replace(/\(([^)]*)\)/g, (_, x) => { par.push(...x.split(/[,;/]/)); return ' '; }).split(/[,;/]/);
     if (it.d) { autre.push(juste(it.d), faux(it.d), it.o); }
-    else en.push(y === 'prepositions' ? brut(it.en) : nu(it.en));
+    else en.push(...(y === 'prepositions' ? [brut(it.en)] : [nu(it.en), ...nu(it.en).split(' / ')]));
     if (y === 'paires') { en.length = 0; for (const l of it.l) { en.push(l[0]); fr.push(...l[1].split(/[,;]/)); autre.push(l[2]); } }
-    if (it.fr) fr.push(...brut(it.fr).split(/[,;/]|\(|\)/));
+    if (it.fr) fr.push(...decoupe(it.fr));
     if (it.k) fr.push(...it.k.split(/[,;]/));
     if (it.a) for (const a of it.a) { en.push(a[0]); if (a[1]) autre.push(a[1]); }
-    if (it.f) en.push(it.f);
+    if (it.f) en.push(it.f, ...it.f.split(' / '));
     if (it.u) en.push(it.u);
-    if (it.j) en.push(...it.j.split(/[,;/]|\(|\)/));
-    if (it.m) fr.push(...it.m.split(/[,;/]|\(|\)/));
+    if (it.j) en.push(...decoupe(it.j));
+    if (it.m) fr.push(...decoupe(it.m));
     if (it.c) for (const [f, l] of it.c) for (const a of l) { autre.push(f.replace('{}', a[0])); if (a[1]) autre.push(a[1]); }
     if (it.x) autre.push(...[].concat(it.x).map(brut));
     if (it.o && !it.d) autre.push(brut(it.o));
     const net = (l, art) => [...new Set(l.map(s => art(norm(s).replace(/\s+/g, ' ').trim())).filter(Boolean))];
-    return { id, y, en: net(en, sansArticleEn), fr: net(fr, sansArticleFr), autre: net(autre, x => x).join(' \n '), pos: ORDRE.indexOf(c.id) };
+    const paire = s => [s, singulier(s)]; // la forme écrite, puis au singulier
+    return { id, y, en: net(en, sansArticleEn).map(paire), fr: net(fr, sansArticleFr).map(paire), par: net(par, sansArticleFr).map(paire), autre: net(autre, x => x).join(' \n '), pos: ORDRE.indexOf(c.id) };
   });
 }
 const BONUS = { mots: 4, bases: 4, 'faux-amis': 3, phrases: 2, remplacer: 1, prepositions: 1, sigles: 2, paires: 1, collocations: 0, 'uk-us': 0, prononciation: -6, fautes: -2, corrections: -2 };
@@ -434,9 +443,11 @@ const debutMot = (s, q) => { let i = -1; while ((i = s.indexOf(q, i + 1)) >= 0) 
 
 function note1(e, q) {
   let n = 0;
-  for (const [l, b] of [[e.en, 0], [e.fr, -1]]) for (const s of l) {
+  const qs = singulier(q);
+  for (const [l, b] of [[e.en, 0], [e.fr, -1], [e.par, -16]]) for (const [s, t] of l) {
     let p = 0;
     if (s === q) p = 100;
+    else if (t === qs) p = 97;
     else if (s.startsWith(q + ' ')) p = 84;
     else if (s.startsWith(q)) p = 76 - Math.min(10, s.length - q.length) / 2;
     else {
@@ -467,10 +478,22 @@ function chercher(texte) {
   let l = trouver();
   // Rien ? On essaie sans les terminaisons courantes (pluriels, accords, -ing, -ed…).
   if (!l.length) {
-    const r = termes.map(x => x.length > 4 ? x.replace(/(ations?|ements?|issons|issent|ing|ed|es|er|ees?|ent|ons|ez|s|e)$/, '') : x).filter(x => x.length > 2);
+    const r = termes.map(x => x.length > 4 ? x.replace(/(ations?|ements?|issons|issent|ing|ies|ed|es|er|ees?|ent|ons|ez|s|e|y)$/, '') : x).filter(x => x.length > 2);
     if (r.length) l = trouver(r);
   }
   return l;
+}
+/** Aucune fiche ne contient tous les mots : celles qui en contiennent le plus. */
+const VIDES = new Set('the and for with from that this les des une dans sur par pour avec qui que est pas aux'.split(' '));
+function approcher(texte) {
+  const ts = norm(texte).split(/[^a-z0-9]+/).filter(x => x.length > 2 && !VIDES.has(x));
+  if (ts.length < 2) return [];
+  const l = INDEX.map(e => {
+    const n = ts.map(x => note1({ ...e, autre: '' }, x)).filter(x => x > 50);
+    return { id: e.id, k: n.length, n: n.reduce((a, b) => a + b, 0) + BONUS[e.y], pos: e.pos };
+  }).filter(x => x.k);
+  const k = Math.max(0, ...l.map(x => x.k));
+  return l.filter(x => x.k === k).sort((a, b) => b.n - a.n || a.pos - b.pos).slice(0, 12).map(x => x.id);
 }
 function distance(a, b) { // Levenshtein, arrêt au-delà de 2
   if (Math.abs(a.length - b.length) > 2) return 9;
@@ -485,7 +508,7 @@ function distance(a, b) { // Levenshtein, arrêt au-delà de 2
 function proches(texte) {
   const q = sansArticleEn(norm(texte).trim()), vus = new Map();
   if (q.length < 4) return [];
-  for (const e of INDEX) for (const s of [...e.en, ...e.fr]) for (const m of s.split(' ').length > 1 ? [s, ...s.split(' ')] : [s]) {
+  for (const e of INDEX) for (const [s] of [...e.en, ...e.fr]) for (const m of s.split(' ').length > 1 ? [s, ...s.split(' ')] : [s]) {
     if (m.length < 4) continue;
     const d = distance(q, m);
     if (d <= (q.length > 6 ? 2 : 1) && (vus.get(m) ?? 9) > d) vus.set(m, d);
@@ -513,10 +536,10 @@ function majResultats() {
     z.innerHTML = liste(l.slice(0, 60), true) + (l.length > 60 ? '<p class="fin">Affine ta recherche pour voir la suite.</p>' : '');
     return;
   }
-  const p = proches(q);
-  z.innerHTML = `<div class="rien"><p>Rien pour « ${esc(q)} ».</p>
+  const p = proches(q), v = p.length ? [] : approcher(q);
+  z.innerHTML = `<div class="rien"><p>Rien ${v.length ? 'd’exact ' : ''}pour « ${esc(q)} ».</p>
 ${p.length ? `<p class="idees">Tu cherchais ${p.map(x => `<button type="button" data-q="${esc(x)}">${esc(x)}</button>`).join(' ')}</p>` : ''}
-<p><a href="https://www.linguee.fr/francais-anglais/search?query=${encodeURIComponent(q)}" target="_blank" rel="noopener noreferrer">Chercher sur Linguee</a></p></div>`;
+<p><a href="https://www.linguee.fr/francais-anglais/search?query=${encodeURIComponent(q)}" target="_blank" rel="noopener noreferrer">Chercher sur Linguee</a></p></div>${v.length ? `<h2 class="voisins">Le plus proche</h2>${liste(v, true)}` : ''}`;
 }
 
 /* ------------------------------------------------------------ révision */

@@ -20,6 +20,7 @@ to close the books | boucler, clôturer les comptes | We *close the books* on wo
 fast close | clôture rapide | A *fast close* means more estimates and fewer final invoices.
 top-side entry | écriture manuelle passée au niveau du groupe | *Top-side entries* bypass the subsidiary's own controls.
 to balance | être équilibré, tomber juste | The entry doesn't *balance*: there are 20 centimes missing.
+nil | nul, zéro | A *nil* balance can hide a lot of movements. | k: solde nul, néant
 plug [n] | montant « bouche-trou » pour que ça tombe juste | Never use a *plug* to make a balance sheet balance.
 true-up | ajustement à la valeur définitive | We book a *true-up* once the final invoice comes in.
 catch-up adjustment | rattrapage | The *catch-up adjustment* covers three years of depreciation.
@@ -33,28 +34,134 @@ to carry forward / to bring forward | reporter à nouveau / reprendre de la pér
 fiduciary company | société fiduciaire | The bookkeeping is done by a *fiduciary company*. | Emploi suisse. Ailleurs : *accounting firm*. *Fiduciary duty* = devoir de loyauté.
 audit-ready [adj] | prêt pour l'audit | Keep the balance sheet *audit-ready* all year round.
 -- bases
-bookkeeping | tenue de la comptabilité
+## La comptabilité
 accounting | comptabilité
+bookkeeping | tenue de la comptabilité
+double-entry bookkeeping | comptabilité en partie double
+management accounting | comptabilité de gestion, comptabilité analytique | k: cost accounting, management accounts
+accountant | comptable
 journal entry | écriture comptable
+to record | enregistrer, comptabiliser
 general ledger | grand livre
 subledger | livre auxiliaire
 trial balance | balance de vérification
 chart of accounts | plan comptable
 debit | débit
 credit | crédit
-invoice | facture
-credit note | note de crédit, avoir
-receipt | quittance, reçu
-bank reconciliation | rapprochement bancaire
 suspense account | compte d'attente
+cost centre | centre de coûts
+allocation | répartition, affectation
 accrual basis | comptabilité d'engagement
 cash basis | comptabilité de caisse
+## La clôture
+year-end closing | bouclement annuel, clôture annuelle
+closing entry | écriture de clôture, écriture de bouclement
+closing balance | solde final, solde de clôture
+bank reconciliation | rapprochement bancaire
+accruals and deferrals | comptes de régularisation, transitoires | k: actifs transitoires, passifs transitoires
+accrued income | produits à recevoir, produits courus
+prior year | exercice précédent, année précédente
+total | total
+subtotal | sous-total
+average | moyenne
+to round | arrondir
+period-end | fin de période
+## Les factures
+invoice | facture
+invoicing | facturation | k: billing
+credit note | note de crédit, avoir
+receipt | quittance, reçu
+purchase order | bon de commande
+discount | rabais, remise
+cash discount | escompte | k: early payment discount
+deposit | acompte, arrhes | k: down payment
+advance payment | avance, paiement anticipé | k: prepayment
+commission | commission
+reminder | rappel
+bill | facture, note
+
+# normes | mots | Normes et états financiers | Standards and financial statements
+## Comptabiliser et évaluer
+to recognise | comptabiliser, constater | Revenue is *recognised* when control passes to the customer. | Au bilan comme au résultat. *To record*, c'est seulement passer l'écriture. | k: reconnaître un produit
+to derecognise | décomptabiliser, sortir du bilan | The receivable was *derecognised* when it was sold to the bank.
+to measure at | évaluer à (un coût, une valeur) | Trade receivables are *measured at* amortised cost. | Les normes disent *measure*. *To value* s'emploie pour l'expert qui estime un bien.
+to be carried at | figurer au bilan à (une valeur) | The building *is carried at* CHF 4 million. | D'où *carrying amount*, la valeur comptable.
+initial recognition | première comptabilisation | On *initial recognition*, the loan is measured at fair value. | La suite s'appelle *subsequent measurement*. | k: comptabilisation initiale, évaluation ultérieure
+to remeasure | réévaluer, recalculer | The liability is *remeasured* at each reporting date. | k: réévaluation, remeasurement
+through profit or loss | par le résultat | Changes in fair value go *through profit or loss*. | Sinon : *through other comprehensive income* (OCI). | k: en résultat
+the lower of cost and net realisable value | le coût ou la valeur nette de réalisation, si elle est plus basse | Inventory is carried at *the lower of cost and net realisable value*. | À l'oral : *cost or net realisable value, whichever is lower*. | k: principe de la valeur la plus basse, valeur minimale
+substance over form | primauté de la réalité économique sur la forme | *Substance over form*: whatever the contract is called, this is a loan. | k: prééminence de la substance
+## Appliquer une norme
+accounting policy | méthode comptable | The *accounting policy* for inventory is described in Note 2. | Changer de méthode (*a change in policy*) n'est pas changer d'estimation (*a change in estimate*). | k: changement de méthode, principes comptables appliqués
+to elect to | choisir de, opter pour | The group *elected to* keep the historical cost model. | Se dit d'une option laissée par la norme. | k: option
+practical expedient | simplification admise par la norme | We used the *practical expedient* and expensed the commissions straight away. | k: mesure de simplification
+retrospectively / prospectively | de façon rétrospective / prospective | A change in estimate is applied *prospectively*: last year's figures stay as they are. | k: rétroactivement
+early adoption | application anticipée | *Early adoption* is allowed, but few companies have opted for it.
+to be effective for | s'appliquer à (un exercice) | The standard *is effective for* periods beginning on or after 1 January 2027. | k: entrée en vigueur
+to fall within the scope of | entrer dans le champ d'application de | These contracts *fall within the scope of* IFRS 15. | Le contraire : *to fall outside the scope of*. | k: champ d'application
+to meet the definition of | répondre à la définition de | Training costs do not *meet the definition of* an intangible asset. | k: remplir les critères
+to depart from | s'écarter de, déroger à | Management *departed from* the standard without saying so in the notes. | Le nom : *a departure from the standard*. | k: dérogation
+significant judgement | jugement important (de la direction) | Deciding who controls the entity took *significant judgement*.
+## Présenter
+line item | poste, rubrique | This *line item* mixes two very different things. | Un compte, lui, se dit *account*.
+to present separately | présenter séparément | Interest paid has to be *presented separately*. | k: poste distinct
+to disaggregate | ventiler, détailler | "Other expenses" should be *disaggregated* in the notes. | Le contraire : *to aggregate*. | k: regrouper, agréger
+movement schedule | tableau des mouvements | The *movement schedule* shows opening balance, additions, uses and releases. | On dit aussi *a roll-forward*. | k: tableau de variation, rollforward
+offsetting | compensation (d'un actif et d'un passif) | *Offsetting* requires a legally enforceable right, not just a habit. | k: compenser, netting
+held for sale | détenu en vue de la vente | The Zug site has been classified as *held for sale* since June. | k: destiné à la vente
+discontinued operations | activités abandonnées | The whole loss comes from *discontinued operations*. | Le contraire : *continuing operations*. | k: activités poursuivies
+stand-alone accounts | comptes individuels (sans consolidation) | The *stand-alone accounts* show a profit; the group accounts don't. | k: separate financial statements, comptes sociaux, comptes statutaires
+users of the financial statements | destinataires des comptes | Would the *users of the financial statements* miss anything important? | k: utilisateurs des comptes, lecteurs
+## Notions qui reviennent
+performance obligation | obligation de prestation | The contract contains two *performance obligations*: the machine and three years of maintenance. | k: IFRS 15
+variable consideration | contrepartie variable | Volume rebates are a form of *variable consideration*. | *Consideration* : ici, ce que le client paie en échange.
+stage of completion | degré d'avancement | Revenue is recognised according to the *stage of completion* of each project. | k: percentage of completion, avancement des travaux
+right-of-use asset | droit d'utilisation (à l'actif) | A ten-year lease puts a large *right-of-use asset* on the balance sheet. | k: IFRS 16, leasing
+incremental borrowing rate | taux d'emprunt marginal | Lease payments are discounted at the *incremental borrowing rate*. | k: IBR
+recoverable amount | valeur recouvrable | The *recoverable amount* is below the carrying amount, so there is an impairment.
+fair value hierarchy | hiérarchie des justes valeurs | In the *fair value hierarchy*, Level 3 means that the inputs cannot be observed on a market. | k: niveau 1, niveau 2, niveau 3, données d'entrée, inputs
+hedge accounting | comptabilité de couverture | Without documentation from day one, there is no *hedge accounting*.
+embedded [adj] | incorporé, caché dans (un contrat) | Is there a lease *embedded* in this IT contract? | k: dérivé incorporé
+to recycle | recycler (de l'OCI vers le résultat) | When the subsidiary is sold, the translation differences are *recycled* to profit or loss. | Terme de bureau. La norme dit *reclassified*.
+-- bases
+## Les documents
+financial statements | états financiers, comptes annuels | k: annual accounts
+interim financial statements | comptes intermédiaires | k: interim report, comptes semestriels
+half-year report | rapport semestriel
+statement of financial position | bilan (nom IFRS)
+statement of changes in equity | tableau de variation des fonds propres
+earnings per share | résultat par action, bénéfice par action
+segment reporting | information sectorielle
+## Les règles
+financial reporting framework | référentiel comptable, cadre de référence | k: accounting framework
+accounting standard | norme comptable
+accounting principle | principe comptable
+accounting treatment | traitement comptable
+recognition | comptabilisation, constatation
+measurement | évaluation
+derecognition | décomptabilisation, sortie du bilan
+revaluation | réévaluation
+reversal | reprise, extourne
+first-time adoption | première application
+exposure draft | exposé-sondage
+reporting date | date de clôture, date du bilan
+reporting period | période comptable, exercice
+financial reporting | information financière, présentation des comptes
+revenue recognition | comptabilisation du chiffre d'affaires
+transaction price | prix de transaction
+## Les qualités des comptes
+consistency | permanence des méthodes, cohérence
+comparability | comparabilité
+prudence | prudence
+relevance | pertinence
+reliability | fiabilité
 
 # actifs | mots | Actifs | Assets
 past due | échu, en retard de paiement | Receivables more than 90 days *past due* are fully provided for.
 doubtful debt | créance douteuse | The *doubtful debts* relate to two customers.
 bad debt | créance irrécouvrable | *Bad debts* doubled after the rate hike.
 to collect | encaisser, recouvrer | It takes them 70 days on average to *collect* their receivables. | Le nom : *collection*. | k: recouvrement
+dunning letter | lettre de rappel, sommation | Three *dunning letters*, and still no payment. | Plus simple : *a payment reminder*. | k: relance client, mise en demeure
 recoverability | recouvrabilité | We discussed the *recoverability* of the loan with the CFO.
 payment terms | conditions de paiement | They extended their *payment terms* from 30 to 60 days.
 slow-moving inventory | stock à rotation lente | *Slow-moving inventory* is written down after twelve months.
@@ -84,23 +191,66 @@ stake | participation ; enjeu | They hold a 30% *stake* in their main supplier.
 tied up in | immobilisé dans (argent) | Too much cash is *tied up in* inventory.
 worthless [adj] | sans aucune valeur | The shares are now *worthless*. | Faux jumeau : *priceless* = inestimable.
 -- bases
+## Actif circulant
 asset | actif
-current assets | actifs circulants
-non-current assets | actifs immobilisés
-trade receivables | créances clients
+current assets | actif circulant, actifs circulants
+receivable | créance
+trade receivables | créances clients, débiteurs
+allowance for doubtful accounts | correction de valeur sur créances, ducroire
+credit risk | risque de crédit
+prepaid expenses | charges payées d'avance
 inventory | stocks
+goods | marchandises | k: merchandise
 raw materials | matières premières
+semi-finished goods | produits semi-finis
 finished goods | produits finis
-property, plant and equipment | immobilisations corporelles
-intangible assets | immobilisations incorporelles
+warehouse | entrepôt
+marketable securities | titres cotés, titres négociables
+contract asset | actif sur contrat
+credit limit | limite de crédit
+## Actif immobilisé
+non-current assets | actif immobilisé, actifs immobilisés, immobilisations | k: fixed assets
+property, plant and equipment | immobilisations corporelles | k: tangible assets, actifs corporels
+land | terrain
+building | bâtiment, immeuble
+investment property | immeuble de placement, immeuble de rendement
+machinery | machines
+vehicle | véhicule
+furniture | mobilier, meubles (indénombrable)
+IT equipment | matériel informatique
+intangible assets | immobilisations incorporelles, actifs incorporels
 goodwill | goodwill, écart d'acquisition
+patent | brevet
+trademark | marque déposée
+research and development | recherche et développement
+financial assets | actifs financiers, immobilisations financières
+investment | placement, investissement, participation
+portfolio | portefeuille
+ownership | propriété, détention
+maintenance | entretien, maintenance
+repair | réparation
+disposal | cession, sortie, mise au rebut
+to depreciate / to amortise | amortir
+## Les valeurs
+purchase price | prix d'achat
+acquisition cost | coût d'acquisition, valeur d'acquisition
+historical cost | coût historique
+production cost | coût de production, coût de fabrication
+cost price | prix de revient, coût de revient
+standard cost | coût standard
+replacement cost | coût de remplacement
+amortised cost | coût amorti
+selling price | prix de vente
+market value | valeur de marché, valeur vénale
+net realisable value | valeur nette de réalisation
+value in use | valeur d'utilité, valeur d'usage
+carrying amount | valeur comptable | k: carrying value, book value
+net book value | valeur nette comptable
+residual value | valeur résiduelle
 depreciation | amortissement (corporel)
 amortisation | amortissement (incorporel)
-impairment | perte de valeur
-carrying amount | valeur comptable
-residual value | valeur résiduelle
-prepaid expenses | charges payées d'avance
-allowance for doubtful accounts | correction de valeur sur créances, ducroire
+impairment | perte de valeur, dépréciation
+impairment test | test de dépréciation
 
 # passifs | mots | Dettes et fonds propres | Liabilities and equity
 to incur | encourir, supporter (un coût, une dette) | The costs were *incurred* before year-end. | *Incurred, incurring*, avec deux *r*.
@@ -109,12 +259,14 @@ to fall due | arriver à échéance | The loan *falls due* in 2029.
 maturity | échéance | The bond has a *maturity* of ten years.
 current portion | part à court terme | The *current portion* of the loan is shown separately.
 to provide for | constituer une provision pour | The company *provided for* the claim in full. | k: provisionner
+to top up | compléter | The group *topped up* the provision in December. | k: augmenter, recharger
 more likely than not | plus probable qu'improbable | A provision is needed when an outflow is *more likely than not*. | Le seuil des IFRS : plus de 50 %.
 best estimate | meilleure estimation | The provision reflects management's *best estimate*.
 legal claim | prétention, action en justice | The *legal claim* was settled for CHF 300,000. | k: litige
 onerous contract | contrat déficitaire | The fixed-price project has become an *onerous contract*.
 warranty | garantie (sur un produit) | The *warranty* covers repairs for two years. | La garantie d'une dette se dit *a guarantee*.
 collateral | garantie, sûreté | The building serves as *collateral* for the loan. | Indénombrable. Rien à voir avec « collatéral », sauf dans *collateral damage*.
+to stand surety for | se porter caution pour | The director *stands surety for* the company's loan. | k: cautionnement, garant
 secured / unsecured [adj] | garanti / sans garantie | *Unsecured* creditors rarely get more than 5%.
 subordinated loan | prêt postposé, de rang inférieur | The bank treats the *subordinated loan* as equity.
 covenant | engagement (souvent un ratio) exigé par la banque | The loan comes with two *covenants*: an equity ratio and a debt ratio.
@@ -133,26 +285,71 @@ loss carried forward | perte reportée | The *loss carried forward* now exceeds 
 shareholder loan | prêt d'actionnaire | The *shareholder loan* bears no interest.
 debt-to-equity swap | conversion de dettes en capital | The banks agreed to a *debt-to-equity swap*.
 earmarked for | affecté à, réservé pour | The reserve is *earmarked for* the new plant.
+to ring-fence | isoler, réserver (des fonds) | The cash is *ring-fenced* for the pension plan. | k: sanctuariser, affecter
 highly leveraged [adj] | fortement endetté | The group is *highly leveraged* after two acquisitions. | UK, plus classique : *highly geared*.
 off-balance-sheet [adj] | hors bilan | *Off-balance-sheet* commitments are listed in the notes.
+sale and leaseback | cession-bail | The *sale and leaseback* brought in cash, but the rent runs for fifteen years. | k: vente et reprise en location
 -- bases
+## Dettes
 liability | dette, passif
-equity | fonds propres
-trade payables | dettes fournisseurs
-accrued expenses | charges à payer
-deferred income | produits constatés d'avance
-provision | provision
-contingent liability | passif éventuel
-loan | prêt, emprunt
-mortgage | hypothèque
-interest | intérêts
+debt | dette, endettement
+current liabilities | dettes à court terme, capitaux étrangers à court terme
 creditor | créancier
 debtor | débiteur
-share capital | capital-actions
+trade payables | dettes fournisseurs
+accrued expenses | charges à payer
+deferred income | produits constatés d'avance, produits reçus d'avance | k: contract liability
+provision | provision
+contingent liability | passif éventuel, engagement conditionnel
+commitment | engagement
+warranty provision | provision pour garantie
+restructuring provision | provision pour restructuration
+provision for litigation | provision pour litiges
+pension liability | engagement de prévoyance
+contingent asset | actif éventuel
+## Emprunts et garanties
+loan | prêt, emprunt
+borrowings | emprunts, dettes financières
+lender | prêteur
+borrower | emprunteur
+interest | intérêts
+interest expense | charges d'intérêts, intérêts passifs
+interest income | produits d'intérêts, intérêts actifs
+accrued interest | intérêts courus
+repayment | remboursement
+to repay | rembourser
+refinancing | refinancement
+mortgage | hypothèque
+guarantee | garantie, cautionnement
+pledge | gage, nantissement | k: mise en gage
+assignment of receivables | cession de créances
+maturity date | date d'échéance
+short-term | à court terme
+long-term | à long terme
+convertible bond | obligation convertible
+syndicated loan | crédit syndiqué
+creditworthiness | solvabilité, bonité
+default | défaut de paiement
+redemption | remboursement (d'une obligation)
+## Leasing
+lease | contrat de location, bail, leasing | k: crédit-bail
+lessee | preneur (de leasing), locataire
+lessor | bailleur, donneur de leasing
+lease term | durée du contrat de location, durée du bail
+lease liability | dette de leasing, dette de location
+finance lease | location-financement, leasing financier
+operating lease | location simple, leasing opérationnel
+## Fonds propres
+equity | fonds propres, capitaux propres
+debt capital | fonds étrangers, capitaux étrangers
+share capital | capital-actions, capital social
 retained earnings | bénéfices reportés
 reserves | réserves
 dividend | dividende
 shareholder | actionnaire
+shareholder's current account | compte courant actionnaire
+net assets | actif net, fortune nette
+debt ratio | taux d'endettement
 
 # resultat | mots | Résultat et performance | Results and performance
 turnover | chiffre d'affaires (UK) ; rotation du personnel | *Turnover* fell by 3% in the second half. | US : *revenue* ou *sales*. En RH : *staff turnover*.
@@ -174,6 +371,8 @@ guidance | prévisions communiquées au marché | They cut their full-year *guid
 profit warning | avertissement sur résultats | The share lost 20% after the *profit warning*.
 run rate | rythme annualisé | At the current *run rate*, costs will reach CHF 12m.
 driver | facteur, moteur d'une évolution | Volume was the main *driver* of growth.
+yardstick | étalon, critère de comparaison | Sales per employee is a useful *yardstick*. | k: référence, mesure
+insight (into) | éclairage (sur) | The new report gives us real *insight into* margins. | Souvent au pluriel : *key insights*. | k: enseignement, information utile
 price, volume and mix | effets prix, volume et mix | We split the variance into *price, volume and mix*.
 to trim costs | rogner sur les coûts | They *trimmed costs* by freezing hiring.
 belt-tightening | serrage de ceinture, austérité | After a year of *belt-tightening*, investment is back.
@@ -192,19 +391,71 @@ rebate | ristourne (après coup) | Annual *rebates* are paid in February. | *Dis
 refund | remboursement (au client) | *Refunds* must be approved by a manager.
 seasonal [adj] | saisonnier | The business is highly *seasonal*.
 -- bases
+## Produits et charges
 revenue | produits, chiffre d'affaires
+sales | ventes, chiffre d'affaires
+purchases | achats
+income | produit, revenu
+expense | charge, dépense
+cost of goods sold | coût des marchandises vendues | k: cost of sales
+personnel expenses | charges de personnel, frais de personnel | k: labour costs, staff costs
+operating expenses | charges d'exploitation
+administrative expenses | frais administratifs, frais généraux
+travel expenses | frais de voyage, frais de déplacement
+entertainment expenses | frais de représentation
+advertising expenses | frais de publicité
+legal fees | honoraires d'avocat, frais juridiques
+utilities | eau, électricité, chauffage
+direct costs | coûts directs
+other income | autres produits
+non-operating income | produits hors exploitation
+savings | économies
+expenditure | dépenses
+finance costs | charges financières
+net sales | chiffre d'affaires net
+## Les résultats
 income statement | compte de résultat
 balance sheet | bilan
+margin | marge
 gross margin | marge brute
+gross profit | bénéfice brut
+contribution margin | marge sur coûts variables, marge contributive
 operating profit | résultat d'exploitation
-net income | résultat net
-cost of goods sold | coût des marchandises vendues
-personnel expenses | charges de personnel
+financial result | résultat financier
+extraordinary result | résultat extraordinaire, résultat exceptionnel
+profit before tax | résultat avant impôts
+net income | résultat net, bénéfice net | k: net profit
 profit | bénéfice
 loss | perte
+break-even point | seuil de rentabilité
+profitability | rentabilité
+return on investment | retour sur investissement
+return on equity | rentabilité des fonds propres
+earnings | bénéfices, résultats
+rate of return | taux de rendement
+## Suivre les chiffres
 budget | budget
+business plan | plan d'affaires
 variance | écart
+variance analysis | analyse des écarts
+key figure | chiffre clé
+key performance indicator | indicateur clé, indicateur de performance
+ratio | ratio
+percentage | pourcentage
+median | médiane
+trend | tendance
 growth | croissance
+growth rate | taux de croissance
+increase | augmentation, hausse
+to increase | augmenter
+decrease | diminution, baisse
+to decrease | diminuer, baisser
+to stagnate | stagner
+quarter | trimestre
+surplus | excédent
+deficit | déficit
+to budget | budgéter, budgétiser
+annualised | annualisé
 
 # tresorerie | mots | Trésorerie et financement | Cash and funding
 cash inflow / outflow | entrée / sortie de trésorerie | The *cash outflow* for the new plant is spread over two years.
@@ -215,6 +466,7 @@ remittance advice | avis de paiement | The *remittance advice* tells you which i
 direct debit / standing order | prélèvement automatique / ordre permanent | The rent is paid by *standing order*.
 to go through (payment) | passer, être exécuté | The payment didn't *go through*.
 to raise funds | lever des fonds | They *raised funds* twice in eighteen months.
+proceeds | produit (d'une vente, d'un emprunt) | The *proceeds* of the sale went straight to the bank. | Toujours au pluriel. *Revenue*, c'est le chiffre d'affaires. | k: recette
 funding round | tour de financement | The second *funding round* brought in CHF 15m.
 seed money | capital d'amorçage | Their *seed money* came from family and friends.
 venture capital | capital-risque | *Venture capital* has become much harder to get.
@@ -240,17 +492,60 @@ rainy-day fund | réserve pour les mauvais jours | Every small business needs a 
 liquid [adj] | liquide, facilement mobilisable | They don't have enough *liquid* assets to cover payroll.
 to tide sb over | dépanner (financièrement) en attendant | The loan will *tide them over* until the spring.
 -- bases
-cash | liquidités, trésorerie
-cash flow | flux de trésorerie
-bank statement | relevé bancaire
+## Banque et paiements
+cash | liquidités, trésorerie, argent liquide
+bank | banque
+bank account | compte bancaire
+bank statement | relevé bancaire, extrait de compte
+bank transfer | virement bancaire
+bank charges | frais bancaires
+cash on hand | argent en caisse, espèces
 petty cash | petite caisse
+till | caisse (enregistreuse)
+credit card | carte de crédit
+withdrawal | retrait
+savings account | compte d'épargne
+cash flow | flux de trésorerie
+cash flow statement | tableau des flux de trésorerie | k: statement of cash flows
+cash equivalents | équivalents de liquidités
+cash receipts | encaissements, rentrées d'argent
+cash disbursements | décaissements, sorties d'argent
+restricted cash | liquidités bloquées
+liquidity | liquidité
+solvency | solvabilité
+current ratio | ratio de liquidité générale
+treasury | trésorerie (le service)
+payee | bénéficiaire (d'un paiement)
+## Monnaies
 currency | monnaie, devise
-exchange rate | taux de change
+foreign currency | monnaie étrangère, devise étrangère
+Swiss franc | franc suisse
+functional currency | monnaie fonctionnelle
+exchange rate | taux de change, cours de change
+exchange gain | gain de change
+exchange loss | perte de change
+exchange difference | différence de change
+hedging | couverture (d'un risque) | k: couverture de change
+monetary items | postes monétaires
+## Financer et placer
+funding | financement
+loan agreement | contrat de prêt
 interest rate | taux d'intérêt
+effective interest rate | taux d'intérêt effectif
+compound interest | intérêts composés
+discount rate | taux d'actualisation
+present value | valeur actuelle
 bond | obligation
 share | action
-loan agreement | contrat de prêt
-present value | valeur actuelle
+derivative | produit dérivé | k: instrument dérivé
+financial instrument | instrument financier
+stock exchange | bourse
+listed company | société cotée
+investor | investisseur
+private equity | capital-investissement
+factoring | affacturage
+equity instrument | instrument de fonds propres
+unlisted | non coté
 
 # groupe | mots | Groupe et acquisitions | Groups and M&A
 wholly owned [adj] | détenu à 100 % | The Lyon office is a *wholly owned* subsidiary. | *Wholly* prend deux *l*.
@@ -261,6 +556,7 @@ intercompany mismatch | écart entre comptes intragroupe | Every quarter we chas
 unrealised profit | profit interne non réalisé | *Unrealised profit* in inventory must be eliminated.
 reporting package | liasse de consolidation | The *reporting package* is due on working day eight.
 to translate | convertir (les comptes d'une filiale étrangère) | The accounts are *translated* at the closing rate. | *Translation differences* = écarts de conversion.
+closing rate / average rate | cours de clôture / cours moyen | The balance sheet is translated at the *closing rate*, the income statement at the *average rate*. | k: taux de clôture, taux moyen, cours de change, conversion
 equity-accounted [adj] | mis en équivalence | The joint venture is *equity-accounted*.
 dormant company | société sans activité | The group has a dozen *dormant companies*.
 component auditor | auditeur d'une composante | The *component auditors* report to us by 10 February.
@@ -272,7 +568,7 @@ to divest | céder, se désengager de | They *divested* two non-core brands. | L
 carve-out | détachement d'une activité pour la vendre | The *carve-out* financials were a nightmare to prepare.
 target | société cible | The *target* has no written contracts with its customers.
 due diligence | examen préalable, audit d'acquisition | *Due diligence* revealed an unpaid tax bill.
-earn-out | complément de prix lié aux résultats | A third of the price is an *earn-out*. | En IFRS : *contingent consideration*.
+earn-out | complément de prix lié aux résultats | A third of the price is an *earn-out*. | En IFRS : *contingent consideration*. | k: contingent consideration
 signing and closing | signature et réalisation de la transaction | Six weeks went by between *signing and closing*.
 letter of intent | lettre d'intention | The *letter of intent* is not legally binding.
 deal breaker | point rédhibitoire | The pension deficit was the *deal breaker*.
@@ -284,16 +580,34 @@ synergies | synergies | The promised *synergies* never materialised.
 to bid for | faire une offre pour | Two funds are *bidding for* the company.
 purchase price allocation | répartition du prix d'acquisition | The *purchase price allocation* is still provisional.
 -- bases
+group | groupe
+parent company | société mère, maison mère
 subsidiary | filiale
-parent company | société mère
 associate | entreprise associée
 joint venture | coentreprise
+branch | succursale
+headquarters | siège, siège principal | k: head office
+holding company | société holding
+affiliate | société affiliée, société liée
+business unit | division, unité d'affaires
 consolidation | consolidation
 consolidated financial statements | comptes consolidés
-non-controlling interests | intérêts minoritaires
-holding company | société holding
+full consolidation | intégration globale, consolidation globale
+proportionate consolidation | consolidation proportionnelle
+equity method | mise en équivalence
+joint control | contrôle conjoint
+elimination | élimination
+intercompany | intragroupe, intersociétés | k: intragroup
+translation difference | écart de conversion
+non-controlling interests | intérêts minoritaires | k: minority interests
+group auditor | auditeur du groupe
 acquisition | acquisition
-branch | succursale
+acquirer | acquéreur
+business combination | regroupement d'entreprises
+takeover bid | offre publique d'acquisition (OPA)
+demerger | scission
+business valuation | évaluation d'entreprise
+controlling interest | part majoritaire, participation majoritaire
 
 # impots | mots | Impôts et TVA | Tax and VAT
 tax return | déclaration d'impôt | The *tax return* is due on 30 June. | US, familier : *to file your taxes*.
@@ -308,15 +622,18 @@ to reclaim | récupérer (la TVA, un impôt) | You can *reclaim* the VAT on busi
 zero-rated / exempt [adj] | taxé à 0 % / exclu ou exonéré de la TVA | Exports are *zero-rated*; insurance is *exempt*. | Dans le premier cas on récupère l'impôt préalable, dans le second non.
 reverse charge | autoliquidation | Services bought from abroad fall under the *reverse charge*. | En Suisse : impôt sur les acquisitions, *acquisition tax*.
 place of supply | lieu de la prestation | The *place of supply* decides which country taxes the service.
+permanent establishment | établissement stable | Two employees working from Lyon may create a *permanent establishment*.
 withholding tax | impôt retenu à la source ; impôt anticipé | Swiss *withholding tax* on dividends is 35%.
 double taxation agreement | convention de double imposition | The *double taxation agreement* cuts the rate to 15%. | Aussi *tax treaty*.
 transfer pricing | prix de transfert | The tax office is taking a close look at *transfer pricing*.
 tax avoidance | optimisation fiscale (légale, parfois limite) | *Tax avoidance* is legal; tax evasion is not.
 tax evasion | soustraction d'impôt, fraude fiscale | He was fined for *tax evasion*.
 tax haven | paradis fiscal | The holding is based in a *tax haven*. | *Haven* (refuge), pas *heaven*.
+tax relief | allègement fiscal | The canton offers new companies *tax relief* for up to ten years. | k: allégement, exonération temporaire
 to levy | prélever, percevoir (un impôt) | The canton *levies* a tax on capital. | Prononce /ˈlevi/.
 stamp duty | droit de timbre | *Stamp duty* is due on large capital increases.
 wealth tax | impôt sur la fortune | Few countries still have a *wealth tax*.
+capital gain | gain en capital, plus-value | In Switzerland, a *capital gain* on private shares is usually tax-free.
 corporate income tax | impôt sur le bénéfice | *Corporate income tax* varies from canton to canton.
 tax bracket | tranche d'imposition | The bonus pushed her into a higher *tax bracket*.
 tax loss carryforward | report de pertes fiscales | *Tax loss carryforwards* expire if they are not used in time.
@@ -331,21 +648,39 @@ constructive dividend | prestation appréciable en argent | The private use of t
 to object to | faire réclamation contre | The company *objected to* the assessment within 30 days.
 -- bases
 tax | impôt
-VAT | TVA
+VAT | TVA, taxe sur la valeur ajoutée | k: value added tax
 VAT return | décompte TVA
+supply of goods | livraison de biens
+supply of services | prestation de services
 tax rate | taux d'imposition
+effective tax rate | taux d'imposition effectif
 income tax | impôt sur le revenu, sur le bénéfice
+capital tax | impôt sur le capital
+property tax | impôt foncier
+taxable | imposable
 taxable income | revenu, bénéfice imposable
-deferred tax | impôts différés
-tax advisor | conseiller fiscal
+tax base | assiette fiscale, valeur fiscale
+tax expense | charge d'impôt
+tax burden | charge fiscale, pression fiscale
+deferred tax | impôts différés, impôts latents
+temporary difference | différence temporaire
 deduction | déduction
+tax credit | crédit d'impôt
+tax exemption | exonération fiscale
+tax refund | remboursement d'impôt
+tax year | année fiscale, période fiscale
+taxpayer | contribuable
+tax advisor | conseiller fiscal
 fine | amende
+taxation | imposition, fiscalité
+tax advantage | avantage fiscal
 
 # salaires | mots | Salaires et assurances sociales | Payroll and social security
 payroll run | traitement des salaires du mois | The *payroll run* is on the 25th. | *To be on the payroll* = faire partie du personnel.
-payslip | fiche de salaire | The deduction is shown on your *payslip*. | US : *pay stub*.
+payslip | fiche de salaire | The deduction is shown on your *payslip*. | US : *pay stub*. | k: bulletin de salaire, décompte de salaire, fiche de paie
 salary certificate | certificat de salaire | The *salary certificate* goes to the employee and, in some cantons, to the tax office.
 13th-month salary | treizième salaire | The *13th-month salary* must be accrued during the year.
+pro rata | au prorata | The bonus is paid *pro rata* if you leave during the year.
 social security contributions | cotisations sociales, charges sociales | *Social security contributions* went up by 0.3 points. | Pas « social charges ». | k: charges sociales
 employer's share / employee's share | part patronale / part du salarié | The *employer's share* is booked as an expense.
 to withhold | retenir (sur le salaire) | Tax is *withheld* at source for cross-border commuters. | *To withhold, withheld, withheld*.
@@ -354,6 +689,7 @@ disability insurance | assurance-invalidité (AI) | He has been receiving *disab
 unemployment insurance | assurance-chômage (AC) | *Unemployment insurance* contributions stop above a certain salary.
 occupational pension | prévoyance professionnelle (LPP) | The *occupational pension* is the second pillar. | k: deuxième pilier
 pension fund | caisse de pension | The *pension fund* is underfunded: 94% at year-end.
+lump sum | capital, versement unique | She took half of her pension as a *lump sum*. | Pour un montant convenu d'avance : *a lump-sum fee*, un forfait. | k: somme forfaitaire, retrait en capital
 accident insurance | assurance-accidents (LAA) | The employer pays for occupational *accident insurance*.
 daily sickness allowance | indemnités journalières en cas de maladie | The *daily sickness allowance* covers 80% of salary.
 family allowances | allocations familiales | *Family allowances* are paid through the employer.
@@ -366,6 +702,7 @@ to work part-time | travailler à temps partiel | She *works part-time*, at 60%.
 headcount | effectif | *Headcount* fell from 120 to 104.
 full-time equivalent | équivalent plein temps (EPT) | The company employs 48 *full-time equivalents*.
 hourly wage | salaire horaire | Students are paid an *hourly wage*. | *Wage* = souvent à l'heure ; *salary* = montant mensuel ou annuel fixe.
+self-employed [adj] | indépendant, à son compte | Is he really *self-employed*, or an employee in disguise? | k: salarié déguisé
 fringe benefits | avantages accessoires au salaire | The company car is one of the *fringe benefits*. | Aussi *perks*, plus familier.
 cross-border commuter | frontalier | One employee in four is a *cross-border commuter*.
 tax at source | impôt à la source (sur le salaire) | New arrivals pay *tax at source*.
@@ -375,12 +712,29 @@ severance pay | indemnité de départ | The CEO received two years of *severance
 back pay | rappel de salaire | They were awarded six months of *back pay*.
 short-time working | chômage partiel, réduction de l'horaire de travail (RHT) | Half of the plant is on *short-time working*.
 -- bases
-salary | salaire
+salary | salaire (au mois, à l'année)
+wage | salaire (à l'heure, à la semaine)
 gross salary | salaire brut
 net salary | salaire net
 payroll | paie, masse salariale
+bonus | bonus, prime, gratification
+employment contract | contrat de travail
 employee | employé, collaborateur
 employer | employeur
-bonus | bonus
-retirement | retraite
+working hours | heures de travail, horaire de travail
 holiday | vacances
+leave | congé
+maternity leave | congé maternité
+accident | accident
+insurance | assurance
+insurance premium | prime d'assurance
+insurance claim | sinistre, déclaration de sinistre
+pension | rente, pension
+retirement | retraite
+employee benefits | avantages du personnel
+defined benefit plan | régime à prestations définies | k: primauté des prestations
+defined contribution plan | régime à cotisations définies | k: primauté des cotisations
+actuary | actuaire
+share-based payment | rémunération en actions
+actuarial | actuariel
+to reimburse | rembourser (des frais)

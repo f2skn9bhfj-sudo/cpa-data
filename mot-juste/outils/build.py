@@ -23,11 +23,12 @@ SECTIONS = [
     ("mots", "Mots", "Words", [
         ("Audit", ["planifier", "risques", "controles", "travaux", "anomalies", "estimations",
                    "fraude", "rapport", "dossier", "suisse"]),
-        ("Compta et finance", ["cloture", "actifs", "passifs", "resultat", "tresorerie", "groupe",
-                               "impots", "salaires"]),
+        ("Compta et finance", ["cloture", "normes", "actifs", "passifs", "resultat", "tresorerie",
+                               "groupe", "impots", "salaires"]),
+        ("Le monde du client", ["branches", "clients", "economie", "durabilite", "droit"]),
         ("Vie professionnelle", ["verbes", "remplacer", "phrasal", "adjectifs", "adverbes", "reunions",
                                  "delais", "projets", "problemes", "negocier", "equipe", "carriere",
-                                 "clients", "droit", "tech", "jargon", "sigles"]),
+                                 "tech", "jargon", "sigles"]),
     ]),
     ("phrases", "Phrases", "Sentences", [
         ("Parler et réagir", ["avis", "nuancer", "desaccord", "demander", "relancer", "proposer", "probleme"]),
@@ -120,6 +121,12 @@ def champs(ligne):
     return [c.strip() for c in re.split(r"(?<!\\)\|", ligne)]
 
 
+def mots_cles(c):
+    """Sépare « k: … » (mots-clés pour la recherche, jamais affichés) des autres champs."""
+    k = next((x[2:].strip() for x in c if x.startswith("k:")), "")
+    return [x for x in c if not x.startswith("k:")], k
+
+
 # ---------------------------------------------------------------- lecture
 
 def lire():
@@ -164,15 +171,7 @@ def exemple(ou, texte, marque="*"):
 
 
 def lire_mot(ou, ligne):
-    c = champs(ligne)
-    k = ""
-    c2 = []
-    for x in c:
-        if x.startswith("k:"):
-            k = x[2:].strip()
-        else:
-            c2.append(x)
-    c = c2
+    c, k = mots_cles(champs(ligne))
     if not 2 <= len(c) <= 4:
         erreur(ou, f"{len(c)} champs au lieu de 2 à 4 : {ligne}")
         return None
@@ -201,7 +200,7 @@ def lire_mot(ou, ligne):
 
 
 def lire_remplacer(ou, ligne):
-    c = champs(ligne)
+    c, k = mots_cles(champs(ligne))
     if len(c) != 3:
         erreur(ou, f"{len(c)} champs au lieu de 3 : {ligne}")
         return None
@@ -210,7 +209,7 @@ def lire_remplacer(ou, ligne):
         mot, _, glose = a.partition("=")
         alt.append([en(mot.strip()), fr(glose.strip())] if glose else [en(mot.strip())])
     controle_balises(ou, *c)
-    return {"en": en(c[0]), "a": alt, "x": exemple(ou, c[2]), "_id": c[0]}
+    return {"en": en(c[0]), "a": alt, "x": exemple(ou, c[2]), "_id": c[0], **({"k": k} if k else {})}
 
 
 def lire_sigle(ou, ligne):
@@ -226,14 +225,16 @@ def lire_sigle(ou, ligne):
 
 
 def lire_faux_ami(ou, ligne):
-    c = champs(ligne)
+    c, k = mots_cles(champs(ligne))
     if not 5 <= len(c) <= 6:
         erreur(ou, f"{len(c)} champs au lieu de 5 ou 6 : {ligne}")
         return None
     controle_balises(ou, *c)
     it = {"en": en(c[0]), "fr": fr(c[1]), "m": fr(c[2]), "j": en(c[3]), "x": exemple(ou, c[4]), "_id": c[0]}
-    if len(c) > 5:
+    if len(c) > 5 and c[5]:
         it["o"] = fr(c[5])
+    if k:
+        it["k"] = k
     return it
 
 
@@ -415,15 +416,16 @@ def lire_chapitre(ch):
         if not ligne:
             continue
         if ligne.startswith("## "):
-            sortie.append({"h": fr(ligne[3:].strip())})
+            (bases if en_bases else sortie).append({"h": fr(ligne[3:].strip())})
         elif ligne == "-- bases":
             en_bases = True
         elif en_bases:
-            c = champs(ligne)
+            c, k = mots_cles(champs(ligne))
             if len(c) != 2 or not all(c):
                 erreur(ou, f"base illisible : {ligne}")
                 continue
-            bases.append({"en": en(c[0]), "fr": fr(c[1]), "_id": c[0]})
+            controle_balises(ou, *c)
+            bases.append({"en": en(c[0]), "fr": fr(c[1]), "_id": c[0], **({"k": k} if k else {})})
         else:
             it = PAR_LIGNE[ch["type"]](ou, ligne)
             if it:
@@ -475,6 +477,8 @@ def assembler():
                     if ch["type"] == "mots":
                         tetes.setdefault(cle_mot(it["en"]), []).append(cid)
                 for b in bases:
+                    if "h" in b:
+                        continue
                     b["i"] = "b-" + slug(b.pop("_id"))
                     if b["i"] in ids:
                         erreur(cid, f"base en double avec « {ids[b['i']]} » : {b['i']}")
@@ -512,7 +516,7 @@ def compter(data):
     n = {}
     for c in data["c"].values():
         n[c["y"]] = n.get(c["y"], 0) + sum(1 for i in c["l"] if "h" not in i)
-        n["bases"] = n.get("bases", 0) + len(c.get("b", []))
+        n["bases"] = n.get("bases", 0) + sum(1 for i in c.get("b", []) if "h" not in i)
     return n
 
 
