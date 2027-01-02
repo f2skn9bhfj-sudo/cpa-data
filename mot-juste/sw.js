@@ -1,8 +1,8 @@
 // Mot juste hors ligne : tout le site est gardé sur l'appareil, version par version.
-const V = 'b125fc853f';
+const V = '5337ba4481';
 const CACHE = 'motjuste-' + V;
 const FICHIERS = [
-  './', 'style.css?v=b125fc853f', 'app.js?v=b125fc853f', 'data.json?v=b125fc853f', 'manifest.webmanifest',
+  './', 'style.css?v=5337ba4481', 'app.js?v=5337ba4481', 'data.json?v=5337ba4481', 'manifest.webmanifest',
   'fonts/besley.woff2', 'fonts/besley-italique.woff2', 'fonts/schibsted.woff2', 'fonts/phonetique.woff2',
   'icons/favicon.svg', 'icons/icone-192.png', 'icons/icone-512.png', 'icons/apple-touch-icon.png',
 ];
